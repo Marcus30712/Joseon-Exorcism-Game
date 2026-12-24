@@ -1,5 +1,6 @@
 // v22.4 퇴마사 움직임: 걷기 4장(다리 번갈아·팔 흔들기) · 숨쉬기 · 기울기(방향 바꿈·맞음) · 깡충(레벨업) · 잔상(빠를 때)
 // 그림은 돌리지 않고(도트가 깨짐, v17.2) 격자를 한 칸씩 옮긴 그림으로 만든다.
+// v23.0: 새 퇴마사(이름표 look.b)는 걸을 때 옷자락이 흔들려 칸 수가 10%까지 달라질 수 있다. 예전 틀의 차림은 처음 조건(2칸·0칸) 그대로 본다.
 const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 {
 ok(typeof heroGrids==='function'&&typeof heroFrames==='function','heroGrids·heroFrames 있음');
@@ -7,6 +8,7 @@ if(typeof heroGrids==='function'){
   // 모든 퇴마사·모든 전직 차림
   const looks=[];for(const id in CHARS){looks.push([id,CHARS[id].look]);for(const br of CHARS[id].branches)for(const t of br.tiers)looks.push([id+':'+t.n,t.look]);}
   ok(looks.length>=91,'차림 91가지 이상 (지금 '+looks.length+')');
+  looks.push(['예전 틀 전우치',JW_LOOK],...Object.keys(NPC_LOOK).map(k=>['예전 틀 '+k,NPC_LOOK[k]]));
   let bad=[];
   for(const [n,L] of looks){
     const g=charGrid(L),F=heroGrids(L);
@@ -22,10 +24,10 @@ if(typeof heroGrids==='function'){
     if(F.walk[1].join('|')===F.walk[3].join('|'))bad.push(n+' 왼발·오른발이 같음');
     // 그림에 쓰인 칸(색) 수는 걷기에서도 거의 그대로(지워지는 칸 없음)
     const ink=f=>f.join('').replace(/\./g,'').length;
-    if(Math.abs(ink(F.walk[1])-ink(F.stand))>2)bad.push(n+' 걷기에서 칸이 사라짐');
+    if(Math.abs(ink(F.walk[1])-ink(F.stand))>(L.b?ink(F.stand)*0.1:2))bad.push(n+' 걷기에서 칸이 사라짐');
     if(F.breathe.join('|')===F.stand.join('|'))bad.push(n+' 숨쉬기가 그대로');
     if(F.leanF.join('|')===F.stand.join('|')||F.leanB.join('|')===F.leanF.join('|'))bad.push(n+' 기울기 그림 없음');
-    if(ink(F.leanF)!==ink(F.stand))bad.push(n+' 기울 때 칸이 잘림');
+    if(Math.abs(ink(F.leanF)-ink(F.stand))>(L.b?ink(F.stand)*0.1:0))bad.push(n+' 기울 때 칸이 잘림');
   }
   ok(bad.length===0,'차림 그림: '+bad.slice(0,6).join(' · ')+(bad.length>6?' 외 '+(bad.length-6):''));
   const Fr=heroFrames(CHARS.seonbi.look);ok(Fr.walk.length===4&&Fr.stand.n&&Fr.leanB.f,'heroFrames 그림(뒤집기 포함)');

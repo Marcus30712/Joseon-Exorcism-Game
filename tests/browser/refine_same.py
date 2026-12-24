@@ -1,11 +1,11 @@
 """그림 다듬기 회귀 시험(v18.6, Playwright)
 사용: python3 tests/browser/refine_same.py [옛.html] [새.html]   (옛 판을 안 주면 git의 v18.5 122dcfe)
-1) 그림 다듬기 「끔」이면 화면이 옛 판과 한 점도 다르지 않다(10막 같은 장면, PC·휴대폰)
+1) 그림 다듬기 「끔」이면 화면이 옛 판과 한 점도 다르지 않다(10막 같은 장면, PC·휴대폰). v23.0부터 퇴마사는 새 그림이라 그 둘레(발에서 좌우 39·위 40·아래 20칸: 몸·든 물건·발밑 빛)만 두 화면 모두 가리고 견준다
 2) 「켬」이면 퇴마사·요괴를 그리는 자리의 아래 가운데(발 자리)가 「끔」과 같고, 그림 둘레가 정확히 1칸×배율 넓다
 3) 화면 오류 0. 켬·끔 캡처를 tests/browser/out/refine/ 에 남긴다(10막 × PC·휴대폰)"""
 import sys, pathlib, subprocess, tempfile
 from playwright.sync_api import sync_playwright
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from vfx_scene import INIT, SCENE
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -27,6 +27,7 @@ SAME_RNG = "()=>{const f=Math.random;Math.random=()=>f();}"
 fails = []; errs = []
 # 판 시작(의뢰 고르기 등)도 같은 난수가 되게 처음부터 씨앗을 고정(HUD 글이 판마다 달라 비교가 흔들리지 않게)
 SEED = "let __s=3;Math.random=()=>{__s=(__s*16807)%2147483647;return (__s-1)/2147483646;};"
+box = {}   # 퇴마사 둘레(화면 점)
 def shots(path, refine):
     res = {}
     with sync_playwright() as p:
@@ -39,12 +40,14 @@ def shots(path, refine):
             for st in range(10):
                 pg.evaluate(f"()=>{{meta.set.refine='{refine}';}}"); pg.evaluate(SCENE, {'st': st, 'v': 'on', 'n': 40, 'warm': 40}); pg.evaluate(HIDE)
                 f = OUT / f'{pathlib.Path(path).stem}_{refine}_{vname}_{st+1:02d}.png'; pg.screenshot(path=str(f)); res[(vname, st)] = f
+                box[(vname, st)] = pg.evaluate("()=>{const k=S*DPR,x=G.P.x-RCX,y=G.P.y-RCY;return [(x-39)*k,(y-40)*k,(x+39)*k,(y+20)*k].map(Math.round);}")
             ctx.close()
         br.close()
     return res
 a = shots(old, 'off'); b2 = shots(new, 'off')
 for k in a:
     x, y = Image.open(a[k]).convert('RGB'), Image.open(b2[k]).convert('RGB')
+    for im in (x, y): ImageDraw.Draw(im).rectangle(box[k], fill=(0, 0, 0))
     d = ImageChops.difference(x, y).getbbox()
     if d: fails.append(f'끔 {k[0]} {k[1]+1}막: v18.5와 다름 {d}')
 c = shots(new, 'on')
@@ -77,4 +80,4 @@ with sync_playwright() as p:
     br.close()
 if errs: fails.append('화면 오류 ' + '; '.join(errs[:3]))
 if fails: print(f'FAIL refine_same ({len(fails)})\n  ' + '\n  '.join(fails[:15])); sys.exit(1)
-print('PASS refine_same (끔 10막 × PC·휴대폰이 v18.5와 같음 · 켬 발 자리 같고 둘레 1칸 · 화면 오류 0)')
+print('PASS refine_same (끔 10막 × PC·휴대폰이 퇴마사 둘레 말고는 v18.5와 같음 · 켬 발 자리 같고 둘레 1칸 · 화면 오류 0)')

@@ -18,6 +18,8 @@ RUN="""([cond,maxs])=>{const R=window.__ff;let dec=0;const t0=performance.now();
   return 'timeout stage '+G.stage;}"""
 def render(pg,n=3):
     pg.evaluate("(n)=>{for(let i=0;i<n;i++){window.__t=(window.__t||performance.now())+16;last=window.__t-16;frame(window.__t);}}",n)
+# 맞은 뒤 깜빡이는 순간이면 퇴마사가 안 보이므로, 찍기 직전에 깜빡임을 끄고 한 번 더 그린다(v23.0)
+HERO="()=>{G.P.iframe=0;window.render();}"
 def take_shots(p, D):
     b=p.chromium.launch()
     ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2); ctx.add_init_script('window.requestAnimationFrame=()=>0')
@@ -27,7 +29,7 @@ def take_shots(p, D):
     pg.add_style_tag(content='#ach,#toast{display:none!important}')
     pg.evaluate("()=>{meta.up={hp:3,might:3,spd:2,xp:3};meta.set.nums=true;show(null);newGame('jangsu',[],0,'normal','normal');show(null);}")
     print('combat',pg.evaluate(RUN,["G.stage===3&&G.boss&&G.boss.hp<G.boss.maxHp*0.8",120]))
-    pg.evaluate("()=>{joy=null;show(null);}"); render(pg,4); pg.screenshot(path=str(D/'shot_combat.png'))
+    pg.evaluate("()=>{joy=null;show(null);}"); render(pg,4); pg.evaluate(HERO); pg.screenshot(path=str(D/'shot_combat.png'))
     print('act10',pg.evaluate(RUN,["G.stage===ACT1_END&&G.bossDone&&(modal==='scene'||modal==='pick')",240]))
     for i in range(30):
         st=pg.evaluate("()=>{armUntil=0;return modal+'|'+(document.getElementById('pickEye')||{}).textContent}")
@@ -46,7 +48,7 @@ def take_shots(p, D):
     print('modal',pg.evaluate("()=>modal"))
     pg.evaluate("()=>{show(null);}")
     print('a11b',pg.evaluate(RUN,["G.stage===10&&G.boss&&G.boss.hp<G.boss.maxHp*0.7",120]))
-    pg.evaluate("()=>{joy=null;show(null);}"); render(pg,4); pg.screenshot(path=str(D/'shot_boss11.png'))
+    pg.evaluate("()=>{joy=null;show(null);}"); render(pg,4); pg.evaluate(HERO); pg.screenshot(path=str(D/'shot_boss11.png'))
     print('errs',errs[:3]); b.close()
 
 CSS="""
@@ -91,10 +93,10 @@ with sync_playwright() as p:
       for(const id in CHARS){o[id]=U(CHARS[id].look);o[id+'6']=U(CHARS[id].branches[0].tiers[5].look);o[id+'6b']=U(CHARS[id].branches[1].tiers[5].look);}
       o.boy=U(AP_KIDS.boy.look);o.girl=U(AP_KIDS.girl.look);o.bosses=STAGES.map(s=>[big(ESPR[s.boss].n,1),s.sub,EN[s.boss].n,ESPR[s.boss].n.width,ESPR[s.boss].n.height]);
       o.names=Object.fromEntries(Object.keys(CHARS).map(k=>[k,CHARS[k].name]));return o;}""")
-    sizes=g.evaluate("()=>[charSpr(CHARS.seonbi.look).n.width,charSpr(CHARS.seonbi.look).n.height]")
+    (HW,HH),(KW,KH)=g.evaluate("()=>[CHARS.seonbi,AP_KIDS.boy].map(o=>{const c=charSpr(o.look).n;return [c.width,c.height];})")   # 그림 크기: 퇴마사 · 견습
     g.close()
     CH=['seonbi','uiwon','mudang','jangsu','gisaeng','sangin','baekjeong']
-    def spr(u,x,y,k,w=14,h=15): return f"<img class=px src='{u}' style='left:{x}px;top:{y}px;width:{w*k}px;height:{h*k}px'>"
+    def spr(u,x,y,k,w=HW,h=HH): return f"<img class=px src='{u}' style='left:{x}px;top:{y}px;width:{w*k}px;height:{h*k}px'>"
     cards=[]
     # 1 표지
     body=f"""<div class=left><div class=kick>자동 전투 · 레벨업 카드 · 조선 요괴</div>
@@ -102,13 +104,13 @@ with sync_playwright() as p:
       <div class=sub>설치 없이 휴대폰·PC 브라우저에서<br>조선의 직업과 신령으로 요괴를 쓸어요</div></div>
       <div class=badge>무료 · 한국어 / 简体中文</div>
       <div class=phone style='left:1120px;top:120px'><img src='{b64(D/"shot_combat.png")}'></div>
-      {spr(S['jangsu6'],870,560,18)}"""
+      {spr(S['jangsu6'],850,560,9)}"""
     cards.append(page(1,body))
     # 2 퇴마사와 전직
     grid=''
     for i,k in enumerate(CH):
         x=1000+(i%4)*150 if i<4 else 1075+((i-4)%3)*150; y=150 if i<4 else 560
-        grid+=spr(S[k],x,y,9)+spr(S[k+'6'],x,y+190,9)+f"<div class=cap style='left:{x-10}px;top:{y+150}px;width:146px'>{S['names'][k]}</div>"
+        grid+=spr(S[k],x-7,y-10,5)+spr(S[k+'6'],x-7,y+193,5)+f"<div class=cap style='left:{x-10}px;top:{y+150}px;width:146px'>{S['names'][k]}</div>"
     body=f"""<div class=left><div class=kick>퇴마사와 전직</div>
       <div class=h>일곱 퇴마사,<br>여섯 번의 전직</div>
       <div class=sub>첫 전직에서 두 갈래 가운데 하나를 고르고<br>전직마다 새 기술과 새 차림을 얻어요</div></div>
@@ -119,10 +121,11 @@ with sync_playwright() as p:
     bg=''
     for i,(u,sub,nm,bw,bh) in enumerate(S['bosses']):
         x=960+(i%5)*120; y=150+(i//5)*270
-        bg+=spr(u,x+(14-bw)*7//2,y+(16-bh)*7-7,7,bw,bh)  # v22.3 그림 제 크기(늘이지 않음), 발끝을 맞춤+f"<div class=cap style='left:{x-20}px;top:{y+112}px;width:140px;font-size:20px'>{sub}<br><span style='color:#efe6d2'>{nm}</span></div>"
+        # v22.3 그림 제 크기(늘이지 않음), 발끝을 맞춤 · 아래에 막과 보스 이름(v22.3~v22.8에는 주석에 딸려 들어가 빠져 있었음)
+        bg+=spr(u,x+(14-bw)*7//2,y+(16-bh)*7-7,7,bw,bh)+f"<div class=cap style='left:{x-20}px;top:{y+112}px;width:140px;font-size:20px'>{sub}<br><span style='color:#efe6d2'>{nm}</span></div>"
     body=f"""<div class=left><div class=kick>1부 조선 팔도 · 2부 압록강까지</div>
       <div class=h>한양 저잣거리에서<br>의주 <em>압록강</em>까지</div>
-      <div class=sub>1부는 『한국 요괴 도감』의 요괴와 열 막<br>2부는 『산해경』의 요괴와 다섯 막</div></div>
+      <div class=sub>1부는 옛이야기 속 요괴와 열 막<br>2부는 『산해경』의 요괴와 다섯 막</div></div>
       <div class=tiles><div class=tile><b>15</b><span>막 · 막 보스</span></div><div class=tile><b>99</b><span>요괴</span></div><div class=tile><b>31</b><span>국악풍 배경음</span></div></div>{bg}"""
     cards.append(page(3,body))
     # 4 성장과 견습
@@ -131,19 +134,19 @@ with sync_playwright() as p:
       <div class=sub>보패 짝이 맞으면 무기가 진화해요<br>2부에서는 복돌·연이가 따라와 함께 싸워요</div></div>
       <div class=tiles><div class=tile><b>36</b><span>무기 · 진화 36</span></div><div class=tile><b>29</b><span>보패</span></div><div class=tile><b>142</b><span>과업</span></div></div>
       <div class=phone style='left:1120px;top:130px;height:820px'><img src='{b64(D/"shot_levelup.png")}' style='object-position:top'></div>
-      {spr(S['boy'],940,520,12)}{spr(S['girl'],960,690,12)}"""
+      {spr(S['boy'],930,510,9,KW,KH)}{spr(S['girl'],950,700,9,KW,KH)}"""
     cards.append(page(4,body))
     # 5 시작
     body=f"""<div class=left><div class=kick>지금 바로 시작</div>
       <div class=h>휴대폰 하나면<br>바로 출정</div>
-      <div class=url>fullcharge13.github.io/Joseon-Exorcism-Game</div>
+      <div class=url>marcus30712.github.io/Joseon-Exorcism-Game</div>
       <div class=steps>
         <div class=step><i>1</i><div>카메라로 QR을 찍거나 주소를 열어요<small>회원가입·설치 없음</small></div></div>
         <div class=step><i>2</i><div>설정 → 「홈 화면에 추가」<small>앱처럼 전체 화면 · 오프라인에서도</small></div></div>
         <div class=step><i>3</i><div>진행은 이 기기에 저장돼요<small>기기를 바꿀 땐 「저장 내보내기」</small></div></div>
       </div></div>
       <div class=qr style='left:1100px;top:250px'><img src='{b64(ROOT/"docs/img/qr_play.png")}'><p>찍으면 바로 열려요</p></div>
-      {spr(S['boy'],1130,700,10)}{spr(S['seonbi'],1240,690,11)}{spr(S['girl'],1360,700,10)}"""
+      {spr(S['boy'],1100,712,7,KW,KH)}{spr(S['seonbi'],1215,672,6)}{spr(S['girl'],1370,712,7,KW,KH)}"""
     cards.append(page(5,body))
     pg=br.new_page(viewport={'width':1620,'height':1000})
     for i,h in enumerate(cards,1):

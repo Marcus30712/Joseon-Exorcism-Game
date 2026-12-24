@@ -1431,6 +1431,7 @@ function nextStage() {
   G.gfx = [];
   apStage(); // v22.1 견습: 체력 가득 · 기절 0번 · 숨음 풀림
   if (G.P) G.P.clingT = 0;
+  G.hm = null; // v23.0 하던 공격 모션
   G.eclipse = 0;
   G.eclOwner = null;
   G.tide = null;
@@ -2394,7 +2395,7 @@ function helpImgs() {
   H.hero = sp(charSpr(CHARS.seonbi.look));
   H.tier = sp(charSpr(CHARS.seonbi.branches[0].tiers[0].look));
   H.mudang = sp(charSpr(CHARS.mudang.look));
-  H.jw = sp(charSpr(JW_LOOK));
+  H.jw = sp(charSpr(JW_BODY));
   H.boss = sp(ESPR.dokchief);
   H.tiger = sp(PSPR.tiger);
   H.bear = sp(PSPR.bear);

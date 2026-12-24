@@ -92,6 +92,8 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
       shieldT: 0
     },
     weapons: [],
+    hm: null, // v23.0 공격 모션(13c): 지금 동작
+    hmLast: {}, // 무기마다 마지막으로 보인 때
     passives: {},
     bless: {},
     gfx: [],
@@ -1217,6 +1219,7 @@ const GUIDE = {
     col: '#e0b048',
     at: [-14, 6],
     face: 1,
+    sc: 1.4, // v23.0 새 퇴마사의 키에 맞춤
     lines: {
       appear: ['길손, 이리 오시게', '방울 소리 들리는가?', '서낭님이 기다리시네'],
       near: ['돌 세 개 얹고 가시게', '서낭님께 빌어 보시게', '어서 오시게, 젊은이'],
@@ -1229,6 +1232,7 @@ const GUIDE = {
     col: '#c080ff',
     at: [30, 8],
     face: -1,
+    sc: 1.4,
     lines: {
       appear: ['퇴마사 나리, 여기요!', '괴이한 일이오!', '여보시오, 이리 좀 와 보시오!'],
       near: ['저기 {n}이 있소!', '해괴하오, 살펴 주시오', '아이고, 또 움직였소'],
@@ -1908,6 +1912,7 @@ function taleAct(i, heal = true) {
   G.shrine = null;
   G.shrineN = 0;
   G.gateMsg = false;
+  G.hm = null; // v23.0 하던 공격 모션
   G.gfx = [];
   G.skyAt = rnd(32, 95);
   G.skyGod = null;

@@ -17,9 +17,10 @@ const ap=bj.map(([,L])=>L.apron?1:0).join('');
 ok(ap==='1'+'111110'+'111000','앞치마 차례 '+ap);
 ok(typeof charGrid==='function','charGrid 있음');
 if(typeof charGrid==='function'){
- const g1=charGrid(bj[0][1]).join(''),g0=charGrid(Object.assign({},bj[0][1],{apron:0})).join('');
- ok(g1.includes('P')&&!g0.includes('P'),'앞치마는 격자에 P(가죽색)로 그려짐');
- ok(charGrid(CHARS.seonbi.look).join('')===charGrid(CHARS.seonbi.look).join('')&&!charGrid(CHARS.seonbi.look).join('').includes('P'),'다른 퇴마사 격자는 그대로(앞치마 없음)');
+ // v23.0 새 그림은 색마다 글자 하나(exTok): 앞치마를 벗긴 그림과 견줘 가죽 색(#7a4a2a) 칸이 늘어나는지 본다
+ const leather=L=>charGrid(L).join('').split(exTok('#7a4a2a')).length-1;
+ for(const [n,L] of bj)if(L.apron){const off=Object.assign({},L,{apron:0});ok(charGrid(L).join('')!==charGrid(off).join('')&&leather(L)>=leather(off)+20,`${n}: 앞치마가 가죽 색으로 그려짐 (${leather(off)}→${leather(L)}칸)`);}
+ ok(leather(CHARS.seonbi.look)===0,'다른 퇴마사는 앞치마 없음 ('+leather(CHARS.seonbi.look)+'칸)');
 }
 ok(/^#c8a868$/i.test(bj[0][1].H||''),'패랭이는 누런 대나무색 ('+bj[0][1].H+')');
 }

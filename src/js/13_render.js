@@ -478,10 +478,15 @@ function drawZone(z) {
   }
   b.globalAlpha = 1;
 }
+/* v23.0 퇴마사의 새 그림은 예전의 두 배쯤 된다 → 「캐릭터·요괴 크기 2배」에서도 1.5배까지만(보스와 같은 규칙). heroU = 둘레 고리·빛·그림자의 크기 단위 */
+function heroK() {
+  return entK() > 1 ? 1.5 : 1;
+}
+const heroU = () => heroK() * 1.45;
 function heroBox() {
   const P = G.P,
-    ps = charSpr(playerLook()),
-    k = entK(),
+    ps = heroFrames(playerLook()).stand,
+    k = heroK(),
     w = ps.w * k,
     h = ps.hgt * k;
   return {x0: R(P.x - w / 2) - 1, y0: R(P.y - h) - 2, x1: R(P.x + w / 2) + 1, y1: R(P.y + 2) + 3};
@@ -513,8 +518,10 @@ function drawHero() {
 }
 function drawHeroBody() {
   const P = G.P,
-    F = heroFrames(playerLook()),
-    k = entK(),
+    M = G.hm, // v23.0 공격 모션(13c)
+    q = M && hmPose(M),
+    F = M ? hmFrames(playerLook(), M) : heroFrames(playerLook()),
+    k = heroK(),
     mo = meta.set.shake, // 「화면 흔들림」을 끄면 기울기·잔상도 끔
     wf = Math.floor(G.time * 9) % 4;
   // v22.4 걷기 4장 · 숨쉬기 · 기울기 · 깡충 · 잔상 (v17.2: 돌려 그리지 않음 — 격자를 옮긴 그림을 고름)
@@ -525,17 +532,26 @@ function drawHeroBody() {
     s = F.leanB;
     dx = -(P.face || 1) * k;
   } else if (P.turnT > 0 && mo) s = F.leanF;
+  else if (M && M.m === 'kick' && q.p > 0.18 && q.p < 0.62) s = F.walk[3]; // 앞발을 들어 찬다
   else if (P.moving) s = F.walk[wf];
+  else if (M) s = mo && q.bx > 1.1 ? F.leanF : mo && q.bx < -1.1 ? F.leanB : q.by > 0.7 ? F.breathe : F.stand;
   else if (G.time % 1.4 > 0.95) s = F.breathe;
   if (P.hopT > 0) {
     const t = 1 - P.hopT / HOP_T;
     dy = -Math.round(Math.sin(t * Math.PI) * 5) * k;
     if (P.hopT < 0.05) s = F.breathe; // 내려앉는 순간 몸이 눌림
   }
-  if (P.tier >= 6) drawTier6Ring(P.x, P.y); // v19.0 6차 발밑 고리
+  if (P.tier >= 6) drawTier6Ring(P.x, P.y, heroU()); // v19.0 6차 발밑 고리
   if (P.fast && mo && P.trail && !LOW)
     P.trail.forEach(([tx, ty], i) => drawSpr(F.walk[(wf + 3 - i) % 4], tx, ty, P.face < 0, false, k, 0.28 - i * 0.08));
-  if (!(P.iframe > 0 && Math.floor(G.time * 20) % 2)) drawSpr(s, P.x + dx, P.y + dy, P.face < 0, P.iframe > 0.3, k);
+  if (P.iframe > 0 && Math.floor(G.time * 20) % 2) return; // 맞은 뒤 깜빡임
+  if (M && mo) {
+    dx += q.bx * q.s * k;
+    dy += Math.min(0, Math.round(q.by)) * k;
+  }
+  if (M) drawHeroMotion(M, q, P.x + dx, P.y + dy, k, false);
+  drawSpr(s, P.x + dx, P.y + dy, (M ? q.s : P.face) < 0, P.iframe > 0.3, k);
+  if (M) drawHeroMotion(M, q, P.x + dx, P.y + dy, k, true);
 }
 function drawHpBar() {
   const P = G.P;
@@ -714,9 +730,10 @@ const NAVY = variants(
 function drawJW() {
   const h = G.helper;
   if (!h) return;
-  const s = charSpr(JW_LOOK),
+  const s = heroFrames(JW_BODY).stand,
     fade = Math.min(1, h.t * 2),
-    jk = entK();
+    jk = heroK(),
+    u = heroU();
   b.globalAlpha = fade * 0.9;
   b.fillStyle = '#efe6d2';
   for (const [ox, oy, r] of [
@@ -727,13 +744,13 @@ function drawJW() {
     [-3, 2, 3]
   ]) {
     b.beginPath();
-    b.arc(R(h.x + ox), R(h.y + oy), r, 0, TAU);
+    b.arc(R(h.x + ox * u), R(h.y + oy * u), r * u, 0, TAU);
     b.fill();
   }
   b.globalAlpha = fade * 0.35;
   for (let i = 0; i < 2; i++) {
     const a = h.ph * 3 + i * Math.PI;
-    drawSpr(s, h.x + Math.cos(a) * 14, h.y - 1 + Math.sin(a) * 5, i === 0, false, jk);
+    drawSpr(s, h.x + Math.cos(a) * 14 * u, h.y - 1 + Math.sin(a) * 5 * u, i === 0, false, jk);
   }
   b.globalAlpha = fade;
   drawSpr(s, h.x, h.y - 1, G.P.x < h.x, false, jk);
@@ -1087,8 +1104,8 @@ function drawGuideUI() {
   const P = G.P,
     px = (P.x - RCX) * k,
     py = (P.y - RCY) * k,
-    hh = 20 * entK() * k,
-    hw = 8 * entK() * k;
+    hh = 30 * heroK() * k,
+    hw = 12 * heroK() * k;
   for (const q of BUBQ) {
     ctx.globalAlpha = q.a == null ? 1 : q.a;
     const ck = q.txt + '|' + q.col + '|' + fs;
@@ -1512,7 +1529,7 @@ function render() {
   drawAp(); // v22.1 견습
   drawJW();
   drawSky();
-  const hk = entK();
+  const hk = heroU();
   shadow(P.x, P.y, 5 * hk);
   if (!LOW) {
     const g = heroGlow(hk);
@@ -1524,9 +1541,7 @@ function render() {
       g.height / GLOW_RES
     );
   }
-  const look = playerLook(),
-    ps = charSpr(look);
-  const pb = P.moving && Math.sin(G.time * 14) > 0 ? -1 : 0;
+  const look = playerLook();
   if (look.aura) {
     b.globalAlpha = 0.25 + Math.sin(G.time * 3) * 0.1;
     b.fillStyle = look.aura;

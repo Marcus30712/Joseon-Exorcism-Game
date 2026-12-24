@@ -479,7 +479,7 @@ meta.set = metaSetDefaults(meta.set);
 function hdOn() {
   return meta.set.ent > 1 && !LOW && !entOff;
 }
-/* v17.1 그림 배율: 플레이어·펫·전우치(인자 없음)·요괴는 설정값, 보스는 1.5배까지, 따로 그리는 큰 보스는 1배. 판정(r)은 건드리지 않는다 */
+/* v17.1 그림 배율: 펫(인자 없음)·요괴는 설정값, 퇴마사·견습·전우치는 13_render의 heroK(1.5배까지), 보스는 1.5배까지, 따로 그리는 큰 보스는 1배. 판정(r)은 건드리지 않는다 */
 function entK(e) {
   if (!hdOn()) return 1;
   const k = meta.set.ent;
@@ -621,7 +621,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v22.8',
+const GAME_VER = 'v23.0',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};

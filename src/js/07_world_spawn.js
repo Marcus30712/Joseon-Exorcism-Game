@@ -1689,6 +1689,7 @@ function update(dt) {
   P.turnT = Math.max(0, (P.turnT || 0) - dt); // v22.4 몸짓 시간들
   P.hitT = Math.max(0, (P.hitT || 0) - dt);
   P.hopT = Math.max(0, (P.hopT || 0) - dt);
+  hmTick(dt); // v23.0 공격 모션
   if (P.moving) {
     P.dirx = mx / (ml || 1);
     P.diry = my / (ml || 1);
@@ -1844,7 +1845,9 @@ function update(dt) {
     } else s.prog = Math.max(0, s.prog - dt * 0.5);
   }
   buildGrid();
-  const tmM = P.might;
+  const tmM = P.might,
+    hmUsed = [],
+    hmSoon = []; // v23.0 공격 모션: 이 장면에 나간 무기 · 곧 나갈 무기(보기만 함)
   if (G.taleMight) P.might *= 1 + G.taleMight;
   try {
     for (const w of G.weapons) {
@@ -1854,14 +1857,19 @@ function update(dt) {
         z0 = G.zones.length,
         f0 = G.fx.length,
         m0 = G.movers.length,
-        s0 = G.spirits.length;
+        s0 = G.spirits.length,
+        t0 = w.t,
+        k0 = w.kids && w.kids.map(k => k.t);
       runW(w, d.type === 'c' ? dt * G.mods.cls : dt, P);
       postW(w, dt, P, p0, z0, f0, m0, s0);
+      hmSee(w, t0, hmUsed, hmSoon);
+      if (k0) w.kids.forEach((k, i) => hmSee(k, k0[i], hmUsed, hmSoon)); // 합공 안에서 도는 두 무기도 저마다 나간다
     }
     CUR_SRC = null;
   } finally {
     P.might = tmM;
   }
+  hmPick(hmUsed, hmSoon);
   updSpirits(dt);
   petUpd(dt);
   CUR_SRC = null;
@@ -2668,6 +2676,7 @@ function drawSky() {
 }
 const JW_LOOK = lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'});
 ESPR.jwclone = ESPR.jwshade = charSpr(JW_LOOK);
+const JW_BODY = {...JW_LOOK, b: 'seonbi', br: 1, n: 0}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸(설화의 보스와 본부 식구는 위의 옛 차림)
 /* 설화 소품 도트(흔적·규칙 소품·장면 그림) */
 const PROP = {
   scroll: mk(
@@ -3159,10 +3168,11 @@ function drawPet() {
   const flip = (pt.vx || 0) > 0;
   drawSpr(s, pt.x, pt.y + bob, flip, pt.white > 0, pk);
   if (G.petGuard > 0) {
+    const hk = heroU();
     b.strokeStyle = 'rgba(176,112,46,0.7)';
     b.lineWidth = 1;
     b.beginPath();
-    b.ellipse(G.P.x, G.P.y - 6 * pk, 12 * pk, 13 * pk, 0, 0, TAU);
+    b.ellipse(G.P.x, G.P.y - 6 * hk, 12 * hk, 13 * hk, 0, 0, TAU);
     b.stroke();
   }
 }

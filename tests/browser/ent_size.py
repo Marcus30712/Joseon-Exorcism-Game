@@ -2,8 +2,8 @@
 사용: python3 tests/browser/ent_size.py [게임.html] [비교할 옛 판.html] [캡처 폴더]
  1) 기본 크기는 옛 판(v17.0)과 픽셀까지 같다(같은 씨앗·같은 장면)
  2) PC 1920×1080·1366×768·휴대폰에서 기본·2배 캡처(전투+보스+펫, 어둠, 제목) — 직접 확인용
- 3) 플레이어 그림의 도트 한 칸 크기(화면 픽셀): 2배는 모두 2S
-    (1.5배는 화면 배율이 홀수면 칸이 섞여 2026-10-20 결정으로 뺌)
+ 3) 플레이어 그림의 도트 한 칸 크기(화면 픽셀): 「2배」에서 1.5S(보스와 같은 규칙, v23.0부터 — 새 그림이 두 배쯤 커서). 화면 배율 S가 홀수면 칸이 두 크기로 섞인다
+    (설정의 「1.5배」 선택지는 그 섞임 때문에 2026-10-20 결정으로 뺌)
  5) 설정의 「캐릭터·요괴 크기」는 기본·2배 둘
  4) 페이지 오류 0
 """
@@ -59,12 +59,12 @@ with sync_playwright() as p:
         for k in (1, 2):
             ctx, pg, errs = open_page(game, w, h, mob)
             pg.evaluate(SCENE, k); im = img(pg.evaluate(SNAP)); im.save(out / f'{tag}_x{k}.png')
-            st = pg.evaluate("()=>({S,W,H,hd:hdOn(),bw:buf.width,px:Math.round((G.P.x-RCX)*S),py:Math.round((G.P.y-RCY)*S),pw:charSpr(playerLook()).w,ph:charSpr(playerLook()).hgt})")
+            st = pg.evaluate("()=>({S,W,H,hd:hdOn(),bw:buf.width,px:Math.round((G.P.x-RCX)*S),py:Math.round((G.P.y-RCY)*S),pw:heroFrames(playerLook()).stand.w,ph:heroFrames(playerLook()).stand.hgt,kk:heroK()})")
             # 플레이어 그림 영역에서 가로로 같은 색이 이어지는 길이(도트 한 칸 크기) 모으기
-            kk = k if st['hd'] else 1
+            kk = st['kk']; ok(kk == (1.5 if k == 2 else 1), f"{tag} ×{k}: 퇴마사 배율 {kk}")
             x0 = st['px'] - int(st['pw'] * kk * st['S'] / 2); x1 = st['px'] + int(st['pw'] * kk * st['S'] / 2)
             y0 = st['py'] - int(st['ph'] * kk * st['S']); y1 = st['py'] - int(st['S'] * 2)
-            pal = set(tuple(c) for c in pg.evaluate("()=>{const c=charSpr(playerLook()).n,d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,o=new Set();for(let i=0;i<d.length;i+=4)if(d[i+3]===255)o.add(d[i]+','+d[i+1]+','+d[i+2]);return [...o].map(s=>s.split(',').map(Number));}"))
+            pal = set(tuple(c) for c in pg.evaluate("()=>{const c=heroFrames(playerLook()).stand.n,d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,o=new Set();for(let i=0;i<d.length;i+=4)if(d[i+3]===255)o.add(d[i]+','+d[i+1]+','+d[i+2]);return [...o].map(s=>s.split(',').map(Number));}"))
             runs = {}
             for y in range(max(0, y0 + 2), min(im.height, y1), max(1, st['S'])):
                 row = [im.getpixel((x, y)) for x in range(max(0, x0), min(im.width, x1))]
@@ -76,7 +76,8 @@ with sync_playwright() as p:
                     i = j
             unit = st['S'] * kk
             okset = {int(unit), int(unit) + (0 if unit == int(unit) else 1)}
-            bad = {L: n for L, n in runs.items() if all(L % u for u in okset) and not any(L == a + b for a in okset for b in okset)}
+            # 같은 색이 m칸 이어지면 길이는 m×unit(1.5S가 반 점으로 끝나면 위아래 가운데 하나). unit이 정수면 배수만 맞다
+            bad = {L: n for L, n in runs.items() if not any(abs(L - m * unit) < 1 for m in range(1, int(L / unit) + 2))}
             report[f'{tag} ×{k}'] = {'S': st['S'], '보이는 넓이': f"{st['W']}x{st['H']}", '그리기 판': st['bw'], '2배정밀': st['hd'], '도트 칸(화면px)': sorted(okset), '칸 길이 분포': dict(sorted(runs.items())[:8]), '어긋난 길이': bad}
             tot = sum(runs.values()); nb = sum(bad.values())
             if k == 2: ok(tot > 20 and nb <= tot * 0.05, f"{tag} ×2: 도트 칸이 고르지 않음 {bad} / {tot}")   # 무기·펫이 겹친 칸 몇 개는 봐줌

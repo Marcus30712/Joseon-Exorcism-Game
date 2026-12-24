@@ -47,7 +47,7 @@ function assetList() {
     C.branches.forEach((B, bi) =>
       B.tiers.forEach((T, ti) => {
         const id = `${cid}_${bi}${ti + 1}`;
-        add('char', id, T.name, {t: 'spr', look: [cid, bi, ti]}, {used: `${C.name} · ${B.name} ${ti + 1}차`, refine: true, scale: 3}); // 지금 README 규칙: 전직 차림 ×3
+        add('char', id, T.name, {t: 'spr', look: [cid, bi, ti]}, {used: `${C.name} · ${B.name} ${ti + 1}차`, refine: true, scale: 2}); // README 규칙: 전직 차림 ×2(v23.0 새 그림이 26×28칸, 그 전에는 12×13칸을 ×3)
       })
     );
   }

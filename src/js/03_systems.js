@@ -122,6 +122,7 @@ function castUlt() {
   const pv = CUR_SRC;
   CUR_SRC = 'ult';
   toastUlt(className(), u.n);
+  heroMotion('ult', 'up', HM_ULT[G.cid], 0.8); // v23.0 직업의 물건을 치켜듦
   flash('255,230,160', 0.25);
   snd(220, 0.5, 'sawtooth', 0.05);
   if (G.cid === 'seonbi') {

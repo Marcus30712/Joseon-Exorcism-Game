@@ -123,8 +123,8 @@ heroes=['seonbi','uiwon','mudang','jangsu','gisaeng','sangin','baekjeong']
 # 안쪽 원: 퇴마사 일곱(바깥쪽 고리) + 가운데에 견습 둘
 for i,k in enumerate(heroes):
     a=-math.pi/2+2*math.pi*i/len(heroes)
-    items.append((cx+IRX*math.cos(a), cy+IRY*math.sin(a), up(spr(k),4), k))
-items.append((cx-22,cy+4,up(spr('boy'),3),'boy')); items.append((cx+22,cy+4,up(spr('girl'),3),'girl'))
+    items.append((cx+IRX*math.cos(a), cy+IRY*math.sin(a), up(spr(k),2), k))
+items.append((cx-22,cy+4,up(spr('boy'),2),'boy')); items.append((cx+22,cy+4,up(spr('girl'),2),'girl'))
 # 바깥 큰 원: 보스 열다섯
 bs=SP['bosses']
 # 타원 둘레를 같은 길이로 나눠 자리(옆쪽이 몰리지 않게)

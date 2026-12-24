@@ -13,20 +13,20 @@ function queueTier6() {
   if (P.tier === 5 && P.lvl >= TIER6_LV && tierMax(G.cid, P.branch) > 5 && !G.queue.includes('adv'))
     G.queue.push('adv');
 }
-/* 6차 발밑 고리: 옅은 금빛 타원 + 1초에 한 바퀴 도는 점 셋(영웅보다 먼저 그림) */
-function drawTier6Ring(x, y) {
+/* 6차 발밑 고리: 옅은 금빛 타원 + 1초에 한 바퀴 도는 점 셋(영웅보다 먼저 그림). u = 크기 단위(heroU) */
+function drawTier6Ring(x, y, u = 1) {
   const t = G.time * TAU;
   b.globalAlpha = 0.35;
   b.strokeStyle = '#e0b048';
   b.lineWidth = 1;
   b.beginPath();
-  b.ellipse(R(x), R(y) + 0.5, 9, 3, 0, 0, TAU);
+  b.ellipse(R(x), R(y) + 0.5, 9 * u, 3 * u, 0, 0, TAU);
   b.stroke();
   b.globalAlpha = 0.8;
   b.fillStyle = '#ffe3a0';
   for (let i = 0; i < 3; i++) {
     const a = t + (i * TAU) / 3;
-    b.fillRect(R(x + Math.cos(a) * 9), R(y + Math.sin(a) * 3), 1, 1);
+    b.fillRect(R(x + Math.cos(a) * 9 * u), R(y + Math.sin(a) * 3 * u), 1, 1);
   }
   b.globalAlpha = 1;
 }
