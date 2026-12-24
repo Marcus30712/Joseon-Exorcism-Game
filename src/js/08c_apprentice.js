@@ -9,14 +9,14 @@ const AP_KIDS = {
     g: '童',
     col: '#7a5a3a',
     d: '장터에서 지게를 지던 아이. 가까이 붙어 휘두른다(근접).',
-    look: lk('sugeon', '#7a6a4a', {T: '#c8a070'})
+    look: {b: 'kid', kid: 'boy'} // v23.0 그림은 04c exKid
   },
   girl: {
     n: '연이',
     g: '娘',
     col: '#a8506a',
     d: '나루터 주막집 딸. 곁에서 거리를 두고 쏜다(원거리).',
-    look: lk('flower', '#c86a7a', {T: '#e0b048'})
+    look: {b: 'kid', kid: 'girl'}
   }
 };
 /* 견습 무기: kid 갈래 · cd 재사용(초) · k 피해 몫(여럿을 맞히는 무기는 작게) · r 거리 · g 글자 도장 */
@@ -495,19 +495,19 @@ function drawAp() {
   const A = G.ap;
   if (A && A.hidden) drawApSay(); // v22.5 숨을 때 한마디는 숨은 자리에
   if (!A || A.hidden) return;
-  const pk = entK() * 0.8,
+  const pk = heroK(), // v23.0 퇴마사와 같은 배율
     s = charSpr(AP_KIDS[A.kid].look);
   shadow(A.x, A.y, 4 * pk);
   if (A.down) {
     b.save();
-    b.translate(R(A.x), R(A.y - 4));
+    b.translate(R(A.x - 8 * pk), R(A.y - 4)); // 누운 몸의 가운데가 제자리에
     b.rotate(Math.PI / 2);
     drawSpr(s, 0, 0, false, false, pk);
     b.restore();
     for (let i = 0; i < 3; i++) {
       const a = A.ph * 3 + (i * TAU) / 3;
       b.fillStyle = '#ffd76a';
-      b.fillRect(R(A.x + Math.cos(a) * 6), R(A.y - 14 + Math.sin(a) * 2), 2, 2);
+      b.fillRect(R(A.x + 5 * pk + Math.cos(a) * 6), R(A.y - 4 - 10 * pk + Math.sin(a) * 2), 2, 2);
     }
     b.strokeStyle = 'rgba(224,176,72,0.35)';
     b.lineWidth = 1;
@@ -527,7 +527,7 @@ function drawAp() {
   // 머리 위 체력 막대
   const w = 12,
     x0 = R(A.x - w / 2),
-    y0 = R(A.y - 22);
+    y0 = R(A.y - s.hgt * pk) - 4;
   b.fillStyle = 'rgba(0,0,0,0.6)';
   b.fillRect(x0 - 1, y0 - 1, w + 2, 4);
   b.fillStyle = A.hp / A.maxHp > 0.35 ? '#9af0b0' : '#ff8a6a';
@@ -657,7 +657,7 @@ function drawApSay() {
     h = 12,
     view = typeof RCX === 'number' ? [RCX, RCY] : [S0.x - W / 2, S0.y - H / 2];
   let x = Math.round(S0.x - w / 2),
-    y = Math.round(S0.y - 34);
+    y = Math.round(S0.y - charSpr(AP_KIDS[A.kid].look).hgt * heroK()) - 21; // 머리 위 체력 막대보다 위
   x = Math.max(view[0] + 2, Math.min(view[0] + W - w - 2, x));
   y = Math.max(view[1] + 2, y);
   b.fillStyle = 'rgba(26,20,24,0.55)';

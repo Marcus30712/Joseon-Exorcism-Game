@@ -95,7 +95,8 @@ function hueShiftRaw(c, dl, lMul) {
   if (k > 0 && s * k > c0) s = c0 / k;
   return hslToRgb(h, s, l);
 }
-function refinePix(src, w, h) {
+// rim = false: 「검은 요괴용 밝은 테두리」를 두르지 않는다(v23.0 퇴마사와 든 물건 — 동작에 따라 켜졌다 꺼졌다 하지 않게)
+function refinePix(src, w, h, rim = true) {
   const W = w + 2,
     H = h + 2,
     d = new Uint8ClampedArray(W * H * 4),
@@ -117,7 +118,7 @@ function refinePix(src, w, h) {
       nOp++;
       if (0.2126 * src[i * 4] + 0.7152 * src[i * 4 + 1] + 0.0722 * src[i * 4 + 2] < 60) nDk++;
     }
-  const darkSpr = nOp > 0 && nDk > nOp * 0.6; // 몸의 60% 넘게 짙으면 검은 요괴
+  const darkSpr = rim && nOp > 0 && nDk > nOp * 0.6; // 몸의 60% 넘게 짙으면 검은 요괴
   const st = [];
   for (let i = 0; i < W; i++) {
     st.push(i, (H - 1) * W + i);
@@ -206,7 +207,7 @@ function refinePix(src, w, h) {
   return {data: res, w: W, h: H};
 }
 const REFINE_ERR = []; // 실제 브라우저에서 다듬기가 실패하면 숨기지 않고 모아 둔다(브라우저 시험이 비어 있는지 본다)
-function refineCanvas(c) {
+function refineCanvas(c, rim = true) {
   const o = document.createElement('canvas');
   o.width = c.width + 2;
   o.height = c.height + 2;
@@ -218,7 +219,7 @@ function refineCanvas(c) {
   } // 점 읽기가 없는 곳(시험용 가짜 화면)만 여백만 둔 그림
   try {
     const s = cx.getImageData(0, 0, c.width, c.height),
-      r = refinePix(s.data, c.width, c.height),
+      r = refinePix(s.data, c.width, c.height, rim),
       im = x.createImageData(r.w, r.h);
     im.data.set(r.data);
     x.putImageData(im, 0, 0);
@@ -232,17 +233,18 @@ function refineCanvas(c) {
 function refineOn() {
   return !(typeof meta !== 'undefined' && meta.set && meta.set.refine === 'off');
 }
-function variants(c) {
-  const flip = c0 => {
-    const f = document.createElement('canvas');
-    f.width = c0.width;
-    f.height = c0.height;
-    const fx = f.getContext('2d');
-    fx.translate(c0.width, 0);
-    fx.scale(-1, 1);
-    fx.drawImage(c0, 0, 0);
-    return f;
-  };
+/* 좌우를 뒤집은 그림 */
+function flipCanvas(c) {
+  const f = document.createElement('canvas');
+  f.width = c.width;
+  f.height = c.height;
+  const fx = f.getContext('2d');
+  fx.translate(c.width, 0);
+  fx.scale(-1, 1);
+  fx.drawImage(c, 0, 0);
+  return f;
+}
+function variants(c, rim = true) {
   const wh = c2 => {
     const h = document.createElement('canvas');
     h.width = c2.width;
@@ -254,14 +256,14 @@ function variants(c) {
     hx.fillRect(0, 0, c2.width, c2.height);
     return h;
   };
-  const f = flip(c),
+  const f = flipCanvas(c),
     R0 = {n: c, f, h: wh(c), hf: wh(f)};
   let R1 = null;
   /* 다듬은 네 장은 처음 쓸 때 만든다(끔이면 만들지 않음). 뒤집힌 그림은 뒤집은 뒤에 다듬어, 어느 쪽을 보든 아래·오른쪽이 어둡다(빛이 늘 왼쪽 위) */
   const ref = () => {
       if (!R1) {
-        const rc = refineCanvas(c),
-          rf = refineCanvas(f);
+        const rc = refineCanvas(c, rim),
+          rf = refineCanvas(f, rim);
         R1 = {n: rc, f: rf, h: wh(rc), hf: wh(rf)};
       }
       return R1;
@@ -289,7 +291,9 @@ function big(c, s) {
   return o.toDataURL();
 }
 
-/* --- character composer: hat + face + robe + held item, so every class tier has its own look --- */
+/* --- character composer: hat + face + robe + held item, so every class tier has its own look ---
+   v23.0부터 퇴마사 91가지 차림은 04c_exorcists가 그린다(모자 EX_HAT · 물건 EX_ITEM). 여기 HATS·ITEMS·APRON은 이름표(look.b)가 없는 사람만 쓴다: 본부 식구·설화 인물·신.
+   퇴마사만 쓰던 모자와 물건도 남아 있지만 화면에 나오지 않는다 */
 const HATS = {
   gat: ['...HHHH...', '...HHHH...', 'HHHHHHHHHH'],
   samo: ['...HHHH...', 'hH.HHHH.Hh', '...HHHH...'],
@@ -396,7 +400,9 @@ const ITEMS = {
   mulmi: [...col(11, 0, 11, 'n'), [11, 12, 'x']]
 };
 const charCache = {};
+/* 격자를 먼저 만든 뒤에 부른다 — 새 퇴마사(look.b)의 색 글자는 격자를 칠하면서 정해진다(04c_exorcists의 EX_PAL) */
 function charPal(L) {
+  if (L.b) return {...PAL, ...EX_PAL};
   return {
     ...PAL,
     H: L.H || '#1a1418',
@@ -412,12 +418,14 @@ function charPal(L) {
 function charSpr(L) {
   const key = JSON.stringify(L);
   if (charCache[key]) return charCache[key];
-  return (charCache[key] = variants(mk(charGrid(L), charPal(L))));
+  const g = charGrid(L);
+  return (charCache[key] = variants(mk(g, charPal(L)), !L.b));
 }
 /* v22.4 퇴마사 움직임 그림 — 그림을 돌리지 않고(도트가 깨짐, v17.2) 격자를 한 칸씩 옮겨 만든다.
    stand 서 있기(원래 그림, 양옆 한 칸 여유) · walk 4장(내딛음·왼발 듦·내딛음·오른발 듦, 든 발 반대쪽 손이 한 칸 앞으로)
    breathe 숨쉬기(머리·어깨가 한 칸 내려옴) · leanF 앞으로 기욺(방향 바꿀 때) · leanB 뒤로 젖혀짐(맞을 때). 오른쪽을 보는 그림 기준 */
 function heroGrids(L) {
+  if (L.b) return exFrames(L);
   const g = charGrid(L).map(r => '.' + r + '.'),
     H = g.length,
     W = g[0].length,
@@ -458,14 +466,15 @@ const heroCache = {},
 function heroFrames(L) {
   const key = JSON.stringify(L);
   if (heroCache[key]) return heroCache[key];
-  const G0 = heroGrids(L),
+  const G0 = L.b ? exFrames(L, true) : heroGrids(L), // v23.0 새 퇴마사는 싸움터용 작은 그림
     pal = charPal(L),
-    m = g => variants(mk(g, pal));
+    m = g => variants(mk(g, pal), !L.b);
   return (heroCache[key] = {stand: m(G0.stand), walk: G0.walk.map(m), breathe: m(G0.breathe), leanF: m(G0.leanF), leanB: m(G0.leanB)});
 }
 /* 모습 격자(글자 줄) — 모자·얼굴·몸 + 소매(C) + 앞치마(apron, 백정) + 든 물건. 시험이 화면 없이 봄 */
 const APRON = [[5, 7], [6, 7], [4, 8], [5, 8], [6, 8], [7, 8], [4, 9], [5, 9], [6, 9], [7, 9], [4, 10], [5, 10], [6, 10], [7, 10]];
 function charGrid(L) {
+  if (L.b) return L.b === 'kid' ? exKid(L) : exGrid(L); // v23.0 퇴마사 일곱의 91가지 차림과 견습 둘(04c)
   const g = [...HATS[L.hat], ...FACE, ...BODY].map(r => ('.' + r + '.').split(''));
   if (L.C)
     for (let j = 7; j <= 10; j++) {

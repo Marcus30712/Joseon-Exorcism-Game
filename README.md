@@ -1,22 +1,22 @@
-<p align="center"><img src="docs/img/banner-v22.3.png" width="760" alt="조선퇴마록 — 견습 복돌·연이를 가운데 두고 퇴마사 일곱이 둘러서고, 바깥 고리에 막 보스 열다섯"></p>
+<p align="center"><img src="docs/img/banner-v23.0.png" width="760" alt="조선퇴마록 — 견습 복돌·연이를 가운데 두고 퇴마사 일곱이 둘러서고, 바깥 고리에 막 보스 열다섯"></p>
 
 # 조선퇴마록 (朝鮮退魔錄)
 
 요괴가 들끓는 조선 팔도를 일곱 퇴마사가 걷습니다. 《뱀파이어 서바이버즈》식 자동 전투 위에 조선의 직업·신령·요괴를 얹은 **도트 그래픽 로그라이크 웹게임**입니다. 휴대폰·PC 브라우저에서 설치 없이 바로 합니다.
 
-**▶ [바로 플레이](https://fullcharge13.github.io/Joseon-Exorcism-Game/)** · 무료 · 설치·로그인 없음 · 한국어 / 简体中文
+**▶ [바로 플레이](https://marcus30712.github.io/Joseon-Exorcism-Game/)** · 무료 · 설치·로그인 없음 · 한국어 / 简体中文
 
-<p align="center"><img src="docs/img/card-01-v22.3.png" alt="카드 1: 요괴가 들끓는 조선 팔도를 퇴마사가 걷는다 — 제4막 보스전 화면" width="100%"></p>
-<p align="center"><img src="docs/img/card-02-v22.3.png" alt="카드 2: 일곱 퇴마사, 여섯 번의 전직 — 퇴마사 7 · 전직 갈래 14 · 직업 기술 84" width="49%"> <img src="docs/img/card-03-v22.3.png" alt="카드 3: 한양 저잣거리에서 의주 압록강까지 — 막 15 · 요괴 99 · 배경음 31" width="49%"><br><img src="docs/img/card-04-v22.3.png" alt="카드 4: 고르고, 진화하고, 견습과 함께 — 무기 36 · 보패 29 · 과업 142" width="49%"> <img src="docs/img/card-05-v22.3.png" alt="카드 5: 휴대폰 하나면 바로 출정 — 주소와 QR, 홈 화면에 추가" width="49%"></p>
+<p align="center"><img src="docs/img/card-01-v23.0.png" alt="카드 1: 요괴가 들끓는 조선 팔도를 퇴마사가 걷는다 — 제4막 보스전 화면" width="100%"></p>
+<p align="center"><img src="docs/img/card-02-v23.0.png" alt="카드 2: 일곱 퇴마사, 여섯 번의 전직 — 퇴마사 7 · 전직 갈래 14 · 직업 기술 84" width="49%"> <img src="docs/img/card-03-v23.0.png" alt="카드 3: 한양 저잣거리에서 의주 압록강까지 — 막 15 · 요괴 99 · 배경음 31" width="49%"><br><img src="docs/img/card-04-v23.0.png" alt="카드 4: 고르고, 진화하고, 견습과 함께 — 무기 36 · 보패 29 · 과업 142" width="49%"> <img src="docs/img/card-05-v23.0.png" alt="카드 5: 휴대폰 하나면 바로 출정 — 주소와 QR, 홈 화면에 추가" width="49%"></p>
 
 ## 한눈에 보기
 
-- **퇴마사**: 선비·의원·무당·장수·기생·상인·백정 일곱 · 1차 전직에서 두 갈래(모두 14) · 6차 전직까지 · 직업 기술 84
+- **퇴마사**: 선비·의원·무당·장수·기생·상인·백정 일곱 · 1차 전직에서 두 갈래(모두 14) · 6차 전직까지 · 직업 기술 84 · 차림 91가지 · 무기마다 다른 공격 동작
 - **막**: 1부 한양 저잣거리 → 근정전 앞뜰 10막, 2부 홍제원 고개 → 의주 압록강 5막 · 요괴 99종 · 막 보스 15
 - **성장**: 무기 36(진화 36 · 합공 16) · 보패 29 · 신령 축복 12 · 산짐승 동무 3 · 2부 견습 복돌·연이
 - **오래 하기**: 과업 142 · 설화 출정 3 · 끝없는 밤 · 퇴마사 본부와 기록관
 - **소리와 그림**: 국악풍 배경음 31곡(코드로 작곡) · 모든 그림은 코드로 그린 도트(이미지 파일 없음)
-- **서버 없음**: 진행은 이 기기 브라우저에만 저장(파일로 내보내 옮기기) · 판 v22.8
+- **서버 없음**: 진행은 이 기기 브라우저에만 저장(파일로 내보내 옮기기) · 판 v23.0
 
 ## 세계관
 
@@ -28,11 +28,11 @@
 
 <img src="docs/img/qr_play.png" width="120" align="right" alt="플레이 QR 코드">
 
-1. 휴대폰 카메라로 오른쪽 QR을 찍거나 **[https://fullcharge13.github.io/Joseon-Exorcism-Game/](https://fullcharge13.github.io/Joseon-Exorcism-Game/)** 를 엽니다.
+1. 휴대폰 카메라로 오른쪽 QR을 찍거나 **[https://marcus30712.github.io/Joseon-Exorcism-Game/](https://marcus30712.github.io/Joseon-Exorcism-Game/)** 를 엽니다.
 2. 앱처럼 두기: 설정의 **「홈 화면에 추가」**. 전체 화면으로 열리고, 한 번 연 뒤에는 오프라인에서도 됩니다.
 3. 조작: PC는 `WASD`·방향키, 휴대폰은 화면을 눌러 끌기. 공격은 자동입니다. 기기를 바꿀 때는 설정 → 「저장 내보내기」로 진행을 옮깁니다.
 
-→ [시작과 조작 자세히](docs/guide/시작과-조작.md) (단축키·설정·저장 옮기기·오프라인) · [에셋 도감](https://fullcharge13.github.io/Joseon-Exorcism-Game/docs/assets/) (게임 그림 554장)
+→ [시작과 조작 자세히](docs/guide/시작과-조작.md) (단축키·설정·저장 옮기기·오프라인) · [에셋 도감](https://marcus30712.github.io/Joseon-Exorcism-Game/docs/assets/) (게임 그림 644장)
 
 ## 목차
 

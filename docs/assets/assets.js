@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v22.7",
+ "version": "v23.0",
  "kinds": [
   {
    "kind": "char",
@@ -146,8 +146,8 @@ window.ASSETS = {
    "name": "선비",
    "used": "선비",
    "file": "img/char/seonbi.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi@r.png",
    "readme": [
     "docs/img/char_seonbi.png",
@@ -161,8 +161,8 @@ window.ASSETS = {
    "name": "진사",
    "used": "선비 · 학문의 길 1차",
    "file": "img/char/seonbi_01.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_01@r.png",
    "readme": [
     "docs/img/char_seonbi_01.png"
@@ -174,8 +174,8 @@ window.ASSETS = {
    "name": "홍문관 교리",
    "used": "선비 · 학문의 길 2차",
    "file": "img/char/seonbi_02.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_02@r.png",
    "readme": [
     "docs/img/char_seonbi_02.png"
@@ -187,8 +187,8 @@ window.ASSETS = {
    "name": "대제학",
    "used": "선비 · 학문의 길 3차",
    "file": "img/char/seonbi_03.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_03@r.png",
    "readme": [
     "docs/img/char_seonbi_03.png"
@@ -200,8 +200,8 @@ window.ASSETS = {
    "name": "영의정",
    "used": "선비 · 학문의 길 4차",
    "file": "img/char/seonbi_04.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_04@r.png",
    "readme": [
     "docs/img/char_seonbi_04.png"
@@ -213,8 +213,8 @@ window.ASSETS = {
    "name": "성현",
    "used": "선비 · 학문의 길 5차",
    "file": "img/char/seonbi_05.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_05@r.png",
    "readme": [
     "docs/img/char_seonbi_05.png"
@@ -226,8 +226,8 @@ window.ASSETS = {
    "name": "다산 정약용",
    "used": "선비 · 학문의 길 6차",
    "file": "img/char/seonbi_06.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_06@r.png",
    "readme": [
     "docs/img/char_seonbi_06.png"
@@ -239,8 +239,8 @@ window.ASSETS = {
    "name": "암행어사",
    "used": "선비 · 감찰의 길 1차",
    "file": "img/char/seonbi_11.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_11@r.png",
    "readme": [
     "docs/img/char_seonbi_11.png"
@@ -252,8 +252,8 @@ window.ASSETS = {
    "name": "감찰 어사",
    "used": "선비 · 감찰의 길 2차",
    "file": "img/char/seonbi_12.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_12@r.png",
    "readme": [
     "docs/img/char_seonbi_12.png"
@@ -265,8 +265,8 @@ window.ASSETS = {
    "name": "판의금부사",
    "used": "선비 · 감찰의 길 3차",
    "file": "img/char/seonbi_13.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_13@r.png",
    "readme": [
     "docs/img/char_seonbi_13.png"
@@ -278,8 +278,8 @@ window.ASSETS = {
    "name": "대사헌",
    "used": "선비 · 감찰의 길 4차",
    "file": "img/char/seonbi_14.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_14@r.png",
    "readme": [
     "docs/img/char_seonbi_14.png"
@@ -291,8 +291,8 @@ window.ASSETS = {
    "name": "도체찰사",
    "used": "선비 · 감찰의 길 5차",
    "file": "img/char/seonbi_15.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_15@r.png",
    "readme": [
     "docs/img/char_seonbi_15.png"
@@ -304,8 +304,8 @@ window.ASSETS = {
    "name": "어사 박문수",
    "used": "선비 · 감찰의 길 6차",
    "file": "img/char/seonbi_16.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/seonbi_16@r.png",
    "readme": [
     "docs/img/char_seonbi_16.png"
@@ -317,8 +317,8 @@ window.ASSETS = {
    "name": "의원",
    "used": "의원",
    "file": "img/char/uiwon.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon@r.png",
    "readme": [
     "docs/img/char_uiwon.png",
@@ -332,8 +332,8 @@ window.ASSETS = {
    "name": "의관",
    "used": "의원 · 내의원의 길 1차",
    "file": "img/char/uiwon_01.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_01@r.png",
    "readme": [
     "docs/img/char_uiwon_01.png"
@@ -345,8 +345,8 @@ window.ASSETS = {
    "name": "내의",
    "used": "의원 · 내의원의 길 2차",
    "file": "img/char/uiwon_02.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_02@r.png",
    "readme": [
     "docs/img/char_uiwon_02.png"
@@ -358,8 +358,8 @@ window.ASSETS = {
    "name": "어의",
    "used": "의원 · 내의원의 길 3차",
    "file": "img/char/uiwon_03.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_03@r.png",
    "readme": [
     "docs/img/char_uiwon_03.png"
@@ -371,8 +371,8 @@ window.ASSETS = {
    "name": "혜민서 제조",
    "used": "의원 · 내의원의 길 4차",
    "file": "img/char/uiwon_04.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_04@r.png",
    "readme": [
     "docs/img/char_uiwon_04.png"
@@ -384,8 +384,8 @@ window.ASSETS = {
    "name": "의성",
    "used": "의원 · 내의원의 길 5차",
    "file": "img/char/uiwon_05.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_05@r.png",
    "readme": [
     "docs/img/char_uiwon_05.png"
@@ -397,8 +397,8 @@ window.ASSETS = {
    "name": "구암 허준",
    "used": "의원 · 내의원의 길 6차",
    "file": "img/char/uiwon_06.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_06@r.png",
    "readme": [
     "docs/img/char_uiwon_06.png"
@@ -410,8 +410,8 @@ window.ASSETS = {
    "name": "독의",
    "used": "의원 · 독술의 길 1차",
    "file": "img/char/uiwon_11.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_11@r.png",
    "readme": [
     "docs/img/char_uiwon_11.png"
@@ -423,8 +423,8 @@ window.ASSETS = {
    "name": "비방 의원",
    "used": "의원 · 독술의 길 2차",
    "file": "img/char/uiwon_12.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_12@r.png",
    "readme": [
     "docs/img/char_uiwon_12.png"
@@ -436,8 +436,8 @@ window.ASSETS = {
    "name": "독선",
    "used": "의원 · 독술의 길 3차",
    "file": "img/char/uiwon_13.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_13@r.png",
    "readme": [
     "docs/img/char_uiwon_13.png"
@@ -449,8 +449,8 @@ window.ASSETS = {
    "name": "고독술사",
    "used": "의원 · 독술의 길 4차",
    "file": "img/char/uiwon_14.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_14@r.png",
    "readme": [
     "docs/img/char_uiwon_14.png"
@@ -462,8 +462,8 @@ window.ASSETS = {
    "name": "독왕",
    "used": "의원 · 독술의 길 5차",
    "file": "img/char/uiwon_15.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_15@r.png",
    "readme": [
     "docs/img/char_uiwon_15.png"
@@ -475,8 +475,8 @@ window.ASSETS = {
    "name": "신의 백광현",
    "used": "의원 · 독술의 길 6차",
    "file": "img/char/uiwon_16.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/uiwon_16@r.png",
    "readme": [
     "docs/img/char_uiwon_16.png"
@@ -488,8 +488,8 @@ window.ASSETS = {
    "name": "무당",
    "used": "무당",
    "file": "img/char/mudang.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang@r.png",
    "readme": [
     "docs/img/char_mudang.png",
@@ -503,8 +503,8 @@ window.ASSETS = {
    "name": "큰무당",
    "used": "무당 · 굿의 길 1차",
    "file": "img/char/mudang_01.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_01@r.png",
    "readme": [
     "docs/img/char_mudang_01.png"
@@ -516,8 +516,8 @@ window.ASSETS = {
    "name": "당골",
    "used": "무당 · 굿의 길 2차",
    "file": "img/char/mudang_02.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_02@r.png",
    "readme": [
     "docs/img/char_mudang_02.png"
@@ -529,8 +529,8 @@ window.ASSETS = {
    "name": "나라무당",
    "used": "무당 · 굿의 길 3차",
    "file": "img/char/mudang_03.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_03@r.png",
    "readme": [
     "docs/img/char_mudang_03.png"
@@ -542,8 +542,8 @@ window.ASSETS = {
    "name": "신어머니",
    "used": "무당 · 굿의 길 4차",
    "file": "img/char/mudang_04.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_04@r.png",
    "readme": [
     "docs/img/char_mudang_04.png"
@@ -555,8 +555,8 @@ window.ASSETS = {
    "name": "무조",
    "used": "무당 · 굿의 길 5차",
    "file": "img/char/mudang_05.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_05@r.png",
    "readme": [
     "docs/img/char_mudang_05.png"
@@ -568,8 +568,8 @@ window.ASSETS = {
    "name": "토정 이지함",
    "used": "무당 · 굿의 길 6차",
    "file": "img/char/mudang_06.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_06@r.png",
    "readme": [
     "docs/img/char_mudang_06.png"
@@ -581,8 +581,8 @@ window.ASSETS = {
    "name": "만신",
    "used": "무당 · 신내림의 길 1차",
    "file": "img/char/mudang_11.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_11@r.png",
    "readme": [
     "docs/img/char_mudang_11.png"
@@ -594,8 +594,8 @@ window.ASSETS = {
    "name": "신장 만신",
    "used": "무당 · 신내림의 길 2차",
    "file": "img/char/mudang_12.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_12@r.png",
    "readme": [
     "docs/img/char_mudang_12.png"
@@ -607,8 +607,8 @@ window.ASSETS = {
    "name": "천왕 만신",
    "used": "무당 · 신내림의 길 3차",
    "file": "img/char/mudang_13.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_13@r.png",
    "readme": [
     "docs/img/char_mudang_13.png"
@@ -620,8 +620,8 @@ window.ASSETS = {
    "name": "일월성신 만신",
    "used": "무당 · 신내림의 길 4차",
    "file": "img/char/mudang_14.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_14@r.png",
    "readme": [
     "docs/img/char_mudang_14.png"
@@ -633,8 +633,8 @@ window.ASSETS = {
    "name": "하늘 만신",
    "used": "무당 · 신내림의 길 5차",
    "file": "img/char/mudang_15.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_15@r.png",
    "readme": [
     "docs/img/char_mudang_15.png"
@@ -646,8 +646,8 @@ window.ASSETS = {
    "name": "격암 남사고",
    "used": "무당 · 신내림의 길 6차",
    "file": "img/char/mudang_16.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/mudang_16@r.png",
    "readme": [
     "docs/img/char_mudang_16.png"
@@ -659,8 +659,8 @@ window.ASSETS = {
    "name": "장수",
    "used": "장수",
    "file": "img/char/jangsu.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu@r.png",
    "readme": [
     "docs/img/char_jangsu.png",
@@ -674,8 +674,8 @@ window.ASSETS = {
    "name": "만호",
    "used": "장수 · 지휘의 길 1차",
    "file": "img/char/jangsu_01.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_01@r.png",
    "readme": [
     "docs/img/char_jangsu_01.png"
@@ -687,8 +687,8 @@ window.ASSETS = {
    "name": "병마절도사",
    "used": "장수 · 지휘의 길 2차",
    "file": "img/char/jangsu_02.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_02@r.png",
    "readme": [
     "docs/img/char_jangsu_02.png"
@@ -700,8 +700,8 @@ window.ASSETS = {
    "name": "도원수",
    "used": "장수 · 지휘의 길 3차",
    "file": "img/char/jangsu_03.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_03@r.png",
    "readme": [
     "docs/img/char_jangsu_03.png"
@@ -713,8 +713,8 @@ window.ASSETS = {
    "name": "삼도수군통제사",
    "used": "장수 · 지휘의 길 4차",
    "file": "img/char/jangsu_04.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_04@r.png",
    "readme": [
     "docs/img/char_jangsu_04.png"
@@ -726,8 +726,8 @@ window.ASSETS = {
    "name": "대원수",
    "used": "장수 · 지휘의 길 5차",
    "file": "img/char/jangsu_05.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_05@r.png",
    "readme": [
     "docs/img/char_jangsu_05.png"
@@ -739,8 +739,8 @@ window.ASSETS = {
    "name": "충무공 이순신",
    "used": "장수 · 지휘의 길 6차",
    "file": "img/char/jangsu_06.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_06@r.png",
    "readme": [
     "docs/img/char_jangsu_06.png"
@@ -752,8 +752,8 @@ window.ASSETS = {
    "name": "사수",
    "used": "장수 · 궁술의 길 1차",
    "file": "img/char/jangsu_11.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_11@r.png",
    "readme": [
     "docs/img/char_jangsu_11.png"
@@ -765,8 +765,8 @@ window.ASSETS = {
    "name": "신궁",
    "used": "장수 · 궁술의 길 2차",
    "file": "img/char/jangsu_12.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_12@r.png",
    "readme": [
     "docs/img/char_jangsu_12.png"
@@ -778,8 +778,8 @@ window.ASSETS = {
    "name": "천궁",
    "used": "장수 · 궁술의 길 3차",
    "file": "img/char/jangsu_13.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_13@r.png",
    "readme": [
     "docs/img/char_jangsu_13.png"
@@ -791,8 +791,8 @@ window.ASSETS = {
    "name": "어영대장",
    "used": "장수 · 궁술의 길 4차",
    "file": "img/char/jangsu_14.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_14@r.png",
    "readme": [
     "docs/img/char_jangsu_14.png"
@@ -804,8 +804,8 @@ window.ASSETS = {
    "name": "궁성",
    "used": "장수 · 궁술의 길 5차",
    "file": "img/char/jangsu_15.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_15@r.png",
    "readme": [
     "docs/img/char_jangsu_15.png"
@@ -817,8 +817,8 @@ window.ASSETS = {
    "name": "홍의장군 곽재우",
    "used": "장수 · 궁술의 길 6차",
    "file": "img/char/jangsu_16.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/jangsu_16@r.png",
    "readme": [
     "docs/img/char_jangsu_16.png"
@@ -830,8 +830,8 @@ window.ASSETS = {
    "name": "기생",
    "used": "기생",
    "file": "img/char/gisaeng.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng@r.png",
    "readme": [
     "docs/img/char_gisaeng.png",
@@ -845,8 +845,8 @@ window.ASSETS = {
    "name": "관기",
    "used": "기생 · 풍류의 길 1차",
    "file": "img/char/gisaeng_01.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_01@r.png",
    "readme": [
     "docs/img/char_gisaeng_01.png"
@@ -858,8 +858,8 @@ window.ASSETS = {
    "name": "행수기생",
    "used": "기생 · 풍류의 길 2차",
    "file": "img/char/gisaeng_02.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_02@r.png",
    "readme": [
     "docs/img/char_gisaeng_02.png"
@@ -871,8 +871,8 @@ window.ASSETS = {
    "name": "명기",
    "used": "기생 · 풍류의 길 3차",
    "file": "img/char/gisaeng_03.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_03@r.png",
    "readme": [
     "docs/img/char_gisaeng_03.png"
@@ -884,8 +884,8 @@ window.ASSETS = {
    "name": "대명창",
    "used": "기생 · 풍류의 길 4차",
    "file": "img/char/gisaeng_04.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_04@r.png",
    "readme": [
     "docs/img/char_gisaeng_04.png"
@@ -897,8 +897,8 @@ window.ASSETS = {
    "name": "국창",
    "used": "기생 · 풍류의 길 5차",
    "file": "img/char/gisaeng_05.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_05@r.png",
    "readme": [
     "docs/img/char_gisaeng_05.png"
@@ -910,8 +910,8 @@ window.ASSETS = {
    "name": "명월 황진이",
    "used": "기생 · 풍류의 길 6차",
    "file": "img/char/gisaeng_06.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_06@r.png",
    "readme": [
     "docs/img/char_gisaeng_06.png"
@@ -923,8 +923,8 @@ window.ASSETS = {
    "name": "검무기",
    "used": "기생 · 검무의 길 1차",
    "file": "img/char/gisaeng_11.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_11@r.png",
    "readme": [
     "docs/img/char_gisaeng_11.png"
@@ -936,8 +936,8 @@ window.ASSETS = {
    "name": "협기",
    "used": "기생 · 검무의 길 2차",
    "file": "img/char/gisaeng_12.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_12@r.png",
    "readme": [
     "docs/img/char_gisaeng_12.png"
@@ -949,8 +949,8 @@ window.ASSETS = {
    "name": "의기",
    "used": "기생 · 검무의 길 3차",
    "file": "img/char/gisaeng_13.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_13@r.png",
    "readme": [
     "docs/img/char_gisaeng_13.png"
@@ -962,8 +962,8 @@ window.ASSETS = {
    "name": "검무 대가",
    "used": "기생 · 검무의 길 4차",
    "file": "img/char/gisaeng_14.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_14@r.png",
    "readme": [
     "docs/img/char_gisaeng_14.png"
@@ -975,8 +975,8 @@ window.ASSETS = {
    "name": "검선",
    "used": "기생 · 검무의 길 5차",
    "file": "img/char/gisaeng_15.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_15@r.png",
    "readme": [
     "docs/img/char_gisaeng_15.png"
@@ -988,8 +988,8 @@ window.ASSETS = {
    "name": "의기 논개",
    "used": "기생 · 검무의 길 6차",
    "file": "img/char/gisaeng_16.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/gisaeng_16@r.png",
    "readme": [
     "docs/img/char_gisaeng_16.png"
@@ -1001,8 +1001,8 @@ window.ASSETS = {
    "name": "상인",
    "used": "상인",
    "file": "img/char/sangin.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin@r.png",
    "readme": [
     "docs/img/char_sangin.png",
@@ -1016,8 +1016,8 @@ window.ASSETS = {
    "name": "상인",
    "used": "상인 · 시전의 길 1차",
    "file": "img/char/sangin_01.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_01@r.png",
    "readme": [
     "docs/img/char_sangin_01.png"
@@ -1029,8 +1029,8 @@ window.ASSETS = {
    "name": "행수",
    "used": "상인 · 시전의 길 2차",
    "file": "img/char/sangin_02.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_02@r.png",
    "readme": [
     "docs/img/char_sangin_02.png"
@@ -1042,8 +1042,8 @@ window.ASSETS = {
    "name": "대행수",
    "used": "상인 · 시전의 길 3차",
    "file": "img/char/sangin_03.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_03@r.png",
    "readme": [
     "docs/img/char_sangin_03.png"
@@ -1055,8 +1055,8 @@ window.ASSETS = {
    "name": "도방",
    "used": "상인 · 시전의 길 4차",
    "file": "img/char/sangin_04.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_04@r.png",
    "readme": [
     "docs/img/char_sangin_04.png"
@@ -1068,8 +1068,8 @@ window.ASSETS = {
    "name": "대방",
    "used": "상인 · 시전의 길 5차",
    "file": "img/char/sangin_05.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_05@r.png",
    "readme": [
     "docs/img/char_sangin_05.png"
@@ -1081,8 +1081,8 @@ window.ASSETS = {
    "name": "거상 임상옥",
    "used": "상인 · 시전의 길 6차",
    "file": "img/char/sangin_06.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_06@r.png",
    "readme": [
     "docs/img/char_sangin_06.png"
@@ -1094,8 +1094,8 @@ window.ASSETS = {
    "name": "보상",
    "used": "상인 · 보부상의 길 1차",
    "file": "img/char/sangin_11.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_11@r.png",
    "readme": [
     "docs/img/char_sangin_11.png"
@@ -1107,8 +1107,8 @@ window.ASSETS = {
    "name": "접장",
    "used": "상인 · 보부상의 길 2차",
    "file": "img/char/sangin_12.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_12@r.png",
    "readme": [
     "docs/img/char_sangin_12.png"
@@ -1120,8 +1120,8 @@ window.ASSETS = {
    "name": "공원",
    "used": "상인 · 보부상의 길 3차",
    "file": "img/char/sangin_13.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_13@r.png",
    "readme": [
     "docs/img/char_sangin_13.png"
@@ -1133,8 +1133,8 @@ window.ASSETS = {
    "name": "반수",
    "used": "상인 · 보부상의 길 4차",
    "file": "img/char/sangin_14.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_14@r.png",
    "readme": [
     "docs/img/char_sangin_14.png"
@@ -1146,8 +1146,8 @@ window.ASSETS = {
    "name": "도반수",
    "used": "상인 · 보부상의 길 5차",
    "file": "img/char/sangin_15.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_15@r.png",
    "readme": [
     "docs/img/char_sangin_15.png"
@@ -1159,8 +1159,8 @@ window.ASSETS = {
    "name": "도반수 백달원",
    "used": "상인 · 보부상의 길 6차",
    "file": "img/char/sangin_16.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/sangin_16@r.png",
    "readme": [
     "docs/img/char_sangin_16.png"
@@ -1172,8 +1172,8 @@ window.ASSETS = {
    "name": "백정",
    "used": "백정",
    "file": "img/char/baekjeong.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong@r.png",
    "readme": [
     "docs/img/char_baekjeong.png",
@@ -1187,8 +1187,8 @@ window.ASSETS = {
    "name": "칼잡이",
    "used": "백정 · 칼의 길 1차",
    "file": "img/char/baekjeong_01.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_01@r.png",
    "readme": [
     "docs/img/char_baekjeong_01.png"
@@ -1200,8 +1200,8 @@ window.ASSETS = {
    "name": "날 선 백정",
    "used": "백정 · 칼의 길 2차",
    "file": "img/char/baekjeong_02.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_02@r.png",
    "readme": [
     "docs/img/char_baekjeong_02.png"
@@ -1213,8 +1213,8 @@ window.ASSETS = {
    "name": "칼바람 사냥꾼",
    "used": "백정 · 칼의 길 3차",
    "file": "img/char/baekjeong_03.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_03@r.png",
    "readme": [
     "docs/img/char_baekjeong_03.png"
@@ -1226,8 +1226,8 @@ window.ASSETS = {
    "name": "황소 장사",
    "used": "백정 · 칼의 길 4차",
    "file": "img/char/baekjeong_04.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_04@r.png",
    "readme": [
     "docs/img/char_baekjeong_04.png"
@@ -1239,8 +1239,8 @@ window.ASSETS = {
    "name": "포정",
    "used": "백정 · 칼의 길 5차",
    "file": "img/char/baekjeong_05.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_05@r.png",
    "readme": [
     "docs/img/char_baekjeong_05.png"
@@ -1252,8 +1252,8 @@ window.ASSETS = {
    "name": "의적 임꺽정",
    "used": "백정 · 칼의 길 6차",
    "file": "img/char/baekjeong_06.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_06@r.png",
    "readme": [
     "docs/img/char_baekjeong_06.png"
@@ -1265,8 +1265,8 @@ window.ASSETS = {
    "name": "고리장이",
    "used": "백정 · 형평의 길 1차",
    "file": "img/char/baekjeong_11.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_11@r.png",
    "readme": [
     "docs/img/char_baekjeong_11.png"
@@ -1278,8 +1278,8 @@ window.ASSETS = {
    "name": "갖바치",
    "used": "백정 · 형평의 길 2차",
    "file": "img/char/baekjeong_12.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_12@r.png",
    "readme": [
     "docs/img/char_baekjeong_12.png"
@@ -1291,8 +1291,8 @@ window.ASSETS = {
    "name": "장정",
    "used": "백정 · 형평의 길 3차",
    "file": "img/char/baekjeong_13.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_13@r.png",
    "readme": [
     "docs/img/char_baekjeong_13.png"
@@ -1304,8 +1304,8 @@ window.ASSETS = {
    "name": "형평사원",
    "used": "백정 · 형평의 길 4차",
    "file": "img/char/baekjeong_14.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_14@r.png",
    "readme": [
     "docs/img/char_baekjeong_14.png"
@@ -1317,8 +1317,8 @@ window.ASSETS = {
    "name": "형평의 기수",
    "used": "백정 · 형평의 길 5차",
    "file": "img/char/baekjeong_15.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_15@r.png",
    "readme": [
     "docs/img/char_baekjeong_15.png"
@@ -1330,8 +1330,8 @@ window.ASSETS = {
    "name": "형평사 장지필",
    "used": "백정 · 형평의 길 6차",
    "file": "img/char/baekjeong_16.png",
-   "w": 12,
-   "h": 13,
+   "w": 26,
+   "h": 28,
    "fileR": "img/char/baekjeong_16@r.png",
    "readme": [
     "docs/img/char_baekjeong_16.png"

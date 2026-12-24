@@ -25,8 +25,8 @@ const ps=()=>heroFrames(playerLook()).stand; // v22.4 퇴마사는 움직임 그
 // v18.6: 그림 다듬기를 켜면 그림 둘레에 테두리 1칸(pad)이 붙어 그리는 폭이 (w+2pad)×배율. 몸 크기 w는 그대로
 const wOf=(calls,imgs)=>{const c=calls.find(a=>imgs.includes(a[0])&&a.length>=5);return c?c[3]:null;};
 const heroImgs=()=>{const F=heroFrames(playerLook());return [F.stand,...F.walk,F.breathe,F.leanF,F.leanB].flatMap(s=>[s.n,s.f,s.h,s.hf]);};
-// 플레이어
-for(const k of [1,2]){const c=frameAt(k,()=>{});const w=wOf(c,heroImgs());ok(Math.abs(w-(ps().w+2*(ps().pad||0))*k)<1e-6,`플레이어 그림 폭 ×${k} (지금 ${w} / 기본 ${ps().w})`);}
+// 플레이어 — v23.0 새 그림이 두 배쯤 커서 「2배」를 골라도 1.5배까지(보스와 같은 규칙)
+for(const k of [1,2]){const hk=k===2?1.5:1,c=frameAt(k,()=>{});const w=wOf(c,heroImgs());ok(Math.abs(w-(ps().w+2*(ps().pad||0))*hk)<1e-6,`플레이어 그림 폭 ×${hk} (크기 설정 ${k}, 지금 ${w} / 기본 ${ps().w})`);}
 // 일반 요괴·보스·이무기
 const nid=Object.keys(EN).find(id=>EN[id].c==='n'&&ESPR[id]);
 const eImgs=id=>{const s=ESPR[id];return [s.n,s.f,s.h,s.hf];};
