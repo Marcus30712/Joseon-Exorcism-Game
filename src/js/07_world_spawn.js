@@ -653,7 +653,7 @@ const BSK = {
       e.k = 0.75;
       e.ph = 0;
       e.da = angTo(e, G.P);
-      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 170, w: 20, t: 0.75, dmg: 0});
+      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 170, w: 20, t: 0.75, dmg: 0, by: e});
     },
     tick(e, dt) {
       e.k -= dt;
@@ -721,7 +721,7 @@ const BSK = {
       if (e.ph === 0 && e.mt <= 0) {
         if (e.k <= 0) return true;
         e.da = angTo(e, G.P);
-        warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 120, w: 16, t: 0.45, dmg: 0});
+        warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 120, w: 16, t: 0.45, dmg: 0, by: e});
         e.ph = 1;
         e.mt = 0.45;
       } else if (e.ph === 1 && e.mt <= 0) {
@@ -1119,7 +1119,7 @@ const BSK = {
       e.k = 0.55;
       e.ph = 0;
       e.da = angTo(e, G.P);
-      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 190, w: 18, t: 0.55, dmg: 0, col: '#ffe060'});
+      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 190, w: 18, t: 0.55, dmg: 0, by: e, col: '#ffe060'});
       e.dt2 = 0;
     },
     tick(e, dt) {
@@ -1333,7 +1333,7 @@ const BSK = {
       e.ph = 0;
       e.k = 0.7;
       e.da = angTo(e, G.P);
-      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 300, w: 18, t: 0.7, dmg: 0});
+      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 300, w: 18, t: 0.7, dmg: 0, by: e});
     },
     tick(e, dt) {
       e.k -= dt;
@@ -1368,7 +1368,7 @@ const BSK = {
         e.x = P.x + Math.cos(a) * 130;
         e.y = P.y + Math.sin(a) * 100;
         e.da = angTo(e, P);
-        warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 300, w: 22, t: 0.6, dmg: 0});
+        warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 300, w: 22, t: 0.6, dmg: 0, by: e});
         e.ph = 0;
         e.k = 0.6;
         for (let i = 0; i < 8; i++) ebul(e.x, e.y, (i / 8) * TAU, 55, {col: '#c9a06a'});
@@ -2100,6 +2100,7 @@ function resolveWarn(w) {
     if (w.own) damageFrom(w.own, w.dmg);
     else damagePlayer(w.dmg);
   } // v21.2 엘리트 성난 행동의 경고는 그 엘리트 몫
+  if (!w.leap) pushScar(w); // v23.1 터진 자리(보이기만 함). 덮치기는 내려앉을 때(08) 남긴다
   if (w.on2) w.on2(w); // v21.2 경고가 끝나면 남는 것(여귀 독 안개)
   if (w.kind !== 'line') {
     G.fx.push({t: 'ring', x: w.x, y: w.y, r: 3, maxR: w.r, col: w.col, life: 0.25, max: 0.25});

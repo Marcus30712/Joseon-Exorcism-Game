@@ -278,7 +278,7 @@ button.adv:hover{background:#fff6e2}
 .hcard small{color:#6b5f52}
 .diagbox{display:flex;flex-direction:column;gap:6px;margin-top:6px}.diagbox .hint.ok{color:#9fd8a8}.homesteps{text-align:left;margin:0;padding-left:1.4em;line-height:1.6}details.diagbox{display:block}details.diagbox>*{margin-top:6px}details.diagbox summary{cursor:pointer}.diagbox textarea{width:100%;box-sizing:border-box;min-height:64px;resize:vertical;font:11px/1.4 ui-monospace,monospace;background:#1a1418;color:var(--hanji);border:1px solid #4a3a40;padding:6px;-webkit-user-select:text;user-select:text}
 .hrow{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;border-top:1px dashed #c9b998;padding-top:8px}
-.hrow.wide{grid-template-columns:72px 1fr}.hrow.wide .ic{width:72px;height:48px;padding:0;background:#2a2620}.hrow.wide .ic img{width:72px;height:48px}
+.hrow.wide{grid-template-columns:84px 1fr}.hrow.wide .ic{width:84px;height:60px;padding:0;background:#2a2620}.hrow.wide .ic img{width:84px;height:60px}
 .hcard .hrow:first-of-type{border-top:0;padding-top:0}
 img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;margin-right:2px}
 .hrow .ic{width:40px;height:40px}
@@ -406,7 +406,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
       <button class="btn ghost" id="labBtn" hidden>조합 시험장</button>
     </div>
     <p class="coinline" id="titleCoins"></p>
-    <p class="ver" id="verTag">v23.0</p>
+    <p class="ver" id="verTag">v23.1</p>
     <p class="hint">이동 <kbd>WASD</kbd> <kbd>방향키</kbd> · 모바일은 화면을 끌어서 이동 · 공격은 자동 · 일시정지 <kbd>ESC</kbd> · 상태창 <kbd>C</kbd><br>레벨 10·20·30·40·50에 전직합니다. 성황당에 머물러 기도하면 신령이 축복을 내립니다.<br>막 사이 주막에서 엽전을 쓰고, 보스의 붉은 예고 장판을 피하세요. 위급할 때는 도사 전우치가 돕습니다.<br>처음에는 선비만 출정할 수 있습니다. 퇴마록 과업을 이루면 다른 퇴마사가 열립니다.</p>
   </section>
 
@@ -772,7 +772,7 @@ Object.assign(I18N.zh,{"오의를 깨치다":"领悟奥义","직업 기술 하�
 Object.assign(I18N.zh,{"합공 · {n}":"合击 · {n}","새길 칸이 없어 엽전 20닢을 받았다":"没有可刻的槽位，获得 20 枚铜钱","인장 새기기":"刻印印章","무기에 인장을 새겨 그 무기만 강하게 합니다. 그 무기에 효과가 있는 인장만 나옵니다. 칸은 무기 1개, 진화 2개, 합공 4개입니다.":"在武器上刻下印章，只强化这件武器。只会出现对该武器有效的印章。槽位：普通武器 1 个，进化 2 个，合击 4 个。","인장 · {p}":"印章 · {p}","{n}의 인장 → {p}":"{n}印章 → {p}","{g} 인장 · {p}":"{g} 印章 · {p}","스침":"擦弹","{p}바퀴째 밤이 끝났다":"第 {p} 轮夜晚结束了","그슨대를 걷어 냈다":"驱散了黑影巨人","여기서 출정을 마치거나, 끝없는 밤으로 이어 갈 수 있습니다. 이어 가면 제1막부터 다시 돌며 요괴가 한층 강해지고 보상도 커집니다. 쓰러져도 이미 거둔 평정은 인정됩니다.":"可以在此结束出征，或继续进入无尽之夜。继续的话将从第1幕重新开始，妖怪更强，奖励也更丰厚。即使倒下，已取得的平定也会被承认。","{p}바퀴":"第 {p} 轮","끝없는 밤으로":"进入无尽之夜","요괴 체력 ×{p} · 받는 피해 ×{p2} · 엽전 +{p3}%. 체력을 모두 채우고 제1막부터.":"妖怪体力 ×{p} · 受到的伤害 ×{p2} · 铜钱 +{p3}%。回满体力，从第1幕开始。","{p}바퀴째 · 제1막":"第 {p} 轮 · 第1幕","출정 마침":"结束出征","새벽을 맞는다":"迎接黎明","여기서 출정을 마치고 엽전을 거둔다.":"在此结束出征，收取铜钱。","{p}번째 원정":"第 {p} 次远征","싸울 보스 하나를 고릅니다. 등급이 높을수록 다른 보스의 기술을 빌려 쓰고 체력이 많지만, 넋의 선물을 더 받습니다.":"选择一个要对战的头目。等级越高，头目会借用其他头目的技能、体力也更多，但能获得更多魂之赠礼。","{n}급 · 선물 {gifts}":"{n}级 · 赠礼 {gifts}","{d} 기술: {p}{p2}. 체력 ×{hp}{p3}.":"{d} 技能：{p}{p2}。体力 ×{hp}{p3}。"," + 빌린 기술 {borrow}":" + 借用技能 {borrow}"," · 필살기 한 번 더":" · 多一次必杀技","{p}번째 원정 · {n}급":"第 {p} 次远征 · {n}级","넋의 선물{p}":"魂之赠礼{p}","쓰러진 보스의 넋이 선물 하나를 남깁니다.":"倒下的头目之魂留下一份赠礼。","넋의 선물":"魂之赠礼","이상한 것":"怪异之物","어딘가 이상한 것이 있다":"附近有什么东西不对劲","엽전 {c}닢":"铜钱 {c} 枚","신내림 +40":"神降 +40","인장 하나":"一枚印章","괴이 조사{p}":"怪异调查{p}"," · 새로 기록":" · 新记录","퇴마록 · 이야기 조각이 열렸다":"退魔录 · 故事残页已开启","<small>??? · 이 퇴마사로 제10막을 평정하면 열린다.</small>":"<small>??? · 用这位退魔师平定第10幕后开启。</small>","<div class=\"help\"><div class=\"hcard\"><h3>본편 결말</h3>{p}\n  <h4>퇴마사의 맺음말</h4>{p2}</div>":"<div class=\"help\"><div class=\"hcard\"><h3>本篇结局</h3>{p}\n  <h4>退魔师的尾声</h4>{p2}</div>","<div class=\"hcard\"><h3>{p} <small>조각 {f}/3{p2}</small></h3><ol>{p3}</ol>\n   <h4>끝맺음</h4><p>{p4}</p>\n   <p class=\"credit\">출처: <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">{src}</a>. 게임 속 장면과 싸움은 원전을 바탕으로 새로 지었습니다.</p></div>":"<div class=\"hcard\"><h3>{p} <small>残页 {f}/3{p2}</small></h3><ol>{p3}</ol>\n   <h4>结尾</h4><p>{p4}</p>\n   <p class=\"credit\">出处：<a href=\"{url}\" target=\"_blank\" rel=\"noopener\">{src}</a>。游戏中的场景与战斗依据原著重新创作。</p></div>"," · 완주 {n}번 · 가장 빠른 {p}":" · 通关 {n} 次 · 最快 {p}","<small>{sub} {name}의 금빛 흔적을 조사하면 열린다.</small>":"<small>调查{sub}{name}的金色痕迹后开启。</small>","<small>설화 출정을 끝맺으면 열린다.</small>":"<small>完成传说出征后开启。</small>","결말 {p}/4":"结局 {p}/4","맺음말":"尾声","{name}의 새벽":"{name}的黎明","퇴마록 「설화록」에서 다시 읽을 수 있다.":"可在退魔录「传说录」中重新阅读。","곡식 {p}/20":"粮食 {p}/20","물의 힘 +{p}%":"水之力 +{p}%","약수 {wi}/3 · 다음 우물로":"药泉 {wi}/3 · 前往下一口井","약수 항아리가 찼다":"药泉罐装满了","우물 {wi}/3":"水井 {wi}/3","{p}을 꺾었다 · {p2}/3":"摘下了{p} · {p2}/3","꽃 {got}/3":"花 {got}/3","설화 출정 · {n}":"传说出征 · {n}","{n} · 1막":"{n} · 第1幕","1막 · {name}":"第1幕 · {name}","{p}막 · {name}":"第{p}幕 · {name}","{n} · {p}막 {name}":"{n} · 第{p}幕 {name}","막 보스 · {bossN}":"幕头目 · {bossN}","{n} · {p}막":"{n} · 第{p}幕","{name}의 「{n}」{p} 열렸다. 바로 입혀 두었고, 출정 준비의 「차림」에서 바꿀 수 있다.":"{name}的「{n}」已开启{p}。已直接换上，可在出征准备的「装扮」中更换。","새 기록 · {p}":"新纪录 · {p}","완주 {p} · 가장 빠른 완주 {p2}":"通关 {p} · 最快通关 {p2}","{n} · 끝맺음":"{n} · 结尾","금빛 흔적 · {traceN}":"金色痕迹 · {traceN}","설화 조각 {n}/3 · {n2}":"传说残页 {n}/3 · {n2}","설화 출정 『{n}』{p} 열렸다 — 출정 준비의 「설화 출정」에서 고를 수 있다.":"传说出征『{n}』已开启{p}——可在出征准备的「传说出征」中选择。","설화 출정 열림":"传说出征开启","{name} · 출정 준비 → 설화 출정":"{name} · 出征准备 → 传说出征"," · {p}바퀴":" · 第 {p} 轮","어디선가 성황당의 방울 소리가 들린다":"不知何处传来城隍堂的铃声","『{n}』 {p}막":"『{n}』 第{p}幕","엘리트 {n} 출현":"精英 {n} 出现","홀린다! 반대쪽으로 달아나세요":"被魅惑了！快往反方向逃","문이 열리고 넋이 쏟아진다":"门开了，亡魂倾泻而出","신발을 빼앗겼다! 걸음이 느려진다":"鞋子被抢走了！脚步变慢","빛이 사라진다":"光芒消失了","불가사리가 쇠붙이를 빨아들인다":"不可杀正在吸食铁器","그림자가 하늘을 덮는다":"阴影笼罩了天空","중간 보스":"中头目","막 보스":"幕头目","{p} 퇴치":"讨伐{p}","마을에서 막걸리 한 병을 보내왔다":"村里送来了一瓶米酒","중간 보스를 토벌해야 막 보스가 나타난다":"必须讨伐中头目，幕头目才会出现","요괴 떼가 몰려온다":"妖怪群涌来了","복주머니: 구슬을 모두 끌어온다":"福袋：吸来所有珠子","{n} 강림 · {t}":"{n}降临 · {t}","{n} — {d} ({SKY_T}초)":"{n} — {d}（{SKY_T} 秒）","{n}의 가호가 걷혔다":"{n}的庇佑消散了","계속":"继续","다음":"下一页","도사 전우치의 도술":"道士田禹治的道术","금강불괴 · 회복과 방어":"金刚不坏 · 回复与防御","도사 전우치 출현":"道士田禹治现身","분신술 · 요괴 토벌":"分身术 · 讨伐妖怪","전우치가 구름을 타고 떠난다":"田禹治驾云离去","{n} 레벨 {lv}{p}":"{n} 等级 {lv}{p}"," 습득":" 习得","{n}이(가) 따라나섰다":"{n}跟了上来","범 · 백호 현신":"虎 · 白虎现身","범 · 산군 강림":"虎 · 山君降临","반달곰 · 대지진":"月熊 · 大地震","반달곰 · 산 무너뜨리기":"月熊 · 崩山","해동청 · 천리 해동청":"海东青 · 千里海东青","해동청 · 해동청 폭풍":"海东青 · 海东青风暴","혼백 부적이 타오른다 · 부활":"魂魄符燃起 · 复活","{d}. (인장 {used}/{p} → {p2}/{p3})":"{d}。（印章 {used}/{p} → {p2}/{p3}）"});   // 61_code_b.json
 Object.assign(I18N.zh,{"담글 무기가 없어 엽전 {c}닢을 받았다":"没有可淬火的武器，获得 {c} 枚铜钱","담금질 · {nm}":"淬火 · {nm}"," 무기마다 한 번만 담글 수 있다.":" 每件武器只能淬火一次。","{g} 담금질 · {nm} — {n}":"{g} 淬火 · {nm} — {n}","명장의 담금질":"名匠淬火","대장장이 무쇠가 무기 하나를 다시 두드려 움직임을 바꿉니다. 셋 가운데 하나를 고르세요.":"铁匠「生铁」把一件武器重新锻打，改变其攻击方式。请从三项中选择一项。","도깨비불이 일렁이는 샛길이 열렸다":"一条鬼火摇曳的小径打开了","도깨비불이 꺼졌다":"鬼火熄灭了","도깨비 샛길":"鬼怪小径","「내 길로 들어올 테냐? 대가는 피 한 사발, 이번 막이 끝날 때까지 짐 하나. 그 대신 막이 끝나면 내 보물을 하나 주지.」":"「敢走我的路吗？代价是一碗血，外加扛一副担子直到本幕结束。作为交换，本幕结束后我送你一件宝物。」","체력 −{cost}":"体力 −{cost}","샛길로 든다":"踏入小径","체력을 내주고 이번 막이 끝날 때까지 도깨비의 짐(무작위 약화)을 진다. 막을 평정하면 도깨비 보물 셋 가운데 하나를 고른다.":"付出体力，并在本幕结束前扛着鬼怪的重担（随机削弱）。平定本幕后，从三件鬼怪宝物中选择一件。","도깨비의 짐":"鬼怪的重担","그대로":"维持现状","지나친다":"走过去","도깨비 장난에 걸려들지 않는다. 샛길은 사라진다.":"不上鬼怪的当。小径随之消失。","「쳇, 겁쟁이 같으니.」":"「切，胆小鬼。」","도깨비 보물":"鬼怪宝物","짐을 끝까지 지고 막을 넘었다. 도깨비가 약속한 보물 하나를 고르세요.":"扛着重担撑过了本幕。请选择一件鬼怪许诺的宝物。","도깨비 보물 · {n}":"鬼怪宝物 · {n}","막 의뢰 완료":"本幕委托完成","{n} · 엽전 {c}닢 · 막걸리 한 병":"{n} · 铜钱 {c} 枚 · 米酒一瓶","연격 {n} · 이동 +{p}% · 깨달음 +{p2}%":"连击 {n} · 移动 +{p}% · 顿悟 +{p2}%","새벽을 맞았다면서요! {p}마리라니, 오늘은 국밥에 고기 두 점 더 얹어 줄게요.":"听说你迎来黎明了！竟然打了 {p} 只，今天给你的汤饭多加两块肉。","지난밤엔 {where}에서 실려 왔어요. 요괴 {p}마리를 잡았다니, 국밥 한 그릇 값은 했네요.":"昨晚你是从{where}被抬回来的。打了 {p} 只妖怪，算是挣回了一碗汤饭钱。","그슨대의 그림자가 걷히는 게 여기서도 보였네. {cls}(이)라… 이름값을 했어.":"在这儿都看得见黑影巨人的影子散去了。{cls}啊……果然名不虚传。","{where}이라. {lvl}레벨이면 나쁘지 않아. 다음엔 내가 조금 더 일찍 내려가 주지.":"{where}啊。{lvl} 级不算差。下回我早点下去帮你。"," <button class=\"linkbtn\" id=\"hubGoalsMore\" type=\"button\">퇴마록</button>":" <button class=\"linkbtn\" id=\"hubGoalsMore\" type=\"button\">退魔录</button>","막걸리 {mak}병 · 정표 {length}/{length2}{p}":"米酒 {mak} 瓶 · 信物 {length}/{length2}{p}"," · 차고 나갈 정표: {n}":" · 随身信物：{n}","쓰러질 때마다 이곳으로 돌아온다. 지금까지 출정 {runs}번. 식구들과 이야기하고, 막걸리를 건네 정을 쌓으면 정표를 준다.":"每次倒下都会回到这里。至今出征 {runs} 次。与伙伴们聊聊天、送上米酒积累情谊，就能得到信物。","밤마다 요괴와 싸우는 퇴마사들이 모이는 집. 식구들과 이야기하고, 막 의뢰를 끝내 얻은 막걸리를 건네 정을 쌓으면 정표를 준다.":"夜夜与妖怪作战的退魔师们相聚之所。与伙伴们聊聊天，把完成本幕委托得来的米酒送给他们积累情谊，就能得到信物。","<div class=\"pic\">{pic}</div><div class=\"cm\"><b>{n}</b> <small>{role}</small><span class=\"aff\" aria-label=\"정 {aff}/5\">{p}{p2}</span>\n   <p class=\"ksl\">{p3}</p>\n   <div class=\"btns\"><button id=\"npc-talk-{id}\">{p4}</button><button id=\"npc-gift-{id2}\" {p5}>{p6}</button>{p7}</div></div>":"<div class=\"pic\">{pic}</div><div class=\"cm\"><b>{n}</b> <small>{role}</small><span class=\"aff\" aria-label=\"情谊 {aff}/5\">{p}{p2}</span>\n   <p class=\"ksl\">{p3}</p>\n   <div class=\"btns\"><button id=\"npc-talk-{id}\">{p4}</button><button id=\"npc-gift-{id2}\" {p5}>{p6}</button>{p7}</div></div>","정표 「{n}」 — {d}":"信物「{n}」— {d}","막걸리를 건네면 정표를 준다.":"送上米酒就能得到信物。","이야기 !":"聊天 !","이야기":"聊天","정 가득":"情谊已满","막걸리 주기":"送米酒","차는 중":"佩戴中","정표 차기":"佩戴信物","(막걸리를 받아 들고) …고마워요. 이거 받아 둬요. 「{n}」. {d}":"（接过米酒）……谢谢。这个你收下吧。「{n}」。{d}","(막걸리를 받는다) 정이 한 칸 깊어졌다. ({p}/5)":"（收下米酒）情谊加深了一格。（{p}/5）","정표 바꾸기":"更换信物","본부 식구에게서 받은 정표 가운데 하나를 찬다. 이미 받은 한 번뿐인 효과는 다시 받지 않는다.":"佩戴一件从本部伙伴那里得到的信物。已经获得过的一次性效果不会重复获得。","정표":"信物","차지 않기":"不佩戴","정표 없이 간다.":"不带信物出发。","정표 · {n}":"信物 · {n}","정표를 풀었다":"卸下了信物","시":"时","{g}년 {p} {p2} {si}":"{g}年 {p}{p2} {si}"," · 담금질 ":" · 淬火 ","설화 『{p}』 완주":"通关传说『{p}』","설화 {where}에서 쓰러짐":"在传说{where}倒下","원정 완주":"通关远征","{p}번째 원정에서 쓰러짐":"在第 {p} 次远征倒下","끝없는 밤 {p}바퀴 끝에 새벽":"无尽之夜第 {p} 轮后迎来黎明","새벽을 맞음":"迎来黎明","{p}{where}에서 쓰러짐":"{p}在{where}倒下","{p}바퀴 · ":"第 {p} 轮 · ","<div class=\"rec none\"><h4>{title}</h4><p>아직 기록이 없다.</p></div>":"<div class=\"rec none\"><h4>{title}</h4><p>尚无记录。</p></div>","기록된 출정 {length}{p}번 · 오늘은 {j}":"已记录出征 {length}{p} 次 · 今天是 {j}","가장 빠른 새벽":"最快的黎明","한 출정 최다 처치":"单次出征最多击杀","마리":"只","가장 높은 레벨":"最高等级","가장 오래 버틴 밤":"坚持最久的夜晚","가장 긴 연격":"最长连击","연격":"连击","가장 큰 피해":"最高伤害","가장 높은 액운 평정":"平定的最高厄运","액운 ":"厄运 ","가장 먼 끝없는 밤":"最远的无尽之夜","바퀴":"轮","가장 빠른 퇴마 원정":"最快的退魔远征","가장 빠른 설화":"最快的传说","아직 이 퇴마사로 출정한 기록이 없다.":"尚无这位退魔师的出征记录。","<p>출정 <b>{n}</b>번 · 새벽 <b>{wins}</b>번 · 모두 <b>{p}</b>마리 퇴치</p>\n     <h4>가장 좋았던 조합</h4><p><b>{cls}</b> · {res} · Lv {lvl} · {p2}마리{p3}{p4}</p>{p5}\n     {p6}\n     <p class=\"when\">{j} <small>({s})</small></p>\n     <h4>가장 효율적인 무기·기술 (분당 피해)</h4>{p7}":"<p>出征 <b>{n}</b> 次 · 黎明 <b>{wins}</b> 次 · 共讨伐 <b>{p}</b> 只</p>\n     <h4>最佳组合</h4><p><b>{cls}</b> · {res} · Lv {lvl} · {p2} 只{p3}{p4}</p>{p5}\n     {p6}\n     <p class=\"when\">{j} <small>（{s}）</small></p>\n     <h4>最高效的武器·技能（每分钟伤害）</h4>{p7}"," · 정표 {n}":" · 信物 {n}"," · 패 {n}":" · 卦签 {n}","<p><small>그 판의 주력: {p}</small></p>":"<p><small>那一局的主力：{p}</small></p>","<div class=\"hrow\"><span class=\"ic\">{p}</span><div><p><b>{p2}</b> · 분당 {p3} <small>({n}판 · 상위 셋 중 {p4}%)</small></p></div></div>":"<div class=\"hrow\"><span class=\"ic\">{p}</span><div><p><b>{p2}</b> · 每分钟 {p3} <small>（{n} 局 · 前三中占 {p4}%）</small></p></div></div>","<p>피해 기록이 아직 없다.</p>":"<p>尚无伤害记录。</p>","<div class=\"log{p}\"><div class=\"lh\"><span class=\"seal\">{seal}</span><div><b>{name}{p2}</b><p>{res}</p></div><span class=\"tm\">{j}<br><small>{s}</small></span></div>\n    <p class=\"ls\">{p3}{p4} · {p5} · Lv {lvl} · {p6}마리 · 연격 {combo}{p7}{p8}</p>{p9}</div>":"<div class=\"log{p}\"><div class=\"lh\"><span class=\"seal\">{seal}</span><div><b>{name}{p2}</b><p>{res}</p></div><span class=\"tm\">{j}<br><small>{s}</small></span></div>\n    <p class=\"ls\">{p3}{p4} · {p5} · Lv {lvl} · {p6} 只 · 连击 {combo}{p7}{p8}</p>{p9}</div>"," · 액운 {curse}":" · 厄运 {curse}"," · 주력 {p}":" · 主力 {p}","<p class=\"lede\">아직 기록된 출정이 없다. 첫 출정을 마치면 이곳에 날짜와 함께 남는다.</p>":"<p class=\"lede\">尚无出征记录。完成第一次出征后，会连同日期记录在这里。</p>","<div class=\"dm\"><strong>{p}</strong>{p2}% · 분당 {p3}<div class=\"bar\"><i style=\"width:{p4}%\"></i></div></div>":"<div class=\"dm\"><strong>{p}</strong>{p2}% · 每分钟 {p3}<div class=\"bar\"><i style=\"width:{p4}%\"></i></div></div>","<span class=\"tg\">직업 기술</span>":"<span class=\"tg\">职业技能</span>","<span class=\"tg\">{name} 전용</span>":"<span class=\"tg\">{name}专属</span>","<span class=\"tg fu\">합공 · {p}</span>":"<span class=\"tg fu\">合击 · {p}</span>","<span class=\"tg ev\">진화</span>":"<span class=\"tg ev\">进化</span>","<span class=\"tg aw\">각성 · {n}</span>":"<span class=\"tg aw\">觉醒 · {n}</span>","<span class=\"tg tm\">{g} 담금질 · {n}</span>":"<span class=\"tg tm\">{g} 淬火 · {n}</span>","<span class=\"tg ev\">한계 돌파 +{lb}</span>":"<span class=\"tg ev\">极限突破 +{lb}</span>","<p><small>다음 레벨: {p}</small></p>":"<p><small>下一级：{p}</small></p>","<p><small>진화: {name} {p} · 최대 레벨 {p2} · 보물 상자</small></p>":"<p><small>进化：{name} {p} · 最高等级 {p2} · 宝箱</small></p>","필요":"需要","전직 전":"转职前","<div class=\"pic\"><img src=\"{p}\" alt=\"\"></div><div class=\"cm\"><h2>{p2}</h2><p>{name}{p3} · Lv {lvl}</p><p>{path}</p>\n  <div class=\"bars\"><span>체력 {p4}/{p5}</span><div class=\"bar\"><i style=\"width:{p6}%\"></i></div><span>경험 {p7}/{next}</span><div class=\"bar xp\"><i style=\"width:{p8}%\"></i></div></div></div>":"<div class=\"pic\"><img src=\"{p}\" alt=\"\"></div><div class=\"cm\"><h2>{p2}</h2><p>{name}{p3} · Lv {lvl}</p><p>{path}</p>\n  <div class=\"bars\"><span>体力 {p4}/{p5}</span><div class=\"bar\"><i style=\"width:{p6}%\"></i></div><span>经验 {p7}/{next}</span><div class=\"bar xp\"><i style=\"width:{p8}%\"></i></div></div></div>"," · {name} · {p} 전직":" · {name} · {p}","무기 <small>{length}/6</small>":"武器 <small>{length}/6</small>","<p>무기가 없다.</p>":"<p>没有武器。</p>","직업 기술 <small>{length}/5</small>":"职业技能 <small>{length}/5</small>","<p>1차 전직(Lv 10)에서 첫 기술을 얻는다.</p>":"<p>一转（Lv 10）时获得第一项技能。</p>","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#7a2018\">{g}</span></span><div><p><b>{n}</b> <small>궁극 오의</small></p><p>{d}</p><p><small>다음 펼침까지 {p}초</small></p></div>{p2}</div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#7a2018\">{g}</span></span><div><p><b>{n}</b> <small>终极奥义</small></p><p>{d}</p><p><small>距下次施展 {p} 秒</small></p></div>{p2}</div>","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:{p}\">{g}</span></span><div><p><b>신내림 · {n}</b> <small>게이지 {p2}/100</small></p><p>{d}</p></div>{p3}</div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:{p}\">{g}</span></span><div><p><b>神降 · {n}</b> <small>神降槽 {p2}/100</small></p><p>{d}</p></div>{p3}</div>","<div class=\"strow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{n}</b> <small>펫 Lv {lv}/10</small></p><p>{p2}</p></div>{p3}</div>":"<div class=\"strow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{n}</b> <small>灵兽 Lv {lv}/10</small></p><p>{p2}</p></div>{p3}</div>","아직 익힌 기술이 없다.":"尚未习得技能。","그 밖의 힘":"其他力量","보패 <small>{length}/6</small>":"法器 <small>{length}/6</small>","<div class=\"strow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b> <small>Lv {l}/{max}</small></p><p>{p2}{p3}</p><p>{desc} <small>(레벨마다)</small></p></div><div class=\"dm\"><strong>{l2}</strong>단계</div></div>":"<div class=\"strow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b> <small>Lv {l}/{max}</small></p><p>{p2}{p3}</p><p>{desc} <small>（每级）</small></p></div><div class=\"dm\"><strong>{l2}</strong>阶</div></div>","<span class=\"tg ev\">진화 짝 · {p}</span>":"<span class=\"tg ev\">进化搭配 · {p}</span>","<p>아직 보패가 없다.</p>":"<p>尚无法器。</p>","신령 축복":"神灵赐福","<div class=\"strow\"><span class=\"ic\">{p}</span><div><p><b>{n}</b> <small>{p2}단계</small></p><p>{d} <small>(단계마다)</small></p></div><div class=\"dm\"><strong>{p3}</strong>/3</div></div>":"<div class=\"strow\"><span class=\"ic\">{p}</span><div><p><b>{n}</b> <small>第 {p2} 阶</small></p><p>{d} <small>（每阶）</small></p></div><div class=\"dm\"><strong>{p3}</strong>/3</div></div>","<p>성황당에서 빌면 축복을 받는다.</p>":"<p>在城隍堂祈祷即可获得赐福。</p>","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#3a1a4a;font-size:12px\">{p}</span></span><div><p><b>{n}</b> <small>쌍신 축복</small></p><p>{d}</p></div><div></div></div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#3a1a4a;font-size:12px\">{p}</span></span><div><p><b>{n}</b> <small>双神赐福</small></p><p>{d}</p></div><div></div></div>","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:{col}\">{g}</span></span><div><p><b>{n}</b> <small>정표 · {n2}</small></p><p>{d}</p></div><div></div></div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:{col}\">{g}</span></span><div><p><b>{n}</b> <small>信物 · {n2}</small></p><p>{d}</p></div><div></div></div>","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#2a2228\">{p}</span></span><div><p><b>{n}</b> <small>점괘 패</small></p><p>{d}</p></div><div></div></div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#2a2228\">{p}</span></span><div><p><b>{n}</b> <small>卦签</small></p><p>{d}</p></div><div></div></div>","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#2a6a6a\">鬼</span></span><div><p><b>도깨비의 짐 · {n}</b></p><p>{d}. 이 막을 평정하면 풀리고 도깨비 보물을 받는다.</p></div><div></div></div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#2a6a6a\">鬼</span></span><div><p><b>鬼怪的重担 · {n}</b></p><p>{d}。平定本幕后解除，并获得鬼怪宝物。</p></div><div></div></div>","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#2a2228;color:{col}\">{p}</span></span><div><p><b>{n} · {n2}</b> <small>{p2}초 남음</small></p></div><div></div></div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#2a2228;color:{col}\">{p}</span></span><div><p><b>{n} · {n2}</b> <small>剩余 {p2} 秒</small></p></div><div></div></div>","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#2f6b5a\">依</span></span><div><p><b>막 의뢰 · {n}</b></p><p>{p}</p></div><div></div></div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#2f6b5a\">依</span></span><div><p><b>本幕委托 · {n}</b></p><p>{p}</p></div><div></div></div>","완료":"完成","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#9a6a10\">連</span></span><div><p><b>연격 {n}</b> <small>최대 {p}</small></p><p>{p2}</p></div><div></div></div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#9a6a10\">連</span></span><div><p><b>连击 {n}</b> <small>最高 {p}</small></p><p>{p2}</p></div><div></div></div>","이동 +{p}% · 경험치 +{p2}%":"移动 +{p}% · 经验 +{p2}%","{p}연격부터 이동·경험치가 오른다.":"连击达到 {p} 起，移动与经验提升。","정표 · 점괘 · 그 밖":"信物 · 卦签 · 其他","최대 체력":"最大体力","공격력":"攻击力","치명타":"暴击","치명 피해":"暴击伤害","범위":"范围","재사용 대기":"冷却","투사체 수":"投射物数量","지속시간":"持续时间","투사체 속도":"投射物速度","이동 속도":"移动速度","줍는 범위":"拾取范围","방어":"防御","초당 회복":"每秒回复","회복량":"回复量","경험치":"经验","받는 피해 감소":"受到伤害减少","떡 회복":"年糕回复","드롭":"掉落","부활":"复活","피격 무적 추가":"受击无敌追加","초":"秒","능력치":"属性","이번 출정":"本次出征","막":"幕","버틴 시간":"坚持时间","처치":"击杀","난이도":"难度","액운":"厄运","산통·물리기·봉인":"算筒·跳过·封印"});   // 62_code_c.json
 Object.assign(I18N.zh,{"<li><img class=\"bd\" src=\"{p}\" alt=\"\"><span><b>{n}</b> · {d}{prog}<small>보상: {rwText}</small></span></li>":"<li><img class=\"bd\" src=\"{p}\" alt=\"\"><span><b>{n}</b> · {d}{prog}<small>奖励：{rwText}</small></span></li>","<p class=\"gdone\">이번에 이룬 과업 {length}개: {p}</p>":"<p class=\"gdone\">本次达成功绩 {length} 项：{p}</p>","<p class=\"gdone\">모든 과업을 이루었다.</p>":"<p class=\"gdone\">已达成全部功绩。</p>","가까운 과업":"即将达成的功绩","이번 출정으로 가까워진 과업":"本次出征推进的功绩","<button class=\"btn ghost small\" id=\"goalsMore\" type=\"button\">퇴마록에서 모두 보기</button>":"<button class=\"btn ghost small\" id=\"goalsMore\" type=\"button\">在退魔录中查看全部</button>","<b>가까운 과업</b> · ":"<b>即将达成的功绩</b> · ","<img src=\"{p}\" alt=\"\"><div><small>과업 달성</small><b>{n}</b><span>{d}</span><em>{rwText}</em></div>":"<img src=\"{p}\" alt=\"\"><div><small>功绩达成</small><b>{n}</b><span>{d}</span><em>{rwText}</em></div>","<span class=\"evo\"><span class=\"et\">진화 짝</span> {p} <i class=\"{p2}\">{p3}</i> → <b>{evoName}</b>{p4}</span>":"<span class=\"evo\"><span class=\"et\">进化搭配</span> {p} <i class=\"{p2}\">{p3}</i> → <b>{evoName}</b>{p4}</span>","보유":"已拥有","아직 없음":"尚未拥有","<em>{p}보물상자를 열면 진화</em>":"<em>{p}打开宝箱即可进化</em>","이번에 LV ":"本次升到 LV ","<span class=\"evo\"><span class=\"et\">진화 짝</span>{p}{p2}</span>":"<span class=\"evo\"><span class=\"et\">进化搭配</span>{p}{p2}</span>","보유 LV ":"已拥有 LV ","없음":"未拥有","<em>보물상자를 열면 진화</em>":"<em>打开宝箱即可进化</em>","떡 한 접시":"一盘年糕","체력을 50 회복한다.":"回复 50 点体力。","보급":"补给","엽전 25닢을 얻는다.":"获得 25 枚铜钱。"," 한계 돌파":" 极限突破","피해 +5%{p}. 끝없이 쌓을 수 있다.":"伤害 +5%{p}。可无限叠加。"," · 범위 +10%":" · 范围 +10%","돌파 {l} → {p}":"突破 {l} → {p}","전용 무기":"专属武器","신규 무기":"新武器","전용 보패":"专属法器","신규 보패":"新法器","봉인할 것을 고르세요":"请选择要封印的项目","수련의 결실":"修炼的成果","깨달음이 오다":"顿悟来临","기운이 차오른다":"元气充盈","한 고비를 넘다":"跨过一道坎","<span class=\"badge pairb\">진화 짝</span>":"<span class=\"badge pairb\">进化搭配</span>","{p} 전직 · {name}":"{p} · {name}","CLASS ADVANCE · {p}차 · LV {p2}":"CLASS ADVANCE · {p}转 · LV {p2}","전직의 갈림길":"转职的岔路","한 길을 고르면 되돌릴 수 없다. 레벨 20·30·40·50에 같은 길의 다음 직업으로 오르며, 단계마다 새 기술과 새 차림을 얻는다.":"选定一条道路后无法回头。在 20·30·40·50 级时晋升为同一道路的下一职业，每一阶都会获得新技能与新装扮。","<span class=\"badge cls\">{name}</span><div class=\"top\"><img src=\"{p}\" alt=\"\"><b>{name2}</b></div><div class=\"sk\">{p2}고유 기술 · {name3}</div><p>{p3}</p><div class=\"bn\">전직 보너스 · {bonus}</div><div class=\"tree\">{name4} → <span>{name5}</span> → {p4}</div>":"<span class=\"badge cls\">{name}</span><div class=\"top\"><img src=\"{p}\" alt=\"\"><b>{name2}</b></div><div class=\"sk\">{p2}专属技能 · {name3}</div><p>{p3}</p><div class=\"bn\">转职加成 · {bonus}</div><div class=\"tree\">{name4} → <span>{name5}</span> → {p4}</div>","{name}에서 {name2}(으)로":"由{name}晋升为{name2}","새 직업과 기술, 새 차림이 주어진다. 함께 받을 수련 하나를 고르면 전직이 끝난다.":"获得新职业、新技能与新装扮。选择一项同时获得的修炼，转职即告完成。","<span class=\"badge cls\">{name} · {p}차</span><div class=\"top\"><img src=\"{p2}\" alt=\"\"><b>{name2}</b></div><div class=\"sk\">{p3}고유 기술 · {name3}</div><p>{p4}</p><div class=\"bn\">전직 보너스 · {bonus}</div><div class=\"tree\">{p5}</div>":"<span class=\"badge cls\">{name} · {p}转</span><div class=\"top\"><img src=\"{p2}\" alt=\"\"><b>{name2}</b></div><div class=\"sk\">{p3}专属技能 · {name3}</div><p>{p4}</p><div class=\"bn\">转职加成 · {bonus}</div><div class=\"tree\">{p5}</div>","<span class=\"ic\"><span class=\"seal\" style=\"background:#2f6b5a\">修</span></span><div class=\"cm\"><span class=\"badge cls\">함께 받을 수련</span><b>{n}</b><p>고르면 {name}(으)로 전직한다.</p></div><kbd>{p}</kbd>":"<span class=\"ic\"><span class=\"seal\" style=\"background:#2f6b5a\">修</span></span><div class=\"cm\"><span class=\"badge cls\">同时获得的修炼</span><b>{n}</b><p>选择后转职为{name}。</p></div><kbd>{p}</kbd>","신령께 비나이다":"向神灵祈愿","<span class=\"ic\"><span class=\"seal\" style=\"background:#3a1a4a;font-size:15px\">{p}</span></span><div class=\"cm\"><span class=\"badge duo\">쌍신 축복 · {n}+{n2}</span><b>{n3}</b><p>{d}</p></div><kbd>{p2}</kbd>":"<span class=\"ic\"><span class=\"seal\" style=\"background:#3a1a4a;font-size:15px\">{p}</span></span><div class=\"cm\"><span class=\"badge duo\">双神赐福 · {n}+{n2}</span><b>{n3}</b><p>{d}</p></div><kbd>{p2}</kbd>","쌍신 축복 · {n}":"双神赐福 · {n}","{l} → {p}단계":"{l} → 第 {p} 阶","첫 축복":"初次赐福","{n}의 축복":"{n}的赐福","<p><b>{lab} · {p}초</b> {p2}</p>":"<p><b>{lab} · {p} 秒</b> {p2}</p>","일반 공격":"普通攻击","홀딩 기술":"控制技能","궁극기":"终极技","<div><img src=\"{p}\" alt=\"\"><div><span class=\"ev\">합공 · {evoName} + {evoName2} → {n}</span><br>{d}</div></div>":"<div><img src=\"{p}\" alt=\"\"><div><span class=\"ev\">合击 · {evoName} + {evoName2} → {n}</span><br>{d}</div></div>","<div><img src=\"{coin}\" alt=\"\">엽전 25닢</div>":"<div><img src=\"{coin}\" alt=\"\">铜钱 25 枚</div>","<div><span class=\"ic\"><span class=\"seal\" style=\"background:#7a2018\">印</span></span><b>인장 하나</b>&nbsp;상자를 닫으면 새긴다</div>":"<div><span class=\"ic\"><span class=\"seal\" style=\"background:#7a2018\">印</span></span><b>一枚印章</b>&nbsp;关闭宝箱后刻下</div>","{name} 강화":"强化{name}","{name} 평정 · 주막":"平定{name} · 酒馆","처치 {kills}. 주막에서 엽전을 쓰고 {sub} {name}(으)로 떠난다. 떠나면 체력을 30% 회복하고, 남은 엽전은 출정이 끝난 뒤 수련 도장에서 쓰는 엽전이 된다.":"击杀 {kills}。在酒馆花掉铜钱后，启程前往{sub}{name}。出发时回复 30% 体力，剩余铜钱在出征结束后可在修炼道场使用。","가진 엽전 {coins}닢":"持有铜钱 {coins} 枚","<span class=\"ic\"><span class=\"seal\" style=\"background:{p}\">{p2}</span></span><div class=\"cm\"><b>정표 바꾸기</b><p>{p3}</p></div><button id=\"tav-ks\">바꾸기</button>":"<span class=\"ic\"><span class=\"seal\" style=\"background:{p}\">{p2}</span></span><div class=\"cm\"><b>更换信物</b><p>{p3}</p></div><button id=\"tav-ks\">更换</button>","지금 「{n}」 — {d}":"当前「{n}」— {d}","지금은 정표를 차지 않았다.":"当前未佩戴信物。","<span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div class=\"cm\"><b>{n}</b><p>{d}</p></div><button id=\"tav-{id}\" {p2}>{p3}닢</button>":"<span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div class=\"cm\"><b>{n}</b><p>{d}</p></div><button id=\"tav-{id}\" {p2}>{p3} 枚</button>","정화수를 올리다":"供上井华水","원정":"远征","레벨":"等级","직업":"职业","점괘 패":"卦签","의 ":"的"," · 인장 ":" · 印章 ","『{n}』{p} 끝맺었다 · {p2}{p3}":"『{n}』{p}完结 · {p2}{p3}"," · 새 기록":" · 新纪录","『{n}』 {p}막 「{name}」에서 쓰러졌다":"倒在『{n}』第{p}幕「{name}」","열 번의 원정을 모두 마쳤다":"完成了全部十次远征","{p}번째 원정에서 쓰러졌다":"倒在第 {p} 次远征","끝없는 밤 {p}바퀴 끝에 새벽을 맞았다":"历经无尽之夜第 {p} 轮，迎来了黎明","그슨대를 걷어 내고 새벽을 맞았다":"驱散黑影巨人，迎来了黎明","끝없는 밤 {p}바퀴 · {name}에서 쓰러졌다":"无尽之夜第 {p} 轮 · 倒在{name}","{name}에서 쓰러졌다":"倒在{name}","<div><span>가져가는 엽전</span><strong>+{earned}</strong></div><div><span>최대 연격</span><strong>{combo}</strong></div><div><span>막 의뢰</span><strong>{q}번</strong></div><div><span>막걸리</span><strong>+{m}병</strong></div>{p}<div><span>기록관</span><strong class=\"k\">{j}</strong></div>":"<div><span>带走的铜钱</span><strong>+{earned}</strong></div><div><span>最高连击</span><strong>{combo}</strong></div><div><span>本幕委托</span><strong>{q} 次</strong></div><div><span>米酒</span><strong>+{m} 瓶</strong></div>{p}<div><span>记录馆</span><strong class=\"k\">{j}</strong></div>","<div><span>주력</span><strong class=\"k\">{p} {p2}%</strong></div>":"<div><span>主力</span><strong class=\"k\">{p} {p2}%</strong></div>","과업 「{n}」: {d}":"功绩「{n}」：{d}","잠김":"未解锁"," · 최고 기록 {sub}{p}, 처치 {kills}":" · 最佳纪录 {sub}{p}，击杀 {kills}"," 완주":" 通关","보유 엽전 {coins}닢 · 과업 {length}/{length2}{bst}":"持有铜钱 {coins} 枚 · 功绩 {length}/{length2}{bst}","{name} · 출정 준비":"{name} · 出征准备","조각 {f}/3 · {sub} {name}에서 금빛 흔적을 찾자":"残页 {f}/3 · 去{sub}{name}寻找金色痕迹","{name} · {lede} · 보상 {n}":"{name} · {lede} · 奖励 {n}","{base} · 가장 빠른 완주 {p} ({n}번)":"{base} · 最快通关 {p}（{n} 次）","기본":"默认","설화를 하나 고르세요. 퇴마사와 시작 힘은 설화마다 정해져 있습니다.":"请选择一篇传说。每篇传说的退魔师与初始实力是固定的。","아직 열린 설화가 없습니다. 출정 중 관련 막에 나타나는 금빛 흔적을 조사해 설화 조각 3개를 모으면 열립니다.":"尚未开启任何传说。出征时调查相关幕中出现的金色痕迹，集齐 3 张传说残页即可开启。"," · 완주":" · 通关","설화 출정에서 얻은 옷 빛깔. 모든 전직 차림의 옷 색이 바뀐다. 지금: {n}":"在传说出征中获得的服饰配色，会改变所有转职装扮的衣服颜色。当前：{n}","설화 출정 준비":"传说出征准备","액운 {curse}: {p}. 출정 뒤 엽전 +{p2}%.":"厄运 {curse}：{p}。出征后铜钱 +{p2}%。","액운이 없는 평범한 밤. 높은 단계일수록 어렵고 엽전을 더 받는다.":"没有厄运的普通夜晚。等级越高越难，获得的铜钱也越多。","제10막을 완주하면 액운 단계가 열린다. 액운이 높을수록 어렵고 엽전을 더 받는다.":"通关第10幕后开启厄运等级。厄运越高越难，获得的铜钱也越多。","{n}의 정표 · {d}":"{n}的信物 · {d}","정표를 하나 차고 나가면 이번 출정 내내 효과가 이어진다. 주막에서 바꿀 수 있다.":"佩戴一件信物出发，其效果会持续整个出征。可在酒馆更换。","퇴마사 본부의 식구에게 막걸리를 건네면 정표를 받는다.":"把米酒送给退魔师本部的伙伴，就能得到信物。","<b>패 없음</b><span>규칙을 바꾸지 않는다.</span>":"<b>无卦签</b><span>不改变规则。</span>","과업으로 해금":"通过功绩解锁","설화 조각 {f} / {p} · 끝맺은 설화 {length} / {length2}":"传说残页 {f} / {p} · 完结传说 {length} / {length2}","조사한 괴이 {n} / {length}":"已调查怪异 {n} / {length}","<div class=\"help\"><div class=\"hcard\"><h3>괴이</h3><p>막마다 한 번, 평소와 다르게 구는 물건이 나타난다. 화면 가장자리 보라색 화살표를 따라가 곁에 2.5초 머물면 조사한다. 처음 조사한 괴이는 여기에 기록되고, 모은 수에 따라 퇴마사들의 이야기 조각이 열린다.</p>{p}</div>":"<div class=\"help\"><div class=\"hcard\"><h3>怪异</h3><p>每幕会出现一次举止反常的物件。跟随画面边缘的标记前往，在旁停留 2.5 秒即可调查。首次调查的怪异会记录在此，收集数量达到要求时，会开启退魔师们的故事残页。</p>{p}</div>"," · 조사 {c}번":" · 调查 {c} 次","아직 만나지 못했다.":"尚未遇见。","<div class=\"hcard\"><h3>{name}의 이야기</h3><ol>{p}</ol></div>":"<div class=\"hcard\"><h3>{name}的故事</h3><ol>{p}</ol></div>","<small>괴이 {p}종을 조사하면 열린다.</small>":"<small>调查 {p} 种怪异后开启。</small>","이룬 과업 {length} / {length2}":"已达成功绩 {length} / {length2}","달성":"已达成","미달성":"未达成","만난 요괴 {seen} / {length}":"已遇见妖怪 {seen} / {length}","일반":"普通","엘리트":"精英","<div class=\"dogam\">{p}</div><p class=\"credit\">요괴 이름은 고성배 『한국 요괴 도감』(위즈덤하우스, 2019) 수록 요괴를 따랐고, 막별 새 엘리트(v19.4~)는 한국민족문화대백과사전을 따랐습니다. 게임 속 행동은 놀이에 맞게 지어냈습니다.</p>":"<div class=\"dogam\">{p}</div><p class=\"credit\">妖怪名称依据高成培《韩国妖怪图鉴》（Wisdom House，2019）所收录的妖怪，各幕新增精英（v19.4起）依据《韩国民族文化大百科事典》，游戏中的行为则为配合玩法而创作。</p>"," · 퇴치 {k}":" · 讨伐 {k}","보유 엽전 {coins}닢":"持有铜钱 {coins} 枚","<div class=\"cm\"><b>{nm}</b> <span class=\"pips\">{p}{p2}</span><p>{ds} (단계마다)</p><div class=\"upg2\"><button id=\"upa-{id}\" aria-pressed=\"{p3}\">갑 · {name}</button><button id=\"upb-{id2}\" aria-pressed=\"{B}\">을 · {name2}</button></div></div><button id=\"buy-{id3}\" {p4}>{p5}</button>":"<div class=\"cm\"><b>{nm}</b> <span class=\"pips\">{p}{p2}</span><p>{ds}（每阶）</p><div class=\"upg2\"><button id=\"upa-{id}\" aria-pressed=\"{p3}\">甲 · {name}</button><button id=\"upb-{id2}\" aria-pressed=\"{B}\">乙 · {name2}</button></div></div><button id=\"buy-{id3}\" {p4}>{p5}</button>","닢":"枚","화면이 느려져 지금은 기본 크기로 그리고 있습니다. 2배를 다시 고르면 돌아갑니다.":"画面变卡，目前以默认尺寸绘制。重新选择 2 倍即可恢复。","보이는 넓이는 그대로 두고 그림만 키웁니다. 맞는 범위는 바뀌지 않습니다. 성능 모드가 자동이면 느려질 때 저절로 기본으로 돌아갑니다.":"保持可视范围不变，只放大图像。受击范围不变。性能模式为自动时，变卡后会自动恢复默认。","자동: 지금은 절약 모드로 돌아가는 중입니다.":"自动：当前以节能模式运行。","자동: 지금은 고화질로 돌아가는 중입니다. 3초 넘게 느려지면 절약으로 바뀝니다.":"自动：当前以高画质运行。卡顿超过 3 秒将切换为节能模式。","지웠습니다":"已清除","과업 「{n}」({d})로 해금":"通过功绩「{n}」（{d}）解锁","없음|칸":"无","없음|정표":"不佩戴"});   // 63_code_d.json
-Object.assign(I18N.zh,{"장판과 경고 표식 읽기":"如何看懂地带与警示标记","내 장판은 점무늬로 채운 도트 원에 <b>점선 테두리가 돌고</b>, 위쪽 테두리에 <b>그 장판을 만든 무기·기술 아이콘</b>이 붙는다. 아이콘은 왼쪽 위 슬롯 아이콘과 같다. 펫이 깐 장판에는 펫 표식(虎·熊·鷹)이 붙는다.":"我方地带是填满点纹的像素圆，<b>虚线边框会旋转</b>，上方边框附有<b>生成该地带的武器·技能图标</b>，与左上角栏位图标相同。灵兽铺设的地带带有灵兽标记（虎·熊·鷹）。","<b>붉은 점선 원과 가운데 ! 표식</b>은 보스나 요괴의 공격 예고다. 안쪽 점무늬가 바깥 테두리까지 차오르면 터지고, 직전에는 테두리가 깜빡인다.":"<b>红色虚线圆与中央的 ! 标记</b>是头目或妖怪的攻击预告。内部点纹涨满到外框时就会爆炸，爆炸前边框会闪烁。","띠 모양 경고는 돌진·광선 경로다. 화살표(>)가 가리키는 방향으로 온다.":"带状警示是冲撞·光线的路径，攻击会沿箭头（>）所指方向而来。","조작":"操作","이동: <b>WASD</b> 또는 방향키. 휴대폰은 화면 아무 곳이나 누른 채 끌면 그쪽으로 걷는다. 공격은 모두 자동이다. 움직이며 피하는 데만 집중하면 된다.":"移动：<b>WASD</b> 或方向键。手机上按住屏幕任意位置拖动，即可朝该方向行走。攻击全部自动，只需专心移动躲避。","일시정지: <b>ESC</b> 또는 <b>P</b>, 휴대폰은 오른쪽 아래 <b>정지</b> 버튼. 오른쪽 아래 버튼은 왼쪽부터 <b>신내림</b>·<b>소리</b>·<b>상태</b>·<b>정지</b>.":"暂停：<b>ESC</b> 或 <b>P</b>，手机上按右下角的<b>暂停</b>按钮。右下角按钮从左到右依次为<b>神降</b>·<b>声音</b>·<b>状态</b>·<b>暂停</b>。","<b>캐릭터 상태창</b>: <b>C</b>(또는 Tab) 키나 오른쪽 아래 <b>상태</b> 버튼. 지금 쓰는 무기·직업 기술·보패·축복·정표와 능력치, 무기마다 이번 출정에서 준 피해와 비중을 본다. 열어 둔 동안 게임이 멈춘다. 일시정지 화면에서도 열 수 있다.":"<b>角色状态窗</b>：按 <b>C</b>（或 Tab）键或右下角的<b>状态</b>按钮。可查看当前的武器·职业技能·法器·赐福·信物与属性，以及每件武器本次出征造成的伤害与占比。打开期间游戏暂停。暂停画面中也能打开。","레벨업 화면: 숫자 키로 고르기, <b>R</b> 산통 흔들기, <b>X</b> 물리기, <b>B</b> 봉인.":"升级画面：数字键选择，<b>R</b> 摇算筒，<b>X</b> 跳过，<b>B</b> 封印。","한 판의 흐름":"一局的流程","막은 모두 10개(2부를 고르면 15개). 막마다 {p}분을 버틴다. {MID_T}초가 되면 <b>중간 보스</b>가 나온다. 중간 보스를 토벌해야 <b>막 보스</b>가 나타난다. 시간이 다 되어도 중간 보스가 살아 있으면 막 보스는 기다린다.":"共 10 幕（选择第2部则为 15 幕），每幕坚持 {p} 分钟。到 {MID_T} 秒时<b>中头目</b>出现。必须讨伐中头目，<b>幕头目</b>才会出现。即使时间到了，只要中头目还活着，幕头目就会等待。","막 보스를 쓰러뜨리면 보물상자를 열고 <b>주막</b>에 들른 뒤 다음 막으로 간다.":"击倒幕头目后打开宝箱，在<b>酒馆</b>歇脚，再前往下一幕。","요괴가 떨군 구슬로 레벨이 오른다. 레벨이 오를 때마다 무기나 보패 하나를 고른다.":"靠妖怪掉落的珠子升级。每次升级时选择一件武器或法器。","레벨 10·20·30·40·50에 <b>전직</b>한다.":"在 10·20·30·40·50 级时<b>转职</b>。","막 안에서 만나는 것":"幕中会遇到的东西","<b>엘리트</b>: 금빛 체력 막대가 달린 큰 요괴. 쓰러뜨리면 보물상자를 떨군다.":"<b>精英</b>：带金色血条的大型妖怪，击倒后掉落宝箱。","<b>보물상자</b>: 진화 조건을 갖춘 무기가 있으면 진화시키고, 없으면 가진 것 하나를 강화한다.":"<b>宝箱</b>：若有满足进化条件的武器就进化它，否则强化一件已有的物品。","<b>성황당</b>: 막마다 두 번 나타난다. 화면 가장자리의 금빛 화살표를 따라가 그 안에 3.5초 머물면 신령의 축복을 받는다.":"<b>城隍堂</b>：每幕出现两次。跟随画面边缘的金色标记前往，在其中停留 3.5 秒即可获得神灵的赐福。","<b>옹기</b>: 아무 공격에나 깨진다. 떡, 엽전, 복주머니, 큰 구슬이 나온다.":"<b>瓦缸</b>：任何攻击都能打破，会掉出年糕、铜钱、福袋和大珠子。","<b>떡</b>은 체력 회복, {p}<b>복주머니</b>는 화면의 구슬을 모두 끌어온다.":"<b>年糕</b>回复体力，{p}<b>福袋</b>会吸来画面中的所有珠子。","레벨 10 전직 직후 <b>펫</b>({p}범·{p2}반달곰·{p3}해동청)을 고른다. 자세한 것은 「펫」 탭.":"10 级转职后立即选择<b>灵兽</b>（{p}虎·{p2}月熊·{p3}海东青）。详情见「灵兽」标签页。","막마다 장애물(장독, 대숲, 바위, 석등, 장승, 비석 등)이 길을 막는다. 날아다니는 요괴와 보스는 넘어온다.":"每幕都有障碍物（酱缸、竹林、岩石、石灯、长丞、石碑等）挡路。会飞的妖怪与头目能越过它们。","체력이 <b>50%</b> 아래로 떨어지면 전우치가 구름을 타고 나타나 5초 동안 부적과 벼락으로 요괴를 친다. 보통 난이도 기준 {p}초에 한 번.":"体力降到 <b>50%</b> 以下时，田禹治会驾云出现，用符咒与霹雳攻击妖怪 5 秒。普通难度下每 {p} 秒一次。","체력이 <b>20%</b> 아래로 떨어지면 「금강불괴」 도술로 체력을 40% 채워 주고 10초 동안 방어 +5, 받는 피해 −30%를 걸어 준 뒤 5초 동안 함께 싸운다. 보통 난이도 기준 90초에 한 번.":"体力降到 <b>20%</b> 以下时，他会施展「金刚不坏」道术，为你回复 40% 体力，并在 10 秒内给予防御 +5、受到伤害 −30%，然后并肩作战 5 秒。普通难度下每 90 秒一次。","<p class=\"hint\">쉬움은 더 자주, 어려움은 더 드물게 온다. 화면 오른쪽 위에 다음 출현까지 남은 시간이 보인다.</p>":"<p class=\"hint\">简单难度来得更勤，困难难度来得更少。画面右上角显示距下次出现的剩余时间。</p>","주막과 엽전":"酒馆与铜钱","막 사이 주막에서 이번 출정의 엽전으로 국밥(회복), {p}막걸리(다음 막 공격력 +20%), {p2}산통·봉인 부적·물리기 패, {p3}보부상 보따리(무작위 강화), 정화수(신령 축복)를 산다. 같은 물건은 살수록 비싸진다.":"幕间的酒馆里，可用本次出征的铜钱购买汤饭（回复）、{p}米酒（下一幕攻击力 +20%）、{p2}算筒·封印符·跳过牌、{p3}行商的包袱（随机强化）、井华水（神灵赐福）。同一物品买得越多越贵。","출정이 끝나면 남은 엽전과 처치 수, 도달한 막에 따라 <b>엽전</b>을 받는다. 수련 도장에서 영구 강화를 산다.":"出征结束后，根据剩余铜钱、击杀数与抵达的幕获得<b>铜钱</b>，可在修炼道场购买永久强化。","<b>퇴마록</b>의 과업을 이루면 퇴마사·무기·점괘 패가 해금되고 엽전과 산통 같은 보상이 붙는다. 처음에는 <b>선비</b>만 출정할 수 있고, 의원·장수·기생·무당은 과업으로 하나씩 열린다.":"达成<b>退魔录</b>中的功绩，可解锁退魔师·武器·卦签，并获得铜钱、算筒等奖励。起初只有<b>书生</b>能出征，郎中·武将·乐伎·巫堂会通过功绩逐一开放。","출정이 끝나면 <b>퇴마사 본부</b>로 돌아온다. 식구와 이야기하고 막걸리를 건네 <b>정표</b>를 받는다. 지난 출정은 <b>기록관</b>에 날짜와 함께 남는다.":"出征结束后回到<b>退魔师本部</b>。与伙伴聊天、送上米酒，就能得到<b>信物</b>。过往的出征会连同日期留在<b>记录馆</b>。","팁":"提示","진화 조건: 무기 최대 레벨(5) + 짝 보패 보유 + 보물상자. 카드 아래 「진화 짝」을 보고 보패를 같이 모으자. (예: {p}먹탄 + {p2}서책 → {evoName})":"进化条件：武器满级（5）+ 持有搭配法器 + 宝箱。参考卡牌下方的「进化搭配」一起收集法器吧。（例：{p}墨弹 + {p2}书册 → {evoName}）","원치 않는 무기나 보패가 계속 나오면 <b>봉인</b>으로 그 판에서 지워 버리자.":"如果不想要的武器或法器总是出现，就用<b>封印</b>把它从本局中剔除。","보스 발밑이 붉게 깜빡이면 돌진·순간이동 같은 큰 기술을 준비 중이다. 붉은 장판과 선 예고를 먼저 피하자. 보스 체력 막대의 금색 눈금(60%, 25%)에서 필살기가 나온다. 눈금 직전에 체력을 채워 두자.":"头目脚下闪红光时，表示正在准备冲撞·瞬移等大招，请先躲开红色地带与线形预告。头目血条上的金色刻度（60%、25%）处会放出必杀技，到刻度前先把体力补满。","「홀림」에 걸리면 보스 쪽으로 끌려간다. 반대 방향으로 계속 걸으면 버틸 수 있다.":"中了「魅惑」会被拉向头目，持续朝反方向走就能撑住。","장수의 등패는 요괴 탄을 막는다. 탄막이 많은 뒤쪽 막에서 특히 쓸모 있다.":"武将的藤牌能挡住妖怪弹幕，在弹幕密集的后期各幕尤为好用。","무당은 레벨업 선택지가 4개라 원하는 조합을 맞추기 쉽다. 처음이라면 무당이나 장수가 편하다.":"巫堂的升级选项有 4 个，容易凑出想要的组合。新手推荐巫堂或武将。","5차 전직 이후의 성장":"五转之后的成长","<p>5차 전직(Lv 50)을 마친 뒤에도 레벨업마다 성장이 이어진다.</p>":"<p>完成五转（Lv 50）后，每次升级仍会继续成长。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">覺</span></span><div><p><b>오의 각성</b> · Lv {p}</p><p>직업 기술 하나를 골라 각성한다. 한 기술은 한 번만 각성한다. {p2} 늘 켜져 있는 기술(결계·소환·궤도형)은 극의만 고를 수 있다.</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">覺</span></span><div><p><b>奥义觉醒</b> · Lv {p}</p><p>选择一项职业技能进行觉醒，每项技能只能觉醒一次。{p2} 常驻型技能（结界·召唤·环绕）只能选择极意。</p></div></div>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">極</span></span><div><p><b>궁극 오의</b> · Lv {ULT_LV} (각성 4번 이상)</p><p>{p} — 직업마다 하나. 24초마다 저절로 펼쳐진다.</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">極</span></span><div><p><b>终极奥义</b> · Lv {ULT_LV}（觉醒 4 次以上）</p><p>{p} — 每个职业一项，每 24 秒自动施展。</p></div></div>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#9a6a10\">破</span></span><div><p><b>한계 돌파</b> · Lv 50부터, 또는 더 올릴 것이 없을 때</p><p>만렙 무기·기술의 카드가 「한계 돌파」로 나온다. 돌파마다 피해 +5%, 5번마다 범위 +10%. 끝없이 쌓인다. 보물 상자도 올릴 것이 없으면 돌파를 준다.</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#9a6a10\">破</span></span><div><p><b>极限突破</b> · Lv 50 起，或已无可升级之物时</p><p>满级武器·技能的卡牌会变成「极限突破」。每次突破伤害 +5%，每 5 次范围 +10%，可无限叠加。宝箱在无可升级之物时也会给予突破。</p></div></div>","<p>{desc}</p><p><b>특성</b> {trait} · <b>시작 무기</b> {name}</p><p><b>전용 무기</b> {jw} · <b>전용 보패</b> {jp}</p>{p}":"<p>{desc}</p><p><b>特性</b> {trait} · <b>初始武器</b> {name}</p><p><b>专属武器</b> {jw} · <b>专属法器</b> {jp}</p>{p}","<p><span class=\"tag\">잠김</span> {p}</p>":"<p><span class=\"tag\">未解锁</span> {p}</p>","<li><b>Lv {p} {name}</b> · 기술 「{name2}」 {p2} <small>보너스: {bonus}</small></li>":"<li><b>Lv {p} {name}</b> · 技能「{name2}」 {p2} <small>加成：{bonus}</small></li>","전직 규칙":"转职规则","레벨 10에 두 갈래 중 하나를 고른다. 이후 레벨 20·30·40·50에는 같은 갈래의 다음 직업으로 오른다.":"10 级时从两条道路中选择一条。之后在 20·30·40·50 级晋升为同一道路的下一职业。","전직할 때마다 그 직업의 고유 기술을 얻고, 차림(쓰개·옷·손에 든 것)이 바뀐다. 5차 전직에는 후광이 생긴다.":"每次转职都会获得该职业的专属技能，装扮（头饰·衣服·手持物）也会改变。五转时会出现光环。","2차부터는 공격력·체력·재사용 대기·범위·치명타 등 수련 보너스 셋 가운데 하나를 골라 함께 받는다.":"从二转起，可从攻击力·体力·冷却·范围·暴击等三项修炼加成中选择一项同时获得。","전직 기술은 레벨업에서 다른 카드보다 자주 나오며 5레벨까지 오른다.":"转职技能在升级时比其他卡牌更常出现，最高升到 5 级。","펫 규칙":"灵兽规则","레벨 10에서 1차 전직을 고르면 바로 펫을 고른다. 한 번 고르면 그 출정 동안 바뀌지 않는다.":"10 级选择一转后立即选择灵兽。一旦选定，本次出征期间不会改变。","펫은 죽지 않고 요괴에게 맞지도 않는다. 곁을 따라다니며 기술을 스스로 쓴다.":"灵兽不会死亡，也不会被妖怪击中。它跟在身旁，自行施放技能。","펫 레벨은 레벨 10에서 1로 시작해 네 레벨마다 하나씩 오른다(최대 10). 오를 때마다 기술 피해 +30%, 범위 +7%.":"灵兽等级从 10 级时的 1 级开始，每升四级提升一级（最高 10）。每次提升技能伤害 +30%，范围 +7%。","기술은 셋이다. <b>일반 공격</b> {a}초 · <b>홀딩 기술</b> {h}초 · <b>궁극기</b> {u}초마다 쓴다.":"技能共三项：<b>普通攻击</b> 每 {a} 秒 · <b>控制技能</b> 每 {h} 秒 · <b>终极技</b> 每 {u} 秒施放一次。","홀딩 기술은 펫 레벨 2, 궁극기는 4에 익힌다. 레벨 5·6·8에는 세 기술이 차례로 강해진 기술로 바뀐다.":"灵兽 2 级习得控制技能，4 级习得终极技。5·6·8 级时，三项技能依次变为强化版。","펫 기술은 공격력 보정을 받고, 막이 깊어질수록 피해가 함께 커진다.":"灵兽技能受攻击力加成影响，幕越深伤害越高。","<h4>{lab} · {p}초</h4><ul>{p2}</ul>":"<h4>{lab} · {p} 秒</h4><ul>{p2}</ul>","<li><b>펫 Lv {lv} 「{n}」</b> {d}</li>":"<li><b>灵兽 Lv {lv}「{n}」</b> {d}</li>","<div class=\"hrow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b>{p2} · {p3}</p><p><small>진화: {name2} → <b>{evoName}</b>. {evoDesc}</small></p>{p4}</div></div>":"<div class=\"hrow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b>{p2} · {p3}</p><p><small>进化：{name2} → <b>{evoName}</b>。{evoDesc}</small></p>{p4}</div></div>"," <span class=\"tag\">잠김</span>":" <span class=\"tag\">未解锁</span>","진화하는 법":"如何进化","무기를 최대 레벨(5)까지 올린다.":"把武器升到最高等级（5）。","그 무기의 <b>짝 보패</b>를 하나 이상 갖는다.":"至少持有一件该武器的<b>搭配法器</b>。","엘리트·중간 보스·막 보스가 떨군 <b>보물상자</b>를 열면 진화한다. 조건을 갖춘 무기가 여럿이면 한 번에 하나씩 진화한다.":"打开精英·中头目·幕头目掉落的<b>宝箱</b>即可进化。若有多件武器满足条件，每次进化一件。","무기는 4개, 보패는 4개까지 가질 수 있다. 전직 기술은 따로 세며 칸을 차지하지 않는다.":"武器与法器各最多持有 4 件。转职技能另行计算，不占栏位。","공용 무기":"通用武器","{name} 전용 무기":"{name}专属武器","합공 (무기 합체)":"合击（武器合体）","<p>짝이 맞는 두 무기를 <b>모두 진화</b>시킨 채 보물 상자를 열면 두 무기가 하나로 합쳐진다. 무기 칸이 하나 비고, 두 무기의 공격은 피해 +20%(약방울은 +20% 없음)로 그대로 나가며, 합공 무기만의 기술이 더해진다. 인장 칸은 3개.</p>":"<p>在两件配对的武器<b>都已进化</b>的状态下打开宝箱，两件武器会合二为一。空出一个武器栏位，两件武器的攻击以伤害 +20%（药铃无 +20%）照常发出，并追加合击武器专属技能。印章栏位为 3 个。</p>"," <small>(공용)</small>":" <small>（通用）</small>","인장 각인":"印章刻印","<p>보물 상자를 열면 40% 확률로, 또는 주막의 「인장 장인」에게서 인장을 얻는다. 인장 셋 가운데 하나를 골라 무기에 새기면 그 무기만 강해진다. 칸은 일반 무기 1개, 진화 무기 2개, 합공 무기 4개(합칠 때 두 무기의 인장을 모두 옮긴다). 그 무기가 쓰지 않는 능력을 올리는 인장(예: 칼날 무기에 투사체 속도)은 나오지 않는다. 같은 인장을 겹쳐 새길 수 있다. 새긴 인장은 슬롯 왼쪽 위 점으로 보인다.</p>":"<p>打开宝箱时有 40% 几率获得印章，也可向酒馆的「印章匠人」购买。从三枚印章中选一枚刻在武器上，只强化这件武器。栏位：普通武器 1 个，进化武器 2 个，合击武器 4 个（合体时两件武器的印章全部转移）。不会出现提升该武器用不到的属性的印章（例如给刀刃类武器加投射物速度）。同一印章可叠加刻印。已刻的印章以栏位左上角的圆点显示。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">{g}</span></span><div><p><b>{n}의 인장</b> · {d}</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">{g}</span></span><div><p><b>{n}印章</b> · {d}</p></div></div>","<div class=\"hrow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b> · {desc} <small>(최대 {max}레벨)</small></p>{p2}</div></div>":"<div class=\"hrow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b> · {desc} <small>（最高 {max} 级）</small></p>{p2}</div></div>","<p><small>진화 짝: {ev}</small></p>":"<p><small>进化搭配：{ev}</small></p>","공용 보패":"通用法器","{name} 전용 보패":"{name}专属法器","<p>요괴를 잡으면 오른쪽 아래 <b>신내림</b> 버튼의 게이지가 찬다 (보통 요괴 0.25, 엘리트 6, 중간 보스 25, 막 보스 40, 맞을 때 2). 가득 차면 <b>Space</b> 또는 버튼을 눌러 신령의 힘을 빌린다. 축복을 가장 많이 받은 신령(같으면 먼저 받은 신령)의 기술이 나간다.</p>":"<p>击杀妖怪会充能右下角<b>神降</b>按钮的神降槽（普通妖怪 0.25，精英 6，中头目 25，幕头目 40，受击时 2）。充满后按 <b>Space</b> 或按钮借用神灵之力。施放的是获得赐福最多的神灵（相同时取最先赐福的神灵）的技能。</p>"," (축복이 없을 때)":"（没有赐福时）","쌍신 축복":"双神赐福","<p>짝이 맞는 두 신령의 축복을 모두 받으면, 다음 축복 고르기에 두 신령이 함께 내리는 쌍신 축복이 섞여 나온다.</p>":"<p>同时获得两位配对神灵的赐福后，下次选择赐福时会混入由两位神灵共同降下的双神赐福。</p>","<p>성황당에서 기도하거나 주막에서 정화수를 사면 신령 셋 가운데 하나의 축복을 고른다. 같은 신령은 3단계까지 깊어진다.</p>":"<p>在城隍堂祈祷，或在酒馆购买井华水，即可从三位神灵中选择一位的赐福。同一神灵的赐福最多加深到 3 阶。</p>","<div class=\"hrow\"><span class=\"ic\">{p}</span><div><p><b>{n}</b> · {d} <small>(단계마다)</small></p></div></div>":"<div class=\"hrow\"><span class=\"ic\">{p}</span><div><p><b>{n}</b> · {d} <small>（每阶）</small></p></div></div>","<p>갈림길의 <b>대장간(鍛)</b> 길을 고르고 막을 평정하면, 무기 하나를 골라 움직임을 바꾼다. 무기마다 한 번만 담글 수 있고, 담근 무기는 슬롯 오른쪽 위에 글자가 붙는다. 투사체를 쏘는 무기와 장판을 까는 무기는 그에 맞는 담금질이 더 자주 나온다. 합공하면 담금질이 이어진다.</p>":"<p>在岔路选择<b>铁匠铺（鍛）</b>之路并平定该幕后，可选择一件武器改变其攻击方式。每件武器只能淬火一次，淬过火的武器栏位右上角会附上文字。发射投射物的武器与铺设地带的武器，更常出现与之相配的淬火。合击时淬火效果会延续。</p>","투사체 무기":"投射物武器","장판 무기":"地带武器","모든 무기":"所有武器","<p>막마다 절반 확률로, 40~110초 사이 청록색 도깨비불 문이 열린다(청록 화살표). 1.2초 서 있으면 도깨비가 거래를 건다. 들어가면 체력 15%를 내고 그 막이 끝날 때까지 <b>짐</b> 하나를 진다. 막을 평정하면 갈림길 보상보다 먼저 <b>도깨비 보물</b> 셋 가운데 하나를 고른다. 문은 45초 뒤 꺼진다.</p><p><b>짐</b>: {p}</p>":"<p>每幕有一半几率在 40~110 秒之间开启一道青绿色的鬼火之门（青绿标记）。站上 1.2 秒，鬼怪就会来谈交易。进入需付出 15% 体力，并在该幕结束前扛着一副<b>重担</b>。平定该幕后，先于岔路奖励，从三件<b>鬼怪宝物</b>中选一件。门会在 45 秒后熄灭。</p><p><b>重担</b>：{p}</p>","막 의뢰":"本幕委托","<p>막마다 마을에서 의뢰 하나가 들어온다. 오른쪽 위 정보창에 진행이 보이고, 끝내면 곧바로 엽전과 <b>막걸리 한 병</b>을 받는다. 막걸리는 퇴마사 본부 식구에게 건네는 선물이다. 제5막·제10막 보스를 쓰러뜨려도 한 병씩 보내온다.</p><p>{p}</p>":"<p>每幕都会收到村里的一项委托，右上角信息栏显示进度，完成后立即获得铜钱与<b>一瓶米酒</b>。米酒是送给退魔师本部伙伴的礼物。击倒第5幕·第10幕的头目，村里也会各送来一瓶。</p><p>{p}</p>","<p>요괴를 2.2초 안에 이어서 잡으면 연격이 쌓인다. 끊기면 0부터 다시 센다. 정보창에 10연격부터 보인다.</p><ul>{p}</ul>":"<p>在 2.2 秒内接连击杀妖怪即可累积连击，中断后从 0 重新计算。连击达到 10 起会显示在信息栏中。</p><ul>{p}</ul>","<li><b>{v}연격</b> · 이동 속도 +{p}% · 깨달음(경험치) +{p2}%</li>":"<li><b>{v} 连击</b> · 移动速度 +{p}% · 顿悟（经验）+{p2}%</li>","퇴마사 본부와 정표":"退魔师本部与信物","<p>출정이 끝나면 본부로 돌아온다. 식구들은 출정을 거듭할수록, 정이 깊어질수록 새 이야기를 들려준다(이야기 버튼에 ! 표시). 막걸리를 건네면 정이 한 칸(최대 다섯 칸) 깊어지고, 처음 건넬 때 <b>정표</b>를 준다. 출정 준비나 본부에서 정표 하나를 차고 나가며, 주막에서 바꿀 수 있다.</p>":"<p>出征结束后回到本部。随着出征次数增加、情谊加深，伙伴们会讲出新的故事（聊天按钮上显示 !）。送上米酒情谊加深一格（最多五格），首次赠送时会给予<b>信物</b>。可在出征准备或本部佩戴一件信物出发，也可在酒馆更换。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:{col}\">{g}</span></span><div><p><b>{n}</b> · 정표 「{n2}」 — {d}{p}</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:{col}\">{g}</span></span><div><p><b>{n}</b> · 信物「{n2}」— {d}{p}</p></div></div>"," <small>(도깨비 샛길에 한 번 들어간 뒤 나타난다)</small>":" <small>（进入过一次鬼怪小径后出现）</small>","수련 도장":"修炼道场","<p>엽전으로 사는 영구 수련. 수련마다 <b>갑</b>·<b>을</b> 두 길이 있고, 쌓은 단계는 그대로 둔 채 언제든 공짜로 바꿀 수 있다.</p>":"<p>用铜钱购买的永久修炼。每项修炼都有<b>甲</b>·<b>乙</b>两条路线，已累积的阶数保持不变，可随时免费切换。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:14px;background:#3a5f9e\">修</span></span><div><p><b>갑 {name}</b> {desc} ↔ <b>을 {name2}</b> {desc2} <small>(최대 {max}단계)</small></p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:14px;background:#3a5f9e\">修</span></span><div><p><b>甲 {name}</b> {desc} ↔ <b>乙 {name2}</b> {desc2} <small>（最高 {max} 阶）</small></p></div></div>","기록관":"记录馆","<p>출정이 끝날 때마다 퇴마사, 직업, 결과, 버틴 시간, 처치 수, 레벨, 연격, 무기·보패 조합, 주력 무기의 피해 비중을 날짜와 함께 남긴다. 날짜는 간지 해와 열두 시각(자시~해시)으로 적는다.</p><ul><li><b>명예록</b>: 가장 빠른 새벽, 최다 처치, 가장 높은 레벨, 가장 오래 버틴 밤, 가장 긴 연격, 가장 큰 피해, 가장 높은 액운 평정, 가장 먼 끝없는 밤, 가장 빠른 원정.</li><li><b>퇴마사별</b>: 출정·새벽 횟수, 가장 좋았던 판의 조합, 분당 피해가 가장 큰 무기·기술 셋.</li><li><b>출정 일지</b>: 최근 50번의 출정.</li></ul>":"<p>每次出征结束，都会连同日期记下退魔师、职业、结果、坚持时间、击杀数、等级、连击、武器·法器组合以及主力武器的伤害占比。日期以干支纪年与十二时辰（子时~亥时）记载。</p><ul><li><b>荣誉录</b>：最快的黎明、最多击杀、最高等级、坚持最久的夜晚、最长连击、最高伤害、平定的最高厄运、最远的无尽之夜、最快的远征。</li><li><b>按退魔师</b>：出征·黎明次数、最佳一局的组合、每分钟伤害最高的三项武器·技能。</li><li><b>出征日志</b>：最近 50 次出征。</li></ul>","<p>출정 준비에서 「퇴마 원정」을 고르면 보스만 열 번 연달아 상대한다. 막마다 보스 셋이 하·중·상 등급으로 제시되고, 하나를 골라 싸운다. 시작할 때 레벨업 세 번을 받는다.</p>":"<p>在出征准备中选择「退魔远征」，就会连续对战十个头目。每幕给出下·中·上三个等级的头目，选择一个作战。开始时获得三次升级。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:{col}\">{n}</span></span><div><p><b>{n2}급</b> · 체력 ×{hp}{p}{p2} · 넋의 선물 {gifts}개</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:{col}\">{n}</span></span><div><p><b>{n2}级</b> · 体力 ×{hp}{p}{p2} · 魂之赠礼 {gifts} 份</p></div></div>"," · 다른 보스 기술 {borrow}개를 빌려 씀":" · 借用其他头目的 {borrow} 项技能","<p><b>넋의 선물</b>: {p} 가운데 셋이 나오고 하나를 고른다.</p>":"<p><b>魂之赠礼</b>：从{p}中出现三项，选择其一。</p>","액운 변종":"厄运变种","<p>액운 단계마다 변종 요괴가 나올 확률이 3%씩 오른다(어려움 +5%, 끝없는 밤 바퀴마다 +5%, 최대 45%). 변종은 발밑에 색 고리가 돈다.</p>":"<p>每升一级厄运，变种妖怪出现几率提高 3%（困难 +5%，无尽之夜每轮 +5%，最高 45%）。变种脚下会转动彩色光环。</p>","<p>막마다 한 번, 무대의 물건 하나가 이상하게 군다(거꾸로 서거나, 피눈물을 흘리거나, 혼자 돈다). 보라색 화살표를 따라가 곁에 2.5초 머물면 조사해 엽전·신내림·깨달음·인장 가운데 하나를 받는다. 조사한 괴이는 퇴마록의 「괴이록」에 남고, 2·5·8·12종을 모으면 퇴마사마다 이야기 조각이 열린다.</p>":"<p>每幕一次，场景中会有一件物品举止反常（倒立、流血泪、自己转动）。跟随紫色标记前往，在旁停留 2.5 秒进行调查，可获得铜钱·神降·顿悟·印章中的一项。调查过的怪异会留在退魔录的「怪异录」中，集齐 2·5·8·12 种时，每位退魔师的故事残页会依次开启。</p>","<p>제10막을 평정하면 판의금부사의 전갈이 온다. <b>북으로</b> 가면 제11막부터 제15막 압록강까지 다섯 막을 더 치르고, 출정을 마치거나 <b>끝없는 밤</b>으로 이어 갈 수도 있다. 제15막을 평정한 뒤에도 끝없는 밤을 고를 수 있다. 이어 가면 제1막부터 다시 돌며(2부를 거친 판은 제15막까지), 바퀴마다 요괴 체력 ×1.9·받는 피해 ×1.3·엽전 +25%가 겹쳐 쌓인다. 쓰러져도 평정은 이미 인정되고, 바퀴마다 엽전 150닢이 더해진다. 결과 화면과 퇴마록에 가장 멀리 간 바퀴가 남는다.</p>":"<p>平定第10幕后，判义禁府事的急报会送到。选择<b>北上</b>则从第11幕再打五幕直到第15幕鸭绿江，也可以结束出征或进入<b>无尽之夜</b>。平定第15幕后同样可以选择无尽之夜。继续的话将从第1幕重新开始（经过第2部的出征则到第15幕为止），每轮妖怪体力 ×1.9·受到的伤害 ×1.3·铜钱 +25% 叠加累积。即使倒下，平定也已被承认，且每轮额外获得 150 枚铜钱。结果画面与退魔录会记录到达的最远轮数。</p>","스치기":"擦弹","<p>요괴 탄을 맞지 않고 아슬아슬하게 스쳐 지나가면 「스침」이 뜬다. 스칠 때마다 신내림 게이지가 1.2 차고, 2초 동안 모든 무기의 재사용 대기가 15% 짧아진다. 탄막 사이를 누비며 다닐수록 강해진다.</p>":"<p>在妖怪弹幕间惊险擦过而不被击中，就会出现「擦弹」。每次擦弹神降槽充能 1.2，并在 2 秒内使所有武器冷却缩短 15%。越是在弹幕间穿梭就越强。</p>","갈림길":"岔路","<p>주막을 나서면 다음 막으로 가는 길 셋이 나온다. 길마다 끝에 기다리는 보상이 미리 보이고, 보상은 그 막을 평정한 뒤 보물 상자보다 먼저 받는다. <b>험로</b>는 요괴 체력 +30%·수 +15%지만 보상이 두 배다. 마지막 막으로 가는 길에는 갈림길이 없다.</p>":"<p>离开酒馆后，会出现三条通往下一幕的道路。每条路尽头的奖励可提前看到，奖励在平定该幕后先于宝箱领取。<b>险路</b>上妖怪体力 +30%·数量 +15%，但奖励翻倍。通往最后一幕的路上没有岔路。</p>","하늘 신령의 강림":"天上神灵降临","<p>환웅을 따라 내려온 풍백·우사·운사 가운데 한 분이 막마다 한 번, 30~95초 사이 아무 때나 구름을 타고 내려온다. 셋 가운데 한 가지 가호를 무작위로 내리며 {SKY_T}초 동안 이어진다. 남은 시간은 오른쪽 위 정보창에 나온다.</p>":"<p>随桓雄降世的风伯·雨师·云师中的一位，每幕会在 30~95 秒之间的任意时刻驾云降临一次，从三项庇佑中随机降下一项，持续 {SKY_T} 秒。剩余时间显示在右上角信息栏。</p>","<p>모든 난이도에서 막 보스는 중간 보스를 토벌한 뒤에 나타난다.</p>":"<p>所有难度下，幕头目都会在讨伐中头目之后出现。</p>","<p>출정 준비 화면에서 세 장까지 고른다. 고른 패의 효과가 모두 함께 이번 출정의 규칙을 바꾼다.</p>":"<p>在出征准备画面最多选择三张，所选卦签的效果一同改变本次出征的规则。</p>","점괘 패 {n}/{max}":"卦签 {n}/{max}","액운 단계":"厄运等级","<p>제10막을 완주하면 다음 단계가 열린다. 단계는 앞 단계의 효과를 모두 안고 간다. 단계마다 출정 뒤 엽전 +15%.</p><ol>{p}</ol>":"<p>通关第10幕后开启下一等级。每一级都包含之前所有等级的效果。每级出征后铜钱 +15%。</p><ol>{p}</ol>","읽는 법":"阅读说明","요괴 이름은 고성배 『한국 요괴 도감』(위즈덤하우스, 2019)을 따랐다. 게임 속 행동은 놀이에 맞게 지어냈다.":"妖怪名称依据高成培《韩国妖怪图鉴》（Wisdom House，2019）。游戏中的行为为配合玩法而创作。","중간 보스와 막 보스는 아래 기술을 섞어 쓴다. 어려움에서는 다른 보스의 기술 두 가지가 무작위로 더해진다.":"中头目与幕头目会混合使用下列技能。困难难度下会随机追加其他头目的两项技能。","막 보스는 체력 60%와 25%에서 필살기를 쓴다(그슨대는 70%·40%·15%).":"幕头目在体力 60% 与 25% 时使用必杀技（黑影巨人为 70%·40%·15%）。","보스 체력은 그때까지 내가 보여 준 화력(최근 20초 동안 준 피해)에 맞춰 정해진다. 너무 빨리 녹지 않도록, 보스는 1초에 최대 체력의 6%(중간 보스 10%)까지만 피해를 받는다.":"头目体力根据你此前展现的火力（最近 20 秒造成的伤害）决定。为避免被秒杀，头目每 1 秒最多只承受最大体力 6%（中头目 10%）的伤害。","자세한 설명과 처치 수는 퇴마록의 요괴 도감에서 본다.":"详细说明与击杀数请在退魔录的妖怪图鉴中查看。","<p><b>일반</b> {p} · <b>엘리트</b> {p2}</p><p><b>중간 보스</b> {p3} · {p4}</p><p><b>막 보스</b> {p5} · {p6} · <b>필살기</b> {p7}</p>":"<p><b>普通</b> {p} · <b>精英</b> {p2}</p><p><b>中头目</b> {p3} · {p4}</p><p><b>幕头目</b> {p5} · {p6} · <b>必杀技</b> {p7}</p>","<p class=\"credit\">아직 만나지 못한 요괴는 ???로 표시된다.</p>":"<p class=\"credit\">尚未遇见的妖怪显示为 ???。</p>","소리 끔":"静音","소리":"声音","엽전·과업·해금·본부·기록관을 모두 지우고 처음(선비만)부터 다시 시작합니다. 되돌릴 수 없습니다. 지울까요?":"将清除铜钱·功绩·解锁·本部·记录馆的全部内容，从头（仅书生）开始。此操作无法撤销。确定要清除吗？"});   // 64_code_e.json
+Object.assign(I18N.zh,{"장판과 경고 표식 읽기":"如何看懂地带与警示标记","내 장판은 기술마다 바닥 그림이 다르고, 둘레가 <b>점선</b>이다. 깔리는 순간 1초 동안 <b>그 장판을 만든 무기·기술 아이콘</b>이 뜬다. 아이콘은 왼쪽 위 슬롯 아이콘과 같다. 펫이 깐 장판에는 펫 표식(虎·熊·鷹)이 뜬다. 십자 반짝임이 오르는 장판은 안에 서 있으면 체력이 찬다.":"我方地带的地面图案因技能而异，外圈是<b>虚线</b>。铺下的瞬间，会显示 1 秒<b>生成该地带的武器·技能图标</b>，与左上角栏位图标相同。灵兽铺设的地带会显示灵兽标记（虎·熊·鷹）。升起十字闪光的地带，站在里面会恢复体力。","<b>붉은 실선</b>을 두른 장판은 밟으면 다친다. <b>푸른 실선</b>은 느려지기만 한다.":"<b>红色实线</b>围住的地带，踩上去会受伤；<b>蓝色实线</b>的只会减速。","<b>붉은 실선 원</b>은 보스나 요괴의 공격 예고다. 가운데 밝은 속이 붉은 테두리까지 차오르면 터지고, 직전에는 테두리가 깜빡인다. 몸이 선에 닿아도 맞는다. 큰 공격에는 위쪽에 ! 표식이 붙는다.":"<b>红色实线圆</b>是头目或妖怪的攻击预告。中间的亮光涨满到红色边框时就会爆炸，爆炸前边框会闪烁。身体碰到线也会被击中。大型攻击的上方会有 ! 标记。","<b>주황 점선 원</b>은 요괴가 무언가 하려는 표시다. 이 원에는 다치지 않는다.":"<b>橙色虚线圆</b>表示妖怪即将有所动作，这个圆本身不会造成伤害。","<b>가는 금빛 원</b>은 내 기술이 하늘에서 떨어질 자리다.":"<b>细细的金色圆圈</b>是我方技能即将从天而降的位置。","띠 모양 경고는 돌진·광선 경로다. 화살표(>)가 가리키는 방향으로 온다.":"带状警示是冲撞·光线的路径，攻击会沿箭头（>）所指方向而来。","조작":"操作","이동: <b>WASD</b> 또는 방향키. 휴대폰은 화면 아무 곳이나 누른 채 끌면 그쪽으로 걷는다. 공격은 모두 자동이다. 움직이며 피하는 데만 집중하면 된다.":"移动：<b>WASD</b> 或方向键。手机上按住屏幕任意位置拖动，即可朝该方向行走。攻击全部自动，只需专心移动躲避。","일시정지: <b>ESC</b> 또는 <b>P</b>, 휴대폰은 오른쪽 아래 <b>정지</b> 버튼. 오른쪽 아래 버튼은 왼쪽부터 <b>신내림</b>·<b>소리</b>·<b>상태</b>·<b>정지</b>.":"暂停：<b>ESC</b> 或 <b>P</b>，手机上按右下角的<b>暂停</b>按钮。右下角按钮从左到右依次为<b>神降</b>·<b>声音</b>·<b>状态</b>·<b>暂停</b>。","<b>캐릭터 상태창</b>: <b>C</b>(또는 Tab) 키나 오른쪽 아래 <b>상태</b> 버튼. 지금 쓰는 무기·직업 기술·보패·축복·정표와 능력치, 무기마다 이번 출정에서 준 피해와 비중을 본다. 열어 둔 동안 게임이 멈춘다. 일시정지 화면에서도 열 수 있다.":"<b>角色状态窗</b>：按 <b>C</b>（或 Tab）键或右下角的<b>状态</b>按钮。可查看当前的武器·职业技能·法器·赐福·信物与属性，以及每件武器本次出征造成的伤害与占比。打开期间游戏暂停。暂停画面中也能打开。","레벨업 화면: 숫자 키로 고르기, <b>R</b> 산통 흔들기, <b>X</b> 물리기, <b>B</b> 봉인.":"升级画面：数字键选择，<b>R</b> 摇算筒，<b>X</b> 跳过，<b>B</b> 封印。","한 판의 흐름":"一局的流程","막은 모두 10개(2부를 고르면 15개). 막마다 {p}분을 버틴다. {MID_T}초가 되면 <b>중간 보스</b>가 나온다. 중간 보스를 토벌해야 <b>막 보스</b>가 나타난다. 시간이 다 되어도 중간 보스가 살아 있으면 막 보스는 기다린다.":"共 10 幕（选择第2部则为 15 幕），每幕坚持 {p} 分钟。到 {MID_T} 秒时<b>中头目</b>出现。必须讨伐中头目，<b>幕头目</b>才会出现。即使时间到了，只要中头目还活着，幕头目就会等待。","막 보스를 쓰러뜨리면 보물상자를 열고 <b>주막</b>에 들른 뒤 다음 막으로 간다.":"击倒幕头目后打开宝箱，在<b>酒馆</b>歇脚，再前往下一幕。","요괴가 떨군 구슬로 레벨이 오른다. 레벨이 오를 때마다 무기나 보패 하나를 고른다.":"靠妖怪掉落的珠子升级。每次升级时选择一件武器或法器。","레벨 10·20·30·40·50에 <b>전직</b>한다.":"在 10·20·30·40·50 级时<b>转职</b>。","막 안에서 만나는 것":"幕中会遇到的东西","<b>엘리트</b>: 금빛 체력 막대가 달린 큰 요괴. 쓰러뜨리면 보물상자를 떨군다.":"<b>精英</b>：带金色血条的大型妖怪，击倒后掉落宝箱。","<b>보물상자</b>: 진화 조건을 갖춘 무기가 있으면 진화시키고, 없으면 가진 것 하나를 강화한다.":"<b>宝箱</b>：若有满足进化条件的武器就进化它，否则强化一件已有的物品。","<b>성황당</b>: 막마다 두 번 나타난다. 화면 가장자리의 금빛 화살표를 따라가 그 안에 3.5초 머물면 신령의 축복을 받는다.":"<b>城隍堂</b>：每幕出现两次。跟随画面边缘的金色标记前往，在其中停留 3.5 秒即可获得神灵的赐福。","<b>옹기</b>: 아무 공격에나 깨진다. 떡, 엽전, 복주머니, 큰 구슬이 나온다.":"<b>瓦缸</b>：任何攻击都能打破，会掉出年糕、铜钱、福袋和大珠子。","<b>떡</b>은 체력 회복, {p}<b>복주머니</b>는 화면의 구슬을 모두 끌어온다.":"<b>年糕</b>回复体力，{p}<b>福袋</b>会吸来画面中的所有珠子。","레벨 10 전직 직후 <b>펫</b>({p}범·{p2}반달곰·{p3}해동청)을 고른다. 자세한 것은 「펫」 탭.":"10 级转职后立即选择<b>灵兽</b>（{p}虎·{p2}月熊·{p3}海东青）。详情见「灵兽」标签页。","막마다 장애물(장독, 대숲, 바위, 석등, 장승, 비석 등)이 길을 막는다. 날아다니는 요괴와 보스는 넘어온다.":"每幕都有障碍物（酱缸、竹林、岩石、石灯、长丞、石碑等）挡路。会飞的妖怪与头目能越过它们。","체력이 <b>50%</b> 아래로 떨어지면 전우치가 구름을 타고 나타나 5초 동안 부적과 벼락으로 요괴를 친다. 보통 난이도 기준 {p}초에 한 번.":"体力降到 <b>50%</b> 以下时，田禹治会驾云出现，用符咒与霹雳攻击妖怪 5 秒。普通难度下每 {p} 秒一次。","체력이 <b>20%</b> 아래로 떨어지면 「금강불괴」 도술로 체력을 40% 채워 주고 10초 동안 방어 +5, 받는 피해 −30%를 걸어 준 뒤 5초 동안 함께 싸운다. 보통 난이도 기준 90초에 한 번.":"体力降到 <b>20%</b> 以下时，他会施展「金刚不坏」道术，为你回复 40% 体力，并在 10 秒内给予防御 +5、受到伤害 −30%，然后并肩作战 5 秒。普通难度下每 90 秒一次。","<p class=\"hint\">쉬움은 더 자주, 어려움은 더 드물게 온다. 화면 오른쪽 위에 다음 출현까지 남은 시간이 보인다.</p>":"<p class=\"hint\">简单难度来得更勤，困难难度来得更少。画面右上角显示距下次出现的剩余时间。</p>","주막과 엽전":"酒馆与铜钱","막 사이 주막에서 이번 출정의 엽전으로 국밥(회복), {p}막걸리(다음 막 공격력 +20%), {p2}산통·봉인 부적·물리기 패, {p3}보부상 보따리(무작위 강화), 정화수(신령 축복)를 산다. 같은 물건은 살수록 비싸진다.":"幕间的酒馆里，可用本次出征的铜钱购买汤饭（回复）、{p}米酒（下一幕攻击力 +20%）、{p2}算筒·封印符·跳过牌、{p3}行商的包袱（随机强化）、井华水（神灵赐福）。同一物品买得越多越贵。","출정이 끝나면 남은 엽전과 처치 수, 도달한 막에 따라 <b>엽전</b>을 받는다. 수련 도장에서 영구 강화를 산다.":"出征结束后，根据剩余铜钱、击杀数与抵达的幕获得<b>铜钱</b>，可在修炼道场购买永久强化。","<b>퇴마록</b>의 과업을 이루면 퇴마사·무기·점괘 패가 해금되고 엽전과 산통 같은 보상이 붙는다. 처음에는 <b>선비</b>만 출정할 수 있고, 의원·장수·기생·무당은 과업으로 하나씩 열린다.":"达成<b>退魔录</b>中的功绩，可解锁退魔师·武器·卦签，并获得铜钱、算筒等奖励。起初只有<b>书生</b>能出征，郎中·武将·乐伎·巫堂会通过功绩逐一开放。","출정이 끝나면 <b>퇴마사 본부</b>로 돌아온다. 식구와 이야기하고 막걸리를 건네 <b>정표</b>를 받는다. 지난 출정은 <b>기록관</b>에 날짜와 함께 남는다.":"出征结束后回到<b>退魔师本部</b>。与伙伴聊天、送上米酒，就能得到<b>信物</b>。过往的出征会连同日期留在<b>记录馆</b>。","팁":"提示","진화 조건: 무기 최대 레벨(5) + 짝 보패 보유 + 보물상자. 카드 아래 「진화 짝」을 보고 보패를 같이 모으자. (예: {p}먹탄 + {p2}서책 → {evoName})":"进化条件：武器满级（5）+ 持有搭配法器 + 宝箱。参考卡牌下方的「进化搭配」一起收集法器吧。（例：{p}墨弹 + {p2}书册 → {evoName}）","원치 않는 무기나 보패가 계속 나오면 <b>봉인</b>으로 그 판에서 지워 버리자.":"如果不想要的武器或法器总是出现，就用<b>封印</b>把它从本局中剔除。","보스 발밑이 붉게 깜빡이면 돌진·순간이동 같은 큰 기술을 준비 중이다. 붉은 장판과 선 예고를 먼저 피하자. 보스 체력 막대의 금색 눈금(60%, 25%)에서 필살기가 나온다. 눈금 직전에 체력을 채워 두자.":"头目脚下闪红光时，表示正在准备冲撞·瞬移等大招，请先躲开红色地带与线形预告。头目血条上的金色刻度（60%、25%）处会放出必杀技，到刻度前先把体力补满。","「홀림」에 걸리면 보스 쪽으로 끌려간다. 반대 방향으로 계속 걸으면 버틸 수 있다.":"中了「魅惑」会被拉向头目，持续朝反方向走就能撑住。","장수의 등패는 요괴 탄을 막는다. 탄막이 많은 뒤쪽 막에서 특히 쓸모 있다.":"武将的藤牌能挡住妖怪弹幕，在弹幕密集的后期各幕尤为好用。","무당은 레벨업 선택지가 4개라 원하는 조합을 맞추기 쉽다. 처음이라면 무당이나 장수가 편하다.":"巫堂的升级选项有 4 个，容易凑出想要的组合。新手推荐巫堂或武将。","5차 전직 이후의 성장":"五转之后的成长","<p>5차 전직(Lv 50)을 마친 뒤에도 레벨업마다 성장이 이어진다.</p>":"<p>完成五转（Lv 50）后，每次升级仍会继续成长。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">覺</span></span><div><p><b>오의 각성</b> · Lv {p}</p><p>직업 기술 하나를 골라 각성한다. 한 기술은 한 번만 각성한다. {p2} 늘 켜져 있는 기술(결계·소환·궤도형)은 극의만 고를 수 있다.</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">覺</span></span><div><p><b>奥义觉醒</b> · Lv {p}</p><p>选择一项职业技能进行觉醒，每项技能只能觉醒一次。{p2} 常驻型技能（结界·召唤·环绕）只能选择极意。</p></div></div>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">極</span></span><div><p><b>궁극 오의</b> · Lv {ULT_LV} (각성 4번 이상)</p><p>{p} — 직업마다 하나. 24초마다 저절로 펼쳐진다.</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">極</span></span><div><p><b>终极奥义</b> · Lv {ULT_LV}（觉醒 4 次以上）</p><p>{p} — 每个职业一项，每 24 秒自动施展。</p></div></div>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#9a6a10\">破</span></span><div><p><b>한계 돌파</b> · Lv 50부터, 또는 더 올릴 것이 없을 때</p><p>만렙 무기·기술의 카드가 「한계 돌파」로 나온다. 돌파마다 피해 +5%, 5번마다 범위 +10%. 끝없이 쌓인다. 보물 상자도 올릴 것이 없으면 돌파를 준다.</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#9a6a10\">破</span></span><div><p><b>极限突破</b> · Lv 50 起，或已无可升级之物时</p><p>满级武器·技能的卡牌会变成「极限突破」。每次突破伤害 +5%，每 5 次范围 +10%，可无限叠加。宝箱在无可升级之物时也会给予突破。</p></div></div>","<p>{desc}</p><p><b>특성</b> {trait} · <b>시작 무기</b> {name}</p><p><b>전용 무기</b> {jw} · <b>전용 보패</b> {jp}</p>{p}":"<p>{desc}</p><p><b>特性</b> {trait} · <b>初始武器</b> {name}</p><p><b>专属武器</b> {jw} · <b>专属法器</b> {jp}</p>{p}","<p><span class=\"tag\">잠김</span> {p}</p>":"<p><span class=\"tag\">未解锁</span> {p}</p>","<li><b>Lv {p} {name}</b> · 기술 「{name2}」 {p2} <small>보너스: {bonus}</small></li>":"<li><b>Lv {p} {name}</b> · 技能「{name2}」 {p2} <small>加成：{bonus}</small></li>","전직 규칙":"转职规则","레벨 10에 두 갈래 중 하나를 고른다. 이후 레벨 20·30·40·50에는 같은 갈래의 다음 직업으로 오른다.":"10 级时从两条道路中选择一条。之后在 20·30·40·50 级晋升为同一道路的下一职业。","전직할 때마다 그 직업의 고유 기술을 얻고, 차림(쓰개·옷·손에 든 것)이 바뀐다. 5차 전직에는 후광이 생긴다.":"每次转职都会获得该职业的专属技能，装扮（头饰·衣服·手持物）也会改变。五转时会出现光环。","2차부터는 공격력·체력·재사용 대기·범위·치명타 등 수련 보너스 셋 가운데 하나를 골라 함께 받는다.":"从二转起，可从攻击力·体力·冷却·范围·暴击等三项修炼加成中选择一项同时获得。","전직 기술은 레벨업에서 다른 카드보다 자주 나오며 5레벨까지 오른다.":"转职技能在升级时比其他卡牌更常出现，最高升到 5 级。","펫 규칙":"灵兽规则","레벨 10에서 1차 전직을 고르면 바로 펫을 고른다. 한 번 고르면 그 출정 동안 바뀌지 않는다.":"10 级选择一转后立即选择灵兽。一旦选定，本次出征期间不会改变。","펫은 죽지 않고 요괴에게 맞지도 않는다. 곁을 따라다니며 기술을 스스로 쓴다.":"灵兽不会死亡，也不会被妖怪击中。它跟在身旁，自行施放技能。","펫 레벨은 레벨 10에서 1로 시작해 네 레벨마다 하나씩 오른다(최대 10). 오를 때마다 기술 피해 +30%, 범위 +7%.":"灵兽等级从 10 级时的 1 级开始，每升四级提升一级（最高 10）。每次提升技能伤害 +30%，范围 +7%。","기술은 셋이다. <b>일반 공격</b> {a}초 · <b>홀딩 기술</b> {h}초 · <b>궁극기</b> {u}초마다 쓴다.":"技能共三项：<b>普通攻击</b> 每 {a} 秒 · <b>控制技能</b> 每 {h} 秒 · <b>终极技</b> 每 {u} 秒施放一次。","홀딩 기술은 펫 레벨 2, 궁극기는 4에 익힌다. 레벨 5·6·8에는 세 기술이 차례로 강해진 기술로 바뀐다.":"灵兽 2 级习得控制技能，4 级习得终极技。5·6·8 级时，三项技能依次变为强化版。","펫 기술은 공격력 보정을 받고, 막이 깊어질수록 피해가 함께 커진다.":"灵兽技能受攻击力加成影响，幕越深伤害越高。","<h4>{lab} · {p}초</h4><ul>{p2}</ul>":"<h4>{lab} · {p} 秒</h4><ul>{p2}</ul>","<li><b>펫 Lv {lv} 「{n}」</b> {d}</li>":"<li><b>灵兽 Lv {lv}「{n}」</b> {d}</li>","<div class=\"hrow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b>{p2} · {p3}</p><p><small>진화: {name2} → <b>{evoName}</b>. {evoDesc}</small></p>{p4}</div></div>":"<div class=\"hrow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b>{p2} · {p3}</p><p><small>进化：{name2} → <b>{evoName}</b>。{evoDesc}</small></p>{p4}</div></div>"," <span class=\"tag\">잠김</span>":" <span class=\"tag\">未解锁</span>","진화하는 법":"如何进化","무기를 최대 레벨(5)까지 올린다.":"把武器升到最高等级（5）。","그 무기의 <b>짝 보패</b>를 하나 이상 갖는다.":"至少持有一件该武器的<b>搭配法器</b>。","엘리트·중간 보스·막 보스가 떨군 <b>보물상자</b>를 열면 진화한다. 조건을 갖춘 무기가 여럿이면 한 번에 하나씩 진화한다.":"打开精英·中头目·幕头目掉落的<b>宝箱</b>即可进化。若有多件武器满足条件，每次进化一件。","무기는 4개, 보패는 4개까지 가질 수 있다. 전직 기술은 따로 세며 칸을 차지하지 않는다.":"武器与法器各最多持有 4 件。转职技能另行计算，不占栏位。","공용 무기":"通用武器","{name} 전용 무기":"{name}专属武器","합공 (무기 합체)":"合击（武器合体）","<p>짝이 맞는 두 무기를 <b>모두 진화</b>시킨 채 보물 상자를 열면 두 무기가 하나로 합쳐진다. 무기 칸이 하나 비고, 두 무기의 공격은 피해 +20%(약방울은 +20% 없음)로 그대로 나가며, 합공 무기만의 기술이 더해진다. 인장 칸은 3개.</p>":"<p>在两件配对的武器<b>都已进化</b>的状态下打开宝箱，两件武器会合二为一。空出一个武器栏位，两件武器的攻击以伤害 +20%（药铃无 +20%）照常发出，并追加合击武器专属技能。印章栏位为 3 个。</p>"," <small>(공용)</small>":" <small>（通用）</small>","인장 각인":"印章刻印","<p>보물 상자를 열면 40% 확률로, 또는 주막의 「인장 장인」에게서 인장을 얻는다. 인장 셋 가운데 하나를 골라 무기에 새기면 그 무기만 강해진다. 칸은 일반 무기 1개, 진화 무기 2개, 합공 무기 4개(합칠 때 두 무기의 인장을 모두 옮긴다). 그 무기가 쓰지 않는 능력을 올리는 인장(예: 칼날 무기에 투사체 속도)은 나오지 않는다. 같은 인장을 겹쳐 새길 수 있다. 새긴 인장은 슬롯 왼쪽 위 점으로 보인다.</p>":"<p>打开宝箱时有 40% 几率获得印章，也可向酒馆的「印章匠人」购买。从三枚印章中选一枚刻在武器上，只强化这件武器。栏位：普通武器 1 个，进化武器 2 个，合击武器 4 个（合体时两件武器的印章全部转移）。不会出现提升该武器用不到的属性的印章（例如给刀刃类武器加投射物速度）。同一印章可叠加刻印。已刻的印章以栏位左上角的圆点显示。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">{g}</span></span><div><p><b>{n}의 인장</b> · {d}</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:#7a2018\">{g}</span></span><div><p><b>{n}印章</b> · {d}</p></div></div>","<div class=\"hrow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b> · {desc} <small>(최대 {max}레벨)</small></p>{p2}</div></div>":"<div class=\"hrow\"><span class=\"ic\"><img src=\"{p}\" alt=\"\"></span><div><p><b>{name}</b> · {desc} <small>（最高 {max} 级）</small></p>{p2}</div></div>","<p><small>진화 짝: {ev}</small></p>":"<p><small>进化搭配：{ev}</small></p>","공용 보패":"通用法器","{name} 전용 보패":"{name}专属法器","<p>요괴를 잡으면 오른쪽 아래 <b>신내림</b> 버튼의 게이지가 찬다 (보통 요괴 0.25, 엘리트 6, 중간 보스 25, 막 보스 40, 맞을 때 2). 가득 차면 <b>Space</b> 또는 버튼을 눌러 신령의 힘을 빌린다. 축복을 가장 많이 받은 신령(같으면 먼저 받은 신령)의 기술이 나간다.</p>":"<p>击杀妖怪会充能右下角<b>神降</b>按钮的神降槽（普通妖怪 0.25，精英 6，中头目 25，幕头目 40，受击时 2）。充满后按 <b>Space</b> 或按钮借用神灵之力。施放的是获得赐福最多的神灵（相同时取最先赐福的神灵）的技能。</p>"," (축복이 없을 때)":"（没有赐福时）","쌍신 축복":"双神赐福","<p>짝이 맞는 두 신령의 축복을 모두 받으면, 다음 축복 고르기에 두 신령이 함께 내리는 쌍신 축복이 섞여 나온다.</p>":"<p>同时获得两位配对神灵的赐福后，下次选择赐福时会混入由两位神灵共同降下的双神赐福。</p>","<p>성황당에서 기도하거나 주막에서 정화수를 사면 신령 셋 가운데 하나의 축복을 고른다. 같은 신령은 3단계까지 깊어진다.</p>":"<p>在城隍堂祈祷，或在酒馆购买井华水，即可从三位神灵中选择一位的赐福。同一神灵的赐福最多加深到 3 阶。</p>","<div class=\"hrow\"><span class=\"ic\">{p}</span><div><p><b>{n}</b> · {d} <small>(단계마다)</small></p></div></div>":"<div class=\"hrow\"><span class=\"ic\">{p}</span><div><p><b>{n}</b> · {d} <small>（每阶）</small></p></div></div>","<p>갈림길의 <b>대장간(鍛)</b> 길을 고르고 막을 평정하면, 무기 하나를 골라 움직임을 바꾼다. 무기마다 한 번만 담글 수 있고, 담근 무기는 슬롯 오른쪽 위에 글자가 붙는다. 투사체를 쏘는 무기와 장판을 까는 무기는 그에 맞는 담금질이 더 자주 나온다. 합공하면 담금질이 이어진다.</p>":"<p>在岔路选择<b>铁匠铺（鍛）</b>之路并平定该幕后，可选择一件武器改变其攻击方式。每件武器只能淬火一次，淬过火的武器栏位右上角会附上文字。发射投射物的武器与铺设地带的武器，更常出现与之相配的淬火。合击时淬火效果会延续。</p>","투사체 무기":"投射物武器","장판 무기":"地带武器","모든 무기":"所有武器","<p>막마다 절반 확률로, 40~110초 사이 청록색 도깨비불 문이 열린다(청록 화살표). 1.2초 서 있으면 도깨비가 거래를 건다. 들어가면 체력 15%를 내고 그 막이 끝날 때까지 <b>짐</b> 하나를 진다. 막을 평정하면 갈림길 보상보다 먼저 <b>도깨비 보물</b> 셋 가운데 하나를 고른다. 문은 45초 뒤 꺼진다.</p><p><b>짐</b>: {p}</p>":"<p>每幕有一半几率在 40~110 秒之间开启一道青绿色的鬼火之门（青绿标记）。站上 1.2 秒，鬼怪就会来谈交易。进入需付出 15% 体力，并在该幕结束前扛着一副<b>重担</b>。平定该幕后，先于岔路奖励，从三件<b>鬼怪宝物</b>中选一件。门会在 45 秒后熄灭。</p><p><b>重担</b>：{p}</p>","막 의뢰":"本幕委托","<p>막마다 마을에서 의뢰 하나가 들어온다. 오른쪽 위 정보창에 진행이 보이고, 끝내면 곧바로 엽전과 <b>막걸리 한 병</b>을 받는다. 막걸리는 퇴마사 본부 식구에게 건네는 선물이다. 제5막·제10막 보스를 쓰러뜨려도 한 병씩 보내온다.</p><p>{p}</p>":"<p>每幕都会收到村里的一项委托，右上角信息栏显示进度，完成后立即获得铜钱与<b>一瓶米酒</b>。米酒是送给退魔师本部伙伴的礼物。击倒第5幕·第10幕的头目，村里也会各送来一瓶。</p><p>{p}</p>","<p>요괴를 2.2초 안에 이어서 잡으면 연격이 쌓인다. 끊기면 0부터 다시 센다. 정보창에 10연격부터 보인다.</p><ul>{p}</ul>":"<p>在 2.2 秒内接连击杀妖怪即可累积连击，中断后从 0 重新计算。连击达到 10 起会显示在信息栏中。</p><ul>{p}</ul>","<li><b>{v}연격</b> · 이동 속도 +{p}% · 깨달음(경험치) +{p2}%</li>":"<li><b>{v} 连击</b> · 移动速度 +{p}% · 顿悟（经验）+{p2}%</li>","퇴마사 본부와 정표":"退魔师本部与信物","<p>출정이 끝나면 본부로 돌아온다. 식구들은 출정을 거듭할수록, 정이 깊어질수록 새 이야기를 들려준다(이야기 버튼에 ! 표시). 막걸리를 건네면 정이 한 칸(최대 다섯 칸) 깊어지고, 처음 건넬 때 <b>정표</b>를 준다. 출정 준비나 본부에서 정표 하나를 차고 나가며, 주막에서 바꿀 수 있다.</p>":"<p>出征结束后回到本部。随着出征次数增加、情谊加深，伙伴们会讲出新的故事（聊天按钮上显示 !）。送上米酒情谊加深一格（最多五格），首次赠送时会给予<b>信物</b>。可在出征准备或本部佩戴一件信物出发，也可在酒馆更换。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:{col}\">{g}</span></span><div><p><b>{n}</b> · 정표 「{n2}」 — {d}{p}</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:{col}\">{g}</span></span><div><p><b>{n}</b> · 信物「{n2}」— {d}{p}</p></div></div>"," <small>(도깨비 샛길에 한 번 들어간 뒤 나타난다)</small>":" <small>（进入过一次鬼怪小径后出现）</small>","수련 도장":"修炼道场","<p>엽전으로 사는 영구 수련. 수련마다 <b>갑</b>·<b>을</b> 두 길이 있고, 쌓은 단계는 그대로 둔 채 언제든 공짜로 바꿀 수 있다.</p>":"<p>用铜钱购买的永久修炼。每项修炼都有<b>甲</b>·<b>乙</b>两条路线，已累积的阶数保持不变，可随时免费切换。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:14px;background:#3a5f9e\">修</span></span><div><p><b>갑 {name}</b> {desc} ↔ <b>을 {name2}</b> {desc2} <small>(최대 {max}단계)</small></p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:14px;background:#3a5f9e\">修</span></span><div><p><b>甲 {name}</b> {desc} ↔ <b>乙 {name2}</b> {desc2} <small>（最高 {max} 阶）</small></p></div></div>","기록관":"记录馆","<p>출정이 끝날 때마다 퇴마사, 직업, 결과, 버틴 시간, 처치 수, 레벨, 연격, 무기·보패 조합, 주력 무기의 피해 비중을 날짜와 함께 남긴다. 날짜는 간지 해와 열두 시각(자시~해시)으로 적는다.</p><ul><li><b>명예록</b>: 가장 빠른 새벽, 최다 처치, 가장 높은 레벨, 가장 오래 버틴 밤, 가장 긴 연격, 가장 큰 피해, 가장 높은 액운 평정, 가장 먼 끝없는 밤, 가장 빠른 원정.</li><li><b>퇴마사별</b>: 출정·새벽 횟수, 가장 좋았던 판의 조합, 분당 피해가 가장 큰 무기·기술 셋.</li><li><b>출정 일지</b>: 최근 50번의 출정.</li></ul>":"<p>每次出征结束，都会连同日期记下退魔师、职业、结果、坚持时间、击杀数、等级、连击、武器·法器组合以及主力武器的伤害占比。日期以干支纪年与十二时辰（子时~亥时）记载。</p><ul><li><b>荣誉录</b>：最快的黎明、最多击杀、最高等级、坚持最久的夜晚、最长连击、最高伤害、平定的最高厄运、最远的无尽之夜、最快的远征。</li><li><b>按退魔师</b>：出征·黎明次数、最佳一局的组合、每分钟伤害最高的三项武器·技能。</li><li><b>出征日志</b>：最近 50 次出征。</li></ul>","<p>출정 준비에서 「퇴마 원정」을 고르면 보스만 열 번 연달아 상대한다. 막마다 보스 셋이 하·중·상 등급으로 제시되고, 하나를 골라 싸운다. 시작할 때 레벨업 세 번을 받는다.</p>":"<p>在出征准备中选择「退魔远征」，就会连续对战十个头目。每幕给出下·中·上三个等级的头目，选择一个作战。开始时获得三次升级。</p>","<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:{col}\">{n}</span></span><div><p><b>{n2}급</b> · 체력 ×{hp}{p}{p2} · 넋의 선물 {gifts}개</p></div></div>":"<div class=\"hrow\"><span class=\"ic\"><span class=\"seal\" style=\"width:32px;height:32px;font-size:16px;background:{col}\">{n}</span></span><div><p><b>{n2}级</b> · 体力 ×{hp}{p}{p2} · 魂之赠礼 {gifts} 份</p></div></div>"," · 다른 보스 기술 {borrow}개를 빌려 씀":" · 借用其他头目的 {borrow} 项技能","<p><b>넋의 선물</b>: {p} 가운데 셋이 나오고 하나를 고른다.</p>":"<p><b>魂之赠礼</b>：从{p}中出现三项，选择其一。</p>","액운 변종":"厄运变种","<p>액운 단계마다 변종 요괴가 나올 확률이 3%씩 오른다(어려움 +5%, 끝없는 밤 바퀴마다 +5%, 최대 45%). 변종은 발밑에 색 고리가 돈다.</p>":"<p>每升一级厄运，变种妖怪出现几率提高 3%（困难 +5%，无尽之夜每轮 +5%，最高 45%）。变种脚下会转动彩色光环。</p>","<p>막마다 한 번, 무대의 물건 하나가 이상하게 군다(거꾸로 서거나, 피눈물을 흘리거나, 혼자 돈다). 보라색 화살표를 따라가 곁에 2.5초 머물면 조사해 엽전·신내림·깨달음·인장 가운데 하나를 받는다. 조사한 괴이는 퇴마록의 「괴이록」에 남고, 2·5·8·12종을 모으면 퇴마사마다 이야기 조각이 열린다.</p>":"<p>每幕一次，场景中会有一件物品举止反常（倒立、流血泪、自己转动）。跟随紫色标记前往，在旁停留 2.5 秒进行调查，可获得铜钱·神降·顿悟·印章中的一项。调查过的怪异会留在退魔录的「怪异录」中，集齐 2·5·8·12 种时，每位退魔师的故事残页会依次开启。</p>","<p>제10막을 평정하면 판의금부사의 전갈이 온다. <b>북으로</b> 가면 제11막부터 제15막 압록강까지 다섯 막을 더 치르고, 출정을 마치거나 <b>끝없는 밤</b>으로 이어 갈 수도 있다. 제15막을 평정한 뒤에도 끝없는 밤을 고를 수 있다. 이어 가면 제1막부터 다시 돌며(2부를 거친 판은 제15막까지), 바퀴마다 요괴 체력 ×1.9·받는 피해 ×1.3·엽전 +25%가 겹쳐 쌓인다. 쓰러져도 평정은 이미 인정되고, 바퀴마다 엽전 150닢이 더해진다. 결과 화면과 퇴마록에 가장 멀리 간 바퀴가 남는다.</p>":"<p>平定第10幕后，判义禁府事的急报会送到。选择<b>北上</b>则从第11幕再打五幕直到第15幕鸭绿江，也可以结束出征或进入<b>无尽之夜</b>。平定第15幕后同样可以选择无尽之夜。继续的话将从第1幕重新开始（经过第2部的出征则到第15幕为止），每轮妖怪体力 ×1.9·受到的伤害 ×1.3·铜钱 +25% 叠加累积。即使倒下，平定也已被承认，且每轮额外获得 150 枚铜钱。结果画面与退魔录会记录到达的最远轮数。</p>","스치기":"擦弹","<p>요괴 탄을 맞지 않고 아슬아슬하게 스쳐 지나가면 「스침」이 뜬다. 스칠 때마다 신내림 게이지가 1.2 차고, 2초 동안 모든 무기의 재사용 대기가 15% 짧아진다. 탄막 사이를 누비며 다닐수록 강해진다.</p>":"<p>在妖怪弹幕间惊险擦过而不被击中，就会出现「擦弹」。每次擦弹神降槽充能 1.2，并在 2 秒内使所有武器冷却缩短 15%。越是在弹幕间穿梭就越强。</p>","갈림길":"岔路","<p>주막을 나서면 다음 막으로 가는 길 셋이 나온다. 길마다 끝에 기다리는 보상이 미리 보이고, 보상은 그 막을 평정한 뒤 보물 상자보다 먼저 받는다. <b>험로</b>는 요괴 체력 +30%·수 +15%지만 보상이 두 배다. 마지막 막으로 가는 길에는 갈림길이 없다.</p>":"<p>离开酒馆后，会出现三条通往下一幕的道路。每条路尽头的奖励可提前看到，奖励在平定该幕后先于宝箱领取。<b>险路</b>上妖怪体力 +30%·数量 +15%，但奖励翻倍。通往最后一幕的路上没有岔路。</p>","하늘 신령의 강림":"天上神灵降临","<p>환웅을 따라 내려온 풍백·우사·운사 가운데 한 분이 막마다 한 번, 30~95초 사이 아무 때나 구름을 타고 내려온다. 셋 가운데 한 가지 가호를 무작위로 내리며 {SKY_T}초 동안 이어진다. 남은 시간은 오른쪽 위 정보창에 나온다.</p>":"<p>随桓雄降世的风伯·雨师·云师中的一位，每幕会在 30~95 秒之间的任意时刻驾云降临一次，从三项庇佑中随机降下一项，持续 {SKY_T} 秒。剩余时间显示在右上角信息栏。</p>","<p>모든 난이도에서 막 보스는 중간 보스를 토벌한 뒤에 나타난다.</p>":"<p>所有难度下，幕头目都会在讨伐中头目之后出现。</p>","<p>출정 준비 화면에서 세 장까지 고른다. 고른 패의 효과가 모두 함께 이번 출정의 규칙을 바꾼다.</p>":"<p>在出征准备画面最多选择三张，所选卦签的效果一同改变本次出征的规则。</p>","점괘 패 {n}/{max}":"卦签 {n}/{max}","액운 단계":"厄运等级","<p>제10막을 완주하면 다음 단계가 열린다. 단계는 앞 단계의 효과를 모두 안고 간다. 단계마다 출정 뒤 엽전 +15%.</p><ol>{p}</ol>":"<p>通关第10幕后开启下一等级。每一级都包含之前所有等级的效果。每级出征后铜钱 +15%。</p><ol>{p}</ol>","읽는 법":"阅读说明","요괴 이름은 고성배 『한국 요괴 도감』(위즈덤하우스, 2019)을 따랐다. 게임 속 행동은 놀이에 맞게 지어냈다.":"妖怪名称依据高成培《韩国妖怪图鉴》（Wisdom House，2019）。游戏中的行为为配合玩法而创作。","중간 보스와 막 보스는 아래 기술을 섞어 쓴다. 어려움에서는 다른 보스의 기술 두 가지가 무작위로 더해진다.":"中头目与幕头目会混合使用下列技能。困难难度下会随机追加其他头目的两项技能。","막 보스는 체력 60%와 25%에서 필살기를 쓴다(그슨대는 70%·40%·15%).":"幕头目在体力 60% 与 25% 时使用必杀技（黑影巨人为 70%·40%·15%）。","보스 체력은 그때까지 내가 보여 준 화력(최근 20초 동안 준 피해)에 맞춰 정해진다. 너무 빨리 녹지 않도록, 보스는 1초에 최대 체력의 6%(중간 보스 10%)까지만 피해를 받는다.":"头目体力根据你此前展现的火力（最近 20 秒造成的伤害）决定。为避免被秒杀，头目每 1 秒最多只承受最大体力 6%（中头目 10%）的伤害。","자세한 설명과 처치 수는 퇴마록의 요괴 도감에서 본다.":"详细说明与击杀数请在退魔录的妖怪图鉴中查看。","<p><b>일반</b> {p} · <b>엘리트</b> {p2}</p><p><b>중간 보스</b> {p3} · {p4}</p><p><b>막 보스</b> {p5} · {p6} · <b>필살기</b> {p7}</p>":"<p><b>普通</b> {p} · <b>精英</b> {p2}</p><p><b>中头目</b> {p3} · {p4}</p><p><b>幕头目</b> {p5} · {p6} · <b>必杀技</b> {p7}</p>","<p class=\"credit\">아직 만나지 못한 요괴는 ???로 표시된다.</p>":"<p class=\"credit\">尚未遇见的妖怪显示为 ???。</p>","소리 끔":"静音","소리":"声音","엽전·과업·해금·본부·기록관을 모두 지우고 처음(선비만)부터 다시 시작합니다. 되돌릴 수 없습니다. 지울까요?":"将清除铜钱·功绩·解锁·本部·记录馆的全部内容，从头（仅书生）开始。此操作无法撤销。确定要清除吗？"});   // 64_code_e.json
 Object.assign(I18N.zh,{"조선퇴마록":"朝鲜退魔录","게임 화면":"游戏画面","신내림 (Space)":"神降（Space）","소리 켜기/끄기":"开关声音","상태창 (C)":"状态窗（C）","상태":"状态","일시정지":"暂停","정지":"暂停","조선":"朝鲜","퇴마":"退魔","록":"录","해가 지면 요괴가 몰려온다. 한양 저잣거리에서 근정전까지 열 개의 막을 버텨라.":"日落之后，妖怪蜂拥而至。从汉阳的集市到勤政殿，撑过十幕吧。","업데이트 안내: 이제 퇴마사는 퇴마록 과업을 이뤄야 열립니다. 예전 저장에서 저절로 열렸던 퇴마사는 다시 잠그고, 이미 이룬 과업으로 열린 퇴마사는 그대로 두었습니다. 완전히 새로 하려면 설정 → 「처음부터 다시」.":"更新说明：现在必须达成退魔录中的功绩才能解锁退魔师。旧存档中自动解锁的退魔师已重新锁定，凭已达成功绩解锁的退魔师保持不变。若想完全重新开始，请前往设置 →「从头开始」。","출정 준비":"出征准备","도움말 · 팁":"帮助 · 提示","퇴마사 본부":"退魔师本部","퇴마록":"退魔录","설정":"设置","조합 시험장":"组合试验场","이동":"移动","방향키":"方向键","· 모바일은 화면을 끌어서 이동 · 공격은 자동 · 일시정지":"· 手机拖动画面移动 · 攻击自动 · 暂停","· 상태창":"· 状态窗","레벨 10·20·30·40·50에 전직합니다. 성황당에 머물러 기도하면 신령이 축복을 내립니다.":"在 10·20·30·40·50 级转职。停留在城隍堂祈祷，神灵便会降下赐福。","막 사이 주막에서 엽전을 쓰고, 보스의 붉은 예고 장판을 피하세요. 위급할 때는 도사 전우치가 돕습니다.":"在幕间的酒馆花掉铜钱，躲开头目的红色预告地带。危急时道士田禹治会出手相助。","처음에는 선비만 출정할 수 있습니다. 퇴마록 과업을 이루면 다른 퇴마사가 열립니다.":"起初只有书生能出征。达成退魔录功绩即可解锁其他退魔师。","출정 방식":"出征方式","설화":"传说","차림":"装扮","무당이 산통을 흔들어 패를 세 장까지 뽑습니다. 패는 이번 출정의 규칙을 바꿉니다. 과업을 이루면 패가 늘어납니다.":"巫堂摇动算筒最多抽出三张卦签。卦签会改变本次出征的规则。达成功绩后卦签会增加。","아무 패나 뽑기":"随机抽签","돌아가기":"返回","산통 흔들기":"摇算筒","물리기":"跳过","봉인":"封印","산통 흔들기는 선택지를 새로 뽑고, 물리기는 엽전 5닢을 받고 넘깁니다. 봉인을 켜고 카드를 누르면 그 항목이 이번 출정에서 다시 나오지 않습니다.":"摇算筒会重新抽取选项，跳过则领取 5 枚铜钱并略过这次选择。开启封印后点击卡牌，该项目在本次出征中不会再出现。","함께할 짐승":"同行的灵兽","전직을 마친 퇴마사에게 산짐승 하나가 따라붙는다. 펫은 죽지 않는다. 레벨 10에서 펫 레벨 1로 시작해 네 레벨마다 한 단계 자라며, 자랄 때마다 기술이 세지고 넓어진다. 정해진 펫 레벨에 이르면 새 기술을 스스로 익혀 쓴다.":"完成转职的退魔师会有一只山兽相随。灵兽不会死亡。10 级时以灵兽 1 级起步，每升四级成长一阶，每次成长技能都会变强、范围变广。达到特定灵兽等级时，会自行习得并使用新技能。","신령 하나를 골라 축복을 받습니다. 같은 신령을 거듭 고르면 축복이 세 번까지 깊어집니다.":"选择一位神灵接受赐福。反复选择同一神灵，赐福最多可加深三次。","COMBO LAB · 개발용":"COMBO LAB · 开发用","무기와 진화 짝 보패를 골라 바로 시작합니다. 「상자 진화」는 무기 최대 레벨 + 짝 보패를 들고 보물상자 앞에서, 「카드 보기」는 짝 보패 카드가 나온 레벨업 창에서 시작합니다. 받는 피해가 없고,":"选择武器与进化搭配法器后直接开始。「宝箱进化」会带着满级武器 + 搭配法器从宝箱前开始，「查看卡牌」会从出现搭配法器卡牌的升级窗口开始。不会受到伤害，","이 주소에서는 아무것도 저장되지 않습니다.":"此地址不会保存任何内容。","보물상자":"宝箱","받기":"领取","길 떠나기":"启程","열고 닫기":"展开/收起","무기·기술":"武器·技能","보패·축복":"法器·赐福","잠시 숨 고르기":"稍作喘息","도움말":"帮助","상태창":"状态窗","출정 포기":"放弃出征","다시 출정":"再次出征","본부로":"回本部","엽전으로 수련을 쌓는다. 수련마다 갑·을 두 가지 길이 있고, 쌓은 단계는 그대로 둔 채 언제든 길을 바꿀 수 있다.":"用铜钱积累修炼。每项修炼都有甲·乙两条路线，已累积的阶数保持不变，可随时切换路线。","출정하러 나가기":"出发征讨","명예록":"荣誉录","퇴마사별":"按退魔师","출정 일지":"出征日志","과업":"功绩","요괴 도감":"妖怪图鉴","괴이록":"怪异录","설화록":"传说录","효과음 크기":"音效音量","화면 흔들림":"画面震动","피해 숫자 표시":"显示伤害数字","화면 번쩍임":"画面闪光","내 기술 효과 진하기":"我方技能特效浓度","진하게":"浓","보통 (70%)":"普通（70%）","흐리게 (40%) · 요괴 탄이 잘 보임":"淡（40%）· 更易看清妖怪弹幕","도트 크기":"像素大小","크게 (가까이 보기)":"大（近看）","작게 (넓게 보기)":"小（广视野）","캐릭터·요괴 크기":"角色·妖怪大小","2배":"2倍","터치 조이스틱 표시":"显示触控摇杆","성능 모드":"性能模式","자동 (느려지면 절약으로)":"自动（变慢时切换为节能）","고화질":"高画质","절약 (휴대폰·저사양)":"节能（手机·低配置）","초당 프레임 표시":"显示每秒帧数","오류 기록":"错误记录","게임이 멈추거나 오류가 나면 이 기기에만 적어 둡니다(바깥으로 보내지 않음). 문제가 있었다면 복사해서 알려 주세요.":"游戏卡住或出错时，只会记录在本设备上（不会向外发送）。若遇到问题，请复制后告诉我们。","복사":"复制","지우기":"清除","설정은 이 브라우저에 저장됩니다.":"设置保存在此浏览器中。","처음부터 다시 (저장 지우기)":"从头开始（清除存档）","언어 · Language":"语言 · Language","분위기 효과":"氛围效果","켬":"开","약하게":"减弱","끔":"关"});   // 65_shell.json
 Object.assign(I18N.zh,{"죽패":"竹牌","생우피방패":"生牛皮盾","장방패":"长盾","원방패":"圆盾","단계: ":"阶段："});   // 66_shield.json
 Object.assign(I18N.zh,{"그림 다듬기":"像素描边"});   // 67_refine.json
@@ -9791,7 +9791,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.0',
+const GAME_VER = 'v23.1',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
@@ -10409,6 +10409,7 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
     ezones: [],
     spirits: [],
     warns: [],
+    scars: [], // v23.1 요괴 공격이 터진 자리(그림만)
     movers: [],
     spawnT: 0,
     eliteT: 40,
@@ -12227,6 +12228,7 @@ function taleAct(i, heal = true) {
   G.enemies.length = 0;
   G.ebul.length = 0;
   G.warns = [];
+  G.scars = [];
   G.ezones = [];
   G.pull = null;
   G.wind = null;
@@ -13101,7 +13103,7 @@ const BSK = {
       e.k = 0.75;
       e.ph = 0;
       e.da = angTo(e, G.P);
-      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 170, w: 20, t: 0.75, dmg: 0});
+      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 170, w: 20, t: 0.75, dmg: 0, by: e});
     },
     tick(e, dt) {
       e.k -= dt;
@@ -13169,7 +13171,7 @@ const BSK = {
       if (e.ph === 0 && e.mt <= 0) {
         if (e.k <= 0) return true;
         e.da = angTo(e, G.P);
-        warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 120, w: 16, t: 0.45, dmg: 0});
+        warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 120, w: 16, t: 0.45, dmg: 0, by: e});
         e.ph = 1;
         e.mt = 0.45;
       } else if (e.ph === 1 && e.mt <= 0) {
@@ -13567,7 +13569,7 @@ const BSK = {
       e.k = 0.55;
       e.ph = 0;
       e.da = angTo(e, G.P);
-      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 190, w: 18, t: 0.55, dmg: 0, col: '#ffe060'});
+      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 190, w: 18, t: 0.55, dmg: 0, by: e, col: '#ffe060'});
       e.dt2 = 0;
     },
     tick(e, dt) {
@@ -13781,7 +13783,7 @@ const BSK = {
       e.ph = 0;
       e.k = 0.7;
       e.da = angTo(e, G.P);
-      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 300, w: 18, t: 0.7, dmg: 0});
+      warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 300, w: 18, t: 0.7, dmg: 0, by: e});
     },
     tick(e, dt) {
       e.k -= dt;
@@ -13816,7 +13818,7 @@ const BSK = {
         e.x = P.x + Math.cos(a) * 130;
         e.y = P.y + Math.sin(a) * 100;
         e.da = angTo(e, P);
-        warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 300, w: 22, t: 0.6, dmg: 0});
+        warn({kind: 'line', x: e.x, y: e.y, a: e.da, len: 300, w: 22, t: 0.6, dmg: 0, by: e});
         e.ph = 0;
         e.k = 0.6;
         for (let i = 0; i < 8; i++) ebul(e.x, e.y, (i / 8) * TAU, 55, {col: '#c9a06a'});
@@ -14548,6 +14550,7 @@ function resolveWarn(w) {
     if (w.own) damageFrom(w.own, w.dmg);
     else damagePlayer(w.dmg);
   } // v21.2 엘리트 성난 행동의 경고는 그 엘리트 몫
+  if (!w.leap) pushScar(w); // v23.1 터진 자리(보이기만 함). 덮치기는 내려앉을 때(08) 남긴다
   if (w.on2) w.on2(w); // v21.2 경고가 끝나면 남는 것(여귀 독 안개)
   if (w.kind !== 'line') {
     G.fx.push({t: 'ring', x: w.x, y: w.y, r: 3, maxR: w.r, col: w.col, life: 0.25, max: 0.25});
@@ -15764,8 +15767,8 @@ function playerMoveMul() {
   return (P.slowT > 0 ? 0.6 : 1) * (P.clingT > 0 ? 0.65 : 1);
 }
 /* 행동 전 경고(0.6~1초) — 퇴마사 쪽 피해는 없다(표시만) */
-function eWarn(x, y, r, t) {
-  warn({x, y, r, t, dmg: 0, col: '#ff8a3a'});
+function eWarn(x, y, r, t, by) {
+  warn({x, y, r, t, dmg: 0, col: '#ff8a3a', by}); // by: 그 자리에서 몸으로 치는 요괴(그림이 붉은 테로 그리게)
   return G.warns[G.warns.length - 1];
 } // 쓰러지면 거둘 수 있게 돌려줌
 
@@ -16110,6 +16113,7 @@ ELITE_AI.pounce = (e, dt, P, vx, vy) => {
       G.shake = Math.max(G.shake, 2);
       if ((P.x - e.tx) ** 2 + (P.y - e.ty) ** 2 < (40 + P.r) ** 2 && P.iframe <= 0) damageFrom(e.kind, e.dmg * 1.5);
       G.fx.push({t: 'ring', x: e.tx, y: e.ty, r: 3, maxR: 40, col: '#ff8a3a', life: 0.25, max: 0.25});
+      pushScar({x: e.tx, y: e.ty, r: 40, dmg: 0, leap: 1});
     }
     return [0, 0];
   } // 피해는 내려앉을 때(쓰러지거나 얼면 없음)
@@ -16119,7 +16123,7 @@ ELITE_AI.pounce = (e, dt, P, vx, vy) => {
     e.aT = 1;
     e.tx = P.x;
     e.ty = P.y;
-    warn({x: P.x, y: P.y, r: 40, t: 1.3, dmg: 0, col: '#ff8a3a'});
+    warn({x: P.x, y: P.y, r: 40, t: 1.3, dmg: 0, leap: 1, col: '#ff8a3a'}); // leap: 이 원 안을 내려앉을 때 때린다(그림이 붉은 테로 그리게)
     e.w = G.warns[G.warns.length - 1];
   }
   return [vx, vy];
@@ -16369,7 +16373,7 @@ ELITE_AI.blink = (e, dt, P, vx, vy) => {
       e.dy2 = q.y;
       e.inv0 = !!e.inv;
       e.inv = true;
-      eWarn(q.x, q.y, e.r + 6, 0.6);
+      eWarn(q.x, q.y, e.r + 6, 0.6, e); // 여우가 내려앉는 자리라 몸에 닿으면 다친다
       particle(e.x, e.y, '#e07a2e', 8, 40, 0.3);
     }
   }
@@ -21627,6 +21631,7 @@ function nextStage() {
   G.enemies.length = 0;
   G.ebul.length = 0;
   G.warns = [];
+  G.scars = [];
   G.ezones = [];
   G.pull = null;
   G.wind = null;
@@ -22485,7 +22490,7 @@ function hsnap(w, h, fn) {
     rx = RCX,
     ry = RCY;
   try {
-    if (!G) G = {time: 0.45, P: {x: 0, y: 0}};
+    if (!G) G = {time: 0.45, P: {x: 0, y: 0}, warns: []}; // 시작 화면에서 열면 판이 없다
     RCX = 0;
     RCY = 0;
     EMQ.length = 0;
@@ -22625,22 +22630,24 @@ function helpImgs() {
   );
   H.shrine = sn(60, 60, () => drawShrine({x: 34, y: 54, prog: 0, need: 1}), 64); // v17.5 서낭나무·할머니가 들어가게 넓힘
   H.ob = sn(24, 24, () => drawOb(STAGES[0].ob, 12, 18, 7), 32);
-  H.zone = sn(
-    36,
-    24,
-    () => {
-      pxArea(18, 13, 14, '#8fd3ff', 1, 0.3, false);
-      const ry = 14 * 0.75;
-      emblem('bujeok', 18, 13 - ry, 1);
-    },
-    72
+  /* 장판과 경고: 게임의 그리기 함수로 그린 작은 장면(84×60칸 자리에 2배로) */
+  const zn = fn => sn(42, 30, fn, 84),
+    zz = (x, y, r, o) => ({x, y, r, life: 4.5, max: 5, dmg: 1, heal: 0, ...o});
+  H.zone = zn(() => {
+    drawZones([zz(21, 17, 12, {src: 'yaktang', col: '#5fbf6a'})]);
+    emblem('yaktang', 21, 6, 1);
+  });
+  H.ezone = zn(() => drawEZones([zz(11, 15, 9, {col: '#7a3aa0'}), zz(31, 15, 9, {col: '#3a7aa0', slow: 1})]));
+  H.warn = zn(() => {
+    drawWarn({x: 21, y: 17, r: 12, t: 0.5, max: 1.2, dmg: 1, col: '#ff3a2a', src: 'boss'});
+    emblem('boss', 21, 6, 1); // 실제로는 큰 공격에만 붙는다
+  });
+  H.sign = zn(() => drawWarn({x: 21, y: 15, r: 12, t: 0.5, max: 1.2, dmg: 0, col: '#ff8a3a'}));
+  H.fall = zn(() =>
+    drawWarn({x: 21, y: 19, r: 10, t: 0.12, max: 1, dmg: 1, friendly: 1, src: 'chilseong', col: '#ffe8a0'})
   );
-  H.warn = sn(36, 24, () => drawWarn({x: 18, y: 12, r: 14, t: 0.5, max: 1.2, col: '#ff5a3a', src: 'boss'}), 72);
-  H.line = sn(
-    36,
-    24,
-    () => drawWarn({kind: 'line', x: 2, y: 12, a: 0, len: 32, w: 10, t: 0.6, max: 1.2, col: '#ff5a3a', src: 'boss'}),
-    72
+  H.line = zn(() =>
+    drawWarn({kind: 'line', x: 3, y: 17, a: 0, len: 38, w: 12, t: 0.6, max: 1.2, dmg: 1, col: '#ff3a2a', src: 'boss'})
   );
   H.tele = sn(
     24,
@@ -22683,15 +22690,18 @@ function renderHelp() {
         rw(
           I.zone,
           _t(
-            '내 장판은 점무늬로 채운 도트 원에 <b>점선 테두리가 돌고</b>, 위쪽 테두리에 <b>그 장판을 만든 무기·기술 아이콘</b>이 붙는다. 아이콘은 왼쪽 위 슬롯 아이콘과 같다. 펫이 깐 장판에는 펫 표식(虎·熊·鷹)이 붙는다.'
+            '내 장판은 기술마다 바닥 그림이 다르고, 둘레가 <b>점선</b>이다. 깔리는 순간 1초 동안 <b>그 장판을 만든 무기·기술 아이콘</b>이 뜬다. 아이콘은 왼쪽 위 슬롯 아이콘과 같다. 펫이 깐 장판에는 펫 표식(虎·熊·鷹)이 뜬다. 십자 반짝임이 오르는 장판은 안에 서 있으면 체력이 찬다.'
           )
         ) +
+          rw(I.ezone, _t('<b>붉은 실선</b>을 두른 장판은 밟으면 다친다. <b>푸른 실선</b>은 느려지기만 한다.')) +
           rw(
             I.warn,
             _t(
-              '<b>붉은 점선 원과 가운데 ! 표식</b>은 보스나 요괴의 공격 예고다. 안쪽 점무늬가 바깥 테두리까지 차오르면 터지고, 직전에는 테두리가 깜빡인다.'
+              '<b>붉은 실선 원</b>은 보스나 요괴의 공격 예고다. 가운데 밝은 속이 붉은 테두리까지 차오르면 터지고, 직전에는 테두리가 깜빡인다. 몸이 선에 닿아도 맞는다. 큰 공격에는 위쪽에 ! 표식이 붙는다.'
             )
           ) +
+          rw(I.sign, _t('<b>주황 점선 원</b>은 요괴가 무언가 하려는 표시다. 이 원에는 다치지 않는다.')) +
+          rw(I.fall, _t('<b>가는 금빛 원</b>은 내 기술이 하늘에서 떨어질 자리다.')) +
           rw(I.line, _t('띠 모양 경고는 돌진·광선 경로다. 화살표(>)가 가리키는 방향으로 온다.'))
       ) +
       hcard(
@@ -24696,10 +24706,11 @@ function vfxLights(cx, cy) {
     };
   add(P.x, P.y - 6, 78, '255,200,130', 0.16, 'hero');
   {
-    const nn = vfxNight();
+    // 경고 둘레의 옅은 빛(제 색). 밤에 보이게 하는 일은 어둠 위에 그리는 테가 맡는다(vfx_read)
+    const al = (0.05 + vfxNight() * 0.14) / Math.max(1, G.warns.length / 5);
     for (const w of G.warns)
-      if (!w.friendly) add(w.x, w.y, (w.r || 14) * 1.25 + 14, '255,80,60', 0.3 + nn * 1.1, 'warn');
-  } // 경고 장판은 밤이 깊을수록 세게 빛난다(vfx_read)
+      if (!w.friendly) add(w.x, w.y, (w.r || 14) * 1.2 + 8, pxHex(zHex(w.col, '#ff3a2a')).join(','), al, 'warn');
+  }
   for (const e of G.enemies)
     if (!e.dead && (e.boss || e.mid || e.elite)) add(e.x, e.y - 8, 30, '255,120,90', 0.2, 'foe');
   for (const q of G.ebul) add(q.x, q.y, 12, '255,90,120', 0.35, 'ebul');
@@ -25179,15 +25190,6 @@ function pxRing(x, y, rx, ry, col, ph, dash, on) {
   }
   b.fill();
 }
-function rune(x, y, col) {
-  x = R(x);
-  y = R(y);
-  b.fillStyle = col;
-  b.fillRect(x - 1, y, 3, 1);
-  b.fillRect(x, y - 1, 1, 3);
-  b.fillStyle = '#fff';
-  b.fillRect(x, y, 1, 1);
-}
 let EMQ = [],
   RCX = 0,
   RCY = 0;
@@ -25263,100 +25265,6 @@ function drawEmblems() {
   }
   ctx.restore();
   EMQ.length = 0;
-}
-function pxArea(x, y, r, col, a, ph, big) {
-  const ry = r * 0.75;
-  b.globalAlpha = 0.08 * a;
-  b.fillStyle = col;
-  b.beginPath();
-  b.ellipse(x, y, r, ry, 0, 0, TAU);
-  b.fill();
-  b.globalAlpha = 0.6 * a;
-  b.fillStyle = dith(col, false);
-  b.fill();
-  b.globalAlpha = 0.95 * a;
-  pxRing(x, y, r, ry, col, ph * 10, 6, 4);
-  if (big && !LOW) {
-    b.globalAlpha = 0.55 * a;
-    pxRing(x, y, r * 0.62, ry * 0.62, lite(col), -ph * 8, 3, 1);
-  }
-  if (r >= 12) {
-    b.globalAlpha = a;
-    const l = lite(col);
-    rune(x + r, y, l);
-    rune(x - r, y, l);
-    rune(x, y + ry, l);
-    if (r < 14) rune(x, y - ry, l);
-  }
-  b.globalAlpha = 1;
-}
-function drawZone(z) {
-  const a = Math.min(1, z.life / 0.4),
-    ry = z.r * 0.75;
-  if (z.kind === 'flag') {
-    pxArea(z.x, z.y, z.r, z.col, a * 0.6, G.time, false);
-    b.globalAlpha = 1;
-    b.fillStyle = '#4a3a30';
-    b.fillRect(R(z.x), R(z.y - 18), 1, 18);
-    b.fillStyle = z.col;
-    const wv = Math.sin(G.time * 6 + z.x) > 0 ? 1 : 0;
-    b.fillRect(R(z.x + 1), R(z.y - 18), 6 + wv, 5);
-    b.fillStyle = '#1a1418';
-    b.fillRect(R(z.x + 3), R(z.y - 16), 2, 1);
-    emblem(z.src, z.x, z.y + ry, a);
-    return;
-  }
-  pxArea(z.x, z.y, z.r, z.col, a, G.time + (z.x % 7), z.r >= 30);
-  if (z.r >= 14) emblem(z.src, z.x, z.y - ry, a);
-  b.globalAlpha = a * 0.9;
-  if (z.kind === 'arrows') {
-    b.globalAlpha = 0.9;
-    b.strokeStyle = '#c9a06a';
-    for (let i = 0; i < 6; i++) {
-      const t = (G.time * 3 + i / 6) % 1,
-        ax = z.x + Math.cos(i * 2.4 + z.x) * z.r * 0.7,
-        ay = z.y + Math.sin(i * 1.7) * z.r * 0.5 - (1 - t) * 24;
-      b.beginPath();
-      b.moveTo(R(ax), R(ay - 5));
-      b.lineTo(R(ax), R(ay));
-      b.stroke();
-    }
-  } else if (z.kind === 'fire') {
-    b.globalAlpha = 0.9;
-    for (let i = 0; i < 3; i++) {
-      b.fillStyle = i ? '#ffb04a' : '#fff0a0';
-      b.fillRect(R(z.x - 1 + i - 1), R(z.y - 3 - ((G.time * 8 + i) % 3)), 1, 2);
-    }
-  } else if (z.kind === 'petal') {
-    b.globalAlpha = 0.9;
-    b.fillStyle = '#ffb0d0';
-    for (let i = 0; i < 6; i++) {
-      const t = (G.time * 1.2 + i / 6) % 1;
-      b.fillRect(
-        R(z.x + Math.cos(i * 2.1 + z.x) * z.r * 0.7 + Math.sin(t * 6) * 2),
-        R(z.y - (1 - t) * 18 + Math.sin(i * 1.7) * z.r * 0.4),
-        2,
-        1
-      );
-    }
-  } else if (z.kind === 'herb') {
-    b.globalAlpha = 0.9;
-    b.fillStyle = '#4f9f4f';
-    for (let i = 0; i < 5; i++) {
-      const ox = Math.cos(i * 1.9 + z.x) * z.r * 0.5,
-        oy = Math.sin(i * 2.3) * z.r * 0.35;
-      b.fillRect(R(z.x + ox), R(z.y + oy - 2), 1, 3);
-      b.fillRect(R(z.x + ox - 1), R(z.y + oy - 2), 3, 1);
-    }
-  } else {
-    b.globalAlpha = a * 0.8;
-    for (let i = 0; i < 3; i++) {
-      const t = (G.time * 1.5 + i / 3) % 1;
-      b.fillStyle = lite(z.col);
-      b.fillRect(R(z.x + Math.cos(i * 2.1 + z.x) * z.r * 0.5), R(z.y - t * 8 + Math.sin(i * 2.1) * z.r * 0.3), 1, 1);
-    }
-  }
-  b.globalAlpha = 1;
 }
 /* v23.0 퇴마사의 새 그림은 예전의 두 배쯤 된다 → 「캐릭터·요괴 크기 2배」에서도 1.5배까지만(보스와 같은 규칙). heroU = 둘레 고리·빛·그림자의 크기 단위 */
 function heroK() {
@@ -25701,76 +25609,6 @@ function chev(x, y, a, col) {
     b.fillRect(R(px), R(py), 1, 1);
     b.fillRect(R(qx), R(qy), 1, 1);
   }
-}
-function drawWarn(w) {
-  const k = 1 - w.t / w.max,
-    blink = k > 0.6 && Math.floor(G.time * 16) % 2;
-  if (w.kind === 'line') {
-    b.save();
-    b.translate(w.x, w.y);
-    b.rotate(w.a);
-    const h = w.w / 2;
-    b.globalAlpha = 0.12;
-    b.fillStyle = w.col;
-    b.fillRect(0, -h, w.len, w.w);
-    b.globalAlpha = 0.55;
-    b.fillStyle = dith(w.col, false);
-    b.fillRect(0, -h, w.len, w.w);
-    b.globalAlpha = 0.6;
-    b.fillStyle = dith(w.col, true);
-    b.fillRect(0, -h, R(w.len * k), w.w);
-    b.globalAlpha = blink ? 1 : 0.85;
-    b.fillStyle = w.col;
-    const off = Math.floor(G.time * 24) % 6;
-    for (let x = -off; x < w.len; x += 6) {
-      if (x < 0) continue;
-      b.fillRect(x, R(-h), 4, 1);
-      b.fillRect(x, R(h) - 1, 4, 1);
-    }
-    b.restore();
-    b.globalAlpha = 0.9;
-    const sp = (G.time * 60) % 24;
-    for (let d = sp; d < w.len; d += 24) chev(w.x + Math.cos(w.a) * d, w.y + Math.sin(w.a) * d, w.a, '#fff6d0');
-    if (w.src === 'boss') emblem('boss', w.x + Math.cos(w.a) * 14, w.y + Math.sin(w.a) * 14 - w.w / 2 - 6, 0.9);
-  } else {
-    const ry = w.r * 0.75,
-      l = lite(w.col);
-    b.globalAlpha = 0.1;
-    b.fillStyle = w.col;
-    b.beginPath();
-    b.ellipse(w.x, w.y, w.r, ry, 0, 0, TAU);
-    b.fill();
-    b.globalAlpha = 0.5;
-    b.fillStyle = dith(w.col, false);
-    b.fill();
-    b.globalAlpha = 0.7;
-    b.fillStyle = dith(w.col, true);
-    b.beginPath();
-    b.ellipse(w.x, w.y, Math.max(0.5, w.r * k), Math.max(0.5, ry * k), 0, 0, TAU);
-    b.fill();
-    b.globalAlpha = blink ? 1 : 0.9;
-    pxRing(w.x, w.y, w.r, ry, blink ? '#fff6d0' : w.col, -G.time * 14, 4, 3);
-    if (!w.friendly && w.r >= 10) {
-      b.globalAlpha = 1;
-      for (let i = 0; i < 4; i++) {
-        const a = (i * Math.PI) / 2 + Math.PI / 4,
-          d = 1 + (1 - k) * 4;
-        chev(w.x + Math.cos(a) * (w.r + d), w.y + Math.sin(a) * (ry + d), a + Math.PI, l);
-      }
-    }
-    if (w.friendly) {
-      if (w.r >= 14) emblem(w.src, w.x, w.y - ry, 0.85);
-    } else if (w.r >= 14) emblem(w.src || 'boss', w.x, w.y, 0.9);
-    if (w.friendly) {
-      b.globalAlpha = 1;
-      const fy = w.y - (1 - k) * 90;
-      b.fillStyle = '#fff6c0';
-      b.fillRect(R(w.x - 1), R(fy - 1), 3, 3);
-      b.fillStyle = '#e0b048';
-      b.fillRect(R(w.x), R(fy - 6), 1, 5);
-    }
-  }
-  b.globalAlpha = 1;
 }
 /* v17.5 성황당: 서낭나무(오색 천·금줄) + 돌무더기 + 장승 + 당 지기 할머니 */
 function shrineStatic(g, x, y) {
@@ -26229,8 +26067,9 @@ function render() {
   vfxGround(cx, cy);
   b.save();
   b.translate(-cx, -cy);
+  drawScars();
   fxLayer(() => {
-    for (const z of G.zones) drawZone(z);
+    drawZones();
     for (const w of wAll())
       if (w.id === 'bangul' && w.R) {
         w.pulse = (w.pulse || 0) - 0.016;
@@ -26248,32 +26087,10 @@ function render() {
       }
   });
   drawDeumeu(b);
-  for (const z of G.ezones) {
-    const a = Math.min(1, z.life),
-      c = z.col || '#7a3aa0',
-      ry = z.r * 0.75;
-    b.globalAlpha = 0.12 * a;
-    b.fillStyle = c;
-    b.beginPath();
-    b.ellipse(z.x, z.y, z.r, ry, 0, 0, TAU);
-    b.fill();
-    b.globalAlpha = 0.75 * a;
-    b.fillStyle = dith(c, true);
-    b.fill();
-    b.globalAlpha = a;
-    pxRing(z.x, z.y, z.r, ry, c, G.time * 6, 3, 2);
-    if (z.r >= 12) {
-      for (let i = 0; i < 3; i++) {
-        const t = (G.time * 0.9 + i / 3 + z.x * 0.01) % 1;
-        b.fillStyle = lite(c);
-        b.fillRect(R(z.x + Math.cos(i * 2.1 + z.y) * z.r * 0.5), R(z.y + Math.sin(i * 2.1) * ry * 0.5 - t * 5), 1, 1);
-      }
-    }
-    if (z.r >= 18) emblem('boss', z.x, z.y, a * 0.8);
-    b.globalAlpha = 1;
-  }
   VFX_WARN_UP = vfxNight() > 0.05 || G.eclipse > 0 || G.mods.gwimun;
-  if (!VFX_WARN_UP) for (const w of G.warns) drawWarn(w);
+  drawEZones(G.ezones, !VFX_WARN_UP);
+  const warns = zWarns();
+  for (const w of warns) drawWarn(w, VFX_WARN_UP ? 1 : 0);
   if (G.shrine) drawShrine(G.shrine);
   if (G.anom) drawAnom(G.anom);
   if (G.trace) drawTrace(G.trace);
@@ -26912,7 +26729,11 @@ function render() {
   if (G.mods.gwimun) drawGwimun(b, cx, cy); // v21.2 흉괘 귀문관살
   if (G.eclipse > 0) drawEclipse(b, cx, cy); // v19.5 흑룡 어둠은 밤 어둠 위, 경고·피해 숫자·요괴 탄 아래
   //  v18.2 분위기 층: 이 아래(피해 숫자·요괴 탄·체력 막대)는 어둠 위에 또렷하게
-  if (VFX_WARN_UP) for (const w of G.warns) drawWarn(w); // 밤에는 보스 경고를 어둠 위에 그린다(vfx_read)
+  if (VFX_WARN_UP) {
+    // 밤에는 테와 선만 어둠 위에 그린다(vfx_read). 바닥은 위에서 퇴마사 밑에 이미 그렸다
+    drawEZoneRims();
+    for (const w of warns) drawWarn(w, 2);
+  }
   for (const f of G.fx) if (f.t === 'num') drawNum(f, f.max ? f.life / f.max : 1);
   /* v16.2 요괴 탄은 내 효과 위에, 언제나 또렷하게 */
   for (const q of G.ebul) {
@@ -27889,5 +27710,2116 @@ function hmKick(M, {p, s}, x, y, k) {
       b.fillStyle = '#fff6d8';
       for (let i = 0; i < 6; i++) hmDot(hx, y - 4 * k, (i * TAU) / 6, (3 + (p - 0.28) * 24) * k, k);
     });
+}
+/* ======================= v23.1 장판과 경고의 새 그림 =======================
+   설계: docs/superpowers/specs/2026-12-24-zone-visuals-design.md
+   · 바닥은 도트 한 칸씩 한 번만 칠해 ZB에 기억해 두고 다시 붙인다. 매 장면 그리는 것은 그 위에서 움직이는 것뿐이다.
+   · 그린 둘레 = 진짜 맞는 범위(둥근 원). 여기서는 규칙을 읽기만 하고 판의 난수를 쓰지 않는다(hash와 G.time만).
+   · 테의 약속: 붉은 실선 = 다침 · 푸른 실선 = 느려지기만 · 주황 점선 = 피해 없는 표시 · 밝은 점선 = 내 장판 · 가는 금빛 선 = 내 기술이 떨어질 자리
+   고증(한국민족문화대백과사전 encykorea.aks.ac.kr, 2026-12-24 확인): 금줄 E0008002 · 서낭당의 오색 천 E0027672 ·
+   오방신장기 E0033329, E0032713 · 뜸 E0017223 · 고리 E0003539, E0016222 · 인삼 E0046918 · 도라지 E0015576 · 십전대보탕 E0034036 · 형평사 E0063567 */
+
+/* ---------- 도트로 칠하기 ---------- */
+/* 4×4 점무늬의 문턱값(0~1): 두 색을 점으로 섞거나 끝을 흩을 때 쓴다 */
+const Z_BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16),
+  zB4 = (x, y) => Z_BAYER[(y & 3) * 4 + (x & 3)];
+/* 부드러운 얼룩(0~1). 64×64 격자 값을 이어 붙여 쓴다. sd = 모양 씨앗 */
+const Z_LAT = Float32Array.from({length: 4096}, (_, i) => hash(i & 63, i >> 6));
+function zNz(x, y, sd) {
+  const xi = Math.floor(x),
+    yi = Math.floor(y),
+    fx = x - xi,
+    fy = y - yi,
+    sx = fx * fx * (3 - 2 * fx),
+    sy = fy * fy * (3 - 2 * fy),
+    c0 = (xi + sd * 31) & 63,
+    c1 = (c0 + 1) & 63,
+    r0 = ((yi + sd * 17) & 63) << 6,
+    r1 = (r0 + 64) & 4095,
+    p = Z_LAT[r0 | c0],
+    q = Z_LAT[r1 | c0];
+  return (p + (Z_LAT[r0 | c1] - p) * sx) * (1 - sy) + (q + (Z_LAT[r1 | c1] - q) * sx) * sy;
+}
+/* 도트마다 부르는 사인은 표로(1024등분) */
+const Z_SIN = Float32Array.from({length: 1024}, (_, i) => Math.sin((i / 1024) * TAU)),
+  zSin = v => Z_SIN[(v * (1024 / TAU)) & 1023];
+/* 칠해 둔 그림. 가득 차면 오래 쓰지 않은 것부터 넷 중 하나를 비운다 */
+const ZB = new Map(),
+  ZB_MAX = 400;
+function zMemo(key, make) {
+  let c = ZB.get(key);
+  if (c)
+    ZB.delete(key); // 방금 쓴 것은 맨 뒤로
+  else {
+    if (ZB.size >= ZB_MAX) for (const k of [...ZB.keys()].slice(0, ZB_MAX / 4)) ZB.delete(k);
+    c = make();
+  }
+  ZB.set(key, c);
+  return c;
+}
+const Z_RGB = new Map();
+function zRgb(col) {
+  let q = Z_RGB.get(col);
+  if (!q) Z_RGB.set(col, (q = pxHex(col)));
+  return q;
+}
+/* 큰 바닥은 가운데부터 여러 장면에 나누어 칠한다. 장판은 어차피 가운데에서 퍼지며 깔리므로 티가 나지 않고,
+   범위 보너스를 끝까지 모은 큰 장판(반지름 300)이 깔리는 순간에도 화면이 멈칫하지 않는다 */
+const Z_STEP = 8000, // 한 장면에 칠하는 도트 수
+  Z_SMALL = 4000, // 이보다 작은 그림(반지름 34까지)은 늘 그 자리에서 다 칠한다
+  Z_JOBS = [];
+let Z_LEFT = Z_STEP; // 이번 장면에 남은 몫
+/* 한 장면에 한 번: 몫을 새로 받고, 칠하던 것을 이어서 칠한다 */
+function zWork() {
+  Z_LEFT = Z_STEP;
+  while (Z_JOBS.length && Z_LEFT > 0) if (Z_JOBS[0]()) Z_JOBS.shift();
+}
+/* 둥근 그림 한 장을 도트 단위로 칠한다.
+   px(u, v, d, a, x, y, D) → [색, 진하기] 또는 null.
+   u·v = 자리(둘레가 1) · a = 각도 · D = 둘레까지의 비율 · d = 들쭉날쭉한 가까지의 비율(k = 들어가는 정도, 늘 안쪽으로만)
+   sd = 모양 씨앗 · pad = 둘레 밖에 남길 칸 · th = 전체 진하기
+   flat = 가에서만 a와 d를 보는 그림(가운데에서는 각도를 셈하지 않아 큰 바닥이 빨리 칠해진다)
+   split = 크면 나누어 칠함(덜 칠한 동안 그림의 todo가 참) · done(그림) = 다 칠한 뒤 할 일 */
+function zPaint(r, sd, k, px, {pad = 2, th = 1, flat = false, split = false, done} = {}) {
+  const m = Math.ceil(r + pad),
+    n = 2 * m,
+    end = r + 1, // 칠하는 것은 둘레까지. 그 밖의 pad는 새길 물건이 삐져나올 자리다
+    c = document.createElement('canvas');
+  c.width = c.height = n;
+  const t = c.getContext('2d'),
+    im = t.createImageData(n, n);
+  if (!im) return c; // 화면 없는 시험
+  const out = im.data,
+    mid = flat ? Math.max(0, r - k * r - 4) ** 2 : 0,
+    p = [1, 2, 3].map(i => hash(i, sd + 5) * TAU),
+    edge = new Float32Array(129); // 가의 굴곡은 128등분 표로 한 번만 셈한다
+  for (let i = 0; i <= 128; i++) {
+    const a = (i / 128) * TAU - Math.PI,
+      w = 0.5 + 0.26 * Math.sin(2 * a + p[0]) + 0.16 * Math.sin(3 * a + p[1]) + 0.08 * Math.sin(5 * a + p[2]);
+    edge[i] = 1 / (1 - k * w);
+  }
+  let last = '',
+    rgb = null;
+  /* 가운데에서의 거리가 r0 이상 r1 미만인 도트를 칠한다 */
+  const ring = (r0, r1) => {
+    const q0 = r0 * r0,
+      q1 = r1 * r1;
+    for (let y = Math.max(0, Math.floor(m - r1)), Y = Math.min(n - 1, Math.ceil(m + r1)); y <= Y; y++) {
+      const dy = y + 0.5 - m,
+        dy2 = dy * dy,
+        half = q1 > dy2 ? Math.sqrt(q1 - dy2) : 0;
+      for (let x = Math.max(0, Math.floor(m - half)), X = Math.min(n - 1, Math.ceil(m + half)); x <= X; x++) {
+        const dx = x + 0.5 - m,
+          s = dx * dx + dy2;
+        if (s >= q1) continue;
+        if (s < q0) {
+          x = n - 1 - x; // 이미 칠한 가운데는 건너뛴다(좌우가 같으므로 맞은편으로)
+          continue;
+        }
+        const D = Math.sqrt(s) / r,
+          a = s < mid ? 0 : Math.atan2(dy, dx),
+          o = px(dx / r, dy / r, s < mid ? D : D * edge[((a + Math.PI) * (128 / TAU)) | 0], a, x, y, D);
+        if (!o) continue;
+        if (o[0] !== last) rgb = zRgb((last = o[0]));
+        const i = (y * n + x) * 4;
+        out[i] = rgb[0];
+        out[i + 1] = rgb[1];
+        out[i + 2] = rgb[2];
+        out[i + 3] = Math.min(255, 255 * o[1] * th);
+      }
+    }
+    const e = Math.min(m, Math.ceil(r1));
+    t.putImageData(im, 0, 0, m - e, m - e, 2 * e, 2 * e);
+  };
+  const area = q => Math.PI * q * q;
+  if (!split || area(end) <= Z_SMALL) {
+    ring(0, end);
+    Z_LEFT -= area(end);
+    if (done) done(c);
+    return c;
+  }
+  let r0 = 0;
+  /* 남은 몫만큼 바깥으로 한 겹 더 칠한다. 다 칠했으면 참 */
+  const job = () => {
+    const r1 = Math.sqrt(r0 * r0 + Z_LEFT / Math.PI);
+    if (r1 < end) {
+      ring(r0, r1);
+      r0 = r1;
+      Z_LEFT = 0;
+      return false;
+    }
+    ring(r0, end);
+    Z_LEFT -= area(end) - area(r0);
+    c.todo = false;
+    if (done) done(c);
+    return true;
+  };
+  c.todo = true;
+  if (Z_LEFT < 1 || !job()) Z_JOBS.push(job);
+  return c;
+}
+/* 칠한 그림 위에 작은 그림을 새겨 넣는다. L = [그림, x, y(밑동)] */
+function zStamp(c, L) {
+  const t = c.getContext('2d');
+  L.sort((p, q) => p[2] - q[2]);
+  for (const [s, x, y] of L)
+    t.drawImage(s, Math.round(c.width / 2 + x - s.width / 2), Math.round(c.height / 2 + y - s.height));
+  return c;
+}
+/* 가운데를 맞춰 붙인다. g = 퍼지는 정도(0~1) */
+function zPut(c, x, y, g = 1) {
+  if (g >= 1) b.drawImage(c, R(x) - c.width / 2, R(y) - c.height / 2);
+  else if (g > 0.02) b.drawImage(c, x - (c.width * g) / 2, y - (c.height * g) / 2, c.width * g, c.height * g);
+}
+const zSpr = (s, x, y) => b.drawImage(s, R(x - s.width / 2), R(y - s.height / 2)), // 가운데 맞춤
+  zStd = (s, x, y) => b.drawImage(s, R(x - s.width / 2), R(y - s.height)); // 바닥에 세움
+/* 한 칸 굵기의 도트 선. beginPath와 fill 사이에 부른다. t = 그릴 붓(칠해 두는 그림에 새길 때) */
+function zPxl(x0, y0, x1, y1, t = b) {
+  x0 = R(x0);
+  y0 = R(y0);
+  x1 = R(x1);
+  y1 = R(y1);
+  const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+  for (let i = 0; i <= n; i++) t.rect(R(x0 + ((x1 - x0) * i) / n), R(y0 + ((y1 - y0) * i) / n), 1, 1);
+}
+
+/* ---------- 테 ---------- */
+const zR = z => Math.max(1, Math.round(z.r));
+/* 둘레의 점 자리 [x, y, x, y …]. 점의 바깥 모서리가 반지름 r(진짜 범위)에 닿는다 */
+const Z_PTS = new Map();
+function zRingPts(r) {
+  let L = Z_PTS.get(r);
+  if (L) return L;
+  L = [];
+  const seen = new Set(),
+    n = Math.ceil((TAU * r) / 0.6);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU,
+      x = Math.round(Math.cos(a) * (r - 0.5) - 0.5),
+      y = Math.round(Math.sin(a) * (r - 0.5) - 0.5),
+      k = x * 4096 + y;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    L.push(x, y);
+  }
+  Z_PTS.set(r, L);
+  return L;
+}
+/* 테의 겹. up = 위쪽 절반의 색(고인 것의 가: 위는 땅 그늘, 아래는 빛) · o.out = 바깥에 두르는 어두운 선 */
+function zRimLayers(r, col, o, up) {
+  const P = zRingPts(r);
+  if (up)
+    return [
+      {P, col: up, top: true, h: 2},
+      {P, col, top: false, h: 1}
+    ];
+  return o.out
+    ? [
+        {P: zRingPts(r + 1), col: o.out, h: 1, wide: 1},
+        {P, col, h: 1}
+      ]
+    : [{P, col, h: 1}];
+}
+/* 테를 이루는 점마다 put(x, y, 높이)를 부른다. o.dash = 점선(dash칸마다 on칸) */
+function zRimDots({P, top, h}, r, o, put) {
+  for (let i = 0; i < P.length; i += 2) {
+    if (o.dash && (i >> 1) % o.dash >= o.on) continue;
+    if (top !== undefined && P[i + 1] < -0.12 * r !== top) continue;
+    put(P[i], P[i + 1], h);
+  }
+}
+/* 테 한 장. N = 겹친 장판들 [가운데까지 가로, 세로, 반지름]: 그 안에 든 점은 뺀다 */
+const Z_HIDE = 1.25; // 도트로 맞추느라 어긋나는 최대치(0.5 + 0.71). 이보다 깊이 든 점만 숨겨야 테가 끊기지 않는다
+function zRingArt(r, col, o, up, N = []) {
+  const c = document.createElement('canvas'),
+    m = r + 3;
+  c.width = c.height = 2 * m;
+  const t = c.getContext('2d');
+  for (const y of zRimLayers(r, col, o, up)) {
+    const H = N.map(([ex, ey, er]) => [ex - 0.5, ey - 0.5, Math.max(0, er + (y.wide || 0) - Z_HIDE) ** 2]);
+    t.fillStyle = y.col;
+    t.globalAlpha = y.wide ? 0.75 : 1;
+    zRimDots(y, r, o, (dx, dy, h) => {
+      for (const [ex, ey, d2] of H) if ((dx - ex) ** 2 + (dy - ey) ** 2 < d2) return;
+      t.fillRect(m + dx, m + dy, 1, h);
+    });
+  }
+  return c;
+}
+/* 온전한 테 */
+function zRing(r, col, o = {}, up = '') {
+  return zMemo(`R|${r}|${col}|${o.dash || 0}|${o.on || 0}|${o.out || ''}|${up}`, () => zRingArt(r, col, o, up));
+}
+/* 겹친 장판의 테를 하나로: 다른 장판 안에 든 점은 그리지 않아 바깥 둘레만 남는다.
+   o = {same(다른 것, 이것), col(z), al(z), up(z), in(안쪽으로 몇 칸), dash, on, out} */
+const Z_CUT = [new WeakMap(), new WeakMap()]; // 장판마다 이가 빠진 테 한 장씩(바깥 테, 안쪽 테). 이웃이 바뀔 때만 다시 그린다
+function zRims(Z, o) {
+  const cut = o.in || 0,
+    memo = Z_CUT[cut ? 1 : 0];
+  for (const z of Z) {
+    const r = zR(z) - cut;
+    if (r < 2) continue;
+    const col = o.col(z),
+      up = o.up ? o.up(z) : '',
+      N = [];
+    for (const e of Z)
+      if (e !== z && o.same(e, z) && (e.x - z.x) ** 2 + (e.y - z.y) ** 2 < (e.r + r) ** 2)
+        N.push([R(e.x) - R(z.x), R(e.y) - R(z.y), zR(e) - cut]);
+    b.globalAlpha = o.al(z);
+    if (!N.length) {
+      zPut(zRing(r, col, o, up), z.x, z.y);
+      continue;
+    }
+    const key = `${r}|${col}|${up}|${N.join('|')}`;
+    let m = memo.get(z);
+    if (!m || m.key !== key) memo.set(z, (m = {key, c: zRingArt(r, col, o, up, N)}));
+    zPut(m.c, z.x, z.y);
+  }
+  b.globalAlpha = 1;
+}
+
+/* ---------- 두루 쓰는 것 ---------- */
+const zEase = t => 1 - (1 - t) * (1 - t),
+  zFade = z => clamp(z.life / 0.5, 0, 1), // 끝나기 0.5초 전부터 옅어진다
+  zAge = z => (z.max > 0 ? Math.max(0, z.max - z.life) : 9),
+  zSeed = z => Math.abs(Math.round(z.x * 7 + z.y * 3)) % (z.r > 60 ? 2 : 8), // 모양은 여덟 벌, 큰 것은 두 벌만 칠해 다시 쓴다
+  zN = (n, q) => Math.max(1, Math.round(n * q.n)); // 장식 개수(q.n = 많이 겹치면 절반)
+/* i번째 장식의 자리(장판 안). s = 장식 종류마다 다른 씨앗 */
+function zIn(z, q, i, s, k = 0.8) {
+  const a = hash(i, s) * TAU,
+    d = Math.sqrt(hash(i, s + 1)) * k * q.r;
+  return [z.x + Math.cos(a) * d, z.y + Math.sin(a) * d];
+}
+/* 바닥에 새겨 두는 물건의 자리(가운데 기준) */
+function zSpot(q, i, s, k) {
+  const a = hash(i, q.sd + s) * TAU,
+    d = Math.sqrt(hash(i, q.sd + s + 1)) * k * q.r;
+  return [Math.cos(a) * d, Math.sin(a) * d];
+}
+const zHex = (col, def) => (/^#[0-9a-f]{6}$/i.test(col || '') ? col : def); // 이상한 색은 기본색으로
+/* 색 하나에서 뽑은 다섯 톤: [가장 짙음, 바닥, 밝은 얼룩, 제 색, 밝은 색] */
+const Z_RAMP = {};
+function zRamp(col) {
+  if (!Z_RAMP[col]) Z_RAMP[col] = [...[0.82, 0.6, 0.38].map(t => pxMix(col, '#0a0610', t)), col, lite(col)];
+  return Z_RAMP[col];
+}
+
+/* ---------- 작은 물건 ---------- */
+const Z_PAL = {
+    k: '#15101a',
+    w: '#fff8e4',
+    W: '#efe6d2',
+    y: '#ffd86a',
+    Y: '#e0a030',
+    o: '#ff9a3a',
+    O: '#c85a1a',
+    r: '#ff5a3a',
+    R: '#b02a1c',
+    g: '#8fdc6a',
+    G: '#4a9a3e',
+    D: '#25602c',
+    p: '#c4a0ff',
+    P: '#7a4ad0',
+    q: '#ff9ac0',
+    Q: '#d05a8c',
+    n: '#a87444',
+    N: '#6a4424',
+    s: '#c8ced8',
+    S: '#7a8290',
+    t: '#e8d8a8',
+    T: '#b89a5a',
+    c: '#e8faff',
+    C: '#8fd0ea',
+    B: '#3a7ad0',
+    h: '#d8c8e8',
+    H: '#9a86b8'
+  },
+  zm = (...rows) => mk(rows, Z_PAL);
+const ZI = {
+  // 약초밭: 삼(붉은 열매) · 도라지(다섯 쪽 꽃) · 쑥. 자라는 차례대로 세 장
+  sam: [
+    zm('g.g', '.G.', '.D.'),
+    zm('..r..', 'g.G.g', '.gGg.', '..D..', '..D..'),
+    zm('..rRr..', '..rrr..', 'gg.G.gg', '.gGGGg.', 'g..D..g', '...D...', '...D...')
+  ],
+  dora: [
+    zm('.g.', '.G.', '.D.'),
+    zm('.p.', 'pPp', '.G.', 'gG.', '.D.'),
+    zm('p.p.p', '.pwp.', 'ppPpp', '..G..', 'g.Gg.', '.GG..', '..D..')
+  ],
+  ssuk: [zm('g.g', '.G.'), zm('g.g.g', '.gGg.', '..D..'), zm('g.g.g', '.gGg.', 'g.G.g', '.gGg.', '..D..')],
+  // 약재: 감초 · 대추 · 인삼 뿌리
+  gam: zm('.tt.', 'tTTt', '.tt.'),
+  dae: zm('.rR.', 'rRRR', '.RR.'),
+  root: zm('.g.g..', '..G...', '..ww..', '.wWWw.', '..WW..', '.W.W.W', 'W..W..'),
+  // 쑥뜸
+  cone: [
+    zm('...y...', '..yoy..', '..oOo..', '.sTTTs.', '.TTnTT.', 'sTnTTnS', 'TTTnTTS', '.NNNNN.'),
+    zm('...o...', '..oyo..', '..OoO..', '.sTTTs.', '.TTnTT.', 'sTnTTnS', 'TTTnTTS', '.NNNNN.')
+  ],
+  plus: zm('.w.', 'wgw', '.w.'), // 회복 반짝임
+  spark: zm('.w.', 'www', '.w.'),
+  // 땅에 꽂힌 화살
+  arrow: [
+    zm('w..w..', 'wn.w..', '.wnw..', '..nw..', '..n...', '...n..', '...n..', '...N..', '..kNk.'),
+    zm('..r..r', '..r.nr', '..rnr.', '..rn..', '...n..', '..n...', '..n...', '..N...', '.kNk..'),
+    zm('w.w', 'wnw', 'wnw', '.n.', '.n.', '.n.', '.n.', '.N.', 'kNk')
+  ],
+  grain: [zm('w'), zm('ww'), zm('w', 'W'), zm('t')],
+  heap: zm('....w....', '..wwWww..', '.wwWwwWw.', 'wWwwWwwWT', 'TTTTTTTTT'),
+  petal: [zm('q'), zm('qw'), zm('q', 'Q'), zm('.q', 'qQ'), zm('qq', '.Q')],
+  feather: [zm('...w', '..wW', '.wWn', 'wWn.', 'Wn..', 'n...'), zm('wWWn', '.wWn', '..n.')]
+};
+
+/* ======================= 내 장판 =======================
+   재질 ZM[이름] = {c: [가장 짙음, 바닥, 밝은 얼룩, 고인 것의 가, 점선] (없으면 장판 색에서 뽑음), k: 가의 들쭉날쭉함, a: 진하기,
+   rim: 고인 것, fr: 돌려 쓰는 장수, px(q, c): 도트 하나의 색을 정하는 식, bake(그림, q): 다 칠한 뒤 새길 물건, pad·flat: zPaint에 넘기는 것}  */
+const ZM = {
+  herbal: {
+    c: ['#141c0c', '#2f4418', '#4a6a26', '#a8d870', '#d8ffa8'],
+    k: 0.02,
+    a: 0.78,
+    rim: 1,
+    bake(c, q) {
+      const L = [];
+      for (let i = 0; i < Math.max(3, q.r / 5); i++) L.push([i % 3 ? ZI.gam : ZI.dae, ...zSpot(q, i, 71, 0.68)]);
+      return zStamp(c, L);
+    }
+  },
+  bigtonic: {
+    c: ['#2a1608', '#7a4a16', '#a06c24', '#ffd070', '#fff0b0'],
+    k: 0.02,
+    a: 0.7,
+    rim: 1,
+    bake(c, q) {
+      const L = [[ZI.root, -q.r * 0.3, q.r * 0.05]];
+      for (let i = 0; i < Math.max(4, q.r / 5); i++) L.push([i % 3 ? ZI.dae : ZI.gam, ...zSpot(q, i, 73, 0.72)]);
+      return zStamp(c, L);
+    }
+  },
+  poison: {
+    // 천독지: 여러 독이 섞여 도는 못
+    c: ['#1a0c2c', '#381c5a', '#4c2a78', '#a47ae0', '#dcb4ff'],
+    k: 0.02,
+    rim: 1,
+    flat: 1,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      if (d > 1 || (1 - d) * q.r < 0.8) return null;
+      const w = zSin(x * 0.1 + y * 0.24 + zNz(x / 15, y / 11, q.sd) * 8 + q.sd) + (zB4(x, y) - 0.5) * 0.6;
+      return [w > 1.05 ? '#5f8644' : w > 0.72 ? '#5a3a86' : w < -0.7 ? c[0] : w > 0 ? c[2] : c[1], 0.72];
+    }
+  },
+  meadow: {
+    // 약초밭: 고랑을 낸 흙
+    c: ['#1c140c', '#4a3420', '#6a4c2c', '#7fc86a', '#c8ffb0'],
+    k: 0.1,
+    flat: 1,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      if (d > 1) return null;
+      const f = (((y + Math.round(Math.sin(x * 0.22 + q.sd) * 0.8)) % 5) + 5) % 5,
+        n = zNz(x / 3, y / 3, q.sd);
+      if (d > 1 - 1.4 / q.r) return n > 0.4 ? ['#4a8a3e', 0.9] : null;
+      return [f === 0 ? c[0] : f < 3 ? (n > 0.7 ? '#7e5c36' : c[2]) : c[1], 0.86];
+    }
+  },
+  smoke: {
+    // 비상: 덩이진 독 연기
+    c: ['#241a34', '#4a3a66', '#6a5690', '#a88ad8', '#d8c0f8'],
+    k: 0.14,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      const n = zNz(x / 9, y / 7, q.sd);
+      if (d > 1 || 1.05 - d + (n - 0.5) * 0.5 < zB4(x, y) * 0.42) return null;
+      return [n > 0.62 ? c[2] : n < 0.3 ? c[0] : c[1], 0.55];
+    }
+  },
+  ember: {c: ['#160a08', '#3a1a10', '#70301a', '#c85a24', '#ffd0a0'], k: 0.12, a: 0.86},
+  inkring: {
+    // 묵향 결계: 붓으로 한 번에 그은 원. 늘 따라다니므로 안은 비워 둔다
+    c: ['#0a080e', '#1a1424', '#3a3050', '#8a78b4', '#b8a8dc'],
+    k: 0,
+    px: (q, c) => (u, v, d, a, x, y, D) => {
+      if (D > 1) return null;
+      const st = ((a + Math.PI) / TAU + 0.62) % 1, // 붓을 댄 곳(0)에서 뗀 곳(1)까지
+        n = zNz(a * 2.2 + 20, D * q.r * 0.9, q.sd),
+        wd = (1.6 + 4.2 * Math.pow(1 - st, 0.8) + (n - 0.5) * 1.6) * Math.min(1, st * 30 + 0.3),
+        e = (0.965 - D) * q.r; // 바깥 선에서 안쪽으로 몇 칸인가
+      if (e > 0 && e < wd) {
+        if (st > 0.45 && zNz(a * 9 + 40, D * q.r * 1.6, q.sd + 3) < (st - 0.45) * 1.1) return null; // 비백: 끝으로 갈수록 붓이 마른다
+        return [e < 1 ? c[2] : c[1], 0.92];
+      }
+      return e >= wd && e < wd + 9 && zB4(x, y) > 0.45 + ((e - wd) / 9) * 0.55 ? [c[2], 0.32] : null;
+    }
+  },
+  ink: {
+    // 대일필: 종이에 번진 먹
+    c: ['#0a080e', '#16121c', '#2c2638', '#6a6080', '#b8b0c8'],
+    k: 0.16,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      const n = zNz(x / 4, y / 4, q.sd),
+        f = 1.1 - d + (n - 0.5) * 0.3;
+      if (d > 1 || f < zB4(x, y) * 0.26) return null;
+      if (f > 0.16 && f < 0.24) return ['#050408', 0.95]; // 마르며 진해진 먹 테
+      return [n > 0.7 && f > 0.3 ? c[2] : c[1], f < 0.14 ? 0.7 : 0.9];
+    }
+  },
+  whirl: {
+    // 울돌목 회오리: 감겨 드는 물살. 열두 장을 돌려 쓴다
+    c: ['#050f1c', '#12385c', '#20689c', '#8fd4f8', '#e0f8ff'],
+    k: 0.03,
+    fr: 12,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      if (d > 1) return null;
+      if (d < 0.13) return ['#020810', 0.95];
+      const s = Math.sin(3 * a + 7.5 * Math.pow(d, 0.7) + (q.ph / 12) * TAU) + (zNz(x / 4, y / 4, q.sd) - 0.5) * 0.7,
+        t = s + (zB4(x, y) - 0.5) * 0.35;
+      if (t > 0.92) return [c[4], 0.95];
+      if (t > 0.62) return [c[3], 0.92];
+      return [t > -0.1 ? c[2] : t > -0.7 ? c[1] : c[0], 0.86];
+    }
+  },
+  arrowf: {
+    c: ['#18120e', '#4a3c2e', '#645240', '#c9a06a', '#ffe0a8'],
+    k: 0.12,
+    a: 0.6,
+    pad: 8,
+    bake(c, q) {
+      const L = [];
+      for (let i = 0; i < Math.max(6, q.r / 2.4); i++) L.push([ZI.arrow[i % 3], ...zSpot(q, i, 31, 0.82)]);
+      return zStamp(c, L);
+    }
+  },
+  obang: {
+    // 오방신장기: 방위의 색과 둘레의 괘
+    mix: col => [
+      '#120e18',
+      pxMix(col, '#2a2430', 0.55),
+      pxMix(col, '#3a3444', 0.25),
+      pxMix(col, '#ffffff', 0.3),
+      '#fff6d0'
+    ],
+    k: 0.04,
+    px: (q, c) => (u, v, d, a, x, y, D) => {
+      if (d > 1) return null;
+      const t = (a / TAU) * 8 + 8.5, // 여덟 방위
+        i = Math.floor(t) % 8,
+        w = Math.abs((t % 1) - 0.5) * (TAU / 8) * D * q.r,
+        e = (1 - D) * q.r;
+      for (let j = 0; j < 3; j++) {
+        const g = 2 + j * 2.2;
+        if (e >= g && e < g + 1.1 && w < 3.4) return (i >> j) & 1 || w > 0.9 ? ['#fff0b8', 0.92] : null; // 괘의 효 셋
+      }
+      if (d > 0.72 + zB4(x, y) * 0.1) return [c[1], 0.62];
+      return [zB4(x, y) > 0.55 ? c[2] : c[1], 0.62 - d * 0.2];
+    }
+  },
+  geumjul: {
+    // 성황 결계: 흰 종이를 끼운 왼새끼 금줄이 둘레를 두른다
+    c: ['#3a1410', '#6a2418', '#8a3624', '#e8d8a8', '#fff6d0'],
+    k: 0,
+    pad: 6,
+    px: (q, c) => (u, v, d, a, x, y, D) => {
+      if (D > 1) return null;
+      const e = (1 - D) * q.r,
+        tw = ((((a / TAU) * Math.round(q.r * 1.25) - e * 0.34) % 1) + 1) % 1; // 새끼의 꼬임
+      if (e < 0.6 || (e > 4.2 && e < 5)) return ['#2a1a0c', 0.85];
+      if (e <= 4.2) return [tw < 0.18 ? '#6a4c24' : tw < 0.55 ? '#d8b870' : '#b08a48', 0.96];
+      if (zB4(x, y) >= 0.3 - (1 - D) * 0.32) return null;
+      return [zNz(x / 8, y / 8, q.sd) > 0.5 ? c[2] : c[1], 0.5];
+    },
+    bake(c, q) {
+      const t = c.getContext('2d'),
+        n = Math.max(8, Math.round(q.r / 5));
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * TAU + 0.2,
+          x = Math.round(c.width / 2 + Math.cos(a) * (q.r - 2.6)),
+          y = Math.round(c.height / 2 + Math.sin(a) * (q.r - 2.6));
+        t.fillStyle = '#b8a890';
+        t.fillRect(x - 1, y, 4, 7);
+        t.fillStyle = '#fffaf0';
+        t.fillRect(x - 1, y, 3, 3);
+        t.fillRect(x, y + 3, 3, 3);
+      }
+      return c;
+    }
+  },
+  petals: {
+    c: ['#34162a', '#5a2a46', '#7c4062', '#ff9ac0', '#ffd8e8'],
+    k: 0.1,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      const n = zNz(x / 6, y / 6, q.sd);
+      if (d > 1 || 1.02 - d + (n - 0.5) * 0.3 < zB4(x, y) * 0.35) return null;
+      return [n > 0.6 ? c[2] : c[1], 0.5];
+    },
+    bake(c, q) {
+      const L = [];
+      for (let i = 0; i < Math.min(130, (q.r * q.r) / 7); i++) L.push([ZI.petal[i % 5], ...zSpot(q, i, 21, 0.94)]);
+      return zStamp(c, L);
+    }
+  },
+  rice: {
+    c: ['#1c1610', '#5a4a34', '#76624a', '#c8b080', '#fff4d8'],
+    k: 0.1,
+    a: 0.66,
+    bake(c, q) {
+      const L = [];
+      for (let i = 0; i < Math.min(150, (q.r * q.r) / 6); i++) L.push([ZI.grain[i % 4], ...zSpot(q, i, 11, 0.93)]);
+      L.push([ZI.heap, -0.34 * q.r, -0.04 * q.r], [ZI.heap, 0.36 * q.r, 0.22 * q.r], [ZI.heap, 0.02 * q.r, 0.56 * q.r]);
+      return zStamp(c, L);
+    }
+  },
+  gori: {
+    // 버들고리: 결이 번갈아 엮인 고리짝
+    c: ['#1c1408', '#5e4622', '#8a6a38', '#d8b878', '#fff0c0'],
+    k: 0,
+    px: (q, c) => (u, v, d, a, x, y, D) => {
+      if (D > 1) return null;
+      const e = D * q.r,
+        j = Math.floor(e / 3.1), // 가운데에서 몇 번째 줄
+        n = Math.max(5, Math.round(((j + 0.5) * 3.1 * TAU) / 5.2)), // 그 줄의 코
+        s = (a / TAU + 1) * n + (j % 2) * 0.5,
+        t = s % 1,
+        f = (e / 3.1) % 1;
+      if (e < 3.4) return [c[0], 0.9];
+      if (f < 0.2 || t < 0.13) return [c[0], 0.88];
+      if (D > 1 - 3.2 / q.r) return [t < 0.5 ? '#e8cc90' : c[2], 0.95]; // 둘레에 댄 테
+      return [Math.floor(s) % 2 ? (f > 0.72 ? c[2] : c[3]) : f > 0.6 ? c[1] : c[2], 0.9];
+    }
+  },
+  hyeong: {
+    // 형평의 깃발: 고르게 놓인 저울
+    c: ['#2a1a10', '#6a4a24', '#8a6430', '#ffd070', '#fff0b8'],
+    k: 0.02,
+    flat: 1,
+    px: (q, c) => (u, v, d, a, x, y, D) => {
+      if (D > 1) return null;
+      const X = u * q.r,
+        Y = v * q.r,
+        arm = q.r * 0.6, // 저울대 반쪽
+        beam = -q.r * 0.2,
+        dish = q.r * 0.22;
+      if (Math.abs(Y - beam) < 0.7 && Math.abs(X) < arm + 0.5) return [c[3], 0.9];
+      for (const s of [-1, 1]) {
+        const dx = X - s * arm,
+          t = (Y - beam) / (dish - beam);
+        if (t > 0 && t < 1 && Math.abs(Math.abs(dx) - t * q.r * 0.17) < 0.6) return [c[3], 0.6]; // 접시를 맨 끈
+        const pp = Math.hypot(dx / (q.r * 0.2), (Y - dish) / (q.r * 0.09));
+        if (pp < 1 && Y > dish - 1) return [pp > 0.8 ? c[4] : c[3], 0.85];
+      }
+      if (Math.abs(D - 0.86) * q.r < 0.55) return zB4(x, y) > 0.2 ? [c[3], 0.6] : null;
+      if (zB4(x, y) >= 0.34 + (1 - D) * 0.25) return null;
+      return [zNz(x / 8, y / 8, q.sd) > 0.5 ? c[2] : c[1], 0.5];
+    }
+  },
+  gust: {
+    c: ['#16222e', '#2c485e', '#4a7088', '#bfe0ff', '#e8f6ff'],
+    k: 0.06,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      if (d > 1) return null;
+      const s = Math.sin(2 * a + d * 6 + q.sd) + (zNz(x / 7, y / 7, q.sd) - 0.5);
+      return zB4(x, y) < 0.23 + s * 0.22 ? [s > 0.6 ? c[2] : c[1], 0.5] : null;
+    }
+  },
+  plain: {k: 0.02, a: 0.7, rim: 1} // 표에 없는 것: 장판 색의 물결
+};
+/* 두루 쓰는 바탕: 얼룩 세 톤을 점으로 섞는다. 고인 것이 아니면 끝이 흩어진다 */
+const zStain = (x, y, sd, c) => {
+  const m = zNz(x / 7, y / 5.8, sd) + (zB4(x, y) - 0.5) * 0.28;
+  return m > 0.6 ? c[2] : m < 0.14 ? c[0] : c[1];
+};
+const zStainPx = M => (q, c) => (u, v, d, a, x, y) => {
+  if (d > 1 || (M.rim ? (1 - d) * q.r < 0.8 : zB4(x, y) < (d - 0.94) * 14)) return null;
+  return [zStain(x, y, q.sd, c), M.a || 0.8];
+};
+function zCols(M, col) {
+  if (M.c) return M.c;
+  if (!M.mix) return zRamp(col);
+  if (!M.memo) M.memo = {};
+  return M.memo[col] || (M.memo[col] = M.mix(col));
+}
+/* 재질의 바닥 그림. ph = 돌려 쓰는 그림에서 몇째 장.
+   내 장판은 클수록 옅다(넓은 바닥이 화면을 덮지 않게: 반지름 21까지 그대로, 68부터 70%) */
+const zFloorKey = (key, col, r, sd, ph) => `F|${key}|${ZM[key].c ? '' : col}|${r}|${sd}|${ph}`;
+function zFloor(key, col, r, sd, ph = 0) {
+  return zMemo(zFloorKey(key, col, r, sd, ph), () => {
+    const M = ZM[key],
+      q = {r, sd, ph};
+    return zPaint(r, sd, Math.min(M.k, 3 / r), (M.px || zStainPx(M))(q, zCols(M, col)), {
+      pad: M.pad,
+      th: key.startsWith('e_') ? 1 : clamp(1.14 - r * 0.0065, 0.7, 1),
+      flat: M.flat || !M.px,
+      split: true,
+      done: M.bake && (c => M.bake(c, q))
+    });
+  });
+}
+/* 지금 보일 바닥. 돌려 쓰는 그림은 이번 장을 아직 다 못 칠했으면 앞서 다 칠한 장을 쓴다 */
+function zPic({key, col, M, z, sd}) {
+  const r = zR(z),
+    n = M.fr || 1,
+    ph = n > 1 ? Math.floor(G.time * 14) % n : 0,
+    c = zFloor(key, col, r, sd, ph);
+  for (let i = 1; c.todo && i < n; i++) {
+    const e = ZB.get(zFloorKey(key, col, r, sd, (ph + n - i) % n));
+    if (e && !e.todo) return e;
+  }
+  return c;
+}
+
+/* 장판의 이름표(kind)나 만든 기술(src)에서 재질을 고른다 */
+const ZKIND = {
+    pool: 'poison',
+    herb: 'meadow',
+    fire: 'ember',
+    gust: 'gust',
+    rice: 'rice',
+    arrows: 'arrowf',
+    flag: 'obang',
+    petal: 'petals'
+  },
+  ZSRC = {
+    bisang: 'smoke',
+    ilpil: 'ink',
+    mukhyang: 'inkring',
+    uldolmok: 'whirl',
+    gorideonji: 'gori',
+    gorideot: 'gori',
+    f_gorichu: 'gori',
+    gitbal: 'hyeong',
+    call: 'geumjul'
+  };
+function zoneMat(z) {
+  if (z.src === 'yaktang' || z.src === 'f_yakbang') return z.heal ? 'bigtonic' : 'herbal'; // 십전대보탕(진화)만 회복된다. f_yakbang = 합공 「약방울」
+  return (z.kind ? ZKIND[z.kind] : ZSRC[z.src]) || 'plain';
+}
+
+/* ---------- 움직이는 것 ----------
+   ZD[재질](z, q). q = {r: 지금 퍼진 반지름, f: 진하기, age: 깔린 지 몇 초, sd: 모양 씨앗, n: 장식 비율, c: 재질의 색, col: 장판의 색} */
+/* 퍼지는 물결 most개(많이 겹치면 절반) */
+function zWave(z, q, col, most, sp) {
+  const n = zN(most, q);
+  for (let i = 0; i < n; i++) {
+    const v = G.time * sp + i / n,
+      t = v % 1,
+      [x, y] = zIn(z, q, i + Math.floor(v) * 7, q.sd + 61, 0.55),
+      r = 2 + t * Math.min(9, q.r * 0.34);
+    b.globalAlpha = (1 - t) * 0.75 * q.f;
+    pxRing(x, y, r, r * 0.8, col, 0, 0, 0);
+  }
+}
+/* 끓어오르는 기포: 부풀다 터진다 */
+function zBoil(z, q, n, col) {
+  b.globalAlpha = q.f;
+  for (let i = 0; i < n; i++) {
+    const v = G.time * (0.6 + hash(i, q.sd + 3) * 0.5) + hash(i, q.sd),
+      t = v % 1,
+      [px, py] = zIn(z, q, i + Math.floor(v) * 13, q.sd + 11, 0.8),
+      x = R(px),
+      y = R(py);
+    b.fillStyle = col;
+    if (t > 0.8) {
+      const s = 1 + (t - 0.8) * 4;
+      for (const [dx, dy] of [
+        [-2, -1],
+        [2, -1],
+        [0, -3]
+      ])
+        b.fillRect(R(px + dx * s), y + dy, 1, 1);
+    } else if (t < 0.54) {
+      const s = t < 0.27 ? 1 : 2;
+      b.fillRect(x - 1, y - 1, s, s);
+    } else {
+      b.fillRect(x - 1, y - 2, 2, 1);
+      b.fillRect(x - 1, y + 1, 2, 1);
+      b.fillRect(x - 2, y - 1, 1, 2);
+      b.fillRect(x + 1, y - 1, 1, 2);
+      b.fillStyle = '#ffffff';
+      b.fillRect(x - 1, y - 1, 1, 1);
+    }
+  }
+}
+/* 연기 덩이: 작은 덩이 다섯이 뭉친 뭉게구름. 색 셋 = 그늘, 몸, 빛 */
+const Z_PUFF = [
+  [-0.42, 0.12, 0.5],
+  [0.4, 0.16, 0.48],
+  [0.02, -0.22, 0.56],
+  [-0.16, 0.34, 0.42],
+  [0.26, 0.38, 0.36]
+];
+function zPuff(s, dark, body, light, i = s) {
+  const sd = i % 3;
+  return zMemo(`U|${s}|${body}|${sd}`, () => {
+    const B = Z_PUFF.map(([x, y, r], j) => [x + (hash(j, sd) - 0.5) * 0.24, y + (hash(j, sd + 9) - 0.5) * 0.2, r]);
+    return zPaint(s, 1, 0, (u, v0, d, a, x, y) => {
+      const v = v0 / 0.82; // 조금 납작하게
+      let f = 0,
+        top = 0;
+      for (const [bx, by, r] of B) {
+        const h = 1 - Math.sqrt((u - bx) ** 2 + (v - by) ** 2) / r;
+        if (h > f) {
+          f = h;
+          top = (by - v) / r + ((bx - u) / r) * 0.35;
+        }
+      }
+      if (f < zB4(x, y) * 0.34) return null;
+      return [top > 0.3 && f > 0.12 ? light : top < -0.35 ? dark : body, 0.85];
+    });
+  });
+}
+const zFume = (s, i) => zPuff(s, '#3e3058', '#6e5a9a', '#a894d4', i); // 비상의 독 연기
+/* 서 있으면 체력이 차는 장판의 표시: 십자 반짝임이 오른다 */
+function zPlus(z, q) {
+  const n = q.r > 30 ? 5 : 4;
+  for (let i = 0; i < n; i++) {
+    const v = G.time * 0.5 + i / n,
+      t = v % 1,
+      [x, y] = zIn(z, q, i + Math.floor(v) * 5, q.sd + 81, 0.7);
+    b.globalAlpha = Math.min(1, (1 - t) * 2) * q.f;
+    zSpr(ZI.plus, x, y - 3 - t * 14);
+  }
+}
+function zSteam(z, q) {
+  for (let i = 0; i < 3; i++) {
+    const t = (G.time * 0.4 + i / 3 + q.sd * 0.13) % 1;
+    b.globalAlpha = Math.sin(t * Math.PI) * 0.42 * q.f;
+    zSpr(
+      zPuff(3 + (i % 2), '#b8b0a0', '#e8e0d0', '#ffffff'),
+      z.x + Math.cos(i * 2.1) * q.r * 0.4 + Math.sin(t * 5 + i) * 3,
+      z.y - 4 - t * 18
+    );
+  }
+}
+/* 땅에 박아 세운 깃발. o = {h: 깃대 높이, n: 깃발 폭, s: 깃발 높이, col, top, low: 위아래 가의 색, wave: 나부낌, cut: 끝을 뾰족하게, mark(i, x, y): 무늬} */
+function zFlag(z, q, o) {
+  const X = R(z.x),
+    Y = R(z.y) + 1,
+    up = Math.min(1, q.age / 0.28), // 깃대가 솟은 뒤 깃발이 펴진다
+    h = R(o.h * up),
+    top = Y - o.h;
+  b.globalAlpha = q.f;
+  b.fillStyle = 'rgba(0,0,0,.45)';
+  b.fillRect(X - 3, Y, 8, 1);
+  b.fillStyle = '#6a4424';
+  b.fillRect(X, Y - h, 1, h);
+  b.fillStyle = '#b8824c';
+  b.fillRect(X + 1, Y - h, 1, h);
+  if (up < 1) return;
+  b.fillStyle = '#ffd86a';
+  b.fillRect(X, top - 3, 2, 3);
+  b.fillRect(X - 1, top - 2, 4, 1);
+  for (let i = 0; i < o.n; i++) {
+    const x = X + 2 + i,
+      cut = o.cut && i > o.n - 3 ? (i - o.n + 3) * 2 : 0,
+      y = top + Math.round(Math.sin(G.time * o.wave - i * 0.5 + z.x) * (0.35 + i * 0.125)) + cut,
+      s = o.s - cut * 2;
+    b.fillStyle = o.col;
+    b.fillRect(x, y, 1, s);
+    b.fillStyle = o.top;
+    b.fillRect(x, y, 1, 1);
+    b.fillStyle = o.low;
+    b.fillRect(x, y + s - 1, 1, 1);
+    o.mark(i, x, y - cut);
+  }
+}
+const ZD = {
+  herbal(z, q) {
+    zWave(z, q, '#d0ffa0', 2, 0.6);
+    zBoil(z, q, zN(5, q), '#c8f090');
+    zSteam(z, q);
+  },
+  bigtonic(z, q) {
+    zWave(z, q, '#fff0b0', 2, 0.6);
+    zBoil(z, q, zN(6, q), '#ffe08a');
+    zSteam(z, q);
+  },
+  poison(z, q) {
+    zWave(z, q, '#d8b0ff', 3, 0.45);
+    zBoil(z, q, zN(Math.min(16, 3 + q.r / 7), q), '#dcb8ff');
+    for (let i = 0; i < zN(q.r / 16 + 2, q); i++) {
+      const v = G.time * 0.28 + i * 0.37,
+        t = v % 1,
+        [x, y] = zIn(z, q, i + Math.floor(v) * 9, q.sd + 41, 0.7);
+      b.globalAlpha = Math.sin(t * Math.PI) * 0.5 * q.f;
+      zSpr(zPuff(4 + (i % 3), '#3a1e5c', '#7a4ab8', '#b48af0'), x + Math.sin(t * 5 + i) * 3, y - t * 14);
+    }
+  },
+  meadow(z, q) {
+    // 고랑에 줄 맞춰 돋아 자란다
+    const n = Math.min(26, Math.max(7, zN((z.r * z.r) / 24, q))),
+      L = [];
+    for (let i = 0; i < n; i++) {
+      const [x, y] = zIn(z, z, i, q.sd + 51, 0.86);
+      L.push([x, z.y + Math.round((y - z.y) / 5) * 5 + 2, i]);
+    }
+    L.sort((p, o) => p[1] - o[1]);
+    b.globalAlpha = q.f;
+    for (const [x, y, i] of L) {
+      const age = (q.age - hash(i, q.sd + 7) * 0.5) / 0.22;
+      if (age < 0) continue;
+      const K = i % 5 < 2 ? ZI.sam : i % 5 < 4 ? ZI.dora : ZI.ssuk;
+      zStd(K[Math.min(2, Math.floor(age))], x + (Math.sin(G.time * 2 + i) > 0.75 ? 1 : 0), y + 1);
+    }
+  },
+  smoke(z, q) {
+    const big = z.r > 50, // 큰 장판은 덩이를 키우지 않고 수를 늘려 고르게 흩는다(칠해 둔 덩이를 다시 쓰려고)
+      n = zN(big ? Math.min(40, 8 + z.r / 5) : 8 + z.r / 9, q);
+    b.globalAlpha = 0.55 * q.f;
+    for (let i = 0; i < n; i++) {
+      const a = G.time * (0.3 + (i % 3) * 0.09) + i * (big ? 2.4 : (TAU * 2) / n),
+        d = 0.16 + 0.62 * Math.sqrt((i + 0.5) / n) + 0.06 * Math.sin(G.time * 0.7 + i),
+        s = 2 * clamp(Math.round((z.r * (0.2 + 0.12 * hash(i, 9)) * (1.15 - ((i + 0.5) / n) * 0.35)) / 2), 3, 8); // 크기는 여섯 가지만
+      zSpr(zFume(s, i), z.x + Math.cos(a) * q.r * d, z.y + Math.sin(a) * q.r * d - 2);
+    }
+    b.fillStyle = '#fffaff'; // 흩날리는 흰 가루
+    for (let i = 0; i < zN(7, q); i++) {
+      const v = G.time * 0.5 + i * 0.31,
+        t = v % 1,
+        [x, y] = zIn(z, q, i + Math.floor(v) * 7, q.sd + 31, 0.8);
+      b.globalAlpha = Math.sin(t * Math.PI) * q.f;
+      b.fillRect(R(x + Math.sin(t * 6 + i) * 3), R(y - 8 + t * 10), 1, 1);
+    }
+  },
+  ember(z, q) {
+    b.globalAlpha = q.f;
+    for (let i = 0; i < zN(Math.max(5, q.r / 2.4), q); i++) {
+      const [x, y] = zIn(z, q, i, q.sd + 21, 0.86),
+        v = Math.sin(G.time * (4 + hash(i, q.sd) * 5) + i * 2.3);
+      if (v < -0.35) continue;
+      b.fillStyle = v > 0.6 ? '#ffe08a' : v > 0.1 ? '#ff9a3a' : '#c8481c';
+      b.fillRect(R(x), R(y), v > 0.35 ? 2 : 1, 1);
+    }
+    if (q.age > 0.15) zStd(ZI.cone[Math.floor(G.time * 7) % 2], z.x, z.y + 5);
+    for (let i = 0; i < 4; i++) {
+      const t = (G.time * 0.55 + i / 4) % 1;
+      b.globalAlpha = (1 - t) * 0.75 * q.f;
+      b.fillStyle = t < 0.4 ? '#e8dcc8' : '#a89c90';
+      b.fillRect(
+        R(z.x + Math.sin(t * 7 + G.time) * (1 + t * 3)),
+        R(z.y - 4 - t * 17),
+        t < 0.5 ? 1 : 2,
+        t < 0.5 ? 2 : 1
+      );
+    }
+  },
+  inkring(z, q) {
+    // 피어오르는 먹 향 가닥
+    for (let i = 0; i < zN(6, q); i++) {
+      const v = G.time * 0.32 + i / 6,
+        t = v % 1,
+        a = i * 1.05 + Math.floor(v) * 2.4,
+        x = z.x + Math.cos(a) * q.r * 0.9,
+        y = z.y + Math.sin(a) * q.r * 0.9;
+      b.fillStyle = i % 2 ? '#b8a8dc' : '#6a5a8a';
+      for (let k = 0; k < 8; k++) {
+        b.globalAlpha = Math.sin(t * Math.PI) * (1 - k / 9) * 0.8 * q.f;
+        b.fillRect(R(x + Math.sin(k * 0.8 + G.time * 2 + i) * 2), R(y - t * 9 - k * 1.6), k < 3 ? 2 : 1, 1);
+      }
+    }
+  },
+  ink(z, q) {
+    b.globalAlpha = q.f;
+    for (let i = 0; i < zN(3, q); i++) {
+      // 튀는 먹 방울
+      const v = G.time * 0.9 + i / 3 + q.sd * 0.11,
+        t = v % 1,
+        [x, y] = zIn(z, q, i + Math.floor(v) * 5, q.sd + 51, 0.7),
+        X = R(x + (t - 0.5) * 7),
+        Y = R(y - Math.sin(t * Math.PI) * 8);
+      b.fillStyle = '#0a080e';
+      b.fillRect(X, Y, 2, 2);
+      b.fillStyle = '#8a80a8';
+      b.fillRect(X, Y, 1, 1);
+    }
+    b.fillStyle = '#7a7098'; // 젖은 윤기
+    for (let i = 0; i < zN(4, q); i++) {
+      const [x, y] = zIn(z, q, i, q.sd + 45, 0.55);
+      b.globalAlpha = Math.max(0, Math.sin(G.time * 2 + i * 1.9)) * 0.8 * q.f;
+      b.fillRect(R(x), R(y), 3, 1);
+    }
+  },
+  whirl(z, q) {
+    b.fillStyle = '#ffffff';
+    for (let i = 0; i < zN(8, q); i++) {
+      const t = (G.time * 1.1 + i / 8) % 1,
+        a = i * 2.4 + G.time * 3;
+      b.globalAlpha = (1 - t) * q.f;
+      b.fillRect(
+        R(z.x + Math.cos(a) * q.r * 0.86),
+        R(z.y + Math.sin(a) * q.r * 0.86 - Math.sin(t * Math.PI) * 8),
+        1,
+        2
+      );
+    }
+  },
+  arrowf(z, q) {
+    for (let i = 0; i < zN(5, q); i++) {
+      const v = G.time * 2.4 + i / 5,
+        t = v % 1,
+        [x0, y0] = zIn(z, q, i + Math.floor(v) * 7, q.sd + 41, 0.75),
+        x = x0 + (1 - t) * 9,
+        y = y0 - (1 - t) * 40;
+      b.globalAlpha = 0.95 * q.f;
+      b.fillStyle = '#ffe9b8';
+      b.beginPath();
+      zPxl(x, y, x + 2, y - 9);
+      b.fill();
+      b.fillStyle = '#ffffff';
+      b.fillRect(R(x), R(y), 1, 2);
+    }
+  },
+  obang(z, q) {
+    const black = q.col === '#4a4552', // 흑기는 바탕을 더 짙게
+      white = q.col === '#efe6d2',
+      col = black ? '#2c2836' : q.col;
+    zFlag(z, q, {
+      h: 27,
+      n: 14,
+      s: 12,
+      col,
+      top: black ? '#8a8494' : lite(q.col),
+      low: pxMix(col, '#140c18', 0.45),
+      wave: 5,
+      cut: 1,
+      mark(i, x, y) {
+        // 부적 글씨
+        if (i < 4 || i > 9) return;
+        b.fillStyle = white ? '#6a5a4a' : '#fff6d0';
+        if (i === 6) b.fillRect(x, y + 3, 1, 6);
+        else if (i === 4 || i === 8) b.fillRect(x, y + 4, 1, 4);
+        else b.fillRect(x, y + 5, 1, 1);
+      }
+    });
+    if (q.age < 0.28) return;
+    b.fillStyle = '#d8483a'; // 붉은 술
+    b.fillRect(R(z.x) + 2, R(z.y) - 13, 1, 5 + R(Math.sin(G.time * 4)));
+    b.fillStyle = '#e0b048';
+    b.fillRect(R(z.x) - 1, R(z.y) - 13, 1, 4);
+  },
+  geumjul(z, q) {
+    // 나부끼는 오색 천
+    const C = ['#3a6fd0', '#e8483a', '#ffd040', '#fff6e8', '#4fb060'];
+    b.globalAlpha = q.f;
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * TAU + 0.35,
+        x = z.x + Math.cos(a) * (q.r - 2),
+        y = z.y + Math.sin(a) * (q.r - 2);
+      b.fillStyle = C[i % 5];
+      for (let k = 0; k < 11; k++) b.fillRect(R(x + Math.sin(G.time * 4 + i + k * 0.45) * k * 0.28), R(y + k), 2, 1);
+    }
+  },
+  petals(z, q) {
+    for (let i = 0; i < zN(10, q); i++) {
+      const v = G.time * 0.55 + i / 10,
+        t = v % 1,
+        [x, y] = zIn(z, q, i + Math.floor(v) * 3, q.sd + 41, 0.8);
+      b.globalAlpha = Math.min(1, t * 5) * q.f;
+      zSpr(ZI.petal[Math.sin(t * 16 + i) > 0 ? 1 : 3], x + Math.sin(t * 7 + i) * 5, y - (1 - t) * 26);
+    }
+  },
+  rice(z, q) {
+    b.globalAlpha = q.f;
+    b.fillStyle = '#ffffff';
+    for (let i = 0; i < zN(8, q); i++) {
+      const v = G.time * 1.3 + i / 8,
+        t = v % 1,
+        [x, y] = zIn(z, q, i + Math.floor(v) * 3, q.sd + 91, 0.6);
+      b.fillRect(R(x + (t - 0.5) * 8), R(y - Math.sin(t * Math.PI) * 11), 1, 2);
+    }
+  },
+  gori(z, q) {
+    // 안으로 조여드는 빛
+    const t = (G.time * 0.8 + q.sd * 0.1) % 1,
+      r = q.r * (0.95 - t * 0.55);
+    b.globalAlpha = (1 - t) * 0.85 * q.f;
+    pxRing(z.x, z.y, r, r, '#fff4c8', 0, 0, 0);
+    b.globalAlpha = q.f;
+    for (let i = 0; i < 4; i++) {
+      const a = i * 1.7 + 0.4;
+      if (Math.sin(G.time * 3 + i * 1.7) >= 0.4)
+        zSpr(ZI.spark, z.x + Math.cos(a) * q.r * 0.9, z.y + Math.sin(a) * q.r * 0.9);
+    }
+  },
+  hyeong(z, q) {
+    zFlag(z, q, {
+      h: 40,
+      n: 20,
+      s: 15,
+      col: '#c23b2a',
+      top: '#ff7a5a',
+      low: '#7a1c14',
+      wave: 4,
+      mark(i, x, y) {
+        // 저울
+        b.fillStyle = '#fff0c0';
+        if (i >= 4 && i <= 16) b.fillRect(x, y + 4, 1, 1);
+        if (i === 10) b.fillRect(x, y + 2, 1, 9);
+        if ((i >= 3 && i <= 6) || (i >= 14 && i <= 17)) b.fillRect(x, y + 9, 1, 1);
+        if (i === 4 || i === 16) b.fillRect(x, y + 5, 1, 4);
+        if (i >= 8 && i <= 12) b.fillRect(x, y + 11, 1, 1);
+      }
+    });
+  },
+  gust(z, q) {
+    for (let i = 0; i < zN(5, q); i++) {
+      // 도는 바람 줄기
+      const k = 0.3 + i * 0.15,
+        a0 = G.time * (4.4 - i * 0.4) + i * 1.9,
+        n = Math.round(q.r * k * 1.5);
+      b.globalAlpha = 0.85 * q.f;
+      b.fillStyle = i % 2 ? '#a8d4f4' : '#f0faff';
+      b.beginPath();
+      for (let j = 0; j < n; j++) {
+        const a = a0 + (j / n) * 1.6;
+        b.rect(R(z.x + Math.cos(a) * q.r * k), R(z.y + Math.sin(a) * q.r * k), j > n * 0.6 ? 2 : 1, 1);
+      }
+      b.fill();
+    }
+    b.globalAlpha = q.f;
+    for (let i = 0; i < zN(5, q); i++) {
+      const a = G.time * 3 + i * 1.26,
+        d = (0.45 + 0.35 * hash(i, 3)) * q.r;
+      zSpr(ZI.feather[Math.floor(G.time * 5 + i) % 2], z.x + Math.cos(a) * d, z.y + Math.sin(a) * d - 3);
+    }
+  },
+  plain(z, q) {
+    zWave(z, q, q.c[4], 2, 0.5);
+  }
+};
+
+/* 켜고 나서 첫 장면에 한 번 미리 칠해 둔다. 처음 칠할 때가 가장 느려서, 싸우다가 첫 장판이 깔리는 순간에 멈칫하지 않게 */
+Z_JOBS.push(() => {
+  for (let s = 6; s <= 16; s += 2) for (let i = 0; i < 3; i++) zFume(s, i);
+  for (const key of ['herbal', 'poison']) zFloor(key, '', 22, 0);
+  zRing(22, '#ffffff', {dash: 5, on: 2});
+  return true;
+});
+/* 내 장판 모두. 바닥을 먼저 다 깔고, 합친 테, 그 위에 움직이는 것과 아이콘. 넓은 것부터 그려 큰 장판이 작은 장판을 덮지 않는다 */
+const zOrder = L => (L.length < 2 ? L : L.slice().sort((p, q) => q.r - p.r));
+function drawZones(L = zOrder(G.zones)) {
+  zWork();
+  if (!L.length) return;
+  const n = L.length > 6 ? 0.5 : 1,
+    Q = L.map(z => {
+      const key = zoneMat(z),
+        col = zHex(z.col, '#8fd3ff'),
+        M = ZM[key],
+        age = zAge(z),
+        g = zEase(Math.min(1, age / 0.35)); // 가운데에서 퍼지며 깔린다
+      return {z, key, col, M, g, r: z.r * g, f: zFade(z), age, sd: z.follow ? 5 : zSeed(z), n, c: zCols(M, col)};
+    });
+  for (const q of Q) {
+    b.globalAlpha = q.f;
+    zPut(zPic(q), q.z.x, q.z.y, q.g);
+  }
+  // 테는 재질과 색이 같은 것끼리 합친다
+  const at = new Map(Q.map(q => [q.z, q])),
+    same = (o, z) => at.get(o).key === at.get(z).key && at.get(o).col === at.get(z).col,
+    tone = i => z => at.get(z).c[i],
+    rims = (f, o) =>
+      zRims(
+        Q.filter(f).map(q => q.z),
+        {same, ...o}
+      );
+  rims(q => q.M.rim && q.age > 0.35, {col: tone(3), up: tone(0), al: z => 0.85 * at.get(z).f, in: 2});
+  rims(q => q.key !== 'geumjul', {col: tone(4), al: z => 0.8 * at.get(z).f, dash: 5, on: 2}); // 금줄은 새끼줄이 곧 테다
+  for (const q of Q) {
+    const z = q.z,
+      low = q.key === 'obang' || q.key === 'hyeong'; // 깃발을 가리지 않게 아래쪽에
+    if (z.r >= 14 && q.age < 1) emblem(z.src, z.x, z.y + (low ? z.r : -z.r), Math.min(1, (1 - q.age) * 3) * q.f);
+    if (LOW) continue;
+    ZD[q.key](z, q);
+    if (z.heal) zPlus(z, q);
+  }
+  b.globalAlpha = 1;
+}
+/* ======================= v23.1 요괴 장판과 경고의 새 그림 =======================
+   설계: docs/superpowers/specs/2026-12-24-zone-visuals-design.md · 칠하는 도구와 테의 약속은 13d_zone_looks.js
+   규칙은 읽기만 한다. 규칙 쪽이 그림을 위해 붙여 주는 표시는 둘뿐이다:
+   by = 몸으로 치는 요괴(돌진하는 길, 길달이 내려앉는 자리) · leap = 범의 덮치기(내려앉을 때 그 원 안을 때린다) */
+Object.assign(ZI, {
+  // 요괴 쪽: 불꽃(큰 것·작은 것) · 원한의 손 · 우박 · 엽전 · 바위 · 파리 · 마른 풀
+  flame: [
+    zm('...y...', '..y....', '..oy.y.', '.ooy.o.', '.oyyoo.', 'royyyor', 'rowwyor', '.roOor.'),
+    zm('....y..', '...yo..', '.y.oo..', '.o.oyo.', '.ooyyo.', 'royyyor', 'roywwor', '.rOoor.'),
+    zm('..y....', '..oy...', '..oo.y.', '.oyo.o.', '.oyyoo.', 'royyyor', 'rowwyor', '.roOor.')
+  ],
+  flam: [
+    zm('..y..', '.yo..', '.oyo.', 'oyyor', 'roOr.'),
+    zm('...y.', '..oy.', '.oyo.', 'royyo', '.rOor'),
+    zm('.y...', '.oy..', 'oyyo.', 'oywor', '.rOr.')
+  ],
+  hand: zm(
+    'H.h.h..',
+    'h.h.h.h',
+    'h.h.h.h',
+    'hhhhhhh',
+    '.hhhhH.',
+    '.HhhhH.',
+    '..hhH..',
+    '..hhH..',
+    '..hhH..',
+    '..HhH..'
+  ),
+  hail: zm('.cc.', 'cwcC', 'ccCC', '.CC.'),
+  hailb: zm('..cc..', '.cwwc.', 'cwccCC', 'cccCCB', '.CCCB.', '..CB..'),
+  coin: [zm('.yyy.', 'yYYYy', 'yYkYy', 'yYYYO', '.YYO.'), zm('.y.', 'yYO', 'yYO', 'yYO', '.Y.')],
+  rock: zm('...tt....', '.ttTTTn..', 'tTTTnTnn.', 'tTnTTTnNn', 'TTTTnnNnN', '.nTnnNNN.', '..nNNNN..'),
+  fly: [zm('k.k', '.k.'), zm('.k.')],
+  weed: [zm('T..T.', '.T.T.', '.nT..', '..n..'), zm('..T', 'T.n', '.n.')],
+  crys: [zm('c', 'w', 'c'), zm('.c.', 'cwC', '.C.'), zm('..c..', '.cwC.', 'cwwCC', '.cCC.', '..C..')] // 남은 얼음 조각
+});
+
+/* ======================= 요괴 장판과 경고: 무엇이 위험한가 ======================= */
+const Z_RED = '#ff5040',
+  Z_BLUE = '#6ac8ff',
+  Z_GOLD = '#ffd070',
+  Z_DARK = '#1c060a', // 테 바깥의 어두운 선(밝은 땅에서도 보이게)
+  Z_HOT = '#fff6d0'; // 터지기 직전의 깜빡임
+/* 퇴마사에게 무슨 뜻인가: hurt 다침 · slow 느려지기만 · sign 피해 없는 표시 · mine 내 기술.
+   규칙(update의 장판, resolveWarn)이 읽는 값을 그대로 읽는다. 모르는 것은 다치는 것으로 본다 */
+function zDanger(o) {
+  if (o.friendly) return 'mine';
+  if (o.slow) return 'slow';
+  return o.dmg === 0 && !o.by && !o.leap ? 'sign' : 'hurt';
+}
+/* 그리는 크기 = 맞는 크기. 몸으로 치는 것(by)은 경고 자체의 피해가 0이고 그 요괴의 몸에 닿으면 다친다 */
+const zHalfW = w => (w.by ? w.by.r : w.w / 2),
+  zHitR = w => (w.by ? w.by.r : w.r),
+  zGone = w => w.by && w.by.dead; // 몸으로 칠 요괴가 쓰러졌다
+
+/* 만드는 곳이 많아 하나하나 고치지 않고, 이미 정해진 이름표와 색에서 재질을 읽는다 */
+const Z_EKIND = {fire: 'ember', miasma: 'plague'},
+  Z_ECOL = {
+    '#7a3aa0': 'poison',
+    '#7fa040': 'plague',
+    '#8a9a3a': 'wither',
+    '#7fe07f': 'poison',
+    '#ffe060': 'spark',
+    '#3a7aa0': 'water'
+  },
+  // 성난 엘리트의 경고는 색이 모두 같아 이름으로 가른다
+  Z_WOWN = {
+    gaekgwi: 'hand',
+    beomnam: 'claw',
+    gomnaru: 'crack',
+    yeogwi: 'poison',
+    hwama: 'ember',
+    hyo: 'rock',
+    bi: 'wither',
+    go: 'coil'
+  },
+  Z_WCOL = {
+    '#ffd040': 'gold',
+    '#bfe0ff': 'hail',
+    '#3a8aff': 'water',
+    '#5aa0d0': 'water',
+    '#7fe07f': 'poison',
+    '#b0905a': 'rock',
+    '#e0b048': 'coil',
+    '#9a7cff': 'smoke'
+  };
+/* 표에 없는 색은 빛깔로 고른다 */
+const Z_HUE = {};
+function zHueMat(col) {
+  if (Z_HUE[col]) return Z_HUE[col];
+  const [r, g, bl] = pxHex(col),
+    mx = Math.max(r, g, bl),
+    d = mx - Math.min(r, g, bl);
+  let h = 0;
+  if (d) h = 60 * (mx === r ? ((g - bl) / d + 6) % 6 : mx === g ? (bl - r) / d + 2 : (r - g) / d + 4);
+  const m =
+    d < mx * 0.2
+      ? 'smoke'
+      : h >= 335 || h < 10
+        ? 'blood'
+        : h < 44
+          ? 'ember'
+          : h < 68
+            ? 'spark'
+            : h < 170
+              ? 'poison'
+              : h < 245
+                ? 'water'
+                : 'smoke';
+  return (Z_HUE[col] = m);
+}
+const ezoneMat = z => Z_EKIND[z.kind] || Z_ECOL[z.col] || zHueMat(zHex(z.col, '#7a3aa0'));
+function warnMat(w) {
+  if (w.leap) return 'claw';
+  if (zDanger(w) === 'sign') return 'mark';
+  if (Z_WOWN[w.own]) return Z_WOWN[w.own];
+  if (w.fx === 'bolt') return 'spark';
+  if (Z_WCOL[w.col]) return Z_WCOL[w.col];
+  const m = zHueMat(zHex(w.col, '#ff3a2a'));
+  return m === 'blood' ? 'crack' : m;
+}
+const wLineMat = w => (w.col === '#ffe060' ? 'spark' : w.col === '#b070ff' ? 'shade' : w.dmg ? 'blade' : 'dash');
+
+/* ---------- 요괴 장판의 바닥 ---------- 장판 자기 색으로 칠한다 */
+/* 위쪽 가의 그늘: 움푹 팬 자리처럼 */
+const zPit = (d, v, r) => v < 0 && (1 - d) * r < 2.6 - v * 2;
+Object.assign(ZM, {
+  e_poison: {
+    k: 0.08,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      if (d > 1) return null;
+      if (zPit(d, v, q.r)) return [c[0], 0.85];
+      const n = zNz(u * 2.4 + 9, v * 2.4 + 9, q.sd),
+        w = Math.sin((u * 1.4 + v * 2) * 4 + n * 7 + q.sd) + (zB4(x, y) - 0.5) * 0.5;
+      return [w > 0.55 ? c[2] : w < -0.8 ? c[0] : c[1], 0.8];
+    }
+  },
+  e_plague: {
+    // 역병: 곪은 자국이 돋은 땅
+    k: 0.12,
+    px(q, c) {
+      const S = [];
+      for (let i = 0; i < Math.max(4, q.r / 2.6); i++)
+        S.push([...zSpot(q, i, 101, 0.8), 1.6 + hash(i, q.sd + 9) * 1.8]);
+      return (u, v, d, a, x, y) => {
+        if (d > 1) return null;
+        let m = 9;
+        for (const [sx, sy, s] of S) m = Math.min(m, Math.hypot(u * q.r - sx, v * q.r - sy) / s);
+        if (m < 0.45) return ['#6a1c18', 0.95];
+        if (m < 0.8) return ['#c85a3a', 0.92];
+        if (m < 1.15) return [c[3], 0.9];
+        return [zStain(x, y, q.sd, c), 0.78];
+      };
+    }
+  },
+  e_ember: {
+    k: 0.14,
+    px: q => (u, v, d, a, x, y) => {
+      if (d > 1) return null;
+      const h = (zNz(x / 3.2, y / 3.2, q.sd) + (zB4(x, y) - 0.5) * 0.25) * (1.15 - d * 0.7);
+      return [h > 0.66 ? '#ffb84a' : h > 0.5 ? '#e0581c' : h > 0.34 ? '#7a2410' : '#1e0a08', 0.86];
+    }
+  },
+  e_spark: {
+    k: 0.14,
+    px: q => (u, v, d, a, x, y) => {
+      if (d > 1) return null;
+      const n = zNz(x / 3, y / 3, q.sd);
+      return [n > 0.7 ? '#8a7420' : n > 0.45 ? '#3a3114' : '#14100c', 0.8];
+    }
+  },
+  e_wither: {
+    // 말라 갈라진 풀밭: 가장 가까운 두 자리까지의 거리가 비슷한 곳이 금
+    k: 0.1,
+    px(q, c) {
+      const S = [];
+      for (let i = 0; i < 9; i++) S.push(zSpot(q, i, 111, 0.95));
+      return (u, v, d, a, x, y) => {
+        if (d > 1) return null;
+        let m1 = 99,
+          m2 = 99;
+        for (const [sx, sy] of S) {
+          const s = Math.hypot(u * q.r - sx, v * q.r - sy);
+          if (s < m1) {
+            m2 = m1;
+            m1 = s;
+          } else if (s < m2) m2 = s;
+        }
+        if (m2 - m1 < 0.9) return ['#17140a', 0.92];
+        return [zNz(x / 4, y / 4, q.sd) > 0.55 ? c[2] : c[1], 0.84];
+      };
+    },
+    bake(c, q) {
+      const L = [];
+      for (let i = 0; i < Math.max(3, q.r / 3); i++) L.push([ZI.weed[i % 2], ...zSpot(q, i, 121, 0.75)]);
+      return zStamp(c, L);
+    }
+  },
+  e_water: {
+    k: 0.08,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      if (d > 1) return null;
+      if (zPit(d, v, q.r)) return [c[0], 0.85];
+      const s = Math.sin(y * 1.1 + Math.sin(x * 0.45 + q.sd) * 1.4 + q.sd);
+      if (s > 0.82) return [zNz(x / 4, y / 2, q.sd) > 0.45 ? c[4] : c[2], 0.85];
+      return [s > 0.2 ? c[2] : c[1], 0.76];
+    }
+  },
+  e_smoke: {
+    k: 0.16,
+    px: (q, c) => (u, v, d, a, x, y) => {
+      const n = zNz(x / 6, y / 5, q.sd);
+      if (d > 1 || 1.05 - d + (n - 0.5) * 0.4 < zB4(x, y) * 0.35) return null;
+      return [n > 0.6 ? c[2] : n < 0.3 ? c[0] : c[1], 0.6];
+    }
+  },
+  e_blood: {k: 0.1, a: 0.8}
+});
+/* 지직거리는 번개 줄기. off = 쉬는 비율 */
+function zZig(z, q, n, off) {
+  b.globalAlpha = 0.95 * q.f;
+  for (let i = 0; i < n; i++) {
+    const tk = Math.floor(G.time * 10 + i * 0.37),
+      s = q.sd + tk * 7 + i * 13;
+    if (hash(tk, i + q.sd) < off) continue;
+    let a = hash(i, s) * TAU,
+      x = -Math.cos(a) * q.r * 0.4,
+      y = -Math.sin(a) * q.r * 0.4;
+    b.fillStyle = i % 2 ? '#ffffff' : '#fff27a';
+    b.beginPath();
+    for (let k = 0; k < 4; k++) {
+      a += (hash(k, s + 3) - 0.5) * 2;
+      const nx = x + Math.cos(a) * q.r * 0.26,
+        ny = y + Math.sin(a) * q.r * 0.26;
+      if (nx * nx + ny * ny > 0.8 * q.r * q.r) break;
+      zPxl(z.x + x, z.y + y, z.x + nx, z.y + ny);
+      x = nx;
+      y = ny;
+    }
+    b.fill();
+  }
+}
+/* 요괴 장판에서 움직이는 것. q는 내 장판과 같다 */
+const ZE = {
+  poison(z, q) {
+    if (q.r > 10) zWave(z, q, q.c[4], 2, 0.5);
+    zBoil(z, q, zN(Math.max(2, q.r / 5), q), q.c[4]);
+    if (q.r > 16)
+      for (let i = 0; i < 3; i++) {
+        const v = G.time * 0.35 + i / 3,
+          t = v % 1,
+          [x, y] = zIn(z, q, i + Math.floor(v) * 9, q.sd + 41, 0.6);
+        b.globalAlpha = Math.sin(t * Math.PI) * 0.55 * q.f;
+        zSpr(zPuff(4 + (i % 2), q.c[1], q.c[2], q.c[3]), x + Math.sin(t * 5 + i) * 2, y - t * 12);
+      }
+  },
+  plague(z, q) {
+    zBoil(z, q, zN(Math.max(1, q.r / 9), q), q.c[4]);
+    b.globalAlpha = q.f;
+    for (let i = 0; i < zN(Math.max(2, q.r / 6), q); i++) {
+      // 꾀는 파리
+      const a = G.time * (2 + (i % 3)) + i * 2.1;
+      zSpr(
+        ZI.fly[Math.floor(G.time * 16 + i) % 2],
+        z.x + Math.cos(a) * q.r * 0.5 + Math.sin(G.time * 5 + i * 3) * 3,
+        z.y - 5 + Math.sin(a * 1.3) * q.r * 0.45 + Math.cos(G.time * 7 + i) * 2
+      );
+    }
+  },
+  ember(z, q) {
+    const fr = Math.floor(G.time * 9),
+      n = q.r > 20 ? 4 : q.r > 11 ? 3 : 1,
+      d = n === 1 ? 0 : 0.46 * q.r;
+    b.globalAlpha = q.f;
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.4 + q.sd;
+      zStd((q.r > 11 ? ZI.flame : ZI.flam)[(fr + i + q.sd) % 3], z.x + Math.cos(a) * d, z.y + Math.sin(a) * d + 3);
+    }
+  },
+  spark(z, q) {
+    zZig(z, q, q.r > 14 ? 3 : 2, 0.35);
+  },
+  wither(z, q) {
+    b.fillStyle = '#c8c070';
+    for (let i = 0; i < 2; i++) {
+      const v = G.time * 0.6 + i / 2,
+        t = v % 1,
+        [x, y] = zIn(z, q, i + Math.floor(v) * 3, q.sd + 41, 0.6);
+      b.globalAlpha = (1 - t) * 0.9 * q.f;
+      b.fillRect(R(x + Math.sin(t * 6) * 2), R(y - t * 8), 1, 1);
+    }
+  },
+  water(z, q) {
+    zWave(z, q, '#d8f4ff', 2, 0.55);
+  },
+  smoke(z, q) {
+    const p = zPuff(Math.max(3, Math.round(z.r * 0.24)), q.c[1], q.c[2], q.c[3]);
+    b.globalAlpha = 0.6 * q.f;
+    for (let i = 0; i < zN(4, q); i++) {
+      const a = G.time * 0.4 + (i / 4) * TAU + q.sd;
+      zSpr(p, z.x + Math.cos(a) * q.r * 0.45, z.y + Math.sin(a) * q.r * 0.45 - 2);
+    }
+  },
+  blood(z, q) {
+    zWave(z, q, q.c[3], 2, 0.35);
+  }
+};
+/* rims = 테도 함께 그리는가. 밤에는 테만 따로 어둠 위에 그린다(drawEZoneRims) */
+function drawEZones(L = G.ezones, rims = true) {
+  if (!L.length) return;
+  const n = L.length > 8 ? 0.5 : 1,
+    Q = L.map(z => {
+      const mat = ezoneMat(z),
+        col = zHex(z.col, '#7a3aa0'),
+        age = zAge(z),
+        g = zEase(Math.min(1, age / 0.2));
+      return {z, mat, col, g, r: z.r * g, f: zFade(z), age, sd: zSeed(z), n, c: zRamp(col)};
+    });
+  for (const q of Q) {
+    b.globalAlpha = q.f;
+    zPut(zFloor('e_' + q.mat, q.col, zR(q.z), q.sd), q.z.x, q.z.y, q.g);
+  }
+  if (!LOW) for (const q of Q) ZE[q.mat](q.z, q);
+  if (rims) drawEZoneRims(L);
+  for (const q of Q) if (q.z.r >= 22) emblem('boss', q.z.x, q.z.y - q.z.r, q.f * 0.8);
+  b.globalAlpha = 1; // 꼭 되돌린다(다음에 퇴마사와 요괴를 그린다)
+}
+/* 다치는 것끼리, 느려지는 것끼리만 테를 합친다. 다치는 것의 테가 위에 온다 */
+function drawEZoneRims(L = G.ezones) {
+  for (const [slow, col] of [
+    [true, Z_BLUE],
+    [false, Z_RED]
+  ])
+    zRims(
+      L.filter(z => (zDanger(z) === 'slow') === slow),
+      {same: () => true, al: zFade, out: Z_DARK, col: () => col}
+    );
+}
+
+/* ======================= 경고 =======================
+   붉은 테 = 진짜 맞는 범위. 가운데에서 커지는 밝은 속이 테에 닿으면 터지고, 60%부터 테가 깜빡인다.
+   pass: 0 = 한 번에(어둠이 없을 때) · 1 = 바닥만(퇴마사와 요괴 밑) · 2 = 선만(어둠 위). 밤에 경고 바닥이 퇴마사를 덮지 않게 나눈다 */
+function drawWarn(w, pass = 0) {
+  if (zGone(w)) return;
+  const k = clamp(1 - w.t / w.max, 0, 1),
+    hot = k > 0.6 && Math.floor(G.time * 16) % 2,
+    what = zDanger(w);
+  if (w.kind === 'line') drawWarnLine(w, k, hot, pass);
+  else if (what === 'mine') {
+    if (pass !== 1) fxLayer(() => drawFall(w, k)); // 「내 기술 효과 진하기」
+  } else if (what === 'sign') {
+    if (pass !== 1) drawSign(w);
+  } else {
+    const col = zHex(w.col, '#ff3a2a'),
+      q = {
+        mat: warnMat(w),
+        col,
+        c: zRamp(col),
+        k,
+        r: zHitR(w),
+        f: 1,
+        sd: zSeed(w),
+        n: G.warns.length > 10 ? 0.5 : 1
+      };
+    q.art = !LOW && q.r >= 9;
+    if (pass < 2) zWarnUnder(w, q, pass);
+    if (pass !== 1) zWarnOver(w, q, pass, hot);
+  }
+  b.globalAlpha = 1; // 꼭 되돌린다: 바닥 다음에 퇴마사와 요괴를 그린다
+}
+/* 그릴 경고 모두. 범이 얼어서 덮치기가 늦어지면 표시 시간은 끝났어도 내려앉을 때까지 이어서 그린다 */
+function zWarns() {
+  const late = [];
+  for (const e of G.enemies)
+    if (e.eact && !e.dead && e.w && e.w.leap && e.w.t <= 0) late.push({...e.w, t: e.w.max * 0.03});
+  return late.length ? G.warns.concat(late) : G.warns;
+}
+/* 발밑의 것: 옅은 바닥, 재질의 그림, 커지는 속 */
+function zWarnUnder(w, q, night) {
+  b.globalAlpha = 1;
+  zPut(zWarnFloor(Math.round(q.r), q.col, night), w.x, w.y);
+  if (q.art && WF[q.mat]) WF[q.mat](w, q);
+  if (q.k < 0.02) return;
+  b.globalAlpha = night ? 0.6 : 0.42;
+  b.fillStyle = dith(q.col, true);
+  b.beginPath();
+  b.ellipse(w.x, w.y, q.r * q.k, q.r * q.k, 0, 0, TAU);
+  b.fill();
+}
+/* 선으로 된 것: 커지는 속의 가, 솟거나 떨어지는 것, 붉은 테, 조여드는 화살표, 느낌표 */
+const Z_LINE_ART = {crack: 1, rock: 1, hail: 1, spark: 1}; // 금·성에·번개처럼 선으로만 된 그림은 밤에 어둠 위에도 그린다
+function zWarnOver(w, q, night, hot) {
+  const r = Math.round(q.r),
+    rr = Math.round(r * q.k);
+  if (night && q.art && Z_LINE_ART[q.mat]) WF[q.mat](w, q);
+  if (rr > 1) {
+    const P = zRingPts(rr),
+      X = R(w.x),
+      Y = R(w.y);
+    b.globalAlpha = 0.95;
+    b.fillStyle = q.c[4];
+    b.beginPath();
+    for (let i = 0; i < P.length; i += 2) b.rect(X + P[i], Y + P[i + 1], 1, 1);
+    b.fill();
+  }
+  if (q.art && WT[q.mat]) WT[q.mat](w, q);
+  b.globalAlpha = 1;
+  zPut(zRing(r, hot ? Z_HOT : Z_RED, {out: Z_DARK}), w.x, w.y);
+  if (r >= 9)
+    for (let i = 0; i < 4; i += q.n < 1 ? 2 : 1) {
+      const a = (i + 0.5) * (Math.PI / 2),
+        d = r + 2 + (1 - q.k) * 4;
+      chev(w.x + Math.cos(a) * d, w.y + Math.sin(a) * d, a + Math.PI, hot ? Z_HOT : '#ffb0a0');
+    }
+  if (r >= 22) emblem('boss', w.x, w.y - r - 1, 0.95); // 상문살은 src가 요괴를 쓰러뜨린 내 무기라 src를 쓰지 않는다
+}
+/* 경고의 옅은 바닥과 점무늬 한 장 */
+function zWarnFloor(r, col, night) {
+  const lo = night ? 0.3 : 0.16,
+    hi = night ? 0.58 : 0.4;
+  return zMemo(`W|${r}|${col}|${lo}`, () =>
+    zPaint(r, 0, 0, (u, v, d, a, x, y, D) => (D > 1 ? null : [col, y & 1 || ((x + 1 + (y & 2)) & 3) > 1 ? lo : hi]))
+  );
+}
+/* 피해 없는 표시: 주황 점선 안으로 기운이 모여든다 */
+function drawSign(w) {
+  const col = zHex(w.col, '#ff8a3a');
+  b.globalAlpha = 0.1;
+  b.fillStyle = col;
+  b.beginPath();
+  b.ellipse(w.x, w.y, w.r, w.r, 0, 0, TAU);
+  b.fill();
+  b.globalAlpha = 0.95;
+  pxRing(w.x, w.y, w.r, w.r, col, -G.time * 10, 7, 4);
+  if (!LOW)
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * TAU + 0.2,
+        t = (G.time * 1.7 + hash(i, 3)) % 1,
+        d = w.r * (0.95 - 0.7 * t),
+        e = d + 3 + w.r * 0.06;
+      b.globalAlpha = Math.sin(t * Math.PI);
+      b.fillStyle = '#ffd8a0';
+      b.beginPath();
+      zPxl(w.x + Math.cos(a) * d, w.y + Math.sin(a) * d, w.x + Math.cos(a) * e, w.y + Math.sin(a) * e);
+      b.fill();
+    }
+  b.globalAlpha = 1;
+}
+/* 금이 뻗는 길: 마디 셋이 진행도만큼 드러난다 */
+function zCracks(x0, y0, r, sd, k, n, col, al, t = b) {
+  t.globalAlpha = al;
+  t.fillStyle = col;
+  t.beginPath();
+  for (let i = 0; i < n; i++) {
+    let a = (i / n) * TAU + hash(i, sd) * 0.9,
+      x = x0,
+      y = y0;
+    for (let s = 0; s < 3 && k * 3 > s; s++) {
+      const m = Math.min(1, k * 3 - s) * r * 0.31;
+      a += (hash(i * 7 + s, sd + 2) - 0.5) * 1.1;
+      const nx = x + Math.cos(a) * m,
+        ny = y + Math.sin(a) * m;
+      zPxl(x, y, nx, ny, t);
+      if (s === 1 && k * 3 >= 2) zPxl(nx, ny, nx + Math.cos(a + 0.9) * r * 0.13, ny + Math.sin(a + 0.9) * r * 0.13, t); // 잔가지
+      x = nx;
+      y = ny;
+    }
+  }
+  t.fill();
+}
+const zCrackN = r => clamp(Math.round(r / 5), 5, 9);
+function zShadow(x, y, s) {
+  b.globalAlpha = 0.45;
+  b.fillStyle = '#000000';
+  b.beginPath();
+  b.ellipse(x, y, s, s * 0.55, 0, 0, TAU);
+  b.fill();
+  b.globalAlpha = 1;
+}
+/* 하늘에서 떨어지는 것의 높이(1 → 0). 진행도 at부터 떨어지고, 그 앞이면 -1 */
+function zDrop(q, at) {
+  const t = (q.k - at) / (1 - at);
+  return t <= 0 ? -1 : (1 - t) * (1 - t * 0.35);
+}
+/* 둥근 경고의 바닥 그림 WF[재질](w, q). q.k = 진행도 */
+const WF = {
+  crack(w, q) {
+    const n = zCrackN(q.r),
+      k = Math.min(1, q.k * 1.15);
+    zCracks(w.x, w.y + 1, q.r, q.sd, k, n, '#160406', 0.95);
+    zCracks(w.x, w.y, q.r, q.sd, k, n, q.k > 0.6 ? '#fff0b0' : q.c[4], 0.55 + 0.45 * q.k);
+  },
+  rock(w, q) {
+    WF.crack(w, q);
+  },
+  gold(w, q) {
+    b.globalAlpha = 1;
+    for (let i = 0; i < zN(5, q); i++) if (hash(i, q.sd + 3) < q.k) zSpr(ZI.spark, ...zIn(w, q, i, q.sd + 31, 0.7));
+  },
+  hail(w, q) {
+    // 가에서 안으로 끼는 성에
+    const m = Math.max(8, Math.round(q.r * 1.1));
+    b.globalAlpha = 0.9;
+    b.fillStyle = '#eefaff';
+    b.beginPath();
+    for (let i = 0; i < m; i++) {
+      const a = (i / m) * TAU + hash(i, q.sd) * 0.3,
+        n = 1 + Math.round(hash(i, q.sd + 2) * q.r * 0.34 * q.k);
+      for (let s = 0; s < n; s++)
+        b.rect(R(w.x + Math.cos(a) * (q.r - 2 - s)), R(w.y + Math.sin(a) * (q.r - 2 - s)), 1, 1);
+    }
+    b.fill();
+  },
+  spark(w, q) {
+    zZig(w, q, zN(4, q), 0.7 - q.k * 0.7);
+  },
+  water(w, q) {
+    zWave(w, q, '#e8faff', 3, 1);
+    zBoil(w, q, zN(2 + q.k * 6, q), '#d8f4ff');
+  },
+  poison(w, q) {
+    zBoil(w, q, zN(3 + q.k * q.r * 0.4, q), q.c[4]);
+  },
+  coil(w, q) {
+    // 고: 용의 몸이 감아 도는 자국
+    const n = Math.round(q.r * 3.4);
+    b.globalAlpha = 0.9;
+    for (let i = 0; i < n * Math.min(1, q.k * 1.2); i++) {
+      const t = i / n,
+        a = t * TAU * 1.9 + q.sd,
+        d = (0.9 - t * 0.75) * q.r;
+      b.fillStyle = i % 5 < 2 ? '#3a1c08' : i % 5 < 4 ? '#c8842c' : '#ffe08a';
+      b.fillRect(R(w.x + Math.cos(a) * d), R(w.y + Math.sin(a) * d), 2, 2);
+    }
+  },
+  smoke(w, q) {
+    // 가운데로 감겨 드는 연기
+    const n = zN(7, q),
+      p = zPuff(Math.max(3, Math.round(q.r * 0.17)), q.c[1], q.c[2], q.c[4]),
+      d = (0.16 + (1 - q.k) * 0.66) * q.r;
+    b.globalAlpha = 0.8;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU + G.time * 1.2 + w.max * q.k * q.k + q.sd;
+      zSpr(p, w.x + Math.cos(a) * d, w.y + Math.sin(a) * d);
+    }
+  },
+  ember(w, q) {
+    // 가운데로 모이는 불씨
+    const n = zN(Math.min(14, q.r / 2), q);
+    b.globalAlpha = 0.95;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU + hash(i, q.sd) * 0.8 + G.time * 0.6,
+        d = ((1 - q.k) * (0.6 + hash(i, q.sd + 3) * 0.35) + 0.1) * q.r;
+      zStd(ZI.flam[(Math.floor(G.time * 9) + i) % 3], w.x + Math.cos(a) * d, w.y + Math.sin(a) * d + 2);
+    }
+  },
+  wither(w, q) {
+    zCracks(w.x, w.y, q.r, q.sd, q.k, 9, '#1a1408', 0.9);
+    b.globalAlpha = 1;
+    for (let i = 0; i < zN(q.r / 3, q); i++)
+      if (hash(i, q.sd) < q.k * 1.3) zStd(ZI.weed[i % 2], ...zIn(w, q, i, q.sd + 31, 0.85));
+  }
+};
+/* 둥근 경고에서 땅 위로 솟거나 하늘에서 떨어지는 것 WT[재질](w, q) */
+const WT = {
+  gold(w, q) {
+    const h = zDrop(q, 0.3);
+    if (h < 0) return;
+    zShadow(w.x, w.y, 2 + q.k * 3);
+    zSpr(ZI.coin[Math.floor(G.time * 12) % 4 === 3 ? 1 : 0], w.x, w.y - h * 80 - 2);
+  },
+  hail(w, q) {
+    const h = zDrop(q, 0.35);
+    if (h < 0) return;
+    zShadow(w.x, w.y, 1 + q.k * 3);
+    zSpr(q.r > 11.5 ? ZI.hailb : ZI.hail, w.x + h * 8, w.y - h * 84 - 2);
+  },
+  rock(w, q) {
+    const h = zDrop(q, 0.25);
+    if (h < 0) return;
+    zShadow(w.x, w.y, 3 + q.k * 5);
+    zSpr(ZI.rock, w.x, w.y - h * 90 - 3);
+  },
+  water(w, q) {
+    // 솟기 직전의 물기둥
+    if (q.k < 0.55) return;
+    const h = Math.round(((q.k - 0.55) / 0.45) * q.r * 0.8);
+    b.globalAlpha = 0.9;
+    for (let i = -2; i <= 2; i++) {
+      const hh = Math.max(1, h - Math.abs(i) * 3 + R(Math.sin(G.time * 22 + i * 2) * 2));
+      b.fillStyle = i === 0 ? '#f4fcff' : Math.abs(i) === 1 ? '#a8dcff' : '#4a9ae8';
+      b.fillRect(R(w.x + i * 2 - 1), R(w.y - hh), 2, hh);
+    }
+  },
+  spark(w, q) {
+    // 하늘에서 내려오는 실금
+    const tk = Math.floor(G.time * 14);
+    if (q.k < 0.5 || Math.floor(G.time * 18) % 3 === 0) return;
+    b.globalAlpha = Math.min(1, (q.k - 0.5) * 1.6);
+    b.fillStyle = '#ffffff';
+    b.beginPath();
+    let x = w.x + (hash(q.sd, tk) - 0.5) * 10,
+      y = w.y - 60;
+    for (let i = 0; i < 6; i++) {
+      const nx = i === 5 ? w.x : w.x + (hash(i, tk + q.sd) - 0.5) * 10;
+      zPxl(x, y, nx, y + 10);
+      x = nx;
+      y += 10;
+    }
+    b.fill();
+  },
+  hand(w, q) {
+    // 땅에서 솟는 원한의 손
+    const n = Math.max(4, Math.round(q.r / 5)),
+      L = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU + 0.5 + q.sd,
+        d = (i % 2 ? 0.68 : 0.36) * q.r;
+      L.push([w.x + Math.cos(a) * d, w.y + Math.sin(a) * d + 4, i]);
+    }
+    L.sort((p, o) => p[1] - o[1]);
+    for (const [x, y, i] of L) {
+      const h = Math.round(clamp((q.k * 1.35 - hash(i, q.sd) * 0.35) * 10, 0, 10)),
+        sway = q.k > 0.5 ? Math.round(Math.sin(G.time * 6 + i * 2)) : 0;
+      if (h < 1) continue;
+      b.globalAlpha = 0.6;
+      b.fillStyle = '#100810';
+      b.fillRect(R(x - 4), R(y), 8, 1);
+      b.globalAlpha = 1;
+      b.drawImage(ZI.hand, 0, 0, 7, h, R(x - 3) + sway, R(y - h), 7, h);
+    }
+  },
+  claw(w, q) {
+    zClaws(w, q.r, q.k, q.k > 0.6 ? '#fff0c0' : '#ff8a6a', 1);
+  }
+};
+/* 발톱 자국 세 줄이 차례로 그어진다 */
+function zClaws({x, y}, r, k, col, al, t = b) {
+  t.globalAlpha = al;
+  for (let i = 0; i < 3; i++) {
+    const m = clamp(k * 1.5 - i * 0.18, 0, 1),
+      L = r * (i === 1 ? 1.5 : 1.2),
+      x0 = x + (i - 1) * r * 0.42 + L * 0.32,
+      y0 = y - L * 0.42;
+    for (const dx of [-1, 1, 0]) {
+      t.fillStyle = dx ? '#1c0406' : col;
+      t.beginPath();
+      for (let s = 0; s < Math.round(L * m); s++) {
+        const wd = Math.sin(Math.min(1, (s / L) * 1.05) * Math.PI) * 1.6; // 가운데가 굵다
+        if (dx && wd < 0.5) continue;
+        t.rect(R(x0 - s * 0.64 + dx), R(y0 + s * 0.84), wd > 1.1 && !dx ? 2 : 1, 1);
+      }
+      t.fill();
+    }
+  }
+}
+
+/* ---------- 줄 모양 경고 ---------- */
+function drawWarnLine(w, k, hot, pass) {
+  const h = zHalfW(w),
+    L = w.len,
+    col = zHex(w.col, '#ff3a2a'),
+    mat = wLineMat(w),
+    q = {h, L, k, tip: L * k, sd: zSeed(w), n: clamp(Math.round(L / 14), 4, 22), c: zRamp(col)};
+  b.save();
+  b.translate(w.x, w.y);
+  b.rotate(w.a);
+  if (pass < 2) {
+    b.fillStyle = col;
+    b.globalAlpha = 0.2;
+    b.fillRect(0, -h, L, h * 2);
+    b.globalAlpha = 0.34;
+    b.fillRect(0, -h, R(q.tip), h * 2);
+  }
+  // 어둠이 번지는 줄은 바닥에, 나머지는 선이라 어둠 위에
+  if (!LOW && pass !== (mat === 'shade' ? 2 : 1)) WL[mat](q);
+  if (pass !== 1) {
+    b.globalAlpha = 1;
+    b.fillStyle = Z_DARK;
+    b.fillRect(0, R(-h) - 1, L, 1);
+    b.fillRect(0, R(h), L, 1);
+    b.fillStyle = hot ? Z_HOT : Z_RED;
+    b.fillRect(0, R(-h), L, 1);
+    b.fillRect(0, R(h) - 1, L, 1);
+  }
+  b.restore();
+  b.globalAlpha = 1;
+  if (pass === 1) return;
+  if (mat !== 'shade')
+    for (let d = (G.time * 60) % 24; d < L; d += 24) chev(w.x + Math.cos(w.a) * d, w.y + Math.sin(w.a) * d, w.a, Z_HOT);
+  if (w.src === 'boss') emblem('boss', w.x + Math.cos(w.a) * 14, w.y + Math.sin(w.a) * 14 - h - 6, 0.9);
+}
+/* 줄의 그림 WL[재질](q). 줄을 따라 x가 0 → L인 자리에서 부른다. q.tip = 지금까지 찬 길이 */
+const WL = {
+  dash({h, L, tip, sd, n, c}) {
+    // 달려올 쪽으로 흐르는 긁힌 자국과 가장자리의 흙먼지
+    b.globalAlpha = 0.85;
+    for (let i = 0; i < n * 1.6; i++) {
+      const x = (i * (L / n) * 0.62 + G.time * 60 + hash(i, sd) * 9) % L,
+        y = R((hash(i, sd + 1) - 0.5) * (h * 2 - 5)),
+        m = Math.min(5 + hash(i, sd + 2) * 7, L - x);
+      b.fillStyle = '#240808';
+      b.fillRect(R(x), y + 1, m, 1);
+      b.fillStyle = x < tip ? '#fff0c0' : c[4];
+      b.fillRect(R(x), y, m, 1);
+    }
+    b.fillStyle = '#e8c8a0';
+    for (let i = 0; i < n; i++) {
+      const t = (G.time * 1.6 + hash(i, sd + 2)) % 1,
+        s = t < 0.5 ? 2 : 1;
+      b.globalAlpha = (1 - t) * 0.9;
+      b.fillRect(R(hash(i, sd + 3) * (L - 4)), R((i % 2 ? 1 : -1) * (h - 1 - t * 4)), s, s);
+    }
+  },
+  spark({h, L, k, sd}) {
+    b.globalAlpha = 0.95;
+    for (let j = 0; j < 2; j++) {
+      const tk = Math.floor(G.time * 12 + j * 0.5);
+      b.fillStyle = j ? '#ffffff' : '#fff27a';
+      b.beginPath();
+      for (let x = 0, y = 0; x < L - 8; x += 7) {
+        const ny = (hash(x, tk + j * 9 + sd) - 0.5) * (h * 2 - 5);
+        if (hash(x + 3, tk + sd) < 0.35 + k * 0.6) zPxl(x, y, x + 7, ny);
+        y = ny;
+      }
+      b.fill();
+    }
+  },
+  blade({h, L, tip, sd, n}) {
+    // 달아오른 불칼이 밀려온다
+    b.globalAlpha = 0.9;
+    b.fillStyle = '#fff0b0';
+    b.fillRect(0, -1, R(tip), 2);
+    b.fillStyle = '#ff9a3a';
+    b.fillRect(0, -2, R(tip * 0.96), 1);
+    b.fillRect(0, 1, R(tip * 0.96), 1);
+    for (let i = 0; i < n * 1.5; i++) {
+      const t = (G.time * 2 + hash(i, sd + 1)) % 1;
+      b.globalAlpha = 1 - t;
+      b.fillStyle = t < 0.4 ? '#ffe08a' : '#ff6a2a';
+      b.fillRect(R((hash(i, sd) * L + G.time * 30) % L), R((i % 2 ? 1 : -1) * (1 + t * (h - 2))), 2, 2);
+    }
+  },
+  shade({h, L, tip, sd}) {
+    // 먹이 번지듯 어둠이 줄을 따라 밀려온다
+    for (let x = 0; x < L; x += 2) {
+      const on = x < tip,
+        e = zNz(x / 9 - G.time * 1.6, sd, 3),
+        hh = on ? (h - 1.5) * (0.55 + e * 0.45) : (h - 2) * e * 0.35;
+      b.globalAlpha = on ? 0.92 : 0.5;
+      b.fillStyle = '#0c0614';
+      b.fillRect(x, R(-hh), 2, Math.max(1, R(hh * 2)));
+      if (on && (x >> 1) % 3 === 0) {
+        b.fillStyle = '#c89aff';
+        b.fillRect(x, R(-hh), 2, 1);
+        b.fillRect(x, R(hh), 2, 1);
+      }
+    }
+    b.globalAlpha = 1;
+    for (let i = 0; i < Math.round(L / 34); i++) {
+      // 줄 위로 도는 넋불
+      const x = R((i * 34 + G.time * 26) % L),
+        y = R(Math.sin(G.time * 5 + i * 1.7) * (h - 2));
+      b.fillStyle = '#e0c8ff';
+      b.fillRect(x, y, 2, 2);
+      b.fillStyle = '#8a5ad0';
+      b.fillRect(x - 3, y, 3, 1);
+    }
+  }
+};
+
+/* ======================= 내 기술: 하늘에서 떨어지는 것 =======================
+   떨어지는 물건이 곧 이름표라 아이콘을 붙이지 않는다. 큰 물건은 도형으로 칠한다(붓: PX) */
+function zPx(w, h, line, draw) {
+  const g = new PX(w, h);
+  draw(g);
+  const m = g.m.slice(); // 둘레에 line 색 테를 두른다
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const k = y * w + x;
+      if (!g.m[k] && ((x && g.m[k - 1]) || (x < w - 1 && g.m[k + 1]) || (y && g.m[k - w]) || (y < h - 1 && g.m[k + w])))
+        m[k] = line;
+    }
+  return pxCanvas(m, w, h);
+}
+const zStar = (w, y, o) =>
+  mk(
+    [
+      '......k......',
+      '.....kyk.....',
+      '.....kyk.....',
+      '....kywyk....',
+      'kkkkkywykkkkk',
+      'kyyyywwwyyyok',
+      '.kyywwwwwyok.',
+      '..kyywwwyok..',
+      '..kyywwwyok..',
+      '.kyyywwyyook.',
+      '.kyyokkkyyok.',
+      'kyokk...kkyok',
+      'kkk.......kkk'
+    ],
+    {k: '#1c1208', w, y, o}
+  );
+// prettier-ignore
+Object.assign(ZI, {
+  star: zStar('#fffbe8', '#ffd24a', '#e09a2a'),
+  bstar: zStar('#ffffff', '#8fd3ff', '#4a8ad0'),
+  // 금덩이
+  ingot: zPx(17, 11, '#2a1604', g => g.p([[3, 3], [6, 1.4], [12, 1.4], [15, 3], [14, 6], [4, 6]], '#ffe27a').p([[1.4, 5], [4, 5], [14, 5], [15.6, 5], [14.6, 9.6], [2.6, 9.6]], '#f0b030').p([[2, 8], [15, 8], [14.6, 9.7], [2.6, 9.7]], '#b8741a').l(5, 2, 9, 2, '#fffbe0').l(3, 6, 6, 6, '#fff0a8')),
+  // 불깃
+  bfeather: zPx(9, 17, '#3a0c04', g => g.p([[4.5, 1], [7.4, 5], [7.8, 10], [5.4, 13], [3.6, 13], [1.2, 10], [1.6, 5]], '#ff7a2a').p([[4.5, 3], [6.2, 6], [6.2, 9], [4.5, 11.6], [2.8, 9], [2.8, 6]], '#ffc040').l(4, 2, 4, 15, '#fff0b0').d(2, 7, '#c83a14').d(6, 8, '#c83a14').d(2, 10, '#c83a14').d(6, 11, '#c83a14')),
+  // 무쇠 추
+  weight: zPx(15, 18, '#0c0a12', g => g.o(7, 4, 2.6, 2.6, '#8a92a4').r(6, 6, 3, 2, '#6a7286').p([[4, 8], [11, 8], [13.6, 16.4], [1.4, 16.4]], '#565e72').p([[4.4, 8.4], [7, 8.4], [5.6, 15.6], [2.4, 15.6]], '#9aa4b8').l(5, 9, 4, 13, '#dfe6f2').r(2, 15, 11, 1, '#363c4c')),
+  // 거중기의 줄에 매단 큰 돌
+  stone: zPx(21, 16, '#14121a', g => g.p([[3, 5], [7, 3], [18, 3], [19.4, 6], [19, 13], [15, 14.6], [2, 14.6], [1.4, 8]], '#8a8696').p([[3, 5], [7, 3], [18, 3], [15, 6], [3, 7]], '#c4c0cc').p([[15, 6], [19, 4], [19, 13], [15, 14.6]], '#5c5868').r(6, 10, 2, 1, '#6a6676').d(11, 12, '#6a6676').d(9, 9, '#a8a4b4').r(9, 0, 1, 15, '#b8824c').r(10, 0, 1, 15, '#7a5430')),
+  // 행상의 짐 보따리
+  bundle: zPx(17, 16, '#0c1424', g => g.e(8, 10, 6.6, 4.6, '#3f64a0').e(7, 9, 4.6, 3, '#6a92d0').p([[8, 5], [4, 1.6], [3, 3.6], [7, 6.4]], '#5a82c0').p([[8, 5], [13, 1.4], [14, 3.4], [9.4, 6.4]], '#33548a').r(7, 4, 3, 3, '#89aee4').d(5, 11, '#ffe08a').d(11, 9, '#ffe08a').d(9, 12, '#ffe08a').d(12, 12, '#ffe08a')),
+  // 투호 화살 · 불화살
+  tuho: zPx(7, 20, '#1a0c08', g => g.r(3, 2, 1, 15, '#c98f4e').r(1, 1, 2, 6, '#e8483a').r(4, 1, 2, 6, '#ff8a6a').r(3, 14, 1, 2, '#ffe08a').r(2, 16, 3, 1, '#c8ced8').r(3, 17, 1, 2, '#ffffff')),
+  farrow: zPx(9, 21, '#2a0c04', g => g.r(4, 2, 1, 12, '#c98f4e').r(2, 1, 2, 5, '#fff6e0').r(5, 1, 2, 5, '#e8d8b8').e(4, 15, 2.6, 3.6, '#ff7a2a').e(4, 15.6, 1.4, 2.6, '#ffe08a').r(4, 18, 1, 2, '#ffffff')),
+  // 포정의 큰 칼
+  cleaver: zPx(17, 23, '#0c0a12', g => g.r(7, 1, 3, 7, '#7a4a2a').r(7, 1, 1, 7, '#a8744a').r(6, 7, 5, 1, '#d8a040').p([[3, 8], [14, 8], [15.4, 20], [2, 20]], '#c4ccd8').p([[3, 8], [6, 8], [5, 20], [2, 20]], '#eef4fc').p([[2, 18.4], [15.6, 18.4], [15.4, 21.4], [2, 21.4]], '#ffffff').r(12, 10, 1, 2, '#5a6272').d(11, 10, '#5a6272')),
+  // 토정비결의 큰 엽전(앞, 옆)
+  coinb: [
+    zPx(11, 11, '#2a1604', g => g.e(5, 5, 4, 4, '#ffd040').o(5, 5, 4, 4, '#ffe890').r(4, 4, 3, 3, '#4a2c0a').d(2, 3, '#fffbe0').l(8, 7, 7, 8, '#b8741a')),
+    zPx(7, 11, '#2a1604', g => g.e(3, 5, 1.4, 4, '#ffd040').l(2, 2, 2, 8, '#ffe890'))
+  ]
+});
+const Z_FALL = {
+    call: 'bfeather',
+    mangeum: 'ingot',
+    paldo: 'bundle',
+    tuho: 'tuho',
+    chilseong: 'star',
+    yuseong: 'farrow',
+    geojung: 'stone',
+    tojeong: 'coinb',
+    cheongi: 'bstar',
+    jeoulchu: 'weight',
+    pojeong: 'cleaver',
+    f_gorichu: 'weight',
+    f_singihwa: 'farrow'
+  },
+  Z_FALL_ULT = {seonbi: 'letter', sangin: 'ingot', baekjeong: 'cleaver'};
+const zFallOf = w => (w.src === 'ult' ? Z_FALL_ULT[G.cid] : Z_FALL[w.src]) || 'star';
+function drawFall(w, k) {
+  const it = zFallOf(w),
+    fire = it === 'farrow' || it === 'bfeather',
+    x = R(w.x),
+    y = R(w.y - Math.pow(1 - k, 1.25) * 96); // 떨어지는 물건의 밑동
+  b.globalAlpha = 0.07;
+  b.fillStyle = Z_GOLD;
+  b.beginPath();
+  b.ellipse(w.x, w.y, w.r, w.r, 0, 0, TAU);
+  b.fill();
+  zShadow(w.x, w.y, 2 + k * Math.min(9, w.r * 0.4));
+  b.globalAlpha = 0.55 + 0.45 * k;
+  zPut(zRing(zR(w), Z_GOLD), w.x, w.y);
+  b.globalAlpha = 0.6;
+  pxRing(w.x, w.y, w.r * (1 - k * 0.8), w.r * (1 - k * 0.8), '#fff2c0', 0, 4, 2); // 조여드는 과녁
+  b.fillStyle = fire ? '#ff9a3a' : '#fff0b8';
+  for (let i = 1; i < 6; i++) {
+    // 꼬리
+    b.globalAlpha = 0.5 - i * 0.08;
+    b.fillRect(i < 3 ? x - 1 : x, y - 14 - i * 4, i < 3 ? 2 : 1, 4);
+  }
+  b.globalAlpha = 1;
+  if (it === 'letter') {
+    const ch = '天地開闢日月星辰光'[Math.abs(Math.round(w.x * 3 + w.y)) % 9];
+    b.font = 'bold 15px ' + FD();
+    b.textAlign = 'center';
+    b.textBaseline = 'alphabetic';
+    b.fillStyle = '#0a080c';
+    for (const [dx, dy] of [
+      [1, 1],
+      [-1, 0],
+      [0, -1],
+      [1, 0]
+    ])
+      b.fillText(ch, x + dx, y + dy);
+    b.fillStyle = '#ffd76a';
+    b.fillText(ch, x, y);
+  } else {
+    const s = ZI[it];
+    zStd(Array.isArray(s) ? s[Math.floor(G.time * 12) % 4 === 3 ? 1 : 0] : s, x, y + 1);
+  }
+}
+
+/* ======================= 요괴 공격이 터진 자리 =======================
+   보이기만 한다. 규칙은 G.scars를 읽지 않고, 저장하지도 않는다 */
+const SCAR_MAX = 24,
+  SCAR_LIFE = 2; // 초. 처음 0.7초는 달아올라 있다가 식는다
+/* 규칙 쪽에서 공격이 터질 때 부른다. 피해 없는 표시와 내 기술은 남기지 않는다 */
+function pushScar(w) {
+  if (zDanger(w) !== 'hurt' || zGone(w)) return;
+  const line = w.kind === 'line',
+    s = {kind: w.kind, x: w.x, y: w.y, r: zHitR(w), a: w.a, len: w.len, t0: G.time, sd: zSeed(w)};
+  s.mat = line ? wLineMat(w) : warnMat(w);
+  s.h = line ? zHalfW(w) : 0;
+  s.col = zHex(w.col, '#ff3a2a');
+  G.scars.push(s);
+  if (G.scars.length > SCAR_MAX) G.scars.shift();
+}
+const SCAR_CRACK = {crack: 1, rock: 1, coil: 1, spark: 1, gold: 1, wither: 1};
+/* 자국 한 장. hot = 달아오른 금만 따로 */
+function zScarArt({mat, r, sd, col}, hot) {
+  const wet = mat === 'poison' || mat === 'water',
+    r0 = Math.max(3, Math.round(r * 0.86));
+  return zMemo(`S|${mat}|${r0}|${sd}|${wet ? col : ''}|${hot}`, () => {
+    const [lo, hi] = mat === 'hail' ? ['#8ab8d0', '#cfeefb'] : wet ? zRamp(col).slice(1) : ['#0e0808', '#241612'],
+      c = zPaint(
+        r0,
+        sd,
+        0.24,
+        (u, v, d, a, x, y) => {
+          if (hot || d > 1 || 1 - d + (zNz(x / 4, y / 4, sd) - 0.5) * 0.4 < zB4(x, y) * 0.55) return null;
+          return [zNz(x / 3, y / 3, sd + 2) > 0.55 ? hi : lo, 0.65];
+        },
+        {pad: 4}
+      ),
+      t = c.getContext('2d'),
+      m = c.width / 2;
+    if (SCAR_CRACK[mat])
+      zCracks(m, m, r0, sd, 1, zCrackN(r), hot ? (mat === 'spark' ? '#fff27a' : '#ffb060') : '#0c0405', 1, t);
+    else if (mat === 'claw') zClaws({x: m, y: m}, r, 1, hot ? '#ffb070' : '#2a0a08', 1, t);
+    else if (mat === 'hail' && !hot) {
+      const L = [];
+      for (let i = 0; i < 5; i++) L.push([ZI.crys[i % 3], ...zSpot({r: r0, sd}, i, 7, 0.8)]);
+      zStamp(c, L);
+    }
+    return c;
+  });
+}
+function drawScars() {
+  const S = G.scars;
+  while (S.length && !(G.time - S[0].t0 < SCAR_LIFE)) S.shift(); // 먼저 생긴 것이 앞에 있다
+  if (LOW) return;
+  for (const s of S) {
+    const age = G.time - s.t0,
+      f = Math.min(1, (SCAR_LIFE - age) / 0.9),
+      hot = Math.max(0, 1 - age / 0.7);
+    if (s.kind === 'line') {
+      drawScarLine(s, f, hot);
+      continue;
+    }
+    b.globalAlpha = 0.9 * f;
+    zPut(zScarArt(s, 0), s.x, s.y);
+    if (hot > 0 && (SCAR_CRACK[s.mat] || s.mat === 'claw')) {
+      b.globalAlpha = hot;
+      zPut(zScarArt(s, 1), s.x, s.y);
+    }
+    const q = {r: s.r * 0.86, f, sd: s.sd};
+    if (s.mat === 'poison' || s.mat === 'water') zBoil(s, q, 3, zRamp(s.col)[4]);
+    else if (s.mat === 'ember') {
+      // 남은 불씨
+      b.globalAlpha = f;
+      for (let i = 0; i < 4; i++) {
+        const [x, y] = zIn(s, q, i, s.sd + 7, 0.7);
+        if (hot > 0.1) zStd(ZI.flam[(Math.floor(G.time * 9) + i) % 3], x, y + 2);
+        else {
+          b.fillStyle = Math.sin(G.time * 7 + i * 2) > 0 ? '#ff9a3a' : '#a83a14';
+          b.fillRect(R(x), R(y), 2, 1);
+        }
+      }
+    }
+  }
+  b.globalAlpha = 1;
+}
+/* 줄 공격과 돌진이 긁고 간 자국 */
+function drawScarLine(s, f, hot) {
+  const n = clamp(Math.round(s.len / 16), 4, 16);
+  b.save();
+  b.translate(s.x, s.y);
+  b.rotate(s.a);
+  for (let i = 0; i < n; i++) {
+    const x = R((i + hash(i, s.sd) * 0.7) * (s.len / n)),
+      y = R((hash(i, s.sd + 1) - 0.5) * (s.h * 2 - 4)),
+      m = Math.min(8 + hash(i, s.sd + 2) * 12, s.len - x);
+    if (m <= 0) continue;
+    b.globalAlpha = 0.75 * f;
+    b.fillStyle = '#0c0606';
+    b.fillRect(x, y, m, 1);
+    if (hot > 0) {
+      b.globalAlpha = hot;
+      b.fillStyle = s.mat === 'shade' ? '#c89aff' : s.mat === 'spark' ? '#fff27a' : '#ffb060';
+      b.fillRect(x, y - 1, m, 1);
+    }
+  }
+  b.restore();
 }
 </script>
