@@ -108,6 +108,7 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
     ezones: [],
     spirits: [],
     warns: [],
+    scars: [], // v23.1 요괴 공격이 터진 자리(그림만)
     movers: [],
     spawnT: 0,
     eliteT: 40,
@@ -1926,6 +1927,7 @@ function taleAct(i, heal = true) {
   G.enemies.length = 0;
   G.ebul.length = 0;
   G.warns = [];
+  G.scars = [];
   G.ezones = [];
   G.pull = null;
   G.wind = null;

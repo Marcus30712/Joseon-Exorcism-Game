@@ -640,10 +640,11 @@ function vfxLights(cx, cy) {
     };
   add(P.x, P.y - 6, 78, '255,200,130', 0.16, 'hero');
   {
-    const nn = vfxNight();
+    // 경고 둘레의 옅은 빛(제 색). 밤에 보이게 하는 일은 어둠 위에 그리는 테가 맡는다(vfx_read)
+    const al = (0.05 + vfxNight() * 0.14) / Math.max(1, G.warns.length / 5);
     for (const w of G.warns)
-      if (!w.friendly) add(w.x, w.y, (w.r || 14) * 1.25 + 14, '255,80,60', 0.3 + nn * 1.1, 'warn');
-  } // 경고 장판은 밤이 깊을수록 세게 빛난다(vfx_read)
+      if (!w.friendly) add(w.x, w.y, (w.r || 14) * 1.2 + 8, pxHex(zHex(w.col, '#ff3a2a')).join(','), al, 'warn');
+  }
   for (const e of G.enemies)
     if (!e.dead && (e.boss || e.mid || e.elite)) add(e.x, e.y - 8, 30, '255,120,90', 0.2, 'foe');
   for (const q of G.ebul) add(q.x, q.y, 12, '255,90,120', 0.35, 'ebul');

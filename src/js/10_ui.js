@@ -1460,6 +1460,7 @@ function nextStage() {
   G.enemies.length = 0;
   G.ebul.length = 0;
   G.warns = [];
+  G.scars = [];
   G.ezones = [];
   G.pull = null;
   G.wind = null;
@@ -2318,7 +2319,7 @@ function hsnap(w, h, fn) {
     rx = RCX,
     ry = RCY;
   try {
-    if (!G) G = {time: 0.45, P: {x: 0, y: 0}};
+    if (!G) G = {time: 0.45, P: {x: 0, y: 0}, warns: []}; // 시작 화면에서 열면 판이 없다
     RCX = 0;
     RCY = 0;
     EMQ.length = 0;
@@ -2458,22 +2459,24 @@ function helpImgs() {
   );
   H.shrine = sn(60, 60, () => drawShrine({x: 34, y: 54, prog: 0, need: 1}), 64); // v17.5 서낭나무·할머니가 들어가게 넓힘
   H.ob = sn(24, 24, () => drawOb(STAGES[0].ob, 12, 18, 7), 32);
-  H.zone = sn(
-    36,
-    24,
-    () => {
-      pxArea(18, 13, 14, '#8fd3ff', 1, 0.3, false);
-      const ry = 14 * 0.75;
-      emblem('bujeok', 18, 13 - ry, 1);
-    },
-    72
+  /* 장판과 경고: 게임의 그리기 함수로 그린 작은 장면(84×60칸 자리에 2배로) */
+  const zn = fn => sn(42, 30, fn, 84),
+    zz = (x, y, r, o) => ({x, y, r, life: 4.5, max: 5, dmg: 1, heal: 0, ...o});
+  H.zone = zn(() => {
+    drawZones([zz(21, 17, 12, {src: 'yaktang', col: '#5fbf6a'})]);
+    emblem('yaktang', 21, 6, 1);
+  });
+  H.ezone = zn(() => drawEZones([zz(11, 15, 9, {col: '#7a3aa0'}), zz(31, 15, 9, {col: '#3a7aa0', slow: 1})]));
+  H.warn = zn(() => {
+    drawWarn({x: 21, y: 17, r: 12, t: 0.5, max: 1.2, dmg: 1, col: '#ff3a2a', src: 'boss'});
+    emblem('boss', 21, 6, 1); // 실제로는 큰 공격에만 붙는다
+  });
+  H.sign = zn(() => drawWarn({x: 21, y: 15, r: 12, t: 0.5, max: 1.2, dmg: 0, col: '#ff8a3a'}));
+  H.fall = zn(() =>
+    drawWarn({x: 21, y: 19, r: 10, t: 0.12, max: 1, dmg: 1, friendly: 1, src: 'chilseong', col: '#ffe8a0'})
   );
-  H.warn = sn(36, 24, () => drawWarn({x: 18, y: 12, r: 14, t: 0.5, max: 1.2, col: '#ff5a3a', src: 'boss'}), 72);
-  H.line = sn(
-    36,
-    24,
-    () => drawWarn({kind: 'line', x: 2, y: 12, a: 0, len: 32, w: 10, t: 0.6, max: 1.2, col: '#ff5a3a', src: 'boss'}),
-    72
+  H.line = zn(() =>
+    drawWarn({kind: 'line', x: 3, y: 17, a: 0, len: 38, w: 12, t: 0.6, max: 1.2, dmg: 1, col: '#ff3a2a', src: 'boss'})
   );
   H.tele = sn(
     24,
@@ -2516,15 +2519,18 @@ function renderHelp() {
         rw(
           I.zone,
           _t(
-            '내 장판은 점무늬로 채운 도트 원에 <b>점선 테두리가 돌고</b>, 위쪽 테두리에 <b>그 장판을 만든 무기·기술 아이콘</b>이 붙는다. 아이콘은 왼쪽 위 슬롯 아이콘과 같다. 펫이 깐 장판에는 펫 표식(虎·熊·鷹)이 붙는다.'
+            '내 장판은 기술마다 바닥 그림이 다르고, 둘레가 <b>점선</b>이다. 깔리는 순간 1초 동안 <b>그 장판을 만든 무기·기술 아이콘</b>이 뜬다. 아이콘은 왼쪽 위 슬롯 아이콘과 같다. 펫이 깐 장판에는 펫 표식(虎·熊·鷹)이 뜬다. 십자 반짝임이 오르는 장판은 안에 서 있으면 체력이 찬다.'
           )
         ) +
+          rw(I.ezone, _t('<b>붉은 실선</b>을 두른 장판은 밟으면 다친다. <b>푸른 실선</b>은 느려지기만 한다.')) +
           rw(
             I.warn,
             _t(
-              '<b>붉은 점선 원과 가운데 ! 표식</b>은 보스나 요괴의 공격 예고다. 안쪽 점무늬가 바깥 테두리까지 차오르면 터지고, 직전에는 테두리가 깜빡인다.'
+              '<b>붉은 실선 원</b>은 보스나 요괴의 공격 예고다. 가운데 밝은 속이 붉은 테두리까지 차오르면 터지고, 직전에는 테두리가 깜빡인다. 몸이 선에 닿아도 맞는다. 큰 공격에는 위쪽에 ! 표식이 붙는다.'
             )
           ) +
+          rw(I.sign, _t('<b>주황 점선 원</b>은 요괴가 무언가 하려는 표시다. 이 원에는 다치지 않는다.')) +
+          rw(I.fall, _t('<b>가는 금빛 원</b>은 내 기술이 하늘에서 떨어질 자리다.')) +
           rw(I.line, _t('띠 모양 경고는 돌진·광선 경로다. 화살표(>)가 가리키는 방향으로 온다.'))
       ) +
       hcard(

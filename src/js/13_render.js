@@ -299,15 +299,6 @@ function pxRing(x, y, rx, ry, col, ph, dash, on) {
   }
   b.fill();
 }
-function rune(x, y, col) {
-  x = R(x);
-  y = R(y);
-  b.fillStyle = col;
-  b.fillRect(x - 1, y, 3, 1);
-  b.fillRect(x, y - 1, 1, 3);
-  b.fillStyle = '#fff';
-  b.fillRect(x, y, 1, 1);
-}
 let EMQ = [],
   RCX = 0,
   RCY = 0;
@@ -383,100 +374,6 @@ function drawEmblems() {
   }
   ctx.restore();
   EMQ.length = 0;
-}
-function pxArea(x, y, r, col, a, ph, big) {
-  const ry = r * 0.75;
-  b.globalAlpha = 0.08 * a;
-  b.fillStyle = col;
-  b.beginPath();
-  b.ellipse(x, y, r, ry, 0, 0, TAU);
-  b.fill();
-  b.globalAlpha = 0.6 * a;
-  b.fillStyle = dith(col, false);
-  b.fill();
-  b.globalAlpha = 0.95 * a;
-  pxRing(x, y, r, ry, col, ph * 10, 6, 4);
-  if (big && !LOW) {
-    b.globalAlpha = 0.55 * a;
-    pxRing(x, y, r * 0.62, ry * 0.62, lite(col), -ph * 8, 3, 1);
-  }
-  if (r >= 12) {
-    b.globalAlpha = a;
-    const l = lite(col);
-    rune(x + r, y, l);
-    rune(x - r, y, l);
-    rune(x, y + ry, l);
-    if (r < 14) rune(x, y - ry, l);
-  }
-  b.globalAlpha = 1;
-}
-function drawZone(z) {
-  const a = Math.min(1, z.life / 0.4),
-    ry = z.r * 0.75;
-  if (z.kind === 'flag') {
-    pxArea(z.x, z.y, z.r, z.col, a * 0.6, G.time, false);
-    b.globalAlpha = 1;
-    b.fillStyle = '#4a3a30';
-    b.fillRect(R(z.x), R(z.y - 18), 1, 18);
-    b.fillStyle = z.col;
-    const wv = Math.sin(G.time * 6 + z.x) > 0 ? 1 : 0;
-    b.fillRect(R(z.x + 1), R(z.y - 18), 6 + wv, 5);
-    b.fillStyle = '#1a1418';
-    b.fillRect(R(z.x + 3), R(z.y - 16), 2, 1);
-    emblem(z.src, z.x, z.y + ry, a);
-    return;
-  }
-  pxArea(z.x, z.y, z.r, z.col, a, G.time + (z.x % 7), z.r >= 30);
-  if (z.r >= 14) emblem(z.src, z.x, z.y - ry, a);
-  b.globalAlpha = a * 0.9;
-  if (z.kind === 'arrows') {
-    b.globalAlpha = 0.9;
-    b.strokeStyle = '#c9a06a';
-    for (let i = 0; i < 6; i++) {
-      const t = (G.time * 3 + i / 6) % 1,
-        ax = z.x + Math.cos(i * 2.4 + z.x) * z.r * 0.7,
-        ay = z.y + Math.sin(i * 1.7) * z.r * 0.5 - (1 - t) * 24;
-      b.beginPath();
-      b.moveTo(R(ax), R(ay - 5));
-      b.lineTo(R(ax), R(ay));
-      b.stroke();
-    }
-  } else if (z.kind === 'fire') {
-    b.globalAlpha = 0.9;
-    for (let i = 0; i < 3; i++) {
-      b.fillStyle = i ? '#ffb04a' : '#fff0a0';
-      b.fillRect(R(z.x - 1 + i - 1), R(z.y - 3 - ((G.time * 8 + i) % 3)), 1, 2);
-    }
-  } else if (z.kind === 'petal') {
-    b.globalAlpha = 0.9;
-    b.fillStyle = '#ffb0d0';
-    for (let i = 0; i < 6; i++) {
-      const t = (G.time * 1.2 + i / 6) % 1;
-      b.fillRect(
-        R(z.x + Math.cos(i * 2.1 + z.x) * z.r * 0.7 + Math.sin(t * 6) * 2),
-        R(z.y - (1 - t) * 18 + Math.sin(i * 1.7) * z.r * 0.4),
-        2,
-        1
-      );
-    }
-  } else if (z.kind === 'herb') {
-    b.globalAlpha = 0.9;
-    b.fillStyle = '#4f9f4f';
-    for (let i = 0; i < 5; i++) {
-      const ox = Math.cos(i * 1.9 + z.x) * z.r * 0.5,
-        oy = Math.sin(i * 2.3) * z.r * 0.35;
-      b.fillRect(R(z.x + ox), R(z.y + oy - 2), 1, 3);
-      b.fillRect(R(z.x + ox - 1), R(z.y + oy - 2), 3, 1);
-    }
-  } else {
-    b.globalAlpha = a * 0.8;
-    for (let i = 0; i < 3; i++) {
-      const t = (G.time * 1.5 + i / 3) % 1;
-      b.fillStyle = lite(z.col);
-      b.fillRect(R(z.x + Math.cos(i * 2.1 + z.x) * z.r * 0.5), R(z.y - t * 8 + Math.sin(i * 2.1) * z.r * 0.3), 1, 1);
-    }
-  }
-  b.globalAlpha = 1;
 }
 /* v23.0 퇴마사의 새 그림은 예전의 두 배쯤 된다 → 「캐릭터·요괴 크기 2배」에서도 1.5배까지만(보스와 같은 규칙). heroU = 둘레 고리·빛·그림자의 크기 단위 */
 function heroK() {
@@ -821,76 +718,6 @@ function chev(x, y, a, col) {
     b.fillRect(R(px), R(py), 1, 1);
     b.fillRect(R(qx), R(qy), 1, 1);
   }
-}
-function drawWarn(w) {
-  const k = 1 - w.t / w.max,
-    blink = k > 0.6 && Math.floor(G.time * 16) % 2;
-  if (w.kind === 'line') {
-    b.save();
-    b.translate(w.x, w.y);
-    b.rotate(w.a);
-    const h = w.w / 2;
-    b.globalAlpha = 0.12;
-    b.fillStyle = w.col;
-    b.fillRect(0, -h, w.len, w.w);
-    b.globalAlpha = 0.55;
-    b.fillStyle = dith(w.col, false);
-    b.fillRect(0, -h, w.len, w.w);
-    b.globalAlpha = 0.6;
-    b.fillStyle = dith(w.col, true);
-    b.fillRect(0, -h, R(w.len * k), w.w);
-    b.globalAlpha = blink ? 1 : 0.85;
-    b.fillStyle = w.col;
-    const off = Math.floor(G.time * 24) % 6;
-    for (let x = -off; x < w.len; x += 6) {
-      if (x < 0) continue;
-      b.fillRect(x, R(-h), 4, 1);
-      b.fillRect(x, R(h) - 1, 4, 1);
-    }
-    b.restore();
-    b.globalAlpha = 0.9;
-    const sp = (G.time * 60) % 24;
-    for (let d = sp; d < w.len; d += 24) chev(w.x + Math.cos(w.a) * d, w.y + Math.sin(w.a) * d, w.a, '#fff6d0');
-    if (w.src === 'boss') emblem('boss', w.x + Math.cos(w.a) * 14, w.y + Math.sin(w.a) * 14 - w.w / 2 - 6, 0.9);
-  } else {
-    const ry = w.r * 0.75,
-      l = lite(w.col);
-    b.globalAlpha = 0.1;
-    b.fillStyle = w.col;
-    b.beginPath();
-    b.ellipse(w.x, w.y, w.r, ry, 0, 0, TAU);
-    b.fill();
-    b.globalAlpha = 0.5;
-    b.fillStyle = dith(w.col, false);
-    b.fill();
-    b.globalAlpha = 0.7;
-    b.fillStyle = dith(w.col, true);
-    b.beginPath();
-    b.ellipse(w.x, w.y, Math.max(0.5, w.r * k), Math.max(0.5, ry * k), 0, 0, TAU);
-    b.fill();
-    b.globalAlpha = blink ? 1 : 0.9;
-    pxRing(w.x, w.y, w.r, ry, blink ? '#fff6d0' : w.col, -G.time * 14, 4, 3);
-    if (!w.friendly && w.r >= 10) {
-      b.globalAlpha = 1;
-      for (let i = 0; i < 4; i++) {
-        const a = (i * Math.PI) / 2 + Math.PI / 4,
-          d = 1 + (1 - k) * 4;
-        chev(w.x + Math.cos(a) * (w.r + d), w.y + Math.sin(a) * (ry + d), a + Math.PI, l);
-      }
-    }
-    if (w.friendly) {
-      if (w.r >= 14) emblem(w.src, w.x, w.y - ry, 0.85);
-    } else if (w.r >= 14) emblem(w.src || 'boss', w.x, w.y, 0.9);
-    if (w.friendly) {
-      b.globalAlpha = 1;
-      const fy = w.y - (1 - k) * 90;
-      b.fillStyle = '#fff6c0';
-      b.fillRect(R(w.x - 1), R(fy - 1), 3, 3);
-      b.fillStyle = '#e0b048';
-      b.fillRect(R(w.x), R(fy - 6), 1, 5);
-    }
-  }
-  b.globalAlpha = 1;
 }
 /* v17.5 성황당: 서낭나무(오색 천·금줄) + 돌무더기 + 장승 + 당 지기 할머니 */
 function shrineStatic(g, x, y) {
@@ -1349,8 +1176,9 @@ function render() {
   vfxGround(cx, cy);
   b.save();
   b.translate(-cx, -cy);
+  drawScars();
   fxLayer(() => {
-    for (const z of G.zones) drawZone(z);
+    drawZones();
     for (const w of wAll())
       if (w.id === 'bangul' && w.R) {
         w.pulse = (w.pulse || 0) - 0.016;
@@ -1368,32 +1196,10 @@ function render() {
       }
   });
   drawDeumeu(b);
-  for (const z of G.ezones) {
-    const a = Math.min(1, z.life),
-      c = z.col || '#7a3aa0',
-      ry = z.r * 0.75;
-    b.globalAlpha = 0.12 * a;
-    b.fillStyle = c;
-    b.beginPath();
-    b.ellipse(z.x, z.y, z.r, ry, 0, 0, TAU);
-    b.fill();
-    b.globalAlpha = 0.75 * a;
-    b.fillStyle = dith(c, true);
-    b.fill();
-    b.globalAlpha = a;
-    pxRing(z.x, z.y, z.r, ry, c, G.time * 6, 3, 2);
-    if (z.r >= 12) {
-      for (let i = 0; i < 3; i++) {
-        const t = (G.time * 0.9 + i / 3 + z.x * 0.01) % 1;
-        b.fillStyle = lite(c);
-        b.fillRect(R(z.x + Math.cos(i * 2.1 + z.y) * z.r * 0.5), R(z.y + Math.sin(i * 2.1) * ry * 0.5 - t * 5), 1, 1);
-      }
-    }
-    if (z.r >= 18) emblem('boss', z.x, z.y, a * 0.8);
-    b.globalAlpha = 1;
-  }
   VFX_WARN_UP = vfxNight() > 0.05 || G.eclipse > 0 || G.mods.gwimun;
-  if (!VFX_WARN_UP) for (const w of G.warns) drawWarn(w);
+  drawEZones(G.ezones, !VFX_WARN_UP);
+  const warns = zWarns();
+  for (const w of warns) drawWarn(w, VFX_WARN_UP ? 1 : 0);
   if (G.shrine) drawShrine(G.shrine);
   if (G.anom) drawAnom(G.anom);
   if (G.trace) drawTrace(G.trace);
@@ -2032,7 +1838,11 @@ function render() {
   if (G.mods.gwimun) drawGwimun(b, cx, cy); // v21.2 흉괘 귀문관살
   if (G.eclipse > 0) drawEclipse(b, cx, cy); // v19.5 흑룡 어둠은 밤 어둠 위, 경고·피해 숫자·요괴 탄 아래
   //  v18.2 분위기 층: 이 아래(피해 숫자·요괴 탄·체력 막대)는 어둠 위에 또렷하게
-  if (VFX_WARN_UP) for (const w of G.warns) drawWarn(w); // 밤에는 보스 경고를 어둠 위에 그린다(vfx_read)
+  if (VFX_WARN_UP) {
+    // 밤에는 테와 선만 어둠 위에 그린다(vfx_read). 바닥은 위에서 퇴마사 밑에 이미 그렸다
+    drawEZoneRims();
+    for (const w of warns) drawWarn(w, 2);
+  }
   for (const f of G.fx) if (f.t === 'num') drawNum(f, f.max ? f.life / f.max : 1);
   /* v16.2 요괴 탄은 내 효과 위에, 언제나 또렷하게 */
   for (const q of G.ebul) {

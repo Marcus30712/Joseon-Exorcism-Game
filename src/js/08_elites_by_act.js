@@ -28,8 +28,8 @@ function playerMoveMul() {
   return (P.slowT > 0 ? 0.6 : 1) * (P.clingT > 0 ? 0.65 : 1);
 }
 /* 행동 전 경고(0.6~1초) — 퇴마사 쪽 피해는 없다(표시만) */
-function eWarn(x, y, r, t) {
-  warn({x, y, r, t, dmg: 0, col: '#ff8a3a'});
+function eWarn(x, y, r, t, by) {
+  warn({x, y, r, t, dmg: 0, col: '#ff8a3a', by}); // by: 그 자리에서 몸으로 치는 요괴(그림이 붉은 테로 그리게)
   return G.warns[G.warns.length - 1];
 } // 쓰러지면 거둘 수 있게 돌려줌
 
@@ -374,6 +374,7 @@ ELITE_AI.pounce = (e, dt, P, vx, vy) => {
       G.shake = Math.max(G.shake, 2);
       if ((P.x - e.tx) ** 2 + (P.y - e.ty) ** 2 < (40 + P.r) ** 2 && P.iframe <= 0) damageFrom(e.kind, e.dmg * 1.5);
       G.fx.push({t: 'ring', x: e.tx, y: e.ty, r: 3, maxR: 40, col: '#ff8a3a', life: 0.25, max: 0.25});
+      pushScar({x: e.tx, y: e.ty, r: 40, dmg: 0, leap: 1});
     }
     return [0, 0];
   } // 피해는 내려앉을 때(쓰러지거나 얼면 없음)
@@ -383,7 +384,7 @@ ELITE_AI.pounce = (e, dt, P, vx, vy) => {
     e.aT = 1;
     e.tx = P.x;
     e.ty = P.y;
-    warn({x: P.x, y: P.y, r: 40, t: 1.3, dmg: 0, col: '#ff8a3a'});
+    warn({x: P.x, y: P.y, r: 40, t: 1.3, dmg: 0, leap: 1, col: '#ff8a3a'}); // leap: 이 원 안을 내려앉을 때 때린다(그림이 붉은 테로 그리게)
     e.w = G.warns[G.warns.length - 1];
   }
   return [vx, vy];
@@ -633,7 +634,7 @@ ELITE_AI.blink = (e, dt, P, vx, vy) => {
       e.dy2 = q.y;
       e.inv0 = !!e.inv;
       e.inv = true;
-      eWarn(q.x, q.y, e.r + 6, 0.6);
+      eWarn(q.x, q.y, e.r + 6, 0.6, e); // 여우가 내려앉는 자리라 몸에 닿으면 다친다
       particle(e.x, e.y, '#e07a2e', 8, 40, 0.3);
     }
   }
