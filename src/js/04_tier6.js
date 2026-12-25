@@ -617,7 +617,7 @@ Object.assign(WD, {
     upd(w, dt, P) {
       summon(w, Math.min(8, L5(w, [2, 3, 3, 4, 5]) + P.amount), L5(w, [16, 16, 20, 20, 26]) * P.might, 'peddler', 120);
       w.esc = (w.esc || 0) - dt;
-      if (w.esc > 0 || P.hp > P.maxHp * 0.25 || G.pull) return;
+      if (w.esc > 0 || P.hp > P.maxHp * 0.25 || G.pull || G.tie) return; // v23.6 오라에 묶인 동안에도(업고 뛰어도 도로 끌려온다)
       const e = nearest(P.x, P.y, 60);
       if (!e) return; /* 가까운 요괴가 있을 때만, 보스가 끌어당기는 동안은 안 함(검토 지적) */
       const a = Math.atan2(P.y - e.y, P.x - e.x),

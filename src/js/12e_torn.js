@@ -21,7 +21,7 @@ const TN_WHOLE = new Set([
 ]);
 /* 이 몸이 부서지면 재질(flesh·soft·shell), 아니면 null */
 const tnKind = e =>
-  LOW || !trMax() || e.burn || TN_WHOLE.has(e.kind) || (e.kind === 'jangsan' && e.pn) // 장산범의 둘째 모습은 사람 탈을 달고 사람처럼 선다
+  LOW || !trMax() || e.burn || TN_WHOLE.has(e.kind) || (['jangsan', 'baekdusan'].includes(e.kind) && e.pn) // 장산범과 설산 괴수의 둘째 모습은 사람처럼 선다
     ? null
     : TN_TEAR[e.kind] || null;
 

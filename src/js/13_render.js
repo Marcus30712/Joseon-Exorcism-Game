@@ -1049,27 +1049,6 @@ function drawFoeSigns(e, top) {
     b.fillRect(R(e.x - 1), R(top - 8), 2, 4);
   }
 }
-function drawGeuseunde(e) {
-  const w = R(e.sc * 5),
-    h = R(e.sc * 16),
-    x = R(e.x),
-    y = R(e.y);
-  b.fillStyle = e.flash > 0 ? '#4a4050' : '#0c0810';
-  b.beginPath();
-  b.moveTo(x - w, y);
-  for (let i = 0; i <= 8; i++) {
-    const yy = y - (h * i) / 8;
-    b.lineTo(x - w + Math.sin(G.time * 3 + i) * 1.5 * (i > 0), yy);
-  }
-  b.arc(x, y - h, w, Math.PI, 0);
-  for (let i = 8; i >= 0; i--) {
-    b.lineTo(x + w + Math.sin(G.time * 3 + i + 1) * 1.5 * (i > 0), y - (h * i) / 8);
-  }
-  b.fill();
-  b.fillStyle = '#ff4a3a';
-  b.fillRect(x - R(w * 0.45), y - h - 1, 2, 2);
-  b.fillRect(x + R(w * 0.45) - 1, y - h - 1, 2, 2);
-}
 function edgeArrow(tx, ty, cx, cy, c) {
   const sx = tx - cx,
     sy = ty - cy;
@@ -1227,7 +1206,7 @@ function render() {
     b.beginPath();
     for (const e of G.enemies) {
       if (e.hidden || e.x < vx0 || e.x > vx1 || e.y < vy0 || e.y > vy1) continue;
-      if (newElite(e.kind) || (e.boss && (bigBoss(e.kind) || EN[e.kind].proc === 'geuseunde'))) continue; // 그림자를 저마다 따로 그림
+      if (newElite(e.kind) || (e.boss && bigBoss(e.kind))) continue; // 그림자를 저마다 따로 그림
       const r = e.prop ? 4 : e.r * entK(e);
       b.rect(R(e.x - r), R(e.y - 1), R(r * 2), 2);
     }
@@ -1242,10 +1221,6 @@ function render() {
     }
     if (e.boss && bigBoss(e.kind)) {
       drawFoeSigns(e, drawBigBoss(e)); // v23.2
-      continue;
-    }
-    if (EN[e.kind].proc === 'geuseunde' && e.boss) {
-      drawGeuseunde(e);
       continue;
     }
     const s = ESPR2[e.spr2 || e.kind] ? ESPR2[e.spr2 || e.kind][eliteFrame(e)] : ESPR[e.spr] || ESPR[e.kind],
@@ -1838,6 +1813,7 @@ function render() {
     b.fillStyle = '#fff';
     b.fillRect(x, y - 1, 1, 1);
   }
+  drawHold(); // v23.6 오라 · 이름 고리 · 지남철
   drawLamp(); // v23.2 「불 꺼진 산사」
   drawHpBar();
   if (window.__occ) window.__occ(cx, cy);
@@ -1872,7 +1848,11 @@ function render() {
     b.fillRect(0, 0, W, H);
   }
   if (G.pull) {
-    b.fillStyle = 'rgba(255,90,170,0.08)';
+    b.fillStyle = !G.pull.mag
+      ? 'rgba(255,90,170,0.08)'
+      : G.pull.spd > 0
+        ? 'rgba(90,140,255,0.10)'
+        : 'rgba(255,120,80,0.10)'; // v23.6 지남철: 당김은 푸르게, 밀어냄은 붉게
     b.fillRect(0, 0, W, H);
   }
   blit();
@@ -1991,7 +1971,7 @@ function hud() {
     bb.hidden = false;
     bb.classList.toggle('mid', !!bt.mid);
     const a = bt.act;
-    $('#bossname').textContent = (hasPhase(bt) ? bossName(bt) : EN[bt.bossKind].n) + (a ? ` · ${BSK[a].label}` : '');
+    bossTitle((hasPhase(bt) ? bossName(bt) : EN[bt.bossKind].n) + (a ? ` · ${BSK[a].label}` : ''));
     const morphs = phases(bt)
         .slice(bt.pn || 0)
         .map(q => q[0]), // v23.2 흰 눈금: 모습을 바꾸는 체력
@@ -2007,6 +1987,20 @@ function hud() {
   } else bb.hidden = true;
 }
 
+/* 체력 막대 위의 이름과 기술. 막대보다 길면 글자를 줄여 한 줄에 둔다 (v23.6). 글이나 창의 폭이 바뀔 때만 잰다 */
+let titleFit = '';
+function bossTitle(t) {
+  const el = $('#bossname'),
+    key = t + innerWidth;
+  if (el.textContent === t && titleFit === key) return;
+  el.textContent = t;
+  el.style.fontSize = '';
+  const w = el.getBoundingClientRect().width,
+    max = $('#bossbar').getBoundingClientRect().width;
+  if (!w) return; // 가려져 있어 못 잼. 다음에 다시
+  titleFit = key;
+  if (w > max) el.style.fontSize = Math.floor((150 * max) / w) / 10 + 'px';
+}
 function toast(t, cls = '') {
   const d = document.createElement('div');
   d.textContent = t;

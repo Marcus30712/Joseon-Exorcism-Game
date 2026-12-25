@@ -345,7 +345,10 @@ function drawWarn(w, pass = 0) {
   const k = clamp(1 - w.t / w.max, 0, 1),
     hot = k > 0.6 && Math.floor(G.time * 16) % 2,
     what = zDanger(w);
-  if (w.kind === 'line') drawWarnLine(w, k, hot, pass);
+  if (w.thin)
+    drawThin(w, k, pass); // v23.6 다치지 않는 길
+  else if (w.kind === 'line') drawWarnLine(w, k, hot, pass);
+  else if (w.kind === 'arc') drawWarnArc(w, k, hot, pass);
   else if (what === 'mine') {
     if (pass !== 1) fxLayer(() => drawFall(w, k)); // 「내 기술 효과 진하기」
   } else if (what === 'sign') {

@@ -52,7 +52,7 @@ function bossClear(e) {
   e.inv = e.hidden = false;
   bLand(e);
   G.lamp = null;
-  dollClear(); // v23.5
+  bossHold(e);
   G.bits.length = 0;
   G.pull = null;
   G.wind = null;
@@ -106,6 +106,7 @@ function morphTick(dt) {
   }
   if (was > M.max * 0.4 && M.t <= M.max * 0.4) {
     e.pn = M.n; // 여기서부터 새 모습
+    if (e.bossKind === 'geuseunde') [e.sc, e.r] = [2.6, 14]; // v23.6 「커지기」로 부푼 몸은 제 크기로
     e.sayT = G.time + SAY_T;
     particle(e.x, e.y - 30, M.to.col, 40, 150, 0.8);
     snd(140, 0.7, 'square', 0.06);
@@ -238,10 +239,12 @@ function lampStart(list, t) {
 function lampTick(dt) {
   const J = G.lamp,
     P = G.P;
-  if (!J || (J.t -= dt) > 0) return;
+  if (!J) return;
+  for (const l of J.L) if (l.go) l.go(l, dt); // v23.6 움직이는 달
+  if ((J.t -= dt) > 0) return;
   G.lamp = null;
-  if (P.iframe <= 0 && !J.L.some(l => (P.x - l.x) ** 2 + (P.y - l.y) ** 2 < (l.r + 2) ** 2)) damagePlayer(bdmg() * 1.1);
-  flash('40,20,70', 0.35);
+  if (P.iframe <= 0 && !lampSafe(J, P.x, P.y)) damagePlayer(bdmg() * 1.1);
+  flash(J.shade ? '220,244,255' : '40,20,70', 0.35);
   G.shake = Math.max(G.shake, 3);
 }
 /* 보이기만 하는 물건(규칙은 읽지 않는다). m = drop 떨어져 at초에 닿음 · fly (x, y)에서 (x1, y1)로 · stand 서 있음 · swing 휘둘러 at초에 내려침. off초 뒤부터 life초 */

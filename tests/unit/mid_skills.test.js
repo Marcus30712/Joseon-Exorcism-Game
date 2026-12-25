@@ -473,8 +473,8 @@ const ok = (c, m) => {
       Object.keys(BOSS)
         .filter(id => BOSS[id].m2)
         .sort()
-        .join() === Object.keys(MIDS).sort().join(),
-      '⑦ 표가 있는 중간 보스는 다섯뿐'
+        .join() === Object.keys(MST).sort().join(),
+      '⑦ 표가 있는 중간 보스는 제1~10막의 열(v23.6)'
     );
     /* ⑧ 보이는 물건을 그리지 않아도 같은 판 */
     {

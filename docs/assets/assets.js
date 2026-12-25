@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.5",
+ "version": "v23.6",
  "kinds": [
   {
    "kind": "char",
@@ -16,7 +16,7 @@ window.ASSETS = {
   {
    "kind": "form",
    "name": "막 보스의 모습",
-   "count": 15
+   "count": 30
   },
   {
    "kind": "npc",
@@ -1810,8 +1810,8 @@ window.ASSETS = {
    "name": "네머리 지네",
    "used": "제6막",
    "file": "img/enemy/sadu.png",
-   "w": 8,
-   "h": 6,
+   "w": 53,
+   "h": 42,
    "fileR": "img/enemy/sadu@r.png",
    "readme": [
     "docs/img/e_sadu.png"
@@ -1824,8 +1824,8 @@ window.ASSETS = {
    "name": "대인",
    "used": "제7막",
    "file": "img/enemy/daein.png",
-   "w": 10,
-   "h": 13,
+   "w": 52,
+   "h": 60,
    "fileR": "img/enemy/daein@r.png",
    "readme": [
     "docs/img/e_daein.png"
@@ -1838,8 +1838,8 @@ window.ASSETS = {
    "name": "천구",
    "used": "제8막",
    "file": "img/enemy/cheongu.png",
-   "w": 10,
-   "h": 8,
+   "w": 67,
+   "h": 45,
    "fileR": "img/enemy/cheongu@r.png",
    "readme": [
     "docs/img/e_cheongu.png"
@@ -1852,8 +1852,8 @@ window.ASSETS = {
    "name": "태자귀",
    "used": "제9막",
    "file": "img/enemy/taejagwi.png",
-   "w": 6,
-   "h": 8,
+   "w": 47,
+   "h": 45,
    "fileR": "img/enemy/taejagwi@r.png",
    "readme": [
     "docs/img/e_taejagwi.png"
@@ -1866,8 +1866,8 @@ window.ASSETS = {
    "name": "영노",
    "used": "제10막",
    "file": "img/enemy/yeongno.png",
-   "w": 10,
-   "h": 11,
+   "w": 60,
+   "h": 55,
    "fileR": "img/enemy/yeongno@r.png",
    "readme": [
     "docs/img/e_yeongno.png"
@@ -2015,8 +2015,8 @@ window.ASSETS = {
    "name": "역신",
    "used": "제6막",
    "file": "img/enemy/yeoksin.png",
-   "w": 10,
-   "h": 11,
+   "w": 50,
+   "h": 61,
    "fileR": "img/enemy/yeoksin@r.png",
    "readme": [
     "docs/img/e_yeoksin.png"
@@ -2024,13 +2024,26 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "yeoksin_2",
+   "name": "싸리말을 탄 손님",
+   "used": "제6막 · 역신 두 번째 모습",
+   "file": "img/form/yeoksin_2.png",
+   "w": 69,
+   "h": 69,
+   "fileR": "img/form/yeoksin_2@r.png",
+   "readme": [
+    "docs/img/e_yeoksin_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "baekdusan",
    "name": "설산 괴수",
    "used": "제7막",
    "file": "img/enemy/baekdusan.png",
-   "w": 12,
-   "h": 11,
+   "w": 58,
+   "h": 55,
    "fileR": "img/enemy/baekdusan@r.png",
    "readme": [
     "docs/img/e_baekdusan.png"
@@ -2038,13 +2051,26 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "baekdusan_2",
+   "name": "얼음을 두른 설산 괴수",
+   "used": "제7막 · 설산 괴수 두 번째 모습",
+   "file": "img/form/baekdusan_2.png",
+   "w": 69,
+   "h": 84,
+   "fileR": "img/form/baekdusan_2@r.png",
+   "readme": [
+    "docs/img/e_baekdusan_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "bulgae",
    "name": "불개",
    "used": "제8막",
    "file": "img/enemy/bulgae.png",
-   "w": 10,
-   "h": 8,
+   "w": 60,
+   "h": 53,
    "fileR": "img/enemy/bulgae@r.png",
    "readme": [
     "docs/img/e_bulgae.png"
@@ -2052,13 +2078,26 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "bulgae_2",
+   "name": "해를 문 불개",
+   "used": "제8막 · 불개 두 번째 모습",
+   "file": "img/form/bulgae_2.png",
+   "w": 81,
+   "h": 67,
+   "fileR": "img/form/bulgae_2@r.png",
+   "readme": [
+    "docs/img/e_bulgae_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "jigwi",
    "name": "지귀",
    "used": "제9막",
    "file": "img/enemy/jigwi.png",
-   "w": 7,
-   "h": 8,
+   "w": 54,
+   "h": 68,
    "fileR": "img/enemy/jigwi@r.png",
    "readme": [
     "docs/img/e_jigwi.png"
@@ -2066,18 +2105,44 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "jigwi_2",
+   "name": "탑을 휘감은 불",
+   "used": "제9막 · 지귀 두 번째 모습",
+   "file": "img/form/jigwi_2.png",
+   "w": 66,
+   "h": 94,
+   "fileR": "img/form/jigwi_2@r.png",
+   "readme": [
+    "docs/img/e_jigwi_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "jangjamari",
    "name": "장자마리",
    "used": "제10막",
    "file": "img/enemy/jangjamari.png",
-   "w": 10,
-   "h": 11,
+   "w": 57,
+   "h": 59,
    "fileR": "img/enemy/jangjamari@r.png",
    "readme": [
     "docs/img/e_jangjamari.png"
    ],
    "since": "v9 이전"
+  },
+  {
+   "kind": "form",
+   "id": "jangjamari_2",
+   "name": "둘이 된 장자마리",
+   "used": "제10막 · 장자마리 두 번째 모습",
+   "file": "img/form/jangjamari_2.png",
+   "w": 97,
+   "h": 61,
+   "fileR": "img/form/jangjamari_2@r.png",
+   "readme": [
+    "docs/img/e_jangjamari_2.png"
+   ]
   },
   {
    "kind": "enemy",
@@ -2313,8 +2378,8 @@ window.ASSETS = {
    "name": "불가사리",
    "used": "제6막",
    "file": "img/enemy/bulgasari.png",
-   "w": 14,
-   "h": 11,
+   "w": 81,
+   "h": 62,
    "fileR": "img/enemy/bulgasari@r.png",
    "readme": [
     "docs/img/e_bulgasari.png"
@@ -2322,13 +2387,39 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "bulgasari_2",
+   "name": "온 마을 쇠를 삼킨 불가사리",
+   "used": "제6막 · 불가사리 두 번째 모습",
+   "file": "img/form/bulgasari_2.png",
+   "w": 102,
+   "h": 83,
+   "fileR": "img/form/bulgasari_2@r.png",
+   "readme": [
+    "docs/img/e_bulgasari_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "bulgasari_3",
+   "name": "불덩이가 된 불가사리",
+   "used": "제6막 · 불가사리 세 번째 모습",
+   "file": "img/form/bulgasari_3.png",
+   "w": 113,
+   "h": 114,
+   "fileR": "img/form/bulgasari_3@r.png",
+   "readme": [
+    "docs/img/e_bulgasari_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "jiha",
    "name": "지하국대적",
    "used": "제7막",
    "file": "img/enemy/jiha.png",
-   "w": 12,
-   "h": 11,
+   "w": 85,
+   "h": 79,
    "fileR": "img/enemy/jiha@r.png",
    "readme": [
     "docs/img/e_jiha.png"
@@ -2336,13 +2427,39 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "jiha_2",
+   "name": "술독을 비운 대적",
+   "used": "제7막 · 지하국대적 두 번째 모습",
+   "file": "img/form/jiha_2.png",
+   "w": 91,
+   "h": 103,
+   "fileR": "img/form/jiha_2@r.png",
+   "readme": [
+    "docs/img/e_jiha_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "jiha_3",
+   "name": "목이 도로 붙는 대적",
+   "used": "제7막 · 지하국대적 세 번째 모습",
+   "file": "img/form/jiha_3.png",
+   "w": 116,
+   "h": 119,
+   "fileR": "img/form/jiha_3@r.png",
+   "readme": [
+    "docs/img/e_jiha_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "samdu",
    "name": "삼두일족응",
    "used": "제8막",
    "file": "img/enemy/samdu.png",
-   "w": 12,
-   "h": 9,
+   "w": 80,
+   "h": 77,
    "fileR": "img/enemy/samdu@r.png",
    "readme": [
     "docs/img/e_samdu.png"
@@ -2350,13 +2467,39 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "samdu_2",
+   "name": "삼재를 삼킨 매",
+   "used": "제8막 · 삼두일족응 두 번째 모습",
+   "file": "img/form/samdu_2.png",
+   "w": 115,
+   "h": 97,
+   "fileR": "img/form/samdu_2@r.png",
+   "readme": [
+    "docs/img/e_samdu_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "samdu_3",
+   "name": "재앙이 된 부적",
+   "used": "제8막 · 삼두일족응 세 번째 모습",
+   "file": "img/form/samdu_3.png",
+   "w": 124,
+   "h": 116,
+   "fileR": "img/form/samdu_3@r.png",
+   "readme": [
+    "docs/img/e_samdu_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "saja",
    "name": "저승사자",
    "used": "제9막",
    "file": "img/enemy/saja.png",
-   "w": 10,
-   "h": 13,
+   "w": 65,
+   "h": 74,
    "fileR": "img/enemy/saja@r.png",
    "readme": [
     "docs/img/e_saja.png"
@@ -2364,18 +2507,70 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "saja_2",
+   "name": "오라를 푼 차사",
+   "used": "제9막 · 저승사자 두 번째 모습",
+   "file": "img/form/saja_2.png",
+   "w": 106,
+   "h": 99,
+   "fileR": "img/form/saja_2@r.png",
+   "readme": [
+    "docs/img/e_saja_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "saja_3",
+   "name": "업경을 연 대차사",
+   "used": "제9막 · 저승사자 세 번째 모습",
+   "file": "img/form/saja_3.png",
+   "w": 113,
+   "h": 118,
+   "fileR": "img/form/saja_3@r.png",
+   "readme": [
+    "docs/img/e_saja_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "geuseunde",
    "name": "그슨대",
    "used": "제10막",
    "file": "img/enemy/geuseunde.png",
-   "w": 12,
-   "h": 16,
+   "w": 66,
+   "h": 90,
    "fileR": "img/enemy/geuseunde@r.png",
    "readme": [
     "docs/img/e_geuseunde.png"
    ],
    "since": "v9 이전"
+  },
+  {
+   "kind": "form",
+   "id": "geuseunde_2",
+   "name": "이야기를 삼킨 그림자",
+   "used": "제10막 · 그슨대 두 번째 모습",
+   "file": "img/form/geuseunde_2.png",
+   "w": 113,
+   "h": 102,
+   "fileR": "img/form/geuseunde_2@r.png",
+   "readme": [
+    "docs/img/e_geuseunde_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "geuseunde_3",
+   "name": "해와 달을 삼킨 밤",
+   "used": "제10막 · 그슨대 세 번째 모습",
+   "file": "img/form/geuseunde_3.png",
+   "w": 126,
+   "h": 115,
+   "fileR": "img/form/geuseunde_3@r.png",
+   "readme": [
+    "docs/img/e_geuseunde_3.png"
+   ]
   },
   {
    "kind": "enemy",
@@ -2481,8 +2676,8 @@ window.ASSETS = {
    "name": "여귀",
    "used": "제6막",
    "file": "img/enemy/yeogwi.png",
-   "w": 12,
-   "h": 16,
+   "w": 38,
+   "h": 62,
    "fileR": "img/enemy/yeogwi@r.png",
    "readme": [
     "docs/img/e_yeogwi.png"
@@ -2495,8 +2690,8 @@ window.ASSETS = {
    "name": "흑룡",
    "used": "제7막",
    "file": "img/enemy/heukryong.png",
-   "w": 12,
-   "h": 16,
+   "w": 73,
+   "h": 49,
    "fileR": "img/enemy/heukryong@r.png",
    "readme": [
     "docs/img/e_heukryong.png"
@@ -2509,8 +2704,8 @@ window.ASSETS = {
    "name": "바닷속 큰 메기",
    "used": "제8막",
    "file": "img/enemy/keunmegi.png",
-   "w": 12,
-   "h": 16,
+   "w": 69,
+   "h": 37,
    "fileR": "img/enemy/keunmegi@r.png",
    "readme": [
     "docs/img/e_keunmegi.png"
@@ -2523,8 +2718,8 @@ window.ASSETS = {
    "name": "삼두구미",
    "used": "제9막",
    "file": "img/enemy/samdugumi.png",
-   "w": 12,
-   "h": 16,
+   "w": 60,
+   "h": 48,
    "fileR": "img/enemy/samdugumi@r.png",
    "readme": [
     "docs/img/e_samdugumi.png"
@@ -2537,8 +2732,8 @@ window.ASSETS = {
    "name": "화마",
    "used": "제10막",
    "file": "img/enemy/hwama.png",
-   "w": 12,
-   "h": 16,
+   "w": 49,
+   "h": 59,
    "fileR": "img/enemy/hwama@r.png",
    "readme": [
     "docs/img/e_hwama.png"

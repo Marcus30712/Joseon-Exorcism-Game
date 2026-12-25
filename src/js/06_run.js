@@ -104,7 +104,9 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
     projs: [],
     ebul: [],
     bits: [], // v23.2 보스 기술의 물건들(보이기만 함)
-    lamp: null, // v23.2 어둑시니의 등불 {t, max, L}
+    lamp: null, // v23.2 어둑시니의 등불 {t, max, L} · v23.6 비석의 그늘(shade)과 달빛(sky)
+    tie: null, // v23.6 저승사자의 오라 {x, y, r, t, max}
+    nameCall: null, // v23.6 이름 부르기 {t, max, n, x, y, txt, px, py}
     doll: null, // v23.5 염매의 짚 인형 {x, y, px, py, hit}
     gems: [],
     items: [],
@@ -1945,6 +1947,7 @@ function taleAct(i, heal = true) {
   G.ebul.length = 0;
   G.bits = [];
   G.lamp = null;
+  G.tie = G.nameCall = null;
   G.doll = null;
   G.warns = [];
   G.scars = [];
