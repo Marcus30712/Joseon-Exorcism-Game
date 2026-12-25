@@ -70,7 +70,11 @@ function bossHold(e) {
   const {lamp, wind, pull} = G;
   dollClear(); // v23.5 염매의 짚 인형
   G.tie = G.nameCall = null;
-  if (lamp && (lamp.shade || lamp.sky)) G.lamp = null;
+  if (lamp && (lamp.shade || lamp.sky || lamp.flip || lamp.wing || lamp.night)) G.lamp = null;
+  if (e) {
+    if (G.rule && G.rule.e === e) G.rule = null;
+    G.haz = G.haz.filter(h => h.e !== e);
+  } else if (G.rule) ruleCalm(G.rule); // 되살아날 때: 쌓인 추위·더위와 밀림을 지운다
   if (wind && wind.hold) G.wind = null;
   if (pull && pull.mag) G.pull = null;
   if (e) bDrop(e);

@@ -1688,6 +1688,8 @@ function update(dt) {
   else if (!G.bossDone) {
     G.st += dt;
   }
+  const x0 = P.x,
+    y0 = P.y; // v23.7 걷기 전의 자리(판의 규칙이 읽는다)
   let mx = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0),
     my = (keys.ArrowDown || keys.KeyS ? 1 : 0) - (keys.ArrowUp || keys.KeyW ? 1 : 0);
   if (joy && joy.active) {
@@ -1764,6 +1766,7 @@ function update(dt) {
     if (G.wind.t <= 0) G.wind = null;
   }
   pushOut(P, P.r);
+  if (G.rule) ruleTick(dt, x0, y0); // v23.7
   dollTick(); // v23.5 내 자리가 정해진 뒤에
   if (G.tie) tieTick(dt); // v23.6
   if (G.nameCall) callTick(dt);
@@ -1942,6 +1945,7 @@ function update(dt) {
   if (G.eclipse > 0) G.eclipse = Math.max(0, G.eclipse - dt); // v19.5 흑룡의 어둠(얼어도 시간은 흐름)
   for (const z of G.ezones) {
     z.life -= dt;
+    if (z.go) z.go(z); // v23.7 번지는 늪
     const inZ = (P.x - z.x) ** 2 + (P.y - z.y) ** 2 < z.r * z.r;
     if (z.slow) {
       if (inZ) P.slowT = Math.max(P.slowT || 0, 0.2); // v22.0 물웅덩이: 피해 없이 느려짐만
@@ -1958,6 +1962,7 @@ function update(dt) {
   }
   G.warns = G.warns.filter(w => w.t > 0);
   if (G.lamp) lampTick(dt); // v23.2
+  if (G.haz.length) hazTick(dt); // v23.7
   updEnemies(dt, P);
   for (const q of G.ebul) {
     if (q.hom) {

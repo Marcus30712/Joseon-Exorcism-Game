@@ -241,7 +241,7 @@ const ok = (c, m) => {
         .filter(id => BOSS[id].m2)
         .sort()
         .join() === Object.keys(MST).sort().join(),
-      '⑦ 한 번 변하는 중간 보스는 제1~10막의 열'
+      '⑦ 한 번 변하는 중간 보스는 제1~15막의 열다섯'
     );
     ok(Object.keys(NEW).every(k => !BORROW.includes(k)), '⑦ 빌려 쓰는 목록에 없음');
     /* ⑧ 마당 열기: 끊기면 띠와 짝이 함께 사라지고(되살아날 때는 기술이 이어지므로 남는다), 끝나면 아무것도 붙어 있지 않다 */

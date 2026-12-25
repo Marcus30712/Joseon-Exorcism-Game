@@ -108,6 +108,8 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
     tie: null, // v23.6 저승사자의 오라 {x, y, r, t, max}
     nameCall: null, // v23.6 이름 부르기 {t, max, n, x, y, txt, px, py}
     doll: null, // v23.5 염매의 짚 인형 {x, y, px, py, hit}
+    haz: [], // v23.7 움직이며 다치게 하는 모양(08n)
+    rule: null, // v23.7 기술이 도는 동안의 판의 규칙(08n)
     gems: [],
     items: [],
     fx: [],
@@ -1948,7 +1950,8 @@ function taleAct(i, heal = true) {
   G.bits = [];
   G.lamp = null;
   G.tie = G.nameCall = null;
-  G.doll = null;
+  G.doll = G.rule = null;
+  G.haz = [];
   G.warns = [];
   G.scars = [];
   G.ezones = [];

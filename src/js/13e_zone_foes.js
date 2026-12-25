@@ -317,10 +317,12 @@ function drawEZones(L = G.ezones, rims = true) {
       return {z, mat, col, g, r: z.r * g, f: zFade(z), age, sd: zSeed(z), n, c: zRamp(col)};
     });
   for (const q of Q) {
+    if (q.z.bare) continue; // v23.7 바닥 없이 테만(제 물건이 서 있는 것)
     b.globalAlpha = q.f;
-    zPut(zFloor('e_' + q.mat, q.col, zR(q.z), q.sd), q.z.x, q.z.y, q.g);
+    const top = q.z.R || q.z.r; // v23.7 번지는 늪은 가장 클 때의 그림 한 장을 늘였다 줄인다
+    zPut(zFloor('e_' + q.mat, q.col, zR({r: top}), q.sd), q.z.x, q.z.y, (q.g * q.z.r) / top);
   }
-  if (!LOW) for (const q of Q) ZE[q.mat](q.z, q);
+  if (!LOW) for (const q of Q) if (!q.z.bare) ZE[q.mat](q.z, q);
   if (rims) drawEZoneRims(L);
   for (const q of Q) if (q.z.r >= 22) emblem('boss', q.z.x, q.z.y - q.z.r, q.f * 0.8);
   b.globalAlpha = 1; // 꼭 되돌린다(다음에 퇴마사와 요괴를 그린다)
@@ -345,7 +347,9 @@ function drawWarn(w, pass = 0) {
   const k = clamp(1 - w.t / w.max, 0, 1),
     hot = k > 0.6 && Math.floor(G.time * 16) % 2,
     what = zDanger(w);
-  if (w.thin)
+  if (w.rib)
+    drawRibbon(w, pass); // v23.7 굽은 띠
+  else if (w.thin)
     drawThin(w, k, pass); // v23.6 다치지 않는 길
   else if (w.kind === 'line') drawWarnLine(w, k, hot, pass);
   else if (w.kind === 'arc') drawWarnArc(w, k, hot, pass);
@@ -416,7 +420,7 @@ function zWarnOver(w, q, night, hot) {
         d = r + 2 + (1 - q.k) * 4;
       chev(w.x + Math.cos(a) * d, w.y + Math.sin(a) * d, a + Math.PI, hot ? Z_HOT : '#ffb0a0');
     }
-  if (r >= 22) emblem('boss', w.x, w.y - r - 1, 0.95); // 상문살은 src가 요괴를 쓰러뜨린 내 무기라 src를 쓰지 않는다
+  if (r >= 22 && !w.quiet) emblem('boss', w.x, w.y - r - 1, 0.95); // 상문살은 src가 요괴를 쓰러뜨린 내 무기라 src를 쓰지 않는다
 }
 /* 경고의 옅은 바닥과 점무늬 한 장 */
 function zWarnFloor(r, col, night) {
@@ -692,7 +696,7 @@ function drawWarnLine(w, k, hot, pass) {
   if (pass === 1) return;
   if (mat !== 'shade')
     for (let d = (G.time * 60) % 24; d < L; d += 24) chev(w.x + Math.cos(w.a) * d, w.y + Math.sin(w.a) * d, w.a, Z_HOT);
-  if (w.src === 'boss') emblem('boss', w.x + Math.cos(w.a) * 14, w.y + Math.sin(w.a) * 14 - h - 6, 0.9);
+  if (w.src === 'boss' && !w.quiet) emblem('boss', w.x + Math.cos(w.a) * 14, w.y + Math.sin(w.a) * 14 - h - 6, 0.9);
 }
 /* 줄의 그림 WL[재질](q). 줄을 따라 x가 0 → L인 자리에서 부른다. q.tip = 지금까지 찬 길이 */
 const WL = {

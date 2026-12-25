@@ -36,7 +36,7 @@ const bossCap = e => (e.mid ? MID_CAP : capSaves(e) ? PHASE_CAP[e.pn || 0] : BOS
 /* 필살기를 쓰는 체력. 중간 보스는 어려움과 액운 8에서만 쓰는데, 절반에서 모습을 바꾸는 중간 보스는 그 자리를 비켜 25%에 */
 function bossUlts(D, mid) {
   if (mid) return G.mods.midUlt ? [D.m2 ? 0.25 : 0.5] : [];
-  const l = D.p2 ? [0.85, 0.6, 0.25] : (D.thr || [0.6, 0.25]).slice();
+  const l = D.p2 ? [0.85, 0.6, 0.25] : [0.6, 0.25];
   if (G.mods.extraUlt) l.unshift(D.p2 ? 0.95 : 0.85);
   return l;
 }
@@ -141,7 +141,7 @@ const bRep = (label, n, gap, end, mv, fn, o = {}) => ({
     if (o.each) o.each(e, dt);
     e.kt -= dt;
     if (e.kt > 0) return false;
-    if (e.k >= n) return !e.lp && !e.dash && !G.lamp; // 뛰거나 달리는 중이거나 등불이 켜져 있으면 끝나지 않는다
+    if (e.k >= n) return !e.lp && !e.dash && !G.lamp && !G.rule; // 뛰거나 달리는 중이거나, 등불이나 판의 규칙(v23.7)이 걸려 있으면 끝나지 않는다
     const i = e.k++;
     e.kt += ez(i === n - 1 ? end : typeof gap === 'function' ? gap(i) : gap);
     fn(e, i);
@@ -212,7 +212,7 @@ function bMove(e, dt) {
     if (L.t <= 0) e.lp = null;
   }
   if (D) {
-    const at = d => [D.x + Math.cos(D.a) * d, D.y + Math.sin(D.a) * d];
+    const at = D.at || (d => [D.x + Math.cos(D.a) * d, D.y + Math.sin(D.a) * d]);
     D.d = Math.min(D.len, D.d + D.sp * dt);
     [e.x, e.y] = at(D.d);
     if (D.trail) for (; D.n * 19 <= D.d; D.n++) D.trail(...at(D.n * 19));
@@ -244,7 +244,7 @@ function lampTick(dt) {
   if ((J.t -= dt) > 0) return;
   G.lamp = null;
   if (P.iframe <= 0 && !lampSafe(J, P.x, P.y)) damagePlayer(bdmg() * 1.1);
-  flash(J.shade ? '220,244,255' : '40,20,70', 0.35);
+  flash(J.shade ? '220,244,255' : J.flip ? '255,190,110' : J.wing ? '190,226,255' : '40,20,70', 0.35);
   G.shake = Math.max(G.shake, 3);
 }
 /* 보이기만 하는 물건(규칙은 읽지 않는다). m = drop 떨어져 at초에 닿음 · fly (x, y)에서 (x1, y1)로 · stand 서 있음 · swing 휘둘러 at초에 내려침. off초 뒤부터 life초 */

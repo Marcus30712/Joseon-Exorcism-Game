@@ -170,7 +170,7 @@ Object.assign(TPL, {
 const A2_SRC = '『산해경』';
 function a2AddEn(id, def) {
   EN[id] = def;
-  ESPR[id] = variants(mk(TPL[def.t], {...PAL, A: def.A, B: def.B || def.A, ...(def.pal || {})}));
+  if (!bigBoss(id)) ESPR[id] = variants(mk(TPL[def.t], {...PAL, A: def.A, B: def.B || def.A, ...(def.pal || {})})); // v23.7 보스의 새 그림은 02h · 02i
   if (!DOGAM_IDS.includes(id)) DOGAM_IDS.push(id);
 }
 const ACT2_EN = {
@@ -210,7 +210,7 @@ const ACT2_EN = {
   biyu: {n: '비유', c: 'm', st: 14, t: 'wsnake', A: '#a8642a', B: '#e0b048',
     d: `다리 여섯에 날개 넷인 뱀, 나타나면 온 세상이 크게 가문다(${A2_SRC} 서산경 태화산 「六足四翼，見則天下大旱」).`},
   hyeongcheon: {n: '형천', c: 'm', st: 15, t: 'headless', A: '#8a4a3a', B: '#3a2a28', pal: {x: '#8a8494', y: '#c8c8d0'},
-    d: `천제와 신의 자리를 다투다 머리가 잘렸다(${A2_SRC} 해외서경 「形天與帝至此爭神，帝斷其首」). 방패·도끼는 전해지는 이야기를 따른 각색.`},
+    d: `천제와 신의 자리를 다투다 머리가 잘렸다. 젖을 눈으로, 배꼽을 입으로 삼아 방패와 도끼를 들고 춤춘다(${A2_SRC} 해외서경 「形天與帝至此爭神，帝斷其首」 「以乳為目，以臍為口，操干戚以舞」).`},
   // 막 보스
   sangryu: {n: '상류', c: 'b', st: 11, t: 'snake9', A: '#3a6a4a', B: '#c8b048',
     d: `공공의 신하로 머리가 아홉이다(${A2_SRC} 해외북경 「共工之臣曰相柳氏，九首」). 독을 뿜는 것은 게임 속 각색.`},
@@ -656,14 +656,7 @@ Object.assign(BOSS, {
   hwasa: {skills: ['coil', 'tailFan', 'spiral', 'flood'], ults: [{n: '큰물이 진다', sk: 'flood'}]},
   jegang: {skills: ['dance', 'maskSpin', 'blink', 'ring2'], ults: [{n: '혼돈의 춤', sk: 'dance'}]},
   gunggi: {skills: ['quills', 'charge', 'dash3', 'slam'], ults: [{n: '고슴도치 털', sk: 'quills'}]},
-  chokeum: {
-    skills: ['spiral', 'ring2', 'fog', 'dayBreak'],
-    ults: [
-      {n: '눈을 감다 · 밤', sk: 'nightFall'},
-      {n: '눈을 뜨다 · 낮', sk: 'dayBreak'}
-    ],
-    thr: [0.7, 0.4, 0.15]
-  }
+  chokeum: {skills: ['spiral', 'ring2', 'fog', 'dayBreak'], ults: [{n: '눈을 감다 · 밤', sk: 'nightFall'}]} // v23.7 낮은 보통 기술로만
 });
 // (검토 지적) 1부 보스가 빌려 쓰는 BORROW 목록에는 넣지 않는다 — 넣으면 어려움·원정의 1부 판이 바뀜
 
