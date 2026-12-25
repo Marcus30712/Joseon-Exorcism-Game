@@ -536,6 +536,7 @@ function vfxChunk(si, ix, iy) {
     g.fillRect(0, 0, VFX_CH, VFX_CH);
     vfxGroundTiles(g, st, ox, oy, ox, oy, ox + VFX_CH, oy + VFX_CH);
     vfxDeco(g, V, ox, oy);
+    blBake(g, si, ix, iy); // v23.4 마른 피
   });
   VFXS.chunks.set(key, c);
   VFXS.made = (VFXS.made || 0) + 1;
@@ -597,11 +598,17 @@ function vfxDebris(e) {
   const cap = (LOW ? 60 : 260) * (lv === 'soft' ? 0.5 : 1),
     D = VFXS.debris;
   const E = EN[e.kind] || {},
-    cols = e.prop ? ['#8a5a2e', '#b0702e', '#5a3a1e'] : [E.A || '#6a5a50', E.B || '#3a3030', '#2a2220'],
-    n = e.prop ? 9 : LOW ? 2 : 4;
+    bl = !e.prop && !e.clone && !LOW && trGore() && blOf(e), // v23.4 피를 흘리는 요괴는 핏방울이 퇴마사의 반대쪽으로 튄다
+    a0 = bl ? Math.atan2(e.y - G.P.y, e.x - G.P.x) : 0,
+    cols = bl
+      ? [blHue(bl).w, blHue(bl).f, blHue(bl).f]
+      : e.prop
+        ? ['#8a5a2e', '#b0702e', '#5a3a1e']
+        : [E.A || '#6a5a50', E.B || '#3a3030', '#2a2220'],
+    n = bl || e.prop ? 9 : LOW ? 2 : 4;
   for (let i = 0; i < n; i++) {
-    const a = vfxRnd() * TAU,
-      s = 20 + vfxRnd() * 50;
+    const a = bl ? a0 + (vfxRnd() - 0.5) * 2.2 : vfxRnd() * TAU,
+      s = bl ? 40 + vfxRnd() * 90 : 20 + vfxRnd() * 50;
     D.push({
       x: e.x,
       y: e.y,
@@ -611,7 +618,7 @@ function vfxDebris(e) {
       vz: 40 + vfxRnd() * 60,
       c: cols[i % 3],
       s: e.prop && i % 3 === 0 ? 2 : 1,
-      life: e.prop ? 9 : 5
+      life: bl ? 0.8 : e.prop ? 9 : 5
     });
   }
   if (D.length > cap) D.splice(0, D.length - cap);
@@ -703,6 +710,7 @@ function vfxGround(cx, cy) {
     P = G.P,
     dt = Math.min(0.05, Math.max(0, t - VFXS.lastT));
   VFXS.lastT = t;
+  drawFallen(cx, cy); // v23.4 쓰러진 것은 풀 아래
   if (!LOW) vfxGrass(cx, cy, vfxLevel() === 'soft' ? 0.5 : 1); // v18.3
   const k = STAGE_VFX[vfxSi()].lamp;
   if (!LOW && VFX_LAMP[k] && VFX_LAMP[k].post)

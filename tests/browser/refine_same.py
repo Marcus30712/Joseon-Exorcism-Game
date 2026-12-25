@@ -1,6 +1,6 @@
 """그림 다듬기 회귀 시험(v18.6, Playwright)
 사용: python3 tests/browser/refine_same.py [옛.html] [새.html]   (옛 판을 안 주면 git의 v18.5 122dcfe)
-1) 그림 다듬기 「끔」이면 화면이 옛 판과 한 점도 다르지 않다(10막 같은 장면, PC·휴대폰). v23.0부터 퇴마사는 새 그림이라 그 둘레(발에서 좌우 39·위 40·아래 20칸: 몸·든 물건·발밑 빛)만 두 화면 모두 가리고 견준다
+1) 그림 다듬기 「끔」이면 화면이 옛 판과 한 점도 다르지 않다(10막 같은 장면, PC·휴대폰). v23.0부터 퇴마사는 새 그림이라 그 둘레(발에서 좌우 39·위 40·아래 20칸: 몸·든 물건·발밑 빛)만 두 화면 모두 가리고 견준다. v23.4부터 남는 시체와 핏자국은 끄고 견준다
 2) 「켬」이면 퇴마사·요괴를 그리는 자리의 아래 가운데(발 자리)가 「끔」과 같고, 그림 둘레가 정확히 1칸×배율 넓다
 3) 화면 오류 0. 켬·끔 캡처를 tests/browser/out/refine/ 에 남긴다(10막 × PC·휴대폰)"""
 import sys, pathlib, subprocess, tempfile
@@ -38,7 +38,7 @@ def shots(path, refine):
             pg.evaluate(SAME_RNG)
             pg.evaluate("()=>{if(typeof EN!=='undefined'&&EN.songaksi)delete EN.songaksi.ai;}")   # v19.7 손각시가 쏘게 되어 장면 속 자리·탄이 달라짐 → 그림 비교만 하도록 옛 행동으로(옛 판에는 원래 없음)
             for st in range(10):
-                pg.evaluate(f"()=>{{meta.set.refine='{refine}';}}"); pg.evaluate(SCENE, {'st': st, 'v': 'on', 'n': 40, 'warm': 40}); pg.evaluate(HIDE)
+                pg.evaluate(f"()=>{{meta.set.refine='{refine}';meta.set.gore='off';}}"); pg.evaluate(SCENE, {'st': st, 'v': 'on', 'n': 40, 'warm': 40}); pg.evaluate(HIDE)
                 f = OUT / f'{pathlib.Path(path).stem}_{refine}_{vname}_{st+1:02d}.png'; pg.screenshot(path=str(f)); res[(vname, st)] = f
                 box[(vname, st)] = pg.evaluate("()=>{const k=S*DPR,x=G.P.x-RCX,y=G.P.y-RCY;return [(x-39)*k,(y-40)*k,(x+39)*k,(y+20)*k].map(Math.round);}")
             ctx.close()

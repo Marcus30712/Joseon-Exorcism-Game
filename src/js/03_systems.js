@@ -628,7 +628,7 @@ function heal(v) {
   P.hp = Math.min(P.maxHp, P.hp + v * P.healM);
 }
 function bolt(x, y, r, dmg) {
-  aoe(x, y, r, dmg, 10);
+  trHot(() => aoe(x, y, r, dmg, 10)); // v23.4 벼락에 쓰러지면 숯(그림만)
   G.fx.push({t: 'bolt', x, y, life: 0.18, max: 0.18, seed: vrand() * 99});
 }
 const L5 = (w, a) => a[w.lv - 1];

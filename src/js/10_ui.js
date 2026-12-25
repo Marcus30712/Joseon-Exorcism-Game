@@ -1443,6 +1443,7 @@ function nextStage() {
   G.deumeu = [];
   G.dawnT = null;
   VFXS.debris.length = 0;
+  trClear(); // v23.4 앞 막의 피와 시체
   G.stage++;
   G.st = 0;
   G.bossDone = false;
@@ -1692,6 +1693,7 @@ function renderTitle() {
       rn = $('#rescueNone');
     if (rb) rb.hidden = saveRescue !== 'bak';
     if (rn) rn.hidden = saveRescue !== 'none';
+    $('#goreNote').hidden = meta.set.gore === 'off' || meta.set.vfx === 'off'; // v23.4 피와 시체를 끈 사람에게는 맞지 않는 안내
   }
   const box = $('#chars');
   box.innerHTML = '';
@@ -2209,6 +2211,7 @@ function openSettings(from) {
   $('#setFxA').value = String(s.fxA);
   $('#setScale').value = s.scale;
   $('#setVfx').value = s.vfx;
+  $('#setGore').value = s.gore;
   {
     const r = $('#setRefine');
     if (r) r.value = s.refine;
@@ -2299,8 +2302,23 @@ function bindSettings() {
     const v = e.target.value;
     s.vfx = ['on', 'soft', 'off'].includes(v) ? v : 'on';
     VFXS.dk.key = '';
+    trReset(); // v23.4 끄고 켜는 사이의 피
     save();
   };
+  $('#setGore').onchange = e => {
+    const v = e.target.value;
+    if (
+      v === 'max' &&
+      s.gore !== 'max' &&
+      !confirm(_t('「진하게」에서는 짐승 모습 요괴의 몸이 부서지고 뼈가 드러납니다. 어른에게만 권합니다. 켤까요?'))
+    ) {
+      e.target.value = s.gore;
+      return;
+    }
+    s.gore = ['off', 'on', 'max'].includes(v) ? v : 'on';
+    trReset(); // 이미 구운 땅에서도 바로 바뀌게
+    save();
+  }; // v23.4 시체와 핏자국
   $('#setRefine').onchange = e => {
     s.refine = e.target.value === 'off' ? 'off' : 'on';
     for (const k in HELPIMG) delete HELPIMG[k];
@@ -2464,6 +2482,8 @@ function helpImgs() {
   H.status = hseal('狀', '#2f4a7a');
   H.book = hseal('錄', '#7a2018');
   H.hub = hseal('府', '#2f6b5a');
+  H.fallen = hpix(lvArt('dokkaebi', false, true).canvas(0.9), 34, false); // v23.4 피 웅덩이의 몽당빗자루
+  H.fallenOff = hpix(lvArt('dokkaebi', false, false).canvas(0.9), 34, false); // 끈 사람에게는 피 없이
   const el = STAGES[0].early.find(id => ESPR[id]) || 'dokkaebi';
   const sn = (w, h, fn, box) => {
     const c = hsnap(w, h, fn);
@@ -2639,6 +2659,12 @@ function renderHelp() {
         r(
           I.ob,
           _t('막마다 장애물(장독, 대숲, 바위, 석등, 장승, 비석 등)이 길을 막는다. 날아다니는 요괴와 보스는 넘어온다.')
+        ) +
+        r(
+          meta.set.gore === 'off' ? I.fallenOff : I.fallen,
+          _t(
+            '쓰러진 요괴는 <b>몸이나 물건</b>을 남기고 피를 흘린다. 보이기만 하는 그림이라 밟아도 아무 일이 없다. 보고 싶지 않으면 설정에서 <b>「시체와 핏자국」</b>을 끈다.'
+          )
         )
     );
     h += hcard(

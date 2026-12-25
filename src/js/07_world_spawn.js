@@ -173,6 +173,7 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
     if (P.burnCh && rand() < P.burnCh) {
       (e.dotSrc = HSRC || CUR_SRC || e.dotSrc), (e.dot = Math.max(e.dot || 0, 8 * P.might));
       e.dotT = 2.5;
+      e.hotT = G.time + 2.6; // v23.4 화상으로 쓰러지면 숯(그림만)
     }
   }
   if (meta.set.nums && G.fx.length < CAP.n) {
@@ -225,6 +226,7 @@ function kill(e) {
   if (e.dead) return;
   if (typeof eliteRevive === 'function' && eliteRevive(e)) return;
   vfxDebris(e);
+  trFall(e); // v23.4
   e.dead = true;
   if (G.tide && G.tide.src === e) G.tide = null;
   if (G.deumeu) G.deumeu = G.deumeu.filter(d => d.owner !== e);
@@ -264,7 +266,7 @@ function kill(e) {
       G._dg = 1;
       const pv = CUR_SRC;
       CUR_SRC = null;
-      aoe(e.x, e.y, 22, (20 + 15 * G.stage) * G.P.might, 40);
+      trHot(() => aoe(e.x, e.y, 22, (20 + 15 * G.stage) * G.P.might, 40)); // v23.4 숯
       particle(e.x, e.y, '#ff7a3a', 8, 50, 0.4);
       CUR_SRC = pv;
       G._dg = 0;
@@ -1655,6 +1657,7 @@ function bossDown(e) {
   for (const g of G.gems) g.mag = true;
   for (const en of G.enemies)
     if (!en.dead) {
+      trFall(en, true); // v23.4
       en.dead = true;
       particle(en.x, en.y, '#efe6d2', 2, 30, 0.3);
     }
@@ -2350,7 +2353,8 @@ function updEnemies(dt, P) {
         const d = e.dot * 0.4;
         if (e.drain) heal(d * e.drain * 0.15);
         HSRC = e.dotSrc || null;
-        hurt(e, d, 0, 0, 0, true);
+        if (e.hotT >= G.time) trHot(() => hurt(e, d, 0, 0, 0, true));
+        else hurt(e, d, 0, 0, 0, true);
         HSRC = null;
         if (rand() < 0.5) particle(e.x, e.y - 4, e.drain ? '#ff5a5a' : '#b07fd0', 1, 15);
         if (e.dead) continue;
@@ -3219,10 +3223,11 @@ function damagePlayer(dmg) {
     snd(500, 0.1, 'triangle', 0.04);
     if (duoOn('suhwa')) {
       G._dg = 1;
-      aoe(P.x, P.y, 50 * P.area, (30 + 20 * G.stage) * P.might, 140);
+      trHot(() => aoe(P.x, P.y, 50 * P.area, (30 + 20 * G.stage) * P.might, 140)); // v23.4 숯
       for (const e of near(P.x, P.y, 50 * P.area, TMP2)) {
         (e.dotSrc = HSRC || CUR_SRC || e.dotSrc), (e.dot = Math.max(e.dot || 0, 6 * P.might));
         e.dotT = 2.5;
+        e.hotT = G.time + 2.6;
       }
       G.fx.push({t: 'ring', x: P.x, y: P.y, r: 3, maxR: 50 * P.area, col: '#ff7a3a', life: 0.3, max: 0.3});
       G._dg = 0;
