@@ -128,6 +128,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .btn.small{min-width:0;padding:8px 16px;font-size:16px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .hint{font-size:12px;color:var(--dim);text-align:center;margin:0;line-height:1.6}
+.hint.gorenote{margin-top:-8px;color:#d6a596;font-size:13px}
 .hint kbd,.cards kbd,.tools kbd{font:10px var(--f-pix);border:1px solid var(--line);padding:1px 4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
 .card{position:relative;background:var(--hanji);color:var(--sumi);border:0;text-align:left;padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:4px 4px 0 #00000055;min-width:0}
@@ -409,6 +410,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
     <div class="eyebrow">Joseon Night Survivors</div>
     <h1>조선<em>퇴마</em>록</h1>
     <p class="lede">해가 지면 요괴가 몰려온다. 한양 저잣거리에서 근정전까지 열 개의 막을 버텨라.</p>
+    <p class="hint gorenote" id="goreNote" hidden>잔인한 그림이 있습니다. 설정에서 끌 수 있습니다.</p>
     <p class="hint mig" id="migNote" hidden>업데이트 안내: 이제 퇴마사는 퇴마록 과업을 이뤄야 열립니다. 예전 저장에서 저절로 열렸던 퇴마사는 다시 잠그고, 이미 이룬 과업으로 열린 퇴마사는 그대로 두었습니다. 완전히 새로 하려면 설정 → 「처음부터 다시」.</p>
     <p class="hint mig" id="rescueBak" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없어, 마지막으로 제대로 저장된 진행으로 이어 갑니다.</p>
     <p class="hint mig" id="rescueNone" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없고 백업도 없어 처음부터 시작합니다. 저장 코드를 복사해 둔 것이 있다면 설정 → 「저장 코드」에서 불러오세요.</p>
@@ -429,7 +431,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
       <button class="btn ghost" id="labBtn" hidden>조합 시험장</button>
     </div>
     <p class="coinline" id="titleCoins"></p>
-    <p class="ver" id="verTag">v23.3</p>
+    <p class="ver" id="verTag">v23.4</p>
     <p class="hint">이동 <kbd>WASD</kbd> <kbd>방향키</kbd> · 모바일은 화면을 끌어서 이동 · 공격은 자동 · 일시정지 <kbd>ESC</kbd> · 상태창 <kbd>C</kbd><br>레벨 10·20·30·40·50에 전직합니다. 성황당에 머물러 기도하면 신령이 축복을 내립니다.<br>막 사이 주막에서 엽전을 쓰고, 보스의 붉은 예고 장판을 피하세요. 위급할 때는 도사 전우치가 돕습니다.<br>처음에는 선비만 출정할 수 있습니다. 퇴마록 과업을 이루면 다른 퇴마사가 열립니다.</p>
   </section>
 
@@ -677,6 +679,9 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
       <label>분위기 효과
         <select id="setVfx"><option value="on">켬</option><option value="soft">약하게</option><option value="off">끔</option></select>
       </label>
+      <label>시체와 핏자국
+        <select id="setGore"><option value="off">끔</option><option value="on">보통</option><option value="max">진하게</option></select>
+      </label>
       <label>그림 다듬기
         <select id="setRefine"><option value="on">켬</option><option value="off">끔</option></select>
       </label>
@@ -823,6 +828,7 @@ Object.assign(I18N.zh,{"대장장이":"铁匠","무기 하나를 내려놓고 �
 Object.assign(I18N.zh,{"한국민족문화대백과사전 「도깨비」(도깨비불)":"韩国民族文化大百科辞典《鬼怪》（鬼火）","『도시전승설화자료집성』(민속원, 2009)에 실렸다는 현대 구전 괴담":"据称收录于《都市传承说话资料集成》（民俗苑，2009）的现代口传怪谈","한국민족문화대백과사전 「도깨비」":"韩国民族文化大百科辞典《鬼怪》","둔갑한 쥐":"化人鼠","사람으로 둔갑하는 쥐. 떼로 빠르게 달려든다.":"会变成人的老鼠。成群飞快地扑来。","한국민족문화대백과사전 「쥐둔갑 설화」":"韩国民族文化大百科辞典《老鼠变人传说》","한국민족문화대백과사전 「여우」":"韩国民族文化大百科辞典《狐狸》","승냥이":"豺","산에서 내려온 굶주린 승냥이.":"从山里下来的饿豺。","게임에서 지은 요괴":"本游戏原创妖怪","한국민속대백과사전 「호환」":"韩国民俗大百科辞典《虎患》","세눈박이":"三眼犬","갯도깨비":"海滩鬼怪","물고기 탈을 쓴 듯한 갯가의 도깨비. 뛰어오르며 다가온다.":"像戴着鱼面具的海边鬼怪。蹦跳着逼近。","금비늘":"金鳞","한국민족문화대백과사전 「인어」":"韩国民族文化大百科辞典《人鱼》","민간에 두루 전하는 귀신 이야기":"民间广为流传的鬼故事","한국민족문화대백과사전 「몽달귀신」":"韩国民族文化大百科辞典《光棍鬼》","한국민족문화대백과사전 「메뚜기」(메뚜기 떼의 피해)":"韩国民族文化大百科辞典《蝗虫》（蝗灾）","어미 황충":"母蝗","독침벌레":"毒针虫","한국민족문화대백과사전 「주둥이 닷 발 꽁지 닷 발」(조마구 설화)":"韩国民族文化大百科辞典《嘴长五庹尾长五庹》（矮鬼传说）","설산야차":"雪山夜叉","한국민족문화대백과사전 「천룡팔부」(야차)":"韩国民族文化大百科辞典《天龙八部》（夜叉）","예부터 두루 쓰이는 말":"自古通用的说法","검은 물수리":"黑鹗","밤울음새":"夜啼鸟","밤에 우는 새. 내리꽂힌다.":"在夜里啼叫的鸟。会俯冲而下。","한국민족문화대백과사전 「혼쥐 설화」":"韩国民族文化大百科辞典《魂鼠传说》","예부터 두루 쓰이는 말(귀신의 울음소리)":"自古通用的说法（鬼的哭声）","두루 쓰이는 말":"通用的说法","제주 전승으로 알려진 이름":"据传出自济州的名称","한국민족문화대백과사전 「경주 왕가수」(두두리)":"韩国民族文化大百科辞典《庆州王家薮》（木魅）","민간에 전하는 이야기":"民间流传的故事","예부터 두루 쓰이는 말(배를 삼킬 만한 물고기)":"自古通用的说法（大得能吞舟的鱼）","키다리귀":"高个鬼","지붕보다 키가 큰 귀신.":"个子比屋顶还高的鬼。","네머리 지네":"四头蜈蚣","머리가 넷인 지네.":"长着四个脑袋的蜈蚣。","한국민족문화대백과사전 「귀신」":"韩国民族文化大百科辞典《鬼神》","한국민족문화대백과사전 「영노」":"韩国民族文化大百科辞典《影奴》","한국민족문화대백과사전 「야광이 쫓기」":"韩国民族文化大百科辞典《驱夜光鬼》","2000년대부터 퍼진 현대 괴담":"2000年代起流传的现代怪谈","한국민족문화대백과사전 「최고운전」":"韩国民族文化大百科辞典《崔孤云传》","새우 대왕":"虾大王","집채만 한 새우.":"有房子那么大的虾。","조선왕조실록 중종 1년 9월 2일 기사(염매)":"《朝鲜王朝实录》中宗1年9月2日条（厌魅）","한국민족문화대백과사전 「잡귀」":"韩国民族文化大百科辞典《杂鬼》","설산 괴수":"雪山怪兽","눈 덮인 산에 산다는 흰 괴수.":"相传住在雪山上的白色怪兽。","한국민족문화대백과사전 「심화요탑 설화」":"韩国民族文化大百科辞典《心火绕塔传说》","한국민족문화대백과사전 「강릉 관노탈놀이」":"韩国民族文化大百科辞典《江陵官奴假面戏》","게임에서 지은 요괴(전우치는 고전소설 『전우치전』의 인물)":"本游戏原创妖怪（田禹治是古典小说《田禹治传》中的人物）","한국민족문화대백과사전 「여우」(구미호)":"韩国民族文化大百科辞典《狐狸》（九尾狐）","용이 되지 못해 심술을 부린다는 짐승. 바람과 우박을 몰고 온다.":"相传因没能化龙而作恶的野兽。会招来狂风和冰雹。","향토문화전자대전 「용이 못된 강철」(창원) · 바람과 우박은 게임 속 각색":"乡土文化电子大典《没能化龙的罡铁》（昌原）· 狂风和冰雹为游戏改编","한국민속대백과사전 「이무기」":"韩国民俗大百科辞典《蛟》","한국민족문화대백과사전 「잡귀」(두억시니) · 표준어는 「어둑서니」":"韩国民族文化大百科辞典《杂鬼》（同类恶鬼）· 韩语标准词形略有不同","쇠를 먹고 커지는 괴물. 죽일 수 없다지만 불에는 약하다.":"吃铁长大的怪物。据说杀不死，却怕火。","한국민족문화대백과사전 「불가사리」":"韩国民族文化大百科辞典《不可杀》","한국민족문화대백과사전 「삼재」(머리 셋에 몸 하나인 매 부적)":"韩国民族文化大百科辞典《三灾》（三头一身的鹰符）","한국민족문화대백과사전 「저승사자」":"韩国民族文化大百科辞典《阴间使者》","현평효 『제주도방언연구』(1985)에 실렸다는 제주 말":"据称收录于玄平孝《济州岛方言研究》（1985）的济州方言","<div class=\"dogam\">{p}</div><p class=\"credit\">요괴 이름과 유래는 한국민족문화대백과사전·한국민속대백과사전 등 공개 자료를 따랐고(요괴마다 출처 표기), 일부는 게임에서 지었습니다. 2부 요괴는 『산해경』을 따랐습니다. 게임 속 행동은 놀이에 맞게 지어냈습니다. 참고 문헌: 고성배, 『한국 요괴 도감』(위즈덤하우스, 2019).</p>":"<div class=\"dogam\">{p}</div><p class=\"credit\">妖怪的名称与来历依据韩国民族文化大百科辞典、韩国民俗大百科辞典等公开资料（每种妖怪均标注出处），一部分为本游戏原创。第2部的妖怪依据《山海经》。游戏中的行为则为配合玩法而创作。参考文献：高成培《韩国妖怪图鉴》（Wisdom House，2019）。</p>","출처: {s}":"出处：{s}","요괴 이름과 유래는 공개 자료를 따랐고 일부는 게임에서 지었다(요괴 도감에 출처 표기). 게임 속 행동은 놀이에 맞게 지어냈다.":"妖怪的名称与来历依据公开资料，一部分为本游戏原创（妖怪图鉴中标注出处）。游戏中的行为为配合玩法而创作。"});   // 81_yokai_src.json
 Object.assign(I18N.zh,{"금방망이 내려치기":"金棒槌猛砸","엽전 회오리":"铜钱旋风","금벼락":"金霹雳","절굿공이 찧기":"木杵连捣","빗자루 쓸기":"扫帚横扫","살림살이 한마당":"家什齐上阵","아홉 꼬리 채찍":"九尾之鞭","여우불 홀리기":"狐火魅惑","여우구슬":"狐珠","세 번 덮치기":"三连扑击","아홉 꼬리 내려찍기":"九尾连砸","아홉 여우가 달린다":"九狐奔袭","불비":"火雨","타는 하늘 질주":"燃空疾驰","갈라지는 땅":"大地龟裂","바위 두 쪽 내기":"巨岩两断","벼락 뿔":"霹雳之角","하늘 가득 불":"漫天烈火","여의주 굴리기":"滚动如意珠","파도 세 겹":"三重浪","용오름":"龙吸水","매 발톱":"鹰爪","벼락 구름":"雷云","마지막 승천":"最后的升天","올려다보지 마라":"切莫仰望","발밑 그림자":"脚下暗影","불 꺼진 산사":"熄灯的山寺","문짝 닫기":"门扇合拢","풍경 소리":"檐铃声","처마 밑 그림자 손":"檐下影手","금에 눈먼 대장":"被黄金迷了眼的头领","금 나와라, 더 나와라! 세상 금은 다 내 것이다!":"金子出来，再出来！天下的金子全是我的！","손때 묻은 본모습":"用旧了的真身","버려진 솥, 닳은 빗자루… 그것이 우리다!":"被丢弃的锅，磨秃的扫帚……那就是我们！","탈을 벗은 여우":"揭下假面的狐狸","들켰네. 이제 이 고운 얼굴도 소용없지!":"被识破了呢。这张俏脸也没用了！","천 년 묵은 본모습":"千年真身","하루만 더 참았으면 사람이 되었을 것을!":"只要再忍一天，我就能变成人了！","하늘에 불 지른 꽝철이":"点燃天空的罡铁","비는 없다. 한 방울도 내리지 않는다!":"没有雨。一滴也不会下！","용이 못 된 한":"未能化龙之恨","그 기침 한 번만 아니었으면, 나는 용이었다!":"要不是那一声咳嗽，我早就是龙了！","여의주를 문 이무기":"口衔如意珠的蛟","여의주를 얻었다. 이제 하늘이 멀지 않다!":"如意珠到手了。如今离天不远了！","오르다 만 용":"升天未竟的龙","천 년을 기다렸다. 여기서 떨어질 수는 없다!":"我等了一千年。绝不能在这里坠落！","올려다본 어둠":"被仰望的黑暗","올려다보아라. 볼수록 커질 것이다!":"抬头看吧。你越看，我越大！","산사를 삼킨 어둠":"吞没山寺的黑暗","절도, 종소리도, 등불도 모두 내 배 속에 있다.":"寺庙、钟声、灯火，全在我肚子里。","금 기둥 사이 빈 줄로 옮겨 다니세요":"请往金柱之间空出的一列移动","버려진 살림살이가 쏟아진다. 빈칸으로!":"被丢弃的家什倾泻而下。快去空格！","여우구슬이 기운을 빨아들인다. 구슬에서 멀어지세요":"狐珠正在吸取精气。请远离珠子","여우 사이의 틈으로 피하세요":"请躲进狐狸之间的空隙","금과 금 사이에 서세요":"请站在裂缝与裂缝之间","불 고리가 조여 온다. 터진 쪽으로 빠져나가세요":"火环正在收紧。请从缺口逃出去","용오름이 돈다. 기둥 사이로 빠져나가세요":"龙吸水在旋转。请从水柱之间穿出去","용이 하늘을 가로지른다. 지나갈 길에서 비켜서세요":"龙正横越天空。请让开它要经过的路","쳐다보면 커진다. 등을 돌리고 물러나세요":"越看它越大。请转过身去，往远处退","등불 아래로! 어둠 속에 있으면 다칩니다":"快到灯下！待在黑暗里会受伤","걸음을 멈추지 말고, 마지막에는 가운데에 가만히 서세요":"不要停下脚步，最后请站在正中间别动","보스 발밑이 붉게 깜빡이면 돌진·순간이동 같은 큰 기술을 준비 중이다. 붉은 장판과 선 예고를 먼저 피하자. 보스 체력 막대의 금색 눈금에서 필살기가 나오고, 흰 눈금에서 모습을 바꾼다. 눈금 직전에 체력을 채워 두자.":"头目脚下闪红光时，表示正在准备冲撞·瞬移等大招，请先躲开红色地带与线形预告。头目血条到金色刻度处会放出必杀技，到白色刻度处会变换形态。到刻度前先把体力补满。","제1~5막의 막 보스는 체력 70%와 40%에서 <b>모습을 바꾼다</b>. 1.5초 동안 모두 멈추고, 그때마다 기술과 필살기가 달라진다. 모습만 커지고 맞는 자리와 빠르기는 그대로다.":"第1~5幕的幕头目在体力 70% 与 40% 时<b>变换形态</b>。届时一切停止 1.5 秒，每次变换后技能与必杀技都会不同。只有外形变大，受击范围与速度不变。","막 보스는 체력 60%와 25%에서 필살기를 쓴다. 모습을 바꾸는 보스는 85%·60%·25%, 그슨대는 70%·40%·15%에서 쓴다.":"幕头目在体力 60% 与 25% 时使用必杀技。会变换形态的头目为 85%·60%·25%，黑影巨人为 70%·40%·15%。","제5막 보스의 필살기 「불 꺼진 산사」만은 거꾸로다. 화면이 어두워지면 금빛 점선을 두른 등불 아래가 안전하고, 그 밖에 있으면 다친다.":"唯独第5幕头目的必杀技「熄灯的山寺」正好相反：画面变暗后，金色虚线圈住的灯下才是安全的，待在外面会受伤。","보스 체력은 그때까지 내가 보여 준 화력(최근 20초 동안 준 피해)에 맞춰 정해진다. 너무 빨리 녹지 않도록, 보스는 1초에 최대 체력의 6%(중간 보스 10%)까지만 피해를 받는다. 모습을 바꾸는 보스는 두 번째 모습에서 4%, 세 번째 모습에서 3%이고, 쓰지 않은 몫은 3초까지 모인다.":"头目体力根据你此前展现的火力（最近 20 秒造成的伤害）决定。为避免被秒杀，头目每 1 秒最多只承受最大体力 6%（中头目 10%）的伤害。会变换形态的头目在第二形态为 4%，第三形态为 3%，没用完的份额最多可攒 3 秒。","<p><b>{t}</b> {n} · {s} · <b>필살기</b> {u}</p>":"<p><b>{t}</b> {n} · {s} · <b>必杀技</b> {u}</p>","두 번째 모습":"第二形态","세 번째 모습":"第三形态"," 싸우는 동안 두 번 모습을 바꾼다.":"战斗中会两次变换形态。","<small>{who}, 모습을 바꾸다</small>{name}":"<small>{who}，变换形态</small>{name}"});   // 82_act_bosses.json
 Object.assign(I18N.zh,{"무료 플레이는 다섯 번째까지입니다.":"免费试玩到第五次远征为止。","무료 플레이에서는 『전우치전』을 할 수 있습니다.":"免费试玩可以体验『田禹治传』。","무료 플레이는 제5막까지입니다.":"免费试玩到第5幕为止。","무료 플레이는 여기까지입니다":"免费试玩到此为止","다섯 번의 원정을 마쳤습니다. 완전판 코드를 넣으면 지금 이 출정 그대로 여섯 번째 원정으로 이어집니다.":"五次远征已经完成。输入完整版激活码，本次出征即可原样继续，前往第六次远征。","다섯 막을 버텨 냈습니다. 완전판 코드를 넣으면 지금 이 출정 그대로 제6막으로 이어집니다.":"你撑过了五幕。输入完整版激活码，本次出征即可原样继续，前往第6幕。","완전판":"完整版","코드를 넣고 여섯 번째 원정으로":"输入激活码，前往第六次远征","코드를 넣고 제6막으로":"输入激活码，前往第6幕","가진 무기와 레벨이 그대로 이어집니다.":"现有的武器和等级全部保留。","무료 플레이":"免费试玩","여기서 마친다":"到此结束","무료 완주로 기록되고 엽전을 받습니다.":"记为免费试玩通关，并获得铜钱。","코드가 맞지 않습니다. 다시 확인해 주세요.":"激活码不正确，请重新确认。","무료 플레이 · 제1막~제5막":"免费试玩 · 第1幕～第5幕","완전판 코드":"完整版激活码","확인":"确认","코드를 넣으면 제6막부터 압록강까지 모두 열립니다.":"输入激活码，即可开启从第6幕到鸭绿江的全部内容。","코드가 확인되었습니다. 제15막 압록강까지 이어집니다.":"激活码已确认，可以一直打到第15幕鸭绿江。","코드를 넣으면 이 기기에 기억됩니다. 하던 출정은 그대로 이어집니다.":"输入后会记在这台设备上，当前的出征原样继续。","제 발로 걸어 돌아오셨네요! {p}마리라니, 오늘 국밥은 큰 그릇으로 드릴게요.":"你是自己走回来的呀！打了 {p} 只，今天的汤饭给你盛大碗的。","끝까지 버티고 제 발로 돌아왔군. {lvl}레벨이라… 그 너머가 궁금해지는 솜씨야.":"撑到了最后，还自己走了回来。{lvl} 级啊……这身手，真让人想看看你能走多远。","무료 원정 완주":"免费远征通关","무료 완주 · {sub}":"免费试玩通关 · {sub}","무료 원정을 모두 마쳤다":"完成了全部免费远征","다섯 막을 끝까지 버텼다":"撑过了全部五幕","완전판 코드를 넣으면 나설 수 있다":"输入完整版激活码后即可出征"});   // 83_full_code.json
+Object.assign(I18N.zh,{"시체와 핏자국":"尸体与血迹","잔인한 그림이 있습니다. 설정에서 끌 수 있습니다.":"含有血腥画面，可在设置中关闭。","「진하게」에서는 짐승 모습 요괴의 몸이 부서지고 뼈가 드러납니다. 어른에게만 권합니다. 켤까요?":"选择「浓」后，兽形妖怪的身体会碎裂并露出骨头，仅建议成年人开启。要开启吗？","쓰러진 요괴는 <b>몸이나 물건</b>을 남기고 피를 흘린다. 보이기만 하는 그림이라 밟아도 아무 일이 없다. 보고 싶지 않으면 설정에서 <b>「시체와 핏자국」</b>을 끈다.":"倒下的妖怪会留下<b>躯体或物件</b>，并流出血迹。这只是画面效果，踩到也不会有任何影响。不想看到的话，可在设置中关闭<b>「尸体与血迹」</b>。"});   // 84_traces.json
 /* ======================= pixel sprite toolkit ======================= */
 const PAL = {
   k: '#1a1418',
@@ -5768,7 +5774,7 @@ function heal(v) {
   P.hp = Math.min(P.maxHp, P.hp + v * P.healM);
 }
 function bolt(x, y, r, dmg) {
-  aoe(x, y, r, dmg, 10);
+  trHot(() => aoe(x, y, r, dmg, 10)); // v23.4 벼락에 쓰러지면 숯(그림만)
   G.fx.push({t: 'bolt', x, y, life: 0.18, max: 0.18, seed: vrand() * 99});
 }
 const L5 = (w, a) => a[w.lv - 1];
@@ -10617,6 +10623,7 @@ function metaSetDefaults(set) {
       fps: false,
       fxA: 1,
       vfx: 'on',
+      gore: 'on', // v23.4 시체와 핏자국
       refine: 'on',
       apTalk: true // v22.5 견습 말풍선
     },
@@ -10643,6 +10650,7 @@ function entK(e) {
 function normSet() {
   const t = meta.set;
   if (!['on', 'soft', 'off'].includes(t.vfx)) t.vfx = 'on'; // v18.2 분위기 효과
+  if (!['off', 'on', 'max'].includes(t.gore)) t.gore = 'on'; // v23.4 시체와 핏자국
   if (!['on', 'off'].includes(t.refine)) t.refine = 'on'; // v18.6 그림 다듬기
   if (![1, 0.7, 0.4].includes(t.fxA)) t.fxA = 1;
   if (![1, 2].includes(t.ent)) t.ent = 1;
@@ -10770,7 +10778,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.3',
+const GAME_VER = 'v23.4',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
@@ -11471,7 +11479,9 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
 
   const C = CHARS[cid],
     m = meta.up;
+  trReset(); // v23.4 앞 판의 피가 밴 땅
   G = {
+    ...trState(),
     cid,
     seed,
     cards,
@@ -13346,6 +13356,7 @@ function taleAct(i, heal = true) {
     A = T.acts[i],
     M = G.mods,
     m0 = G.tale.m0;
+  trClear(); // v23.4
   G.tale.act = i;
   G.tale.R = {};
   G.stage = A.eq;
@@ -13772,6 +13783,7 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
     if (P.burnCh && rand() < P.burnCh) {
       (e.dotSrc = HSRC || CUR_SRC || e.dotSrc), (e.dot = Math.max(e.dot || 0, 8 * P.might));
       e.dotT = 2.5;
+      e.hotT = G.time + 2.6; // v23.4 화상으로 쓰러지면 숯(그림만)
     }
   }
   if (meta.set.nums && G.fx.length < CAP.n) {
@@ -13824,6 +13836,7 @@ function kill(e) {
   if (e.dead) return;
   if (typeof eliteRevive === 'function' && eliteRevive(e)) return;
   vfxDebris(e);
+  trFall(e); // v23.4
   e.dead = true;
   if (G.tide && G.tide.src === e) G.tide = null;
   if (G.deumeu) G.deumeu = G.deumeu.filter(d => d.owner !== e);
@@ -13863,7 +13876,7 @@ function kill(e) {
       G._dg = 1;
       const pv = CUR_SRC;
       CUR_SRC = null;
-      aoe(e.x, e.y, 22, (20 + 15 * G.stage) * G.P.might, 40);
+      trHot(() => aoe(e.x, e.y, 22, (20 + 15 * G.stage) * G.P.might, 40)); // v23.4 숯
       particle(e.x, e.y, '#ff7a3a', 8, 50, 0.4);
       CUR_SRC = pv;
       G._dg = 0;
@@ -15254,6 +15267,7 @@ function bossDown(e) {
   for (const g of G.gems) g.mag = true;
   for (const en of G.enemies)
     if (!en.dead) {
+      trFall(en, true); // v23.4
       en.dead = true;
       particle(en.x, en.y, '#efe6d2', 2, 30, 0.3);
     }
@@ -15949,7 +15963,8 @@ function updEnemies(dt, P) {
         const d = e.dot * 0.4;
         if (e.drain) heal(d * e.drain * 0.15);
         HSRC = e.dotSrc || null;
-        hurt(e, d, 0, 0, 0, true);
+        if (e.hotT >= G.time) trHot(() => hurt(e, d, 0, 0, 0, true));
+        else hurt(e, d, 0, 0, 0, true);
         HSRC = null;
         if (rand() < 0.5) particle(e.x, e.y - 4, e.drain ? '#ff5a5a' : '#b07fd0', 1, 15);
         if (e.dead) continue;
@@ -16818,10 +16833,11 @@ function damagePlayer(dmg) {
     snd(500, 0.1, 'triangle', 0.04);
     if (duoOn('suhwa')) {
       G._dg = 1;
-      aoe(P.x, P.y, 50 * P.area, (30 + 20 * G.stage) * P.might, 140);
+      trHot(() => aoe(P.x, P.y, 50 * P.area, (30 + 20 * G.stage) * P.might, 140)); // v23.4 숯
       for (const e of near(P.x, P.y, 50 * P.area, TMP2)) {
         (e.dotSrc = HSRC || CUR_SRC || e.dotSrc), (e.dot = Math.max(e.dot || 0, 6 * P.might));
         e.dotT = 2.5;
+        e.hotT = G.time + 2.6;
       }
       G.fx.push({t: 'ring', x: P.x, y: P.y, r: 3, maxR: 50 * P.area, col: '#ff7a3a', life: 0.3, max: 0.3});
       G._dg = 0;
@@ -23642,6 +23658,7 @@ function nextStage() {
   G.deumeu = [];
   G.dawnT = null;
   VFXS.debris.length = 0;
+  trClear(); // v23.4 앞 막의 피와 시체
   G.stage++;
   G.st = 0;
   G.bossDone = false;
@@ -23891,6 +23908,7 @@ function renderTitle() {
       rn = $('#rescueNone');
     if (rb) rb.hidden = saveRescue !== 'bak';
     if (rn) rn.hidden = saveRescue !== 'none';
+    $('#goreNote').hidden = meta.set.gore === 'off' || meta.set.vfx === 'off'; // v23.4 피와 시체를 끈 사람에게는 맞지 않는 안내
   }
   const box = $('#chars');
   box.innerHTML = '';
@@ -24408,6 +24426,7 @@ function openSettings(from) {
   $('#setFxA').value = String(s.fxA);
   $('#setScale').value = s.scale;
   $('#setVfx').value = s.vfx;
+  $('#setGore').value = s.gore;
   {
     const r = $('#setRefine');
     if (r) r.value = s.refine;
@@ -24498,8 +24517,23 @@ function bindSettings() {
     const v = e.target.value;
     s.vfx = ['on', 'soft', 'off'].includes(v) ? v : 'on';
     VFXS.dk.key = '';
+    trReset(); // v23.4 끄고 켜는 사이의 피
     save();
   };
+  $('#setGore').onchange = e => {
+    const v = e.target.value;
+    if (
+      v === 'max' &&
+      s.gore !== 'max' &&
+      !confirm(_t('「진하게」에서는 짐승 모습 요괴의 몸이 부서지고 뼈가 드러납니다. 어른에게만 권합니다. 켤까요?'))
+    ) {
+      e.target.value = s.gore;
+      return;
+    }
+    s.gore = ['off', 'on', 'max'].includes(v) ? v : 'on';
+    trReset(); // 이미 구운 땅에서도 바로 바뀌게
+    save();
+  }; // v23.4 시체와 핏자국
   $('#setRefine').onchange = e => {
     s.refine = e.target.value === 'off' ? 'off' : 'on';
     for (const k in HELPIMG) delete HELPIMG[k];
@@ -24663,6 +24697,8 @@ function helpImgs() {
   H.status = hseal('狀', '#2f4a7a');
   H.book = hseal('錄', '#7a2018');
   H.hub = hseal('府', '#2f6b5a');
+  H.fallen = hpix(lvArt('dokkaebi', false, true).canvas(0.9), 34, false); // v23.4 피 웅덩이의 몽당빗자루
+  H.fallenOff = hpix(lvArt('dokkaebi', false, false).canvas(0.9), 34, false); // 끈 사람에게는 피 없이
   const el = STAGES[0].early.find(id => ESPR[id]) || 'dokkaebi';
   const sn = (w, h, fn, box) => {
     const c = hsnap(w, h, fn);
@@ -24838,6 +24874,12 @@ function renderHelp() {
         r(
           I.ob,
           _t('막마다 장애물(장독, 대숲, 바위, 석등, 장승, 비석 등)이 길을 막는다. 날아다니는 요괴와 보스는 넘어온다.')
+        ) +
+        r(
+          meta.set.gore === 'off' ? I.fallenOff : I.fallen,
+          _t(
+            '쓰러진 요괴는 <b>몸이나 물건</b>을 남기고 피를 흘린다. 보이기만 하는 그림이라 밟아도 아무 일이 없다. 보고 싶지 않으면 설정에서 <b>「시체와 핏자국」</b>을 끈다.'
+          )
         )
     );
     h += hcard(
@@ -26689,6 +26731,7 @@ function vfxChunk(si, ix, iy) {
     g.fillRect(0, 0, VFX_CH, VFX_CH);
     vfxGroundTiles(g, st, ox, oy, ox, oy, ox + VFX_CH, oy + VFX_CH);
     vfxDeco(g, V, ox, oy);
+    blBake(g, si, ix, iy); // v23.4 마른 피
   });
   VFXS.chunks.set(key, c);
   VFXS.made = (VFXS.made || 0) + 1;
@@ -26750,11 +26793,17 @@ function vfxDebris(e) {
   const cap = (LOW ? 60 : 260) * (lv === 'soft' ? 0.5 : 1),
     D = VFXS.debris;
   const E = EN[e.kind] || {},
-    cols = e.prop ? ['#8a5a2e', '#b0702e', '#5a3a1e'] : [E.A || '#6a5a50', E.B || '#3a3030', '#2a2220'],
-    n = e.prop ? 9 : LOW ? 2 : 4;
+    bl = !e.prop && !e.clone && !LOW && trGore() && blOf(e), // v23.4 피를 흘리는 요괴는 핏방울이 퇴마사의 반대쪽으로 튄다
+    a0 = bl ? Math.atan2(e.y - G.P.y, e.x - G.P.x) : 0,
+    cols = bl
+      ? [blHue(bl).w, blHue(bl).f, blHue(bl).f]
+      : e.prop
+        ? ['#8a5a2e', '#b0702e', '#5a3a1e']
+        : [E.A || '#6a5a50', E.B || '#3a3030', '#2a2220'],
+    n = bl || e.prop ? 9 : LOW ? 2 : 4;
   for (let i = 0; i < n; i++) {
-    const a = vfxRnd() * TAU,
-      s = 20 + vfxRnd() * 50;
+    const a = bl ? a0 + (vfxRnd() - 0.5) * 2.2 : vfxRnd() * TAU,
+      s = bl ? 40 + vfxRnd() * 90 : 20 + vfxRnd() * 50;
     D.push({
       x: e.x,
       y: e.y,
@@ -26764,7 +26813,7 @@ function vfxDebris(e) {
       vz: 40 + vfxRnd() * 60,
       c: cols[i % 3],
       s: e.prop && i % 3 === 0 ? 2 : 1,
-      life: e.prop ? 9 : 5
+      life: bl ? 0.8 : e.prop ? 9 : 5
     });
   }
   if (D.length > cap) D.splice(0, D.length - cap);
@@ -26856,6 +26905,7 @@ function vfxGround(cx, cy) {
     P = G.P,
     dt = Math.min(0.05, Math.max(0, t - VFXS.lastT));
   VFXS.lastT = t;
+  drawFallen(cx, cy); // v23.4 쓰러진 것은 풀 아래
   if (!LOW) vfxGrass(cx, cy, vfxLevel() === 'soft' ? 0.5 : 1); // v18.3
   const k = STAGE_VFX[vfxSi()].lamp;
   if (!LOW && VFX_LAMP[k] && VFX_LAMP[k].post)
@@ -26976,6 +27026,1495 @@ function vfxLight(cx, cy) {
   b.globalCompositeOperation = 'source-over';
   b.restore();
 }
+/* ======================= v23.4 싸움터의 흔적 — 그림 도구 =======================
+   두 겹 그림판. u = 바닥에 스민 것(피·재·물), o = 그 위의 물건과 몸, v = 맨 위의 가는 것(드러난 뼈). 굳힐 때 물건에만 검은 테두리를 두른다.
+   한도: 쓰러진 모습과 핏자국까지. 사람의 잘린 몸·속·아이의 시체는 어느 단계에서도 그리지 않는다.
+   모양과 자리는 hash()로만 정한다(게임 난수를 쓰면 같은 씨앗의 판이 달라진다). 자매 게임 어둠 퇴마록의 도구를 옮기고 조선의 물건을 더했다. */
+const TRB = '#4a0d13', // 피
+  TRB_GOO = '#232b10', // 벌레와 뱀의 진물
+  TRB_INK = '#120e18', // 그림자와 야차의 검은 피
+  TRB_SEA = '#182630'; // 물에 사는 것의 푸른 피
+const trDk = (c, t = 0.36) => pxMix(c, '#0a0812', t),
+  trLt = (c, t = 0.18) => pxMix(c, '#fff0d8', t);
+class TrG {
+  constructor(w, h) {
+    this.w = w;
+    this.h = h;
+    this.u = new PX(w, h);
+    this.o = new PX(w, h);
+    this.v = new PX(w, h);
+  }
+  d(x, y, c) {
+    this.o.d(x, y, c);
+    return this;
+  }
+  r(x, y, w, h, c) {
+    this.o.r(x, y, w, h, c);
+    return this;
+  }
+  l(x0, y0, x1, y1, c, t = 1) {
+    this.o.l(x0, y0, x1, y1, c, t);
+    return this;
+  }
+  e(x, y, rx, ry, c) {
+    this.o.e(x, y, rx, ry, c);
+    return this;
+  }
+  p(a, c) {
+    this.o.p(a, c);
+    return this;
+  }
+  /* 글자 격자. pal에 없는 글자는 빈칸 */
+  rows(x, y, rows, pal, flip) {
+    const n = Math.max(...rows.map(r => r.length));
+    rows.forEach((r, j) => {
+      for (let i = 0; i < r.length; i++) {
+        const c = pal[r[i]];
+        if (c) this.o.d(x + (flip ? n - 1 - i : i), y + j, c);
+      }
+    });
+    return this;
+  }
+  /* 가장자리가 울퉁불퉁한 얼룩(바닥). c2는 가운데 색 */
+  blot(cx, cy, rx, ry, c, s = 1, c2) {
+    for (let y = Math.max(0, Math.floor(cy - ry - 2)); y <= Math.min(this.h - 1, cy + ry + 2); y++)
+      for (let x = Math.max(0, Math.floor(cx - rx - 2)); x <= Math.min(this.w - 1, cx + rx + 2); x++) {
+        const a = Math.atan2((y - cy) / ry, (x - cx) / rx),
+          k = 0.82 + 0.14 * Math.sin(a * 3 + s) + 0.1 * Math.sin(a * 5 + s * 2.3) + 0.06 * Math.sin(a * 9 + s * 5),
+          q = Math.hypot((x - cx) / rx, (y - cy) / ry);
+        if (q < k) this.u.d(x, y, c2 && q < k * 0.62 ? c2 : c);
+      }
+    return this;
+  }
+  /* 둘레에 튄 점(바닥) */
+  dots(cx, cy, n, R0, c, s = 1) {
+    for (let i = 0; i < n; i++) {
+      const a = hash(i + s * 17, s) * TAU,
+        q = Math.sqrt(hash(i, s * 7 + 3)) * R0,
+        x = Math.round(cx + Math.cos(a) * q),
+        y = Math.round(cy + Math.sin(a) * q * 0.6);
+      if (x < 1 || y < 1 || x > this.w - 2 || y > this.h - 2) continue;
+      this.u.d(x, y, c);
+      if (hash(i + 3, s * 5) < 0.4) this.u.d(x + 1, y, c);
+      if (hash(i + 9, s * 3) < 0.2) this.u.d(x, y + 1, c);
+    }
+    return this;
+  }
+  /* 짚신 · 사발 · 갓 · 옷자락 · 체의 그물 */
+  shoe(x, y, c = '#7c683e', flip) {
+    return this.rows(x, y, ['cc..c', 'ckkcc', '.ccc.'], {c, k: '#2a2018'}, flip);
+  }
+  bowl(x, y, c = '#a8b4ac') {
+    return this.r(x, y, 5, 2, c)
+      .r(x + 1, y + 2, 3, 1, trDk(c, 0.3))
+      .r(x + 1, y, 3, 1, trDk(c, 0.5));
+  }
+  gat(x, y) {
+    return this.e(x + 6, y + 4, 6.4, 2, '#17141b')
+      .e(x + 6, y + 4, 4, 1.2, '#26222b')
+      .r(x + 4, y, 5, 4, '#1d1a22')
+      .r(x + 4, y + 3, 5, 1, '#3a3440');
+  }
+  cloth(x, y, w, h, c, s = 1) {
+    const D = trDk(c, 0.42),
+      L = trLt(c, 0.12),
+      a = [];
+    for (let i = 0; i <= 6; i++) a.push([x + (w * i) / 6, y + hash(i, s) * h * 0.35]);
+    for (let i = 6; i >= 0; i--)
+      a.push([x + (w * i) / 6 + (hash(i, s + 3) - 0.5) * 3, y + h - hash(i, s + 5) * h * 0.35]);
+    this.p(a, c);
+    for (let i = 1; i < 5; i++)
+      this.l(
+        x + (w * i) / 5,
+        y + h * 0.3 + hash(i, s) * 2,
+        x + (w * i) / 5 + (hash(i, s + 1) - 0.5) * 6,
+        y + h * 0.8,
+        i % 2 ? D : L
+      );
+    return this;
+  }
+  net(x, y, w, h, c = '#6a6650') {
+    for (let j = 0; j < h; j++)
+      for (let i = 0; i < w; i++) {
+        const X = i + Math.sin(j * 0.5) * 2,
+          q = Math.hypot((i - w / 2) / (w / 2), (j - h / 2) / (h / 2));
+        if (q < 0.98 && ((Math.round(X) + j) % 4 === 0 || (Math.round(X) - j + 400) % 4 === 0))
+          this.d(x + i, y + j, q > 0.86 ? trDk(c, 0.3) : c);
+      }
+    return this;
+  }
+  /* 기와지붕 토막: 암키와와 수키와의 골 */
+  tiles(x, y, w, h, c = '#4a4e58', s = 1, slope = 0.3) {
+    const D = trDk(c, 0.42),
+      L = trLt(c, 0.14),
+      K = trDk(c, 0.66);
+    for (let i = 0; i < w; i++) {
+      const off = Math.round(i * slope),
+        cut = Math.round(hash(i >> 2, s) * h * 0.3),
+        z = Math.round(hash(i >> 2, s + 4) * h * 0.22);
+      for (let j = cut; j < h - z; j++) {
+        const g = i % 4;
+        this.d(x + i, y + off + j, g === 0 ? K : g === 1 ? L : g === 2 ? c : D);
+        if (j % 5 === 4 && g) this.d(x + i, y + off + j, D);
+      }
+      if (i % 4 === 1 || i % 4 === 2) this.d(x + i, y + off + h - z, L);
+    }
+    return this;
+  }
+  rubble(cx, cy, n, R0, cols, s = 1) {
+    for (let i = 0; i < n; i++) {
+      const a = hash(i, s * 3) * TAU,
+        q = Math.sqrt(hash(i + 5, s)) * R0,
+        w = 1 + Math.floor(hash(i, s + 9) * 4),
+        h = 1 + Math.floor(hash(i + 2, s + 4) * 2),
+        x = clamp(Math.round(cx + Math.cos(a) * q), 0, this.w - w),
+        y = clamp(Math.round(cy + Math.sin(a) * q * 0.5), 0, this.h - h - 1),
+        c = cols[i % cols.length];
+      this.r(x, y, w, h, c).r(x, y + h, w, 1, trDk(c, 0.5));
+    }
+    return this;
+  }
+  wheel(x, y, r, flat = 0.5, c = '#5e4630') {
+    const D = trDk(c, 0.4);
+    for (let a = 0; a < 4; a++) {
+      const t = (a * Math.PI) / 4 + 0.3;
+      this.l(x - Math.cos(t) * r, y - Math.sin(t) * r * flat, x + Math.cos(t) * r, y + Math.sin(t) * r * flat, D);
+    }
+    this.o.o(x, y + 1, r, r * flat, D).o(x, y, r, r * flat, c);
+    return this.r(x - 1, y - 1, 3, 2, '#7a6648');
+  }
+  /* 캔버스로 굳힌다. dim은 물건의 밝기(산 것보다 어둡게) */
+  canvas(dim = 0.86) {
+    const {w, h} = this,
+      c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const x = c.getContext('2d'),
+      im = x.createImageData(w, h);
+    if (!im || !im.data) return c;
+    const D = im.data,
+      memo = {},
+      put = (i, col, k, al) => {
+        const q = memo[col] || (memo[col] = pxHex(col)),
+          j = i * 4;
+        D[j] = 8 + (q[0] - 8) * k;
+        D[j + 1] = 6 + (q[1] - 6) * k;
+        D[j + 2] = 14 + (q[2] - 14) * k;
+        D[j + 3] = al;
+      },
+      m = this.o.m;
+    for (let i = 0; i < w * h; i++) {
+      if (this.v.m[i]) put(i, this.v.m[i], 1, 236);
+      else if (m[i]) put(i, m[i], dim, 255);
+      else {
+        const X = i % w;
+        if (m[i - w] || (X > 0 && m[i - 1])) put(i, '#07050a', 1, 192);
+        else if (m[i + w] || (X < w - 1 && m[i + 1])) put(i, '#07050a', 1, 128);
+        else if (this.u.m[i]) put(i, this.u.m[i], 1, 210);
+      }
+    }
+    x.putImageData(im, 0, 0);
+    return c;
+  }
+}
+/* ======================= v23.4 싸움터의 흔적 — 쓰러진 자리에 남는 것 =======================
+   보이기만 한다. 규칙은 읽기만 하고 게임 난수를 쓰지 않는다. 설계 docs/superpowers/specs/2026-12-25-battle-traces-design.md §4.1
+   - 요괴가 쓰러지면(kill·bossDown) trFall이 G.fallen에 넣고, 땅 바로 위에 drawFallen이 그린다
+   - 짐승은 제 그림이 누운 몸으로, 도깨비와 귀신은 옛이야기에 나오는 물건으로 남는다(표 LV_T·LV_ID)
+   새 요괴를 더하면 몸틀(LV_T)이나 이름표(LV_ID)에 남기는 것이 있어야 한다. 없으면 fallen 시험이 실패한다 */
+const TR_LIFE = 16, // 남아 있는 시간(초): 보통 요괴
+  TR_LIFE_EL = 40, // 엘리트. 중간 보스와 막 보스는 막이 끝날 때까지
+  TR_LIFE_LOW = 8, // 절약 모드
+  TR_CAP = 90, // 한꺼번에 남는 수
+  TR_CAP_LOW = 14,
+  TR_DIM = 8, // 한도가 차면 먼저 쓰러진 이만큼은 차례로 옅어진다(뚝 사라지지 않게)
+  TR_GAP = 9; // 이보다 가까이 새로 쓰러지면 먼저 것을 지운다(겹쳐 뭉개지지 않게)
+/* 설정 「시체와 핏자국」: 분위기 효과가 켜짐 · 보통부터 · 진하게만 */
+const trOn = () => !!G && vfxLevel() !== 'off',
+  trGore = () => trOn() && meta.set.gore !== 'off',
+  trMax = () => trOn() && meta.set.gore === 'max';
+
+/* 한 막 동안 쌓이는 것. 새 판(newGame)과 다음 막(trClear)에서 새로 만든다 */
+const trState = () => ({
+  fallen: [], // 쓰러진 것
+  fresh: [], // 젖은 피
+  due: [], // 땅에 새길 차례를 기다리는 자국
+  blood: new Map(), // 땅 조각마다 새긴 자국
+  splat: {}, // 나무와 바위에 튄 피
+  gory: 0, // 옷에 피가 튄 횟수
+  wet: 0, // 남은 젖은 발자국
+  wetC: TRB,
+  step: null // 마지막 발자국 자리
+});
+/* 구운 땅 조각을 버린다. 다음 장면에 다시 굽는다 */
+function trReset() {
+  VFXS.chunkSi = -1;
+}
+/* 다음 막: 쌓인 것을 비우고, 앞 막에서 구운 땅도 버린다 */
+function trClear() {
+  Object.assign(G, trState());
+  trReset();
+}
+
+/* ---------- 요괴마다 남기는 것 ---------- [남기는 법, 피 색(없으면 0), 색1, 색2]
+   몸이 남는 법: side 모로 누움(바로 서서 이쪽을 보는 그림) · flat 엎드림(옆모습 그림) · sprawl 네발짐승이 주저앉음 · sleep 모로 누워 잠듦(신, 피 없음)
+   나머지는 LV_THING의 물건. none은 아무것도 남기지 않음 */
+const LV_BODY = new Set(['side', 'flat', 'sprawl', 'sleep']);
+/* 몸틀(EN의 t)로 정하는 것 */
+const LV_T = {
+  // 짐승
+  rat: ['flat', TRB],
+  fox: ['flat', TRB],
+  dog: ['flat', TRB],
+  dog3: ['flat', TRB],
+  tiger: ['sprawl', TRB],
+  pig: ['sprawl', TRB],
+  beast: ['sprawl', TRB],
+  ox: ['sprawl', TRB],
+  oxsp: ['sprawl', TRB],
+  deer: ['sprawl', TRB],
+  stormbeast: ['sprawl', TRB],
+  bear: ['side', TRB],
+  ape: ['side', TRB],
+  ape4: ['side', TRB],
+  giant: ['side', TRB],
+  bird: ['flat', TRB],
+  // 벌레와 뱀: 녹색 진물
+  worm: ['flat', TRB_GOO],
+  worm4: ['flat', TRB_GOO],
+  bee: ['side', TRB_GOO],
+  serpent: ['side', TRB_GOO],
+  wsnake: ['side', TRB_GOO],
+  wsnakeF: ['side', TRB_GOO],
+  snake9: ['side', TRB_GOO],
+  // 물에 사는 것: 푸른 피
+  fish: ['flat', TRB_SEA],
+  wfish: ['flat', TRB_SEA],
+  fishman: ['side', TRB_SEA],
+  yaksha: ['side', TRB_INK], // 야차: 검은 피
+  // 옛이야기의 물건
+  goblin: ['broom', TRB],
+  mask: ['mask', TRB],
+  egg: ['shell'],
+  ghost: ['shroud'],
+  ghostHat: ['robe', 0, '#66625a'],
+  tall: ['shroud'],
+  child: ['light'],
+  wisp: ['ash'],
+  bird1: ['ash'],
+  blob: ['ink', TRB_INK]
+};
+/* 이름표로 정하는 것(몸틀보다 먼저) */
+const LV_ID = {
+  jwclone: ['none'],
+  jwshade: ['none'],
+  jomagu: ['side', TRB],
+  dudu: ['pestle', TRB],
+  yagwang: ['sieve', TRB],
+  dokchief: ['broom', TRB],
+  gildal: ['side', TRB], // 여우로 돌아온 몸과 벗겨진 관모
+  songaksi: ['shroud', 0, '#7a7060', '#6a2a2c'],
+  changgwi: ['shroud', 0, '#5a6670', '#4c5660'],
+  jibak: ['shroud', 0, '#4a4652', '#3e3a48'],
+  geolgwi: ['shroud', 0, '#5e664e', '#525a46'],
+  palcheok: ['shroud', 0, '#3c3a46', '#302e3a'],
+  gaekgwi: ['shroud', 0, '#77736a', '#6c685f'],
+  yeogwi: ['shroud', 0, '#6a7a6a', '#5a6a5e'],
+  saja: ['robe', 0, '#1c1a24'],
+  yeommae: ['jeung'],
+  jangjamari: ['mask', 0, '#8a7a5c'], // 탈놀이에서 사람이 쓰는 탈이라 피가 없다
+  yeoksin: ['mask', 0, '#7a2e28'],
+  juktong: ['tube'],
+  juknyeo: ['tube'],
+  beomnam: ['talis', TRB],
+  samdu: ['talis'], // 부적에 그려진 매라 피가 없다
+  gomsaekki: ['tuft'],
+  ineo: ['water'],
+  gwihwa: ['ash', 0, '#2f5f86', '#5a9cc0'], // 도깨비불은 푸른 불씨
+  gwigok: ['ash', 0, '#4a3466', '#7a5aa0'],
+  bulgae: ['ash'],
+  hyeongcheon: ['axe'],
+  samdugumi: ['side', TRB_INK],
+  bi: ['side', TRB], // 같은 몸틀이어도 이쪽을 보고 선 그림
+  keunmegi: ['side', TRB_SEA],
+  yeongeo: ['side', TRB_SEA],
+  gumiho: ['foxrobe', TRB],
+  imugi: ['flat', TRB_GOO],
+  eoduk: ['ink', TRB_INK],
+  bulgasari: ['iron'],
+  jiha: ['armor', TRB],
+  geuseunde: ['screen', TRB_INK],
+  jegang: ['sack'],
+  chokeum: ['sleep'],
+  go: ['sleep']
+};
+const lvOf = id => LV_ID[id] || (EN[id] && LV_T[EN[id].t]) || null;
+/* 이 요괴가 흘리는 피의 색. 귀신·불·신·아이는 null */
+const blOf = e => (lvOf(e.kind) || [])[1] || null;
+
+/* ---------- 물건 ---------- (g 그림판, x·y 가운데, big 보스가 남기는 큰 것, c·c2 색) */
+const LV_MASK_SHADE = '#14100e',
+  LV_PAPER = '#63552e',
+  LV_SEAL = '#8a2c24';
+/* 부적 한 장. flat이면 옆으로 누움 */
+function lvPaper(g, x, y, flat) {
+  const [w, h] = flat ? [10, 5] : [5, 10];
+  g.r(x, y, w, h, LV_PAPER).r(x, y, flat ? w : 1, flat ? 1 : h, '#75663e');
+  if (flat)
+    g.l(x + 2, y + 2, x + 7, y + 2, LV_SEAL)
+      .d(x + 3, y + 3, LV_SEAL)
+      .d(x + 5, y + 1, LV_SEAL)
+      .d(x + 8, y + 3, LV_SEAL);
+  else
+    g.l(x + 2, y + 1, x + 2, y + 8, LV_SEAL)
+      .l(x + 1, y + 3, x + 3, y + 3, LV_SEAL)
+      .d(x + 1, y + 6, LV_SEAL)
+      .d(x + 3, y + 7, LV_SEAL);
+}
+/* 빈 옷 세 가지: 소매가 벌어진 저고리(c)와 자락(s) */
+const LV_SHROUD = [
+  [
+    '....cc...........',
+    '..ccCCc..sss.....',
+    '.cCDDCCcsSSSss...',
+    'cCD..CCCSSTSSSs..',
+    '.D...cCCTSSTTSSs.',
+    '....cCCDTSSSTSST.',
+    '...cCD.D.TTTTTT..',
+    '...DD............'
+  ],
+  [
+    '..........ss.....',
+    '.cc..cc..sSSss...',
+    'cCCccCCcsSSTSSs..',
+    '.DCCCCDCSSSTTSSs.',
+    '..DCCCDCTSSSSTST.',
+    '...cCCCDTTSSTTT..',
+    '..cCDDD...TTT....',
+    '..DD.............'
+  ],
+  [
+    '...ccc...........',
+    '..cCCCc....ss....',
+    '.cCDCCCcsssSSs...',
+    '.DD.cCCCSSSTSSss.',
+    '....cCDCSTTSSSTSs',
+    '..ccCCD.TSSTTTTT.',
+    '.cCDD....TT......',
+    '..D..............'
+  ]
+];
+const LV_THING = {
+  /* 몽당빗자루. 큰 것은 대장 도깨비의 엽전 더미 위에 */
+  broom(g, x, y, big) {
+    const k = big ? 1.7 : 1;
+    if (big) {
+      for (let i = 0; i < 26; i++)
+        g.d(x - 24 + hash(i, 3) * 48, y - 4 + hash(i, 5) * 16, i % 3 ? '#a8863c' : '#7a5e28');
+      g.l(x + 4, y + 8, x + 26, y - 6, '#4e3626', 5).l(x + 5, y + 7, x + 25, y - 6, '#6a4c34', 2);
+      for (let i = 0; i < 6; i++) g.d(x + 14 + (i % 3) * 4, y - 3 + ((i * 5) % 7), '#8e929c');
+    }
+    g.l(x - 9 * k, y - 4 * k, x + k, y + 0.5 * k, '#6a4c30', big ? 3 : 2);
+    for (let i = 0; i < 6 * k; i++)
+      g.l(
+        x + k,
+        y - k + i * 0.7,
+        x + (8 + hash(i, 3) * 3) * k,
+        y - 3 * k + i * 1.5,
+        i % 2 ? '#8a7446' : '#6e5a34',
+        big ? 2 : 1
+      );
+    g.r(x + k, y - 1.5 * k, 1, 4 * k, '#7a2a24');
+  },
+  /* 두두리의 절굿공이 */
+  pestle(g, x, y) {
+    g.l(x - 9, y + 2, x + 9, y - 3, '#6a4c34', 2)
+      .e(x - 9, y + 2.5, 2.6, 2.2, '#7a5a40')
+      .e(x + 9, y - 2.5, 2.6, 2.2, '#7a5a40');
+  },
+  /* 야광귀가 구멍을 세던 체와 훔친 짚신 */
+  sieve(g, x, y) {
+    g.e(x - 6, y, 9, 6, '#6e5a34')
+      .e(x - 6, y, 7.4, 4.6, '#241e14')
+      .net(x - 13, y - 4, 14, 9, '#a08c5c');
+    g.shoe(x + 6, y - 2)
+      .shoe(x + 9, y + 3, '#7c683e', true)
+      .shoe(x + 14, y - 4, '#6a4a5a');
+  },
+  /* 달걀귀의 깨진 껍데기 */
+  shell(g, x, y) {
+    g.blot(x, y + 2, 7, 3, '#4a4636', 3, '#5c573f')
+      .e(x - 3, y, 4, 3.4, '#aaa28e')
+      .e(x - 2, y + 1, 2.6, 1.8, '#4a4636');
+    g.p(
+      [
+        [x + 2, y - 3],
+        [x + 7, y - 1],
+        [x + 8, y + 3],
+        [x + 4, y + 2]
+      ],
+      '#988f7a'
+    );
+    g.d(x + 9, y + 4, '#aaa28e')
+      .d(x - 8, y + 3, '#aaa28e')
+      .d(x + 1, y + 5, '#988f7a');
+  },
+  /* 염매: 저주에 쓰인 짚 인형 */
+  jeung(g, x, y) {
+    const c = '#6c5b37',
+      d = '#493c24';
+    g.e(x - 7, y, 2.6, 2.6, c).r(x - 5, y - 2, 9, 5, c);
+    g.l(x - 3, y - 2, x - 1, y - 7, c, 2)
+      .l(x - 2, y + 2, x + 1, y + 7, c, 2)
+      .l(x + 4, y - 1, x + 10, y - 4, c, 2)
+      .l(x + 4, y + 2, x + 10, y + 5, c, 2);
+    for (const k of [-5, -1, 3]) g.r(x + k, y - 2, 1, 5, d);
+    g.r(x - 1, y - 1, 5, 3, '#877a52').l(x, y, x + 3, y, '#7a2a24');
+  },
+  /* 갈라진 탈과 넝마 */
+  mask(g, x, y, big, c = '#7a4a34') {
+    const k = big ? 1.7 : 1,
+      X = x - (big ? 6 : 3),
+      Y = y - (big ? 3 : 1);
+    g.cloth(x - (big ? 22 : 12), y - (big ? 2 : 1), big ? 40 : 21, big ? 16 : 8, big ? '#5a4a3e' : '#5c5046', 3);
+    g.e(X, Y, 4 * k, 5 * k, c)
+      .e(X - 1.6 * k, Y - 1, 1, 1, LV_MASK_SHADE)
+      .e(X + 1.8 * k, Y - 1, 1, 1, LV_MASK_SHADE);
+    g.r(X - 1.6 * k, Y + 2 * k, 3.4 * k, 1, LV_MASK_SHADE).r(X - 2.4 * k, Y - 3 * k, 5 * k, 1, trLt(c, 0.2));
+    g.l(X, y - (big ? 11 : 6), x + (big ? 5 : 3), y + (big ? 6 : 5), '#1a1210');
+  },
+  /* 죽통 나그네의 대나무 통 */
+  tube(g, x, y, big) {
+    const c = '#6a7a4c';
+    g.l(x - 12, y + 3, x + 8, y - 4, c, big ? 5 : 3)
+      .l(x - 12, y + 3, x + 8, y - 4, trLt(c, 0.2))
+      .r(x - 4, y - 1, 1, big ? 5 : 3, trDk(c, 0.4));
+    g.e(x + 10, y - 3, 2, 2.4, '#14160e').l(x + 2, y + 5, x + 12, y + 3, c, 2);
+  },
+  /* 부적 조각 */
+  talis(g, x, y, big) {
+    if (!big) {
+      lvPaper(g, x - 9, y - 6);
+      lvPaper(g, x - 1, y - 1, true);
+      g.p(
+        [
+          [x + 9, y - 6],
+          [x + 14, y - 5],
+          [x + 12, y],
+          [x + 9, y - 2]
+        ],
+        '#564a29'
+      ).l(x + 10, y - 5, x + 12, y - 2, LV_SEAL);
+      return;
+    }
+    for (let i = 0; i < 9; i++) {
+      const a = hash(i, 5) * TAU,
+        q = Math.sqrt(hash(i, 8)) * 24;
+      lvPaper(g, x + Math.cos(a) * q - 3, y + Math.sin(a) * q * 0.5 - 4, i % 2 === 1);
+    }
+  },
+  /* 불가사리: 삼켰던 쇠붙이 더미 */
+  iron(g, x, y) {
+    const c = ['#6a707c', '#525864', '#7c828e', '#5a4a40'];
+    g.blot(x, y + 5, 30, 10, '#1c140f', 4, '#140e0c');
+    for (let i = 0; i < 22; i++) {
+      const a = hash(i, 4) * TAU,
+        q = Math.sqrt(hash(i, 6)) * 20,
+        X = x + Math.cos(a) * q,
+        Y = y + Math.sin(a) * q * 0.5,
+        t = hash(i, 9) * 3;
+      g.l(X - 6 * Math.cos(t), Y - 4 * Math.sin(t), X + 6 * Math.cos(t), Y + 4 * Math.sin(t), c[i % 4], i % 3 ? 2 : 1);
+    }
+    g.e(x - 6, y - 3, 7, 4, '#3a3e48')
+      .e(x - 6, y - 4, 5.4, 2.6, '#16161c')
+      .wheel(x + 10, y + 3, 6, 0.5, '#5a606c');
+    g.d(x + 3, y - 6, '#d88a30')
+      .d(x - 12, y + 4, '#b8501c')
+      .d(x + 15, y - 2, '#b8501c');
+  },
+  /* 빈 두루마기나 도포와 갓 */
+  robe(g, x, y, big, c = '#1e1c26') {
+    const w = big ? 46 : 22,
+      h = big ? 20 : 9;
+    g.blot(x, y + h * 0.3, w * 0.55, h * 0.5, '#0e0c12', 3);
+    g.cloth(x - w / 2, y - h / 2, w, h, c, 5).cloth(x - w * 0.2, y - h * 0.2, w * 0.56, h * 0.62, trLt(c, 0.07), 7);
+    g.gat(x - w / 2 - (big ? 4 : 5), y - h / 2 - (big ? 7 : 4));
+  },
+  /* 빈 저고리와 치마(또는 바지) */
+  shroud(g, x, y, big, c = '#6e6a64', s = c) {
+    const rows = LV_SHROUD[Math.round(x + s.length + c.charCodeAt(2)) % 3],
+      pal = {c: trLt(c, 0.12), C: c, D: trDk(c, 0.45), s: trLt(s, 0.1), S: trDk(s, 0.08), T: trDk(s, 0.45)};
+    if (!big) return g.rows(x - 8, y - 4, rows, pal);
+    rows.forEach((r, j) => {
+      for (let i = 0; i < r.length; i++) if (pal[r[i]]) g.r(x - 17 + i * 2, y - 8 + j * 2, 2, 2, pal[r[i]]);
+    });
+  },
+  /* 튄 먹물 */
+  ink(g, x, y, big) {
+    const r = big ? 30 : 7;
+    g.blot(x, y, r, r * 0.42, '#0e0b14', 3, '#08060c').dots(x, y, big ? 30 : 8, r * 1.3, '#0e0b14', 5);
+  },
+  /* 그을음과 불씨 */
+  ash(g, x, y, big, c = '#a8481c', c2 = '#d8842c') {
+    const r = big ? 24 : 7,
+      n = big ? 14 : 5;
+    g.blot(x, y, r, r * 0.42, '#100c0e', big ? 8 : 7, '#1a1416').dots(x, y, big ? 24 : 9, r * 1.2, '#1c1618', 3);
+    for (let i = 0; i < n; i++) {
+      const q = Math.sqrt((i + 0.5) / n) * r * 0.72; // 불씨: 고르게 흩어진 자리
+      g.u.d(x + Math.cos(i * 2.4) * q, y + Math.sin(i * 2.4) * q * 0.42, i % 3 ? c : c2);
+    }
+  },
+  /* 인어의 물웅덩이와 비늘 */
+  water(g, x, y) {
+    g.blot(x, y + 1, 11, 4.4, '#1c323c', 3, '#264450');
+    for (const [a, q] of [
+      [-5, 0],
+      [2, 2],
+      [6, -1],
+      [-1, -2]
+    ])
+      g.d(x + a, y + q, '#b8c8c8');
+    g.u.l(x - 3, y + 3, x + 2, y + 3, '#4a7480');
+  },
+  /* 태자귀: 꺼져 가는 등불 하나. 몸도 피도 그리지 않는다 */
+  light(g, x, y) {
+    g.blot(x, y, 5, 2.4, '#29291b', 2)
+      .e(x, y - 2, 2, 2.2, '#6a5a3a')
+      .d(x, y - 3, '#a8986a')
+      .r(x - 1, y, 3, 1, '#4a3a24');
+  },
+  /* 새끼 곰: 털 몇 올 */
+  tuft(g, x, y) {
+    for (let i = 0; i < 7; i++)
+      g.u.l(x - 5 + i * 1.6, y + (i % 3), x - 4 + i * 1.6, y - 2 + (i % 2), i % 2 ? '#4a3a2c' : '#3a2c22');
+  },
+  /* 형천의 도끼와 방패 */
+  axe(g, x, y) {
+    g.l(x - 14, y + 5, x + 6, y - 4, '#4e3626', 2).p(
+      [
+        [x + 4, y - 9],
+        [x + 13, y - 8],
+        [x + 13, y + 1],
+        [x + 7, y - 1]
+      ],
+      '#6e727c'
+    );
+    g.l(x + 13, y - 8, x + 13, y + 1, '#9a9ea8')
+      .e(x + 8, y + 7, 9, 5, '#5a3a28')
+      .e(x + 8, y + 6.4, 7, 3.6, '#74503a')
+      .e(x + 8, y + 6.4, 2.4, 1.6, '#a8863c');
+  },
+  /* 제강의 빈 자루 */
+  sack(g, x, y) {
+    g.cloth(x - 22, y - 8, 44, 18, '#6e5a2e', 4).cloth(x - 12, y - 4, 26, 11, '#7e683a', 6);
+    g.l(x - 16, y - 2, x - 8, y + 6, '#4a3a20').l(x + 14, y - 5, x + 8, y + 5, '#4a3a20');
+  },
+  /* 지하국대적의 빈 갑옷과 철퇴 */
+  armor(g, x, y) {
+    g.blot(x, y + 4, 28, 9, '#3a3630', 4, '#4a463e').dots(x, y + 3, 40, 30, '#5a564c', 6);
+    g.p(
+      [
+        [x - 16, y - 6],
+        [x + 4, y - 9],
+        [x + 12, y + 1],
+        [x + 6, y + 9],
+        [x - 14, y + 7]
+      ],
+      '#4a3a30'
+    );
+    for (let j = 0; j < 4; j++)
+      for (let i = 0; i < 6; i++) g.r(x - 13 + i * 4 + (j % 2) * 2, y - 5 + j * 3, 3, 2, i % 2 ? '#6a5a44' : '#584a38');
+    g.l(x + 8, y - 4, x + 24, y + 6, '#4e3626', 3).e(x + 26, y + 7, 5, 4.6, '#4e525c');
+    g.d(x + 21, y + 4, '#7a7e88')
+      .d(x + 31, y + 10, '#7a7e88')
+      .d(x + 26, y + 1, '#7a7e88');
+  },
+  /* 그슨대의 부서진 병풍 */
+  screen(g, x, y) {
+    LV_THING.ink(g, x, y + 4, true);
+    for (let k = 0; k < 4; k++) {
+      const X = x - 22 + k * 11,
+        Y = y - 8 + (k % 2) * 3;
+      g.r(X, Y, 10, 17, '#5a4028').r(X + 1, Y + 1, 8, 15, '#22304a');
+      g.p(
+        [
+          [X + 1, Y + 13],
+          [X + 5, Y + 6],
+          [X + 9, Y + 13]
+        ],
+        '#2e4a5e'
+      ).r(X + 1, Y + 13, 8, 3, '#3a4a3a');
+    }
+    g.e(x - 16, y - 3, 1.6, 1.6, '#a8a898')
+      .e(x + 16, y - 1, 1.8, 1.8, '#7a2a24')
+      .l(x - 6, y - 9, x + 4, y + 12, '#0a0810', 2);
+  },
+  /* 구미호의 빈 옷과 꼬리, 깨진 여우 구슬 */
+  foxrobe(g, x, y) {
+    g.blot(x, y + 4, 26, 9, '#3a0c12', 3, '#2c080c')
+      .cloth(x - 24, y - 7, 44, 17, '#6f6a60', 5)
+      .cloth(x - 8, y - 9, 22, 12, '#5c242c', 7);
+    for (let i = 0; i < 5; i++) {
+      const a = -0.5 + i * 0.32;
+      g.l(x + 10, y + 2, x + 10 + Math.cos(a) * 17, y + 2 + Math.sin(a) * 13, '#8d8676', 3).r(
+        x + 10 + Math.cos(a) * 18,
+        y + 2 + Math.sin(a) * 14,
+        2,
+        2,
+        '#8a4a34'
+      );
+    }
+    g.e(x - 18, y + 9, 2.6, 2.4, '#4a86a0')
+      .d(x - 19, y + 8, '#b8d8e0')
+      .d(x - 13, y + 11, '#4a86a0')
+      .d(x - 22, y + 12, '#6aa0b4');
+  }
+};
+/* 요괴 하나에만 덧붙이는 것 */
+const LV_PLUS = {
+  jigwi: (g, x, y) => g.o.o(x + 6, y + 2, 3, 2, '#c8a040'), // 여왕의 팔찌
+  changgwi: (g, x, y) =>
+    g
+      .r(x + 9, y + 2, 3, 2, '#7a6230')
+      .r(x + 9, y + 4, 3, 1, '#4a3a1c')
+      .d(x + 10, y + 1, '#7a6230'), // 방울
+  geolgwi: (g, x, y) => g.bowl(x + 5, y + 2),
+  gaekgwi: (g, x, y) => g.shoe(x - 13, y + 3).shoe(x - 8, y + 4),
+  yeogwi: (g, x, y) =>
+    g
+      .r(x + 9, y - 5, 5, 9, '#5a3e28')
+      .r(x + 10, y - 4, 3, 7, '#8a6a48')
+      .d(x + 11, y - 6, '#5a3e28')
+      .r(x + 7, y + 4, 9, 2, '#4a3020'), // 아무 이름도 없는 위패
+  /* 저승사자의 명부 */
+  saja: (g, x, y) =>
+    g
+      .p(
+        [
+          [x + 13, y + 5],
+          [x + 25, y + 3],
+          [x + 27, y + 11],
+          [x + 15, y + 14]
+        ],
+        '#7a6e54'
+      )
+      .p(
+        [
+          [x + 14, y + 6],
+          [x + 19, y + 5],
+          [x + 21, y + 12],
+          [x + 16, y + 13]
+        ],
+        '#a0967e'
+      )
+      .l(x + 16, y + 7, x + 17, y + 11, '#2a2622')
+      .l(x + 18, y + 7, x + 19, y + 11, '#2a2622')
+      .l(x + 22, y + 5, x + 24, y + 11, '#7a2a24'),
+  /* 어둑시니가 삼켰던 집 */
+  eoduk: (g, x, y) =>
+    g
+      .tiles(x - 21, y - 11, 20, 8, '#3a3e48', 3, 0.2)
+      .tiles(x + 1, y - 5, 16, 7, '#343842', 5, -0.15)
+      .rubble(x - 1, y + 5, 12, 18, ['#3a3e48', '#2a2d36', '#4a2c22'], 4),
+  /* 삼두일족응의 깃털 */
+  samdu: (g, x, y) => {
+    for (let i = 0; i < 18; i++) {
+      const X = x + (hash(i, 21) - 0.5) * 62,
+        Y = y + (hash(i, 23) - 0.5) * 32;
+      g.u.l(X, Y, X + 4, Y + 1.4, i % 2 ? '#4a3a28' : '#352820').d(X + 4, Y + 1, '#66573c');
+    }
+  },
+  /* 길달의 관모(사모): 양쪽으로 뻗은 뿔 */
+  gildal: (g, x, y) =>
+    g.rows(x + 5, y + 2, ['...kkkk...', '...kLLk...', 'hhhkkkkhhh', '..kkkkkk..'], {
+      k: '#2b2833',
+      L: '#4c4658',
+      h: '#7a7488'
+    })
+};
+/* 보스가 아니어도 큰 그림판에 그리는 것 */
+const LV_BIG = new Set(['iron', 'armor', 'screen', 'sack', 'foxrobe', 'axe']);
+/* 물건의 그림판. pool이면 피 웅덩이까지(절약 모드는 땅에 피를 새기지 않는다) */
+function lvArt(id, big, pool) {
+  const [how, bl, c, c2] = lvOf(id),
+    g = new TrG(big ? 78 : 34, big ? 50 : 20),
+    x = g.w / 2,
+    y = g.h / 2;
+  if (pool && bl) lvPool(g, bl, id.length + 2);
+  if (LV_THING[how]) LV_THING[how](g, x, y, big, c, c2);
+  if (LV_PLUS[id]) LV_PLUS[id](g, x, y);
+  return g;
+}
+const lvPool = (g, bl, sd) =>
+  g
+    .blot(g.w / 2, g.h / 2 + 1, g.w * 0.38, g.h * 0.3, bl, sd, trDk(bl, 0.33))
+    .dots(g.w / 2, g.h / 2, g.w > 40 ? 22 : 9, g.w * 0.43, bl, sd);
+
+/* ---------- 누운 몸 ---------- */
+/* 살아 있을 때의 그림. 모습을 바꾸는 보스는 지금 모습, 길달은 여우로 돌아온 모습 */
+function lvSrc(e) {
+  if (e.boss && bigBoss(e.kind)) return bossPic(e.kind, e.pn || 0, 0);
+  const L = ESPR2[e.spr2 || e.kind];
+  return L ? L[e.kind === 'gildal' ? 2 : 0] : ESPR[e.spr] || ESPR[e.kind];
+}
+/* 살아 있는 그림을 어둡게 하고 눕힌다. 눕히는 법은 lvOf의 첫 칸 */
+function lvBody(e, pool) {
+  const [how, bl] = lvOf(e.kind),
+    n = lvSrc(e).n,
+    w = n.width,
+    h = n.height,
+    big = Math.max(w, h) > 26,
+    m = Math.max(w, h),
+    sd = e.kind.length + w,
+    g = new TrG(m + (big ? 26 : 16), Math.round(m * 0.74) + (big ? 16 : 10)),
+    cx = Math.round(g.w / 2),
+    cy = Math.round(g.h / 2 + 1);
+  if (pool && bl && !e.burn) lvPool(g, bl, sd);
+  if (EN[e.kind].t === 'bird' && !e.burn)
+    for (let i = 0; i < 6; i++)
+      g.u.d(
+        cx + (hash(i, 11) - 0.5) * g.w * 0.9,
+        cy + (hash(i, 13) - 0.5) * g.h * 0.8,
+        trDk(EN[e.kind].A || '#5a5a5a', 0.3)
+      ); // 빠진 깃털
+  const dark = vfxCanvas(w, h, x => {
+    x.drawImage(n, 0, 0);
+    x.globalCompositeOperation = 'source-atop';
+    x.fillStyle = e.burn
+      ? 'rgba(10,8,10,0.85)'
+      : how === 'sleep'
+        ? 'rgba(12,14,30,0.55)'
+        : `rgba(14,8,16,${big ? 0.62 : 0.54})`;
+    x.fillRect(0, 0, w, h);
+    if (e.burn)
+      for (let i = 0; i < w; i += 2) {
+        x.fillStyle = i % 3 ? '#3a3236' : '#6a2c18'; // 재와 남은 불
+        x.fillRect(i, Math.floor(hash(i, w) * h), 1, 1);
+      }
+  });
+  const body = vfxCanvas(g.w, g.h, x => {
+    x.imageSmoothingEnabled = false;
+    x.translate(cx, cy);
+    if (how === 'side' || how === 'sleep') {
+      x.scale(1, 0.62);
+      x.rotate(-Math.PI / 2);
+      x.drawImage(dark, -Math.round(w / 2), -Math.round(h / 2));
+    } else if (how !== 'sprawl') x.drawImage(dark, -Math.round(w / 2), -Math.round(h * 0.3), w, Math.round(h * 0.6));
+    else {
+      // 주저앉은 네발짐승: 아래쪽 줄일수록 다리가 좌우로 벌어진다
+      const H2 = Math.round(h * 0.62),
+        hw = Math.round(w / 2);
+      for (let j = 0; j < H2; j++) {
+        const sy = Math.min(h - 1, Math.round(j / 0.62)),
+          k = Math.round(Math.max(0, sy / h - 0.6) * w * 0.42),
+          y = j - (H2 >> 1);
+        x.drawImage(dark, 0, sy, hw, 1, -hw - k, y, hw, 1);
+        x.drawImage(dark, hw, sy, w - hw, 1, k, y, w - hw, 1);
+      }
+    }
+  });
+  const tn = tnKind(e);
+  if (tn)
+    return tnImg(g.canvas(0.82), body, how === 'side' ? h : how === 'flat' ? w : Math.round(w * 1.3), tn, big, bl, sd); // 「진하게」
+  const plus = LV_PLUS[e.kind] && new TrG(g.w, g.h);
+  if (plus) LV_PLUS[e.kind](plus, cx, cy);
+  return vfxCanvas(g.w, g.h, x => {
+    x.drawImage(g.canvas(0.82), 0, 0);
+    x.drawImage(body, 0, 0);
+    if (plus) x.drawImage(plus.canvas(0.82), 0, 0);
+  });
+}
+
+/* ---------- 그림 한 장(처음 쓸 때 만들어 둔다) ---------- q는 G.fallen의 하나.
+   절약 모드는 땅에 피를 새기지 않으므로 몸이나 물건 밑의 웅덩이까지 그림에 넣는다 */
+const LV_IMG = new Map();
+/* 보스의 누운 그림은 커서, 체력이 줄면 미리 만들어 둔다(쓰러지는 순간 멈칫하지 않게) */
+let lvWarmed = '';
+function lvWarm() {
+  const B = G.boss,
+    L = B && B.hp < B.maxHp * 0.3 && lvOf(B.kind);
+  if (!L || L[0] === 'none') return;
+  const k = B.kind + (B.pn || 0) + LOW + trMax();
+  if (k === lvWarmed) return;
+  lvWarmed = k;
+  for (const flip of [false, true]) lvImg({e: lvRec(B), flip});
+}
+/* 쓰러진 요괴에서 그림을 그릴 때 읽는 것만 적어 둔다 */
+const lvRec = (e, burn) => ({
+  kind: e.kind,
+  spr: e.spr,
+  spr2: e.spr2,
+  boss: !!e.boss,
+  big: e.big,
+  pn: e.pn || 0,
+  sc: e.sc || 1,
+  burn: !!burn
+});
+function lvImg(q) {
+  const st = (LOW ? 1 : 0) + (refineOn() ? 2 : 0) + (trMax() ? 4 : 0);
+  if (q.im && q.st === st) return q.im; // 이름표를 장면마다 다시 짓지 않는다
+  const e = q.e,
+    key = [e.kind, e.spr2 || e.spr, e.pn, e.boss, e.burn, tnKind(e), st & 3].join(':');
+  let c = LV_IMG.get(key);
+  if (!c) {
+    const how = lvOf(e.kind)[0];
+    c = LV_BODY.has(how)
+      ? lvBody(e, LOW)
+      : lvArt(e.kind, e.boss || LV_BIG.has(how), LOW && !e.burn).canvas(e.burn ? 0.4 : 0.8);
+    LV_IMG.set(key, c);
+  }
+  if (q.flip) {
+    const f = key + ':<';
+    if (!LV_IMG.has(f)) LV_IMG.set(f, flipCanvas(c));
+    c = LV_IMG.get(f);
+  }
+  q.st = st;
+  return (q.im = c);
+}
+/* 산 요괴와 같은 배율. 새로 그린 큰 보스와 보스가 남긴 물건은 이미 커서 1배 */
+function lvScale(e) {
+  const body = LV_BODY.has(lvOf(e.kind)[0]);
+  if (e.boss && (!body || bigBoss(e.kind))) return 1;
+  return (body ? e.sc : 1) * entK(e);
+}
+
+/* ---------- 쓰러지는 순간과 그리기 ---------- */
+/* kill과 bossDown이 부른다. swept면 막 보스와 함께 스러진 무리(숯이 되지 않음) */
+function trFall(e, swept) {
+  const L = e && !e.prop && !e.clone && lvOf(e.kind);
+  if (!L || L[0] === 'none' || !trGore()) return;
+  const D = G.fallen,
+    burn = !LOW && !swept && !!blOf(e) && (TR_HOT > 0 || blBurns(HSRC || CUR_SRC));
+  for (let i = D.length - 1; i >= 0; i--)
+    if (!D[i].stay && Math.abs(D[i].x - e.x) < TR_GAP && Math.abs(D[i].y - e.y) < TR_GAP) D.splice(i, 1);
+  D.push({
+    x: e.x,
+    y: e.y,
+    t: G.time,
+    stay: !!(e.boss || e.elite), // 무리에 밀려나지 않고 제때까지 남는다
+    life: e.boss ? Infinity : LOW ? TR_LIFE_LOW : e.elite ? TR_LIFE_EL : TR_LIFE,
+    flip: e.boss && bigBoss(e.kind) ? G.P.x < e.x : e.left ? e.vx > 0 : e.vx < 0, // 살아 있을 때 보던 쪽
+    e: lvRec(e, burn)
+  });
+  while (D.length > (LOW ? TR_CAP_LOW : TR_CAP)) {
+    // 오래된 것부터: 보통 요괴 → 엘리트. 보스는 끝까지 남긴다
+    let i = D.findIndex(q => !q.stay);
+    if (i < 0) i = D.findIndex(q => !q.e.boss);
+    D.splice(Math.max(0, i), 1);
+  }
+  blKill(e, burn);
+}
+/* 땅 바로 위, 풀과 장판 아래. vfxGround가 부른다 */
+function drawFallen(cx, cy) {
+  const D = G.fallen,
+    t = G.time;
+  for (let i = D.length - 1; i >= 0; i--) if (t - D[i].t > D[i].life) D.splice(i, 1);
+  blTick();
+  if (!trGore()) return;
+  lvWarm();
+  if (!LOW) blDraw(cx, cy); // 젖은 피는 몸 아래
+  const room = (LOW ? TR_CAP_LOW : TR_CAP) - D.length;
+  let n = 0; // 밀려날 차례
+  for (const q of D) {
+    const fade = q.stay ? 1 : Math.min(1, (++n + room) / TR_DIM),
+      im = lvImg(q),
+      k = lvScale(q.e),
+      w = im.width * k,
+      h = im.height * k,
+      x = R(q.x - w / 2 - cx),
+      y = R(q.y - h / 2 - 1 - cy);
+    if (x > W || y > H || x + w < 0 || y + h < 0) continue;
+    b.globalAlpha = Math.min(fade, (q.life - (t - q.t)) / 4); // 마지막 4초 동안 옅어진다
+    b.drawImage(im, x, y, w, h);
+  }
+  b.globalAlpha = 1;
+  blEmbers(cx, cy);
+}
+/* ======================= v23.4 싸움터의 흔적 — 피 =======================
+   보이기만 한다. 규칙은 읽기만 하고 게임 난수를 쓰지 않는다. 설계 docs/superpowers/specs/2026-12-25-battle-traces-design.md §4.2
+   - 요괴가 쓰러지면(trFall → blKill) 퇴마사의 반대쪽으로 부채꼴로 튀고, 몸 밑에 웅덩이가 번진다(G.fresh)
+   - 다 번지면(0.35초) 마른 색으로 땅 조각에 새기고(blStamp), 그 위의 젖은 피는 3초에 걸쳐 옅어진다. 그래서 마르는 동안 깜빡이거나 뚝 끊기지 않는다.
+     새긴 것은 조각마다 목록(G.blood)에 적어 두어 조각을 다시 구워도 나온다(blBake). 막이 끝날 때까지 남아도 매 장면 드는 시간이 없다
+   - 조각 하나에 보통 요괴 서른 마리의 피까지 남는다. 넘치는 피는 새기지 않고 옅어지며 사라진다. 엘리트와 보스의 피는 늘 남는다
+   - 튄 쪽의 가까운 나무와 바위(G.splat), 퇴마사의 옷(G.gory), 밟은 뒤의 발자국(G.wet), 다친 강한 요괴가 흘리는 핏방울
+   - 불과 번개로 쓰러뜨리면(blBurns) 피 대신 숯
+   절약 모드에는 없다(땅 조각을 쓰지 않음). 켜고 끄기는 trGore() */
+const BL_LIFE = 3, // 젖은 피가 다 옅어지기까지(초)
+  BL_SET = 0.35, // 다 번져 마른 자국을 새기는 때
+  BL_WET = 0.9, // 이때부터 옅어진다
+  BL_FRESH = 16, // 젖은 피 한도(넘으면 먼저 것부터 일찍 마른다)
+  BL_PUT = 6, // 한 장면에 땅에 새기는 수
+  BL_KILLS = 30, // 땅 조각 하나에 피가 남는 보통 요괴의 수
+  BL_SMALL = 70, // 땅 조각 하나의 작은 자국(발자국·핏방울)
+  BL_REACH = 34, // 나무와 바위에 튀는 거리
+  BL_NEAR = 44, // 옷에 튀는 거리
+  BL_STEPS = 12, // 웅덩이를 밟은 뒤의 발자국
+  BL_FAR = 1.35; // 「진하게」에서 튀는 거리의 배수
+/* 피의 크기: 0 보통 · 1 엘리트 · 2 중간 보스와 옛 그림의 막 보스 · 3 새로 그린 큰 막 보스. rx·ry 웅덩이, len 튀는 거리 */
+const BL_SIZE = [
+  {rx: 9, ry: 4, len: 30},
+  {rx: 20, ry: 8, len: 50},
+  {rx: 33, ry: 13, len: 74},
+  {rx: 54, ry: 20, len: 104}
+];
+const blSizeOf = e => (e.boss ? (bigBoss(e.kind) ? 3 : 2) : e.elite || entK(e) >= 1.5 ? 1 : 0); // 「캐릭터·요괴 크기」를 키우면 피도 한 단계 크게
+/* f 밝은 피 · w 젖은 빛 · m 마르는 피 · d 마른 피 · o 마른 가장자리. 붉은 쪽도 경고의 붉은색(#ff3a2a)에서 멀리 둔다 */
+const BL_HUE = {
+  [TRB]: {f: '#7e0f18', w: '#94161e', m: '#5a0c14', d: '#3e090f', o: '#2c0a0e'},
+  [TRB_GOO]: {f: '#4c5a1e', w: '#66762c', m: '#37431a', d: '#232b10', o: '#171d0a'},
+  [TRB_INK]: {f: '#372b4a', w: '#4c3e64', m: '#251e33', d: '#171220', o: '#0c0a12'},
+  [TRB_SEA]: {f: '#28505e', w: '#3c6c7c', m: '#1e3844', d: '#182630', o: '#0e181e'}
+};
+const blHue = bl => BL_HUE[bl];
+
+/* 불과 번개로 쓰러뜨리는 것: 쑥뜸 · 신기전 · 진천뢰 · 벼락 · 뇌공 · 신기 화살비 · 진천 철벽, 무당의 궁극 오의(벼락 열넷), 주작과 청룡의 신내림 */
+const TR_BURN = new Set(['tteum', 'singijeon', 'jincheon', 'byeorak', 'noegong', 'f_singihwa', 'f_cheolbyeok']);
+const blBurns = src =>
+  TR_BURN.has(src) ||
+  (src === 'ult' && G.cid === 'mudang') ||
+  (src === 'call' && ['jujak', 'cheongryong'].includes(callGod()));
+/* 출처만으로는 알 수 없는 불과 벼락: 이 안에서 쓰러지는 것은 숯이 된다. 표시만 켰다 끄고 규칙은 건드리지 않는다.
+   벼락 bolt(전우치·우사·담금질 「뇌전」·용호상박 …), 화상(updEnemies), 맹화호, 수화상제가 쓴다 */
+let TR_HOT = 0;
+function trHot(f) {
+  const h = TR_HOT;
+  TR_HOT = 1;
+  try {
+    f();
+  } finally {
+    TR_HOT = h;
+  }
+}
+
+/* ---------- 그림(처음 쓸 때 한 번) ---------- bx·by: 가운데에서 그림 왼쪽 위까지 */
+const BL_IMG = new Map();
+function blMake(key, w, h, bx, by, f) {
+  let c = BL_IMG.get(key);
+  if (!c) {
+    const g = new TrG(w, h);
+    f(g);
+    c = g.canvas();
+    c.bx = bx;
+    c.by = by;
+    BL_IMG.set(key, c);
+  }
+  return c;
+}
+/* 웅덩이. st 0~2 번지는 피 · 3 마르는 피 · 4 마른 피 */
+function blPool(size, sd, st, bl) {
+  const {rx, ry} = BL_SIZE[size],
+    k = [0.5, 0.75, 1, 1, 1][st],
+    w = rx * 2 + 8,
+    h = ry * 2 + 8;
+  return blMake('p' + [size, sd, st, bl], w, h, -w / 2, -h / 2, g => {
+    const c = blHue(bl),
+      [edge, core] = st < 3 ? [c.m, c.f] : st === 3 ? [c.d, c.m] : [c.o, c.d];
+    g.blot(w / 2, h / 2, rx * k, ry * k, edge, sd * 1.7 + size + 2, core);
+    if (st < 3)
+      for (let i = 0; i < 2 + size * 3; i++)
+        g.u.d(w / 2 + (hash(i, sd + 5) - 0.55) * rx * k, h / 2 + (hash(i + 4, sd) - 0.6) * ry * k * 0.8, c.w); // 젖은 빛
+  });
+}
+/* 부채꼴로 튄 피. dir 0 오른쪽 · 4 아래 · 8 왼쪽 · 12 위(큰 것은 여덟 방향만). st 0 젖은 피 · 1 마르는 피 · 2 마른 피. far 「진하게」: 더 멀리 */
+function blSpray(dir, sd, size, st, bl, far) {
+  if (size) dir &= ~1;
+  sd = size ? 0 : sd & 1;
+  const key = 's' + [dir, sd, size, st, bl, far ? 1 : 0];
+  if (BL_IMG.has(key)) return BL_IMG.get(key);
+  const L = BL_SIZE[size].len * (far ? BL_FAR : 1),
+    a0 = (dir * Math.PI) / 8,
+    c = blHue(bl),
+    col = st === 0 ? [c.f, c.w, c.m] : st === 1 ? [c.m, c.m, c.d] : [c.d, c.d, c.o],
+    D = [],
+    s = dir * 7 + sd * 101 + size * 13;
+  const dot = (x, y, w, h, q) => {
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) D.push([Math.round(x) + i, Math.round(y * 0.66) + j, q]);
+  };
+  for (let k = 0; k < 6 + size * 3; k++) {
+    // 줄기: 뿌리 쪽은 굵고 끝으로 갈수록 끊긴다
+    const a = a0 + (hash(s + k, 3) - 0.5) * 0.95,
+      len = L * (0.35 + hash(s + k, 5) * 0.7);
+    for (let d = 5; d < len; d++)
+      if (hash(s + k * 7, d) > (d / len) * 0.72)
+        dot(Math.cos(a) * d, Math.sin(a) * d, d < len * 0.45 ? 2 : 1, 1, col[k % 3]);
+  }
+  for (let k = 0; k < 24 + size * 16; k++) {
+    // 방울
+    const a = a0 + (hash(s + k, 11) - 0.5) * 1.5,
+      d = 6 + Math.pow(hash(s + k, 13), 0.7) * L * 1.3,
+      w = hash(s + k, 17) < 0.3 ? 2 : 1;
+    dot(Math.cos(a) * d, Math.sin(a) * d, w, w === 2 && hash(k, s) < 0.5 ? 2 : 1, col[k % 3]);
+  }
+  const xs = D.map(q => q[0]),
+    ys = D.map(q => q[1]),
+    x0 = Math.min(...xs),
+    y0 = Math.min(...ys);
+  return blMake(key, Math.max(...xs) - x0 + 1, Math.max(...ys) - y0 + 1, x0, y0, g =>
+    D.forEach(([x, y, q]) => g.u.d(x - x0, y - y0, q))
+  );
+}
+/* 발자국(v 0 옆걸음 · 1 세로걸음) */
+const BL_FOOT = [
+  [
+    [0, 1],
+    [1, 1],
+    [1, 2],
+    [3, 1]
+  ],
+  [
+    [1, 0],
+    [1, 1],
+    [2, 1],
+    [1, 3]
+  ]
+];
+const blPrint = (v, dry, bl) =>
+  blMake('f' + [v, dry, bl], 4, 4, -2, -2, g => {
+    const c = blHue(bl);
+    BL_FOOT[v].forEach(([x, y], i) => g.u.d(x, y, dry ? c.d : i ? c.m : c.f));
+  });
+/* 핏방울 */
+const blDrip = (k, bl) =>
+  blMake('d' + [k, bl], 9, 6, -4, -3, g =>
+    g.blot(4, 3, 1.6 + k * 0.7, 1.2 + k * 0.4, blHue(bl).m, k + 2).dots(4, 3, 3 + k, 4, blHue(bl).d, k + 5)
+  );
+/* 숯이 된 자리의 그을음 */
+function blSoot(size, sd) {
+  const rx = [9, 18, 28, 44][size],
+    ry = [4, 8, 12, 17][size];
+  return blMake('c' + [size, sd], rx * 2 + 8, ry * 2 + 8, -rx - 4, -ry - 4, g =>
+    g
+      .blot(rx + 4, ry + 4, rx, ry, '#141014', sd + 1, '#0a080a')
+      .dots(rx + 4, ry + 4, 10 + size * 8, rx * 1.1, '#1c181a', sd + 3)
+  );
+}
+
+/* ---------- 땅에 새기기 ---------- */
+/* 땅 조각의 목록. n은 이 조각에서 쓰러져 피를 남긴 보통 요괴의 수 */
+function blTile(k) {
+  let L = G.blood.get(k);
+  if (!L) G.blood.set(k, (L = {big: [], small: [], n: 0}));
+  return L;
+}
+const blKey = (x, y) => vfxSi() + ':' + Math.floor(x / VFX_CH) + ':' + Math.floor(y / VFX_CH);
+/* (x, y)를 가운데로 그림 하나를 땅에 새긴다. 걸친 조각 모두에 적고, 이미 구운 조각에는 바로 그린다. 작은 자국은 조각이 가득 찼으면 새기지 않는다 */
+function blStamp(im, x, y, small) {
+  const si = vfxSi(),
+    X = R(x + im.bx),
+    Y = R(y + im.by),
+    E = VFX_CH;
+  for (let iy = Math.floor(Y / E); iy <= Math.floor((Y + im.height - 1) / E); iy++)
+    for (let ix = Math.floor(X / E); ix <= Math.floor((X + im.width - 1) / E); ix++) {
+      const k = si + ':' + ix + ':' + iy,
+        L = blTile(k)[small ? 'small' : 'big'];
+      if (small && L.length >= BL_SMALL) continue;
+      L.push({im, x: X, y: Y});
+      const c = VFXS.chunkSi === si && VFXS.chunks.get(k);
+      if (c) c.getContext('2d').drawImage(im, X - ix * E, Y - iy * E);
+    }
+}
+/* 땅 조각을 구울 때(vfxChunk가 부름) 적어 둔 자국을 다시 새긴다 */
+function blBake(g, si, ix, iy) {
+  const L = trGore() && G.blood.get(si + ':' + ix + ':' + iy);
+  if (L) for (const s of [...L.big, ...L.small]) g.drawImage(s.im, s.x - ix * VFX_CH, s.y - iy * VFX_CH);
+}
+/* 마른 자국을 새긴다(한 번만). 가득 찬 자리의 것은 새기지 않는다. 숯은 그을린 자리 하나.
+   보스의 피는 그림이 커서 한꺼번에 만들면 멈칫한다 → 조각으로 나누어 차례를 기다리게 한다(그동안은 젖은 피가 위에 있다) */
+function blSet(q) {
+  if (q.set) return;
+  q.set = true;
+  if (!q.keep) return;
+  const parts = q.burn
+    ? [() => blStamp(blSoot(q.size, q.sd & 3), q.x, q.y + 1)]
+    : q.dirs.map(d => () => blStamp(blSpray(d, q.sd, q.size, 2, q.bl, q.far), q.x, q.y));
+  if (!q.burn) parts.push(() => blStamp(blPool(q.size, q.sd & 3, 4, q.bl), q.x, q.y + 2));
+  if (q.size > 1) G.due.push(...parts.map(put => ({put})));
+  else for (const put of parts) put();
+}
+/* 기다리는 것 하나를 새긴다. 돌려주는 값은 한 장면의 몫에서 쓴 만큼 */
+function blNext() {
+  const q = G.due.shift();
+  if (q.put) {
+    q.put();
+    return BL_PUT;
+  }
+  blSet(q);
+  return 1;
+}
+
+/* ---------- 쓰러지는 순간 ---------- trFall이 부른다. burn이면 숯 */
+function blKill(e, burn) {
+  const bl = !LOW && trGore() && blOf(e);
+  if (!bl) return;
+  const P = G.P,
+    dx = e.x - P.x,
+    dy = e.y - P.y,
+    a = Math.atan2(dy, dx),
+    h = hash(Math.round(e.x) * 3 + 1, Math.round(e.y) * 5 + 2),
+    size = blSizeOf(e),
+    strong = e.boss || e.elite,
+    L = blTile(blKey(e.x, e.y)),
+    keep = strong || L.n < BL_KILLS;
+  if (keep && !strong) L.n++;
+  if (burn) {
+    if (keep) G.due.push({x: e.x, y: e.y, size, sd: Math.floor(h * 4), keep, burn});
+    return;
+  }
+  const d0 = Math.round(a / (Math.PI / 8) + (h - 0.5) * 1.2) & 15,
+    more = !trMax() ? [] : strong ? [3, 6, 10, 13] : [8]; // 「진하게」: 뒤로도, 강한 요괴는 다섯 쪽으로
+  if (G.fresh.length >= BL_FRESH) {
+    const i = Math.max(
+        0,
+        G.fresh.findIndex(q => q.size < 2)
+      ), // 보스의 피는 함께 스러진 무리에 밀려나지 않는다
+      old = G.fresh.splice(i, 1)[0];
+    if (!old.set && old.keep) G.due.push(old); // 한꺼번에 많이 쓰러지면 몇 장면에 나누어 새긴다
+  }
+  G.fresh.push({
+    x: e.x,
+    y: e.y,
+    t: G.time,
+    dirs: [d0, ...more.map(m => (d0 + m) & 15)],
+    size,
+    sd: Math.floor(h * 16),
+    bl,
+    far: trMax(),
+    keep,
+    set: false
+  });
+  if (bl === TRB && Math.hypot(dx, dy) < BL_NEAR) G.gory++;
+  // 튄 쪽의 가까운 나무와 바위
+  const tx = Math.floor(e.x / OT),
+    ty = Math.floor(e.y / OT);
+  for (let j = -1; j <= 1; j++)
+    for (let i = -1; i <= 1; i++) {
+      const o = obstAt(tx + i, ty + j);
+      if (!o) continue;
+      const ox = o.x - e.x,
+        oy = o.y - e.y;
+      if (Math.hypot(ox, oy) > BL_REACH + o.r || Math.cos(Math.atan2(oy, ox) - a) < 0.3) continue;
+      const k = tx + i + ':' + (ty + j);
+      G.splat[k] = {n: Math.min(3, (G.splat[k] ? G.splat[k].n : 0) + 1), bl}; // 색은 마지막에 튄 것
+    }
+}
+
+/* ---------- 매 장면 ---------- drawFallen이 부른다 */
+const BL_LAST = new WeakMap(); // 다친 강한 요괴가 마지막으로 흘린 자리
+function blTick() {
+  if (!trGore()) {
+    G.fresh.length = G.due.length = 0; // 끄면 아직 새기지 않은 피는 버린다(절약 모드를 오가도 되살아나지 않게)
+    return;
+  }
+  if (LOW) {
+    // 싸우다 절약 모드로 바뀌면 바로 마른 자국으로
+    while (G.fresh.length) blSet(G.fresh.pop());
+    while (G.due.length) blNext();
+  }
+  if (LOW) return;
+  let n = 0;
+  while (G.due.length && n < BL_PUT) n += blNext();
+  const P = G.P,
+    t = G.time;
+  for (let i = 0; i < G.fresh.length; ) {
+    const q = G.fresh[i],
+      a = t - q.t,
+      {rx, ry} = BL_SIZE[q.size];
+    if (a >= BL_SET && !q.set && n++ < BL_PUT) blSet(q); // 이 장면의 땅은 이미 그렸지만, 젖은 피가 위에 남아 있어 깜빡이지 않는다
+    if (a >= BL_LIFE) {
+      blSet(q);
+      G.fresh.splice(i, 1);
+      continue;
+    }
+    if (a > 0.3 && Math.abs(P.x - q.x) < rx * 0.65 && Math.abs(P.y - q.y - 2) < ry) {
+      G.wet = BL_STEPS;
+      G.wetC = q.bl;
+    }
+    i++;
+  }
+  blWalk(P);
+  blBleed();
+}
+/* 발자국: 일곱 칸에 한 걸음 */
+function blWalk(P) {
+  const s = G.step || (G.step = [P.x, P.y]),
+    dx = P.x - s[0],
+    dy = P.y - s[1],
+    d2 = dx * dx + dy * dy;
+  if (d2 < 49) return;
+  if (G.wet > 0 && d2 < 3600) {
+    // 60칸 넘게 옮겨 갔으면 걸은 것이 아니다
+    const v = Math.abs(dy) > Math.abs(dx) ? 1 : 0,
+      side = G.wet % 2 ? 2 : -2;
+    blStamp(blPrint(v, G.wet > BL_STEPS / 2 ? 0 : 1, G.wetC), P.x + (v ? side : 0), P.y + (v ? 0 : side * 0.5), true);
+    G.wet--;
+  }
+  G.step = [P.x, P.y];
+}
+/* 체력이 절반 아래인 엘리트와 보스는 지나간 자리에 핏방울을 흘린다 */
+function blBleed() {
+  for (const e of G.enemies) {
+    if (!(e.elite || e.boss) || e.dead || e.prop || e.clone || e.hp >= e.maxHp / 2) continue;
+    const l = BL_LAST.get(e);
+    if (l && (e.x - l[0]) ** 2 + (e.y - l[1]) ** 2 < 100) continue;
+    BL_LAST.set(e, [e.x, e.y]);
+    const bl = l && blOf(e),
+      k = Math.floor(e.x) + Math.floor(e.y);
+    if (bl) blStamp(blDrip(k & (e.boss ? 3 : 1), bl), e.x + (((Math.floor(e.x) % 5) + 5) % 5) - 2, e.y + 1, true);
+  }
+}
+/* 젖은 피. 몸보다 먼저 그린다 */
+function blDraw(cx, cy) {
+  const put = (im, X, Y) => {
+    const x = R(X + im.bx - cx),
+      y = R(Y + im.by - cy);
+    if (x < W && y < H && x + im.width > 0 && y + im.height > 0) b.drawImage(im, x, y);
+  };
+  const room = BL_FRESH - G.fresh.length;
+  let n = 0; // 밀려날 차례. 보스의 피는 밀려나지 않으므로 세지 않는다
+  G.fresh.forEach(q => {
+    const t = G.time - q.t,
+      k = q.size > 1 ? 1 : Math.min(1, (++n + room) / 4); // 한도가 차면 먼저 튄 넷부터 옅어진다(뚝 사라지지 않게)
+    b.globalAlpha = k * (t < BL_WET ? 1 : Math.max(0, 1 - (t - BL_WET) / (BL_LIFE - BL_WET)));
+    q.dirs.forEach((d, j) => {
+      if (t > 0.08 + j * 0.03) put(blSpray(d, q.sd, q.size, t < BL_WET + j * 0.05 ? 0 : 1, q.bl, q.far), q.x, q.y); // 여러 쪽으로 튈 때는 하나씩 잇달아
+    });
+    put(blPool(q.size, q.sd & 3, t < 0.12 ? 0 : t < BL_SET ? 1 : t < BL_WET ? 2 : 3, q.bl), q.x, q.y + 2);
+  });
+  b.globalAlpha = 1;
+}
+/* 숯이 된 몸의 불씨와 연기. 몸 위에 그린다 */
+function blEmbers(cx, cy) {
+  if (LOW) return;
+  for (const q of G.fallen) {
+    const t = G.time - q.t;
+    if (!q.e.burn || t > 3.5) continue;
+    const x = q.x - cx,
+      y = q.y - cy;
+    for (let i = 0; i < 5; i++) {
+      if (hash(i, Math.floor(G.time * 6) + i) < 0.35 + t * 0.15) continue;
+      b.fillStyle = i % 2 ? '#e07a28' : '#a83a18';
+      b.fillRect(R(x - 6 + hash(i, R(q.x)) * 12), R(y - 3 + hash(i + 3, R(q.y)) * 5), 1, 1);
+    }
+    b.fillStyle = '#6a6470';
+    for (let i = 0; i < 4; i++) {
+      const u = (t * 0.7 + i * 0.25) % 1;
+      b.globalAlpha = 0.3 * (1 - u) * Math.min(1, (3.5 - t) * 1.5);
+      b.fillRect(R(x + Math.sin(u * 5 + i * 2) * 3 - 1), R(y - 5 - u * 18), 2, 2);
+    }
+    b.globalAlpha = 1;
+  }
+}
+
+/* ---------- 옷과 물건에 묻은 피 ---------- */
+/* 그림 안쪽에만 칠한다. lv 1~3, y0 위에서 얼마만큼은 깨끗하게 */
+function blSoak(img, lv, sd, y0, flip) {
+  const w = img.width,
+    h = img.height,
+    C = blHue(TRB);
+  return vfxCanvas(w, h, x => {
+    x.drawImage(img, 0, 0);
+    x.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < [0, 9, 20, 36][lv]; i++) {
+      const X = Math.floor(hash(i, sd) * w),
+        Y = Math.floor(h * (y0 + (1 - y0) * hash(i + 7, sd + 3)));
+      x.fillStyle = i % 3 ? C.m : C.f;
+      x.fillRect(flip ? w - 1 - X : X, Y, 1, i % 4 ? 1 : 2 + (i % 3));
+    }
+  });
+}
+/* 퇴마사의 그림 하나를 피 묻은 그림으로. 견습에게는 쓰지 않는다 */
+const BL_HERO = new WeakMap();
+function blHero(s) {
+  const lv = LOW || !trGore() ? 0 : G.gory >= 70 ? 3 : G.gory >= 25 ? 2 : G.gory >= 6 ? 1 : 0;
+  if (!lv) return s;
+  let L = BL_HERO.get(s);
+  if (!L) BL_HERO.set(s, (L = []));
+  const k = lv + (refineOn() ? 0 : 4); // 「그림 다듬기」를 바꾸면 다른 그림
+  return L[k] || (L[k] = {...s, soak: lv, n: blSoak(s.n, lv, 11, 0.42), f: blSoak(s.f, lv, 11, 0.42, true)});
+}
+/* 나무나 바위에 튄 것 {n 1~3단계, bl 색}. 없으면 null */
+const blSplat = k => (!LOW && trGore() && G.splat[k]) || null;
+/* 물건마다 몸통이 확실히 있는 자리 [x, y, 너비, 높이](발밑 가운데가 0, r은 물건의 반지름) */
+const BL_BODY = {
+  jang: r => [-r * 0.7, -r * 1.1, r * 1.4, r],
+  rock: r => [-r * 0.6, -r * 1.1, r * 1.2, r],
+  reef: r => [-r * 0.6, -r * 1.1, r * 1.2, r],
+  rampart: r => [-r, -r * 1.3, r * 2, r * 1.3],
+  ice: r => [-r * 0.4, -r * 0.9, r * 0.9, r * 0.9],
+  reed: r => [-r * 0.6, -6, r * 1.2, 5],
+  lantern: () => [-2, -17, 4, 16],
+  jangseung: () => [-3, -21, 6, 20],
+  pine: () => [-3, -13, 6, 9],
+  stele: () => [-4, -16, 8, 15],
+  pumgye: () => [-3, -10, 6, 9]
+};
+function blObDots(k, x, y, r, lv, sd, bl) {
+  const q = (BL_BODY[k] || BL_BODY.pumgye)(r),
+    C = blHue(bl);
+  for (let i = 0; i < lv * 5; i++) {
+    const X = k === 'bamboo' ? ((i % 5) - 2) * 3 + (hash(i, sd) < 0.5 ? 0 : 1) : q[0] + hash(i, sd) * (q[2] - 1), // 대나무는 줄기마다
+      Y = k === 'bamboo' ? -17 + hash(i + 5, sd + 2) * 14 : q[1] + hash(i + 5, sd + 2) * (q[3] - 2);
+    b.fillStyle = i % 3 ? C.m : C.f;
+    b.fillRect(R(x + X), R(y + Y), 1, i % 3 ? 1 : 2);
+  }
+}
+/* ======================= v23.4 싸움터의 흔적 — 부서지는 몸 (설정 「진하게」에서만) =======================
+   짐승과 벌레, 물고기만 부서진다. 사람 얼굴이 달린 것·사람처럼 서는 것·원숭이·『산해경』의 신(TN_WHOLE)은 어느 단계에서도 부서지지 않는다.
+   막 보스 가운데서는 강철이와 이무기만. 새 요괴의 몸이 남으면(LV_BODY) 이름표를 TN_TEAR나 TN_WHOLE 가운데 하나에만 적는다(torn 시험이 지킨다).
+   살과 뼈까지만 그린다. 속(장기)은 그리지 않는다 */
+const TN_TEAR = {geodaeha: 'shell'}; // 껍데기
+for (const id of [
+  ...['dungap', 'honjwi', 'jeoyeo', 'baekyeou', 'sikingyeon', 'samjokgu', 'cheongu', 'sammokgu'], // 쥐·여우·개
+  ...['heukho', 'jangsan', 'jaeng', 'che', 'geumdwaeji', 'baekdusan', 'seogeo', 'buje'], // 범·돼지·괴수·소·사슴
+  ...['haejungjo', 'mamyeongjo', 'geuseunsae', 'geumhyeol', 'tanju', 'munyo', 'hara'], // 새·물고기
+  ...['myeongsa', 'biyu', 'gangcheol', 'imugi'] // 뱀·강철이·이무기
+])
+  TN_TEAR[id] = 'flesh';
+for (const id of ['hwangchung', 'sikinchung', 'golsaeng', 'sadu', 'heumwon']) TN_TEAR[id] = 'soft'; // 뼈 없는 벌레
+const TN_WHOLE = new Set([
+  ...['inmyeonjo', 'gojo', 'mabok', 'jegeon', 'hwasa', 'bi'], // 사람 얼굴이 달림
+  ...['ieoin', 'baekduyacha', 'geumgang', 'jomagu', 'daein', 'samdugumi'], // 사람처럼 섬
+  ...['gildal', 'heukryong', 'keunmegi', 'yeongeo', 'gomnaru'],
+  ...['jangu', 'onghwa', 'hyo', 'juyeom'], // 원숭이
+  ...['chokeum', 'go'], // 신
+  ...['sangryu', 'gunggi'] // 그 밖의 막 보스
+]);
+/* 이 몸이 부서지면 재질(flesh·soft·shell), 아니면 null */
+const tnKind = e => (LOW || !trMax() || e.burn || TN_WHOLE.has(e.kind) ? null : TN_TEAR[e.kind] || null);
+
+/* 길이 len인 몸을 자르는 자리: 작은 것은 머리 쪽, 큰 것은 한가운데 */
+const tnCut = (len, big, sd) => Math.round(len * (big ? 0.44 + hash(sd, 41) * 0.12 : 0.28 + hash(sd, 41) * 0.1));
+/* 벌어진 틈의 너비 */
+const tnGap = (big, len) => (big ? clamp(Math.round(len * 0.15), 10, 16) : 3);
+const TN_BONE = ['#cbbf9f', '#a0947a', '#6a604e'];
+/* 세로줄 x에서 몸이 있는 위아래. 점을 읽지 못하는 곳에서는 가운데로 어림한다 */
+function tnSpan(c, x) {
+  const h = c.height;
+  try {
+    const d = c.getContext('2d').getImageData(Math.max(0, x - 1), 0, 3, h).data;
+    let a = -1,
+      z = -1;
+    for (let y = 0; y < h; y++)
+      if (d[y * 12 + 7] > 90) {
+        if (a < 0) a = y;
+        z = y;
+      }
+    if (z > a) return [a, z];
+  } catch (e) {} // 시험용 가짜 화면
+  return [Math.round(h * 0.34), Math.round(h * 0.68)];
+}
+const tnPad = gap => [Math.ceil(gap / 2) + 5, 6]; // 벌어진 만큼 넓힌 여백 [가로, 세로]
+/* [틈에 고인 것, 토막 위로 드러난 뼈]. w·h 몸 그림의 크기, cut 자른 자리, span 그 자리의 위아래 */
+function tnInside({kind, big, w, h, bl, sd, cut, span, gap}) {
+  const [PX, PY] = tnPad(gap),
+    C = blHue(bl),
+    g = new TrG(w + PX * 2, h + PY * 2),
+    top = new TrG(w + PX * 2, h + PY * 2),
+    [y0, y1] = span,
+    my = (y0 + y1) / 2 + PY,
+    hh = (y1 - y0) / 2,
+    xl = cut - Math.round(gap / 2) + PX, // 왼쪽 토막의 끝
+    xr = cut + Math.round(gap / 2) + PX, // 오른쪽 토막의 끝
+    mx = (xl + xr) / 2;
+  if (!big) {
+    const Y = Math.round(my);
+    g.blot(mx, my + 1, gap + 1, 2, C.m, sd, C.d).dots(mx, my + 1, 4, 8, C.m, sd);
+    if (kind !== 'flesh') return [g, top];
+    top.v.r(xl, Y - 1, 2, 1, TN_BONE[0]); // 목뼈
+    if (w > 24)
+      top.v
+        .r(xr + 2, Y, 4, 1, C.f)
+        .d(xr + 2, Y, TN_BONE[0])
+        .d(xr + 4, Y, TN_BONE[0]); // 벌어진 옆구리
+    return [g, top];
+  }
+  g.blot(mx, my + hh * 0.55, gap * 1.4, hh * 0.85, C.m, sd, C.d).dots(mx, my + hh * 0.6, 24, gap * 3.2, C.m, sd);
+  // 늘어진 힘줄 하나
+  const ty = Math.round(y0 + PY + (y1 - y0) * 0.62);
+  g.l(xl - 1, ty - 2, mx, ty + 2, C.f).l(mx, ty + 2, xr + 1, ty, C.f);
+  if (kind === 'soft') return [g, top];
+  if (kind === 'shell') {
+    // 새우: 뼈 대신 허연 속살 몇 가닥과 깨진 껍데기 조각
+    for (let k = 0; k < 4; k++) {
+      const y = Math.round(y0 + PY + (0.24 + k * 0.17) * (y1 - y0));
+      top.v.l(xl - 3, y, xl + 2 + ((k * 3) % 5), y + 1, k % 2 ? '#8fa3a0' : '#728a8c');
+      top.v.l(xr - 1 - (k % 3), y + 2, xr + 3, y + 1, k % 2 ? '#728a8c' : '#8fa3a0');
+    }
+    for (let k = 0; k < 6; k++)
+      top.r(
+        mx + (hash(k, sd) - 0.5) * gap * 3,
+        my + hh * (hash(k, sd + 5) * 1.5 - 0.3),
+        2 + (k % 2),
+        1 + (k % 2),
+        k % 3 ? '#5e2c26' : '#7c3c30'
+      );
+    return [g, top];
+  }
+  // 등뼈: 왼쪽 토막에서 틈의 셋에 둘쯤까지. 끝은 부러져 있다. 몸이 얇으면 뼈도 가늘게, 테두리 없이
+  const sy = Math.round(y0 + PY + (y1 - y0) * 0.3),
+    sl = Math.round(gap * 0.65),
+    thin = hh < 9,
+    B = thin ? top.v : top.o;
+  for (let k = -2; k < sl; k++) {
+    const v = (k + 2) % 3; // 마디마다 볼록하게
+    B.r(
+      xl + k,
+      sy + (k > sl * 0.5 ? 1 : 0) - (v === 1 && !thin ? 1 : 0),
+      1,
+      v !== 1 ? (thin ? 1 : 2) : thin ? 2 : 4,
+      TN_BONE[v]
+    );
+  }
+  B.r(xr, sy + 2, 2, thin ? 2 : 3, TN_BONE[1]).d(xr, sy + 3, TN_BONE[2]); // 맞은편 뼈의 끊긴 자리
+  // 갈비: 왼쪽 토막에서 아래로 휘어 나온다. 아래로 갈수록 짧다
+  const rn = hh > 11 ? 4 : thin ? 2 : 3;
+  for (let k = 0; k < rn; k++) {
+    const y = sy + 4 + Math.round(((k + 0.2) * (y1 + PY - sy - 5)) / rn),
+      l = Math.max(2, Math.round(gap * (0.5 - k * 0.09)));
+    for (let j = -2; j < l; j++)
+      B.d(xl + j, y + Math.round((j * j) / (l * 2.2)), j < 0 || (k % 2 && j > l - 2) ? TN_BONE[1] : TN_BONE[0]);
+  }
+  return [g, top];
+}
+/* base 몸 밑에 남은 것(깃털) · body 쓰러진 몸 · len 몸의 길이. 둘로 갈라 벌리고, 잘린 자리의 안쪽 몇 칸만 칠한다 */
+function tnImg(base, body, len, kind, big, bl, sd) {
+  const w = body.width,
+    h = body.height,
+    gap = tnGap(big, len),
+    [PX, PY] = tnPad(gap),
+    cut = Math.round((w - len) / 2) + tnCut(len, big, sd),
+    span = tnSpan(body, cut),
+    C = blHue(bl),
+    jag = y => cut + (big ? Math.round(Math.sin(y * 0.45 + sd) * 2 + (hash(y, sd) - 0.5)) : Math.round(hash(y, sd))); // 물결치는 잘린 금
+  const part = right =>
+    vfxCanvas(w, h, x => {
+      for (let y = 0; y < h; y++) {
+        const a = right ? jag(y) : 0,
+          l = right ? w - a : jag(y);
+        x.drawImage(body, a, y, l, 1, a, y, l, 1);
+      }
+      x.globalCompositeOperation = 'source-atop';
+      const [y0, y1] = span;
+      for (let y = y0; y <= y1; y++) {
+        const u = (y - y0) / Math.max(1, y1 - y0),
+          n = !big || u < 0.24 || u > 0.94 ? 1 : 3 + (hash(y, sd + 3) < 0.5 ? 1 : 0); // 등과 배의 가장자리는 한 칸만
+        for (let j = 0; j < n; j++) {
+          x.fillStyle = j === 0 ? C.f : j < n - 1 ? C.m : C.d;
+          x.fillRect(right ? jag(y) + j : jag(y) - 1 - j, y, 1, 1);
+        }
+      }
+    });
+  const [g, top] = tnInside({kind, big, w, h, bl, sd, cut, span, gap}),
+    half = Math.round(gap / 2),
+    dy = big ? 2 : 1; // 두 토막이 살짝 어긋난다
+  return vfxCanvas(w + PX * 2, h + PY * 2, x => {
+    x.drawImage(base, PX, PY);
+    x.drawImage(g.canvas(0.9), 0, 0);
+    x.drawImage(part(false), PX - half, PY - dy);
+    x.drawImage(part(true), PX + half, PY + dy);
+    x.drawImage(top.canvas(1), 0, 0);
+  });
+}
 /* ======================= render ======================= */
 function resize() {
   DPR = LOW ? 1 : Math.min(window.devicePixelRatio || 1, 2);
@@ -27062,7 +28601,10 @@ function drawObstacles(cx, cy) {
   for (let ty = ty0; ty <= ty1; ty++)
     for (let tx = tx0; tx <= tx1; tx++) {
       const o = obstAt(tx, ty);
-      if (o) drawOb(k, R(o.x), R(o.y), o.r);
+      if (!o) continue;
+      drawOb(k, R(o.x), R(o.y), o.r);
+      const sp = blSplat(tx + ':' + ty); // v23.4 튄 피
+      if (sp) blObDots(k, R(o.x), R(o.y), o.r, sp.n, tx * 7 + ty, sp.bl);
     }
 }
 function drawOb(k, x, y, r) {
@@ -27433,7 +28975,7 @@ function drawHeroBody() {
     dy += Math.min(0, Math.round(q.by)) * k;
   }
   if (M) drawHeroMotion(M, q, P.x + dx, P.y + dy, k, false);
-  drawSpr(s, P.x + dx, P.y + dy, (M ? q.s : P.face) < 0, P.iframe > 0.3 && !hold, k);
+  drawSpr(blHero(s), P.x + dx, P.y + dy, (M ? q.s : P.face) < 0, P.iframe > 0.3 && !hold, k); // v23.4 옷에 묻은 피
   if (M) drawHeroMotion(M, q, P.x + dx, P.y + dy, k, true);
 }
 function drawHpBar() {

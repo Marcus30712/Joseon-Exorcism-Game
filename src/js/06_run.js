@@ -37,7 +37,9 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
 
   const C = CHARS[cid],
     m = meta.up;
+  trReset(); // v23.4 앞 판의 피가 밴 땅
   G = {
+    ...trState(),
     cid,
     seed,
     cards,
@@ -1912,6 +1914,7 @@ function taleAct(i, heal = true) {
     A = T.acts[i],
     M = G.mods,
     m0 = G.tale.m0;
+  trClear(); // v23.4
   G.tale.act = i;
   G.tale.R = {};
   G.stage = A.eq;

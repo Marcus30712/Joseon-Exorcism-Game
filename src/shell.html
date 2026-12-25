@@ -128,6 +128,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .btn.small{min-width:0;padding:8px 16px;font-size:16px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .hint{font-size:12px;color:var(--dim);text-align:center;margin:0;line-height:1.6}
+.hint.gorenote{margin-top:-8px;color:#d6a596;font-size:13px}
 .hint kbd,.cards kbd,.tools kbd{font:10px var(--f-pix);border:1px solid var(--line);padding:1px 4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
 .card{position:relative;background:var(--hanji);color:var(--sumi);border:0;text-align:left;padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:4px 4px 0 #00000055;min-width:0}
@@ -409,6 +410,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
     <div class="eyebrow">Joseon Night Survivors</div>
     <h1>조선<em>퇴마</em>록</h1>
     <p class="lede">해가 지면 요괴가 몰려온다. 한양 저잣거리에서 근정전까지 열 개의 막을 버텨라.</p>
+    <p class="hint gorenote" id="goreNote" hidden>잔인한 그림이 있습니다. 설정에서 끌 수 있습니다.</p>
     <p class="hint mig" id="migNote" hidden>업데이트 안내: 이제 퇴마사는 퇴마록 과업을 이뤄야 열립니다. 예전 저장에서 저절로 열렸던 퇴마사는 다시 잠그고, 이미 이룬 과업으로 열린 퇴마사는 그대로 두었습니다. 완전히 새로 하려면 설정 → 「처음부터 다시」.</p>
     <p class="hint mig" id="rescueBak" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없어, 마지막으로 제대로 저장된 진행으로 이어 갑니다.</p>
     <p class="hint mig" id="rescueNone" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없고 백업도 없어 처음부터 시작합니다. 저장 코드를 복사해 둔 것이 있다면 설정 → 「저장 코드」에서 불러오세요.</p>
@@ -676,6 +678,9 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
       </label>
       <label>분위기 효과
         <select id="setVfx"><option value="on">켬</option><option value="soft">약하게</option><option value="off">끔</option></select>
+      </label>
+      <label>시체와 핏자국
+        <select id="setGore"><option value="off">끔</option><option value="on">보통</option><option value="max">진하게</option></select>
       </label>
       <label>그림 다듬기
         <select id="setRefine"><option value="on">켬</option><option value="off">끔</option></select>

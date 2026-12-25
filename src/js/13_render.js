@@ -84,7 +84,10 @@ function drawObstacles(cx, cy) {
   for (let ty = ty0; ty <= ty1; ty++)
     for (let tx = tx0; tx <= tx1; tx++) {
       const o = obstAt(tx, ty);
-      if (o) drawOb(k, R(o.x), R(o.y), o.r);
+      if (!o) continue;
+      drawOb(k, R(o.x), R(o.y), o.r);
+      const sp = blSplat(tx + ':' + ty); // v23.4 튄 피
+      if (sp) blObDots(k, R(o.x), R(o.y), o.r, sp.n, tx * 7 + ty, sp.bl);
     }
 }
 function drawOb(k, x, y, r) {
@@ -455,7 +458,7 @@ function drawHeroBody() {
     dy += Math.min(0, Math.round(q.by)) * k;
   }
   if (M) drawHeroMotion(M, q, P.x + dx, P.y + dy, k, false);
-  drawSpr(s, P.x + dx, P.y + dy, (M ? q.s : P.face) < 0, P.iframe > 0.3 && !hold, k);
+  drawSpr(blHero(s), P.x + dx, P.y + dy, (M ? q.s : P.face) < 0, P.iframe > 0.3 && !hold, k); // v23.4 옷에 묻은 피
   if (M) drawHeroMotion(M, q, P.x + dx, P.y + dy, k, true);
 }
 function drawHpBar() {
