@@ -32,8 +32,10 @@ const nid=Object.keys(EN).find(id=>EN[id].c==='n'&&ESPR[id]);
 const eImgs=id=>{const s=ESPR[id];return [s.n,s.f,s.h,s.hf];};
 for(const k of [1,2]){const c=frameAt(k,()=>{spawnEnemy(nid,G.P.x+30,G.P.y);});const e=G.enemies[0];const w=wOf(c,eImgs(e.spr||nid));
  ok(Math.abs(w-(ESPR[e.spr||nid].w+2*(ESPR[e.spr||nid].pad||0))*e.sc*k)<1e-6,`요괴 그림 폭 ×${k} (지금 ${w})`);}
-const bid='gumiho';for(const k of [1,2]){const c=frameAt(k,()=>{G.st=STAGE_T+1;G.midDone=true;spawnBoss(bid,false);G.boss.x=G.P.x+40;G.boss.y=G.P.y;});const e=G.boss;const w=wOf(c,eImgs(e.spr||e.kind));
+const bid='bulgasari';for(const k of [1,2]){const c=frameAt(k,()=>{G.st=STAGE_T+1;G.midDone=true;spawnBoss(bid,false);G.boss.x=G.P.x+40;G.boss.y=G.P.y;});const e=G.boss;const w=wOf(c,eImgs(e.spr||e.kind));
  ok(Math.abs(w-(ESPR[e.spr||e.kind].w+2*(ESPR[e.spr||e.kind].pad||0))*e.sc*(k===2?1.5:1))<1e-6,`보스는 2배를 골라도 1.5배 (k ${k}, 지금 ${w})`);}
+// v23.2 새 그림의 보스(제1~5막)는 그림이 이미 커서 언제나 1배
+for(const k of [1,2]){const c=frameAt(k,()=>{G.st=STAGE_T+1;G.midDone=true;spawnBoss('gumiho',false);G.boss.x=G.P.x+40;G.boss.y=G.P.y;});const s=ESPR.gumiho,w=wOf(c,eImgs('gumiho'));ok(Math.abs(w-(s.w+2*(s.pad||0)))<1e-6,`새 그림의 보스는 1배 (k ${k}, 지금 ${w} / 기본 ${s.w})`);}
 {let inI=false;const dI=drawImugi;drawImugi=e=>{inI=true;try{return dI(e);}finally{inI=false;}};const fr0=b.fillRect;b.fillRect=function(...a){if(inI)rec.push(['fr',...a]);};const pick=k=>frameAt(k,()=>{G.stage=3;spawnBoss('imugi',false);G.boss.x=G.P.x+40;G.boss.y=G.P.y;}).filter(a=>a[0]==='fr').map(a=>a.slice(1).join(',')).join('|');
  const p1=pick(1);ok(p1===pick(2)&&p1.length>200,'이무기 보스는 그대로');b.fillRect=fr0;drawImugi=dI;}
 // 보스의 분신(천년 환영)도 보스처럼 1.5배까지: 보스와 분신의 크기 비율이 기본과 2배에서 같다

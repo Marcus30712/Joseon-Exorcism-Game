@@ -1,7 +1,7 @@
 """README 카드뉴스(docs/img/card-01~05-<판>.png, 1620×1000) 만들기 (v22.2, 판 번호 이름 v22.3)
 
 1) 빌드된 index.html을 휴대폰 크기(390×844, 2배)로 열어 무적으로 빨리 감으며 실제 게임 화면을 찍고
-   (제4막 보스전 · 제11막 레벨업 창의 견습 카드), 2) 게임의 그리기 함수로 퇴마사·견습·막 보스 그림을 뽑아
+   (제4막 보스의 세 번째 모습 · 제11막 레벨업 창의 견습 카드), 2) 게임의 그리기 함수로 퇴마사·견습·막 보스 그림을 뽑아
    3) 카드 다섯 장을 HTML로 그려 찍는다. 숫자(퇴마사 7·갈래 14·막 15 등)는 카드 글에 적혀 있으니 게임이 바뀌면 함께 고친다.
   python3 tools/cards.py      # 3분 남짓. 판이 매번 조금씩 달라 게임 화면은 찍을 때마다 다를 수 있다
 글꼴은 이 컴퓨터의 Noto Sans CJK KR, 제목 글씨는 docs/img/banner_title.png.
@@ -18,8 +18,8 @@ RUN="""([cond,maxs])=>{const R=window.__ff;let dec=0;const t0=performance.now();
   return 'timeout stage '+G.stage;}"""
 def render(pg,n=3):
     pg.evaluate("(n)=>{for(let i=0;i<n;i++){window.__t=(window.__t||performance.now())+16;last=window.__t-16;frame(window.__t);}}",n)
-# 맞은 뒤 깜빡이는 순간이면 퇴마사가 안 보이므로, 찍기 직전에 깜빡임을 끄고 한 번 더 그린다(v23.0)
-HERO="()=>{G.P.iframe=0;window.render();}"
+# 맞은 뒤 깜빡이는 순간이면 퇴마사가 안 보이고 보스는 하얗게만 보이므로, 찍기 직전에 끄고 한 번 더 그린다(v23.0 퇴마사, v23.2 보스)
+HERO="()=>{G.P.iframe=0;if(G.boss)G.boss.flash=G.boss.wt=-9;window.render();}"
 def take_shots(p, D):
     b=p.chromium.launch()
     ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2); ctx.add_init_script('window.requestAnimationFrame=()=>0')
@@ -28,7 +28,7 @@ def take_shots(p, D):
     pg.add_script_tag(content=(ROOT/'tools'/'cards_ff.js').read_text())
     pg.add_style_tag(content='#ach,#toast{display:none!important}')
     pg.evaluate("()=>{meta.up={hp:3,might:3,spd:2,xp:3};meta.set.nums=true;show(null);newGame('jangsu',[],0,'normal','normal');show(null);}")
-    print('combat',pg.evaluate(RUN,["G.stage===3&&G.boss&&G.boss.hp<G.boss.maxHp*0.8",120]))
+    print('combat',pg.evaluate(RUN,["G.stage===3&&G.boss&&G.boss.pn===2&&!G.morph",120]))
     pg.evaluate("()=>{joy=null;show(null);}"); render(pg,4); pg.evaluate(HERO); pg.screenshot(path=str(D/'shot_combat.png'))
     print('act10',pg.evaluate(RUN,["G.stage===ACT1_END&&G.bossDone&&(modal==='scene'||modal==='pick')",240]))
     for i in range(30):
@@ -121,8 +121,9 @@ with sync_playwright() as p:
     bg=''
     for i,(u,sub,nm,bw,bh) in enumerate(S['bosses']):
         x=960+(i%5)*120; y=150+(i//5)*270
+        k=2 if bw>=40 else 7   # v23.2 새로 그린 큰 보스는 2배, 옛 도트는 7배
         # v22.3 그림 제 크기(늘이지 않음), 발끝을 맞춤 · 아래에 막과 보스 이름(v22.3~v22.8에는 주석에 딸려 들어가 빠져 있었음)
-        bg+=spr(u,x+(14-bw)*7//2,y+(16-bh)*7-7,7,bw,bh)+f"<div class=cap style='left:{x-20}px;top:{y+112}px;width:140px;font-size:20px'>{sub}<br><span style='color:#efe6d2'>{nm}</span></div>"
+        bg+=spr(u,x+(14*7-bw*k)//2,y+16*7-bh*k-7,k,bw,bh)+f"<div class=cap style='left:{x-20}px;top:{y+112}px;width:140px;font-size:20px'>{sub}<br><span style='color:#efe6d2'>{nm}</span></div>"
     body=f"""<div class=left><div class=kick>1부 조선 팔도 · 2부 압록강까지</div>
       <div class=h>한양 저잣거리에서<br>의주 <em>압록강</em>까지</div>
       <div class=sub>1부는 옛이야기 속 요괴와 열 막<br>2부는 『산해경』의 요괴와 다섯 막</div></div>

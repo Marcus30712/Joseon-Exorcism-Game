@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.0",
+ "version": "v23.2",
  "kinds": [
   {
    "kind": "char",
@@ -12,6 +12,11 @@ window.ASSETS = {
    "kind": "enemy",
    "name": "요괴",
    "count": 99
+  },
+  {
+   "kind": "form",
+   "name": "막 보스의 모습",
+   "count": 10
   },
   {
    "kind": "npc",
@@ -2015,13 +2020,39 @@ window.ASSETS = {
    "name": "대장 도깨비",
    "used": "제1막",
    "file": "img/enemy/dokchief.png",
-   "w": 10,
-   "h": 11,
+   "w": 55,
+   "h": 69,
    "fileR": "img/enemy/dokchief@r.png",
    "readme": [
     "docs/img/e_dokchief.png"
    ],
    "since": "v9 이전"
+  },
+  {
+   "kind": "form",
+   "id": "dokchief_2",
+   "name": "금에 눈먼 대장",
+   "used": "제1막 · 대장 도깨비 두 번째 모습",
+   "file": "img/form/dokchief_2.png",
+   "w": 76,
+   "h": 84,
+   "fileR": "img/form/dokchief_2@r.png",
+   "readme": [
+    "docs/img/e_dokchief_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "dokchief_3",
+   "name": "손때 묻은 본모습",
+   "used": "제1막 · 대장 도깨비 세 번째 모습",
+   "file": "img/form/dokchief_3.png",
+   "w": 114,
+   "h": 103,
+   "fileR": "img/form/dokchief_3@r.png",
+   "readme": [
+    "docs/img/e_dokchief_3.png"
+   ]
   },
   {
    "kind": "enemy",
@@ -2057,8 +2088,8 @@ window.ASSETS = {
    "name": "구미호",
    "used": "제2막",
    "file": "img/enemy/gumiho.png",
-   "w": 12,
-   "h": 8,
+   "w": 54,
+   "h": 60,
    "fileR": "img/enemy/gumiho@r.png",
    "readme": [
     "docs/img/e_gumiho.png"
@@ -2066,13 +2097,39 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "gumiho_2",
+   "name": "탈을 벗은 여우",
+   "used": "제2막 · 구미호 두 번째 모습",
+   "file": "img/form/gumiho_2.png",
+   "w": 86,
+   "h": 79,
+   "fileR": "img/form/gumiho_2@r.png",
+   "readme": [
+    "docs/img/e_gumiho_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "gumiho_3",
+   "name": "천 년 묵은 본모습",
+   "used": "제2막 · 구미호 세 번째 모습",
+   "file": "img/form/gumiho_3.png",
+   "w": 120,
+   "h": 90,
+   "fileR": "img/form/gumiho_3@r.png",
+   "readme": [
+    "docs/img/e_gumiho_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "gangcheol",
    "name": "강철이",
    "used": "제3막",
    "file": "img/enemy/gangcheol.png",
-   "w": 14,
-   "h": 11,
+   "w": 71,
+   "h": 60,
    "fileR": "img/enemy/gangcheol@r.png",
    "readme": [
     "docs/img/e_gangcheol.png"
@@ -2080,13 +2137,39 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "gangcheol_2",
+   "name": "하늘에 불 지른 꽝철이",
+   "used": "제3막 · 강철이 두 번째 모습",
+   "file": "img/form/gangcheol_2.png",
+   "w": 98,
+   "h": 85,
+   "fileR": "img/form/gangcheol_2@r.png",
+   "readme": [
+    "docs/img/e_gangcheol_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "gangcheol_3",
+   "name": "용이 못 된 한",
+   "used": "제3막 · 강철이 세 번째 모습",
+   "file": "img/form/gangcheol_3.png",
+   "w": 125,
+   "h": 97,
+   "fileR": "img/form/gangcheol_3@r.png",
+   "readme": [
+    "docs/img/e_gangcheol_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "imugi",
    "name": "이무기",
    "used": "제4막",
    "file": "img/enemy/imugi.png",
-   "w": 10,
-   "h": 8,
+   "w": 74,
+   "h": 72,
    "fileR": "img/enemy/imugi@r.png",
    "readme": [
     "docs/img/e_imugi.png"
@@ -2094,18 +2177,70 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "imugi_2",
+   "name": "여의주를 문 이무기",
+   "used": "제4막 · 이무기 두 번째 모습",
+   "file": "img/form/imugi_2.png",
+   "w": 91,
+   "h": 98,
+   "fileR": "img/form/imugi_2@r.png",
+   "readme": [
+    "docs/img/e_imugi_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "imugi_3",
+   "name": "오르다 만 용",
+   "used": "제4막 · 이무기 세 번째 모습",
+   "file": "img/form/imugi_3.png",
+   "w": 105,
+   "h": 120,
+   "fileR": "img/form/imugi_3@r.png",
+   "readme": [
+    "docs/img/e_imugi_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "eoduk",
    "name": "어둑시니",
    "used": "제5막",
    "file": "img/enemy/eoduk.png",
-   "w": 12,
-   "h": 12,
+   "w": 54,
+   "h": 60,
    "fileR": "img/enemy/eoduk@r.png",
    "readme": [
     "docs/img/e_eoduk.png"
    ],
    "since": "v9 이전"
+  },
+  {
+   "kind": "form",
+   "id": "eoduk_2",
+   "name": "올려다본 어둠",
+   "used": "제5막 · 어둑시니 두 번째 모습",
+   "file": "img/form/eoduk_2.png",
+   "w": 78,
+   "h": 104,
+   "fileR": "img/form/eoduk_2@r.png",
+   "readme": [
+    "docs/img/e_eoduk_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "eoduk_3",
+   "name": "산사를 삼킨 어둠",
+   "used": "제5막 · 어둑시니 세 번째 모습",
+   "file": "img/form/eoduk_3.png",
+   "w": 112,
+   "h": 101,
+   "fileR": "img/form/eoduk_3@r.png",
+   "readme": [
+    "docs/img/e_eoduk_3.png"
+   ]
   },
   {
    "kind": "enemy",

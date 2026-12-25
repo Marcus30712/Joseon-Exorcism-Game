@@ -335,12 +335,12 @@ function apTick(dt) {
   // 맞기: 요괴 몸·탄·장판·곧 터질 경고
   const hitR = 5;
   for (const e of G.enemies)
-    if (!e.dead && !e.prop && (e.x - A.x) ** 2 + (e.y - A.y) ** 2 < (e.r + hitR) ** 2) {
+    if (!e.dead && !e.prop && !(e.hop > 0) && (e.x - A.x) ** 2 + (e.y - A.y) ** 2 < (e.r + hitR) ** 2) {
       apHit(e.dmg * AP_TAKE * (boy ? 0.5 : 1)); // 내구 조정 3: 근접인 복돌은 몸 닿는 피해 절반(막당 기절 2.0 → 목표 1 안팎)
       break;
     }
   for (const q of A.iT > 0 ? [] : G.ebul) // 무적 중엔 탄을 지우지 않음(검토 지적: 탄 방패가 됨)
-    if (q.life > 0 && (q.x - A.x) ** 2 + (q.y - A.y) ** 2 < ((q.r || 3) + hitR) ** 2) {
+    if (q.life > 0 && !q.ghost && (q.x - A.x) ** 2 + (q.y - A.y) ** 2 < ((q.r || 3) + hitR) ** 2) {
       apHit(q.dmg * AP_TAKE);
       q.life = 0;
       break;

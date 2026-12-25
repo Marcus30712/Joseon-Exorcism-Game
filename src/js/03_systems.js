@@ -333,7 +333,7 @@ function addCall(v) {
   }
 }
 function castCall() {
-  if (!G || G.over || modal || G.call < 100 || G.clearT !== undefined) return;
+  if (!G || G.over || modal || G.call < 100 || G.clearT !== undefined || G.morph) return; // v23.2 보스가 변신하며 모두 멈춘 동안에는 기다린다
   G.call = 0;
   G.rs.calls = (G.rs.calls || 0) + 1;
   const P = G.P,
