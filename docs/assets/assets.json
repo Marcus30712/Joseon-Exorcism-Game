@@ -1,6 +1,6 @@
 {
  "game": "joseon-exorcism",
- "version": "v23.6",
+ "version": "v23.7",
  "kinds": [
   {
    "kind": "char",
@@ -15,7 +15,7 @@
   {
    "kind": "form",
    "name": "막 보스의 모습",
-   "count": 30
+   "count": 45
   },
   {
    "kind": "npc",
@@ -2857,8 +2857,8 @@
    "name": "장우",
    "used": "제11막",
    "file": "img/enemy/jangu.png",
-   "w": 10,
-   "h": 10,
+   "w": 56,
+   "h": 51,
    "fileR": "img/enemy/jangu@r.png",
    "readme": [
     "docs/img/e_jangu.png"
@@ -2871,8 +2871,8 @@
    "name": "부제",
    "used": "제12막",
    "file": "img/enemy/buje.png",
-   "w": 10,
-   "h": 9,
+   "w": 58,
+   "h": 61,
    "fileR": "img/enemy/buje@r.png",
    "readme": [
     "docs/img/e_buje.png"
@@ -2885,8 +2885,8 @@
    "name": "체",
    "used": "제13막",
    "file": "img/enemy/che.png",
-   "w": 12,
-   "h": 9,
+   "w": 79,
+   "h": 41,
    "fileR": "img/enemy/che@r.png",
    "readme": [
     "docs/img/e_che.png"
@@ -2899,8 +2899,8 @@
    "name": "옹화",
    "used": "제14막",
    "file": "img/enemy/onghwa.png",
-   "w": 10,
-   "h": 10,
+   "w": 59,
+   "h": 57,
    "fileR": "img/enemy/onghwa@r.png",
    "readme": [
     "docs/img/e_onghwa.png"
@@ -2913,8 +2913,8 @@
    "name": "마복",
    "used": "제11막",
    "file": "img/enemy/mabok.png",
-   "w": 12,
-   "h": 9,
+   "w": 65,
+   "h": 54,
    "fileR": "img/enemy/mabok@r.png",
    "readme": [
     "docs/img/e_mabok.png"
@@ -2922,13 +2922,26 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "mabok_2",
+   "name": "아기 울음을 내는 마복",
+   "used": "제11막 · 마복 두 번째 모습",
+   "file": "img/form/mabok_2.png",
+   "w": 91,
+   "h": 81,
+   "fileR": "img/form/mabok_2@r.png",
+   "readme": [
+    "docs/img/e_mabok_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "myeongsa",
    "name": "명사",
    "used": "제12막",
    "file": "img/enemy/myeongsa.png",
-   "w": 10,
-   "h": 10,
+   "w": 69,
+   "h": 64,
    "fileR": "img/enemy/myeongsa@r.png",
    "readme": [
     "docs/img/e_myeongsa.png"
@@ -2936,13 +2949,26 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "myeongsa_2",
+   "name": "가뭄을 울리는 명사",
+   "used": "제12막 · 명사 두 번째 모습",
+   "file": "img/form/myeongsa_2.png",
+   "w": 110,
+   "h": 94,
+   "fileR": "img/form/myeongsa_2@r.png",
+   "readme": [
+    "docs/img/e_myeongsa_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "jegeon",
    "name": "제건",
    "used": "제13막",
    "file": "img/enemy/jegeon.png",
-   "w": 12,
-   "h": 9,
+   "w": 70,
+   "h": 53,
    "fileR": "img/enemy/jegeon@r.png",
    "readme": [
     "docs/img/e_jegeon.png"
@@ -2950,13 +2976,26 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "jegeon_2",
+   "name": "꼬리를 문 제건",
+   "used": "제13막 · 제건 두 번째 모습",
+   "file": "img/form/jegeon_2.png",
+   "w": 98,
+   "h": 87,
+   "fileR": "img/form/jegeon_2@r.png",
+   "readme": [
+    "docs/img/e_jegeon_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "biyu",
    "name": "비유",
    "used": "제14막",
    "file": "img/enemy/biyu.png",
-   "w": 10,
-   "h": 10,
+   "w": 77,
+   "h": 56,
    "fileR": "img/enemy/biyu@r.png",
    "readme": [
     "docs/img/e_biyu.png"
@@ -2964,13 +3003,26 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "biyu_2",
+   "name": "머리 하나에 몸이 둘인 비유",
+   "used": "제14막 · 비유 두 번째 모습",
+   "file": "img/form/biyu_2.png",
+   "w": 108,
+   "h": 74,
+   "fileR": "img/form/biyu_2@r.png",
+   "readme": [
+    "docs/img/e_biyu_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "hyeongcheon",
    "name": "형천",
    "used": "제15막",
    "file": "img/enemy/hyeongcheon.png",
-   "w": 12,
-   "h": 11,
+   "w": 70,
+   "h": 71,
    "fileR": "img/enemy/hyeongcheon@r.png",
    "readme": [
     "docs/img/e_hyeongcheon.png"
@@ -2978,13 +3030,26 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "hyeongcheon_2",
+   "name": "방패와 도끼로 춤추는 형천",
+   "used": "제15막 · 형천 두 번째 모습",
+   "file": "img/form/hyeongcheon_2.png",
+   "w": 98,
+   "h": 101,
+   "fileR": "img/form/hyeongcheon_2@r.png",
+   "readme": [
+    "docs/img/e_hyeongcheon_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "sangryu",
    "name": "상류",
    "used": "제11막",
    "file": "img/enemy/sangryu.png",
-   "w": 12,
-   "h": 12,
+   "w": 74,
+   "h": 87,
    "fileR": "img/enemy/sangryu@r.png",
    "readme": [
     "docs/img/e_sangryu.png"
@@ -2992,13 +3057,39 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "sangryu_2",
+   "name": "산을 삼킨 상류",
+   "used": "제11막 · 상류 두 번째 모습",
+   "file": "img/form/sangryu_2.png",
+   "w": 115,
+   "h": 109,
+   "fileR": "img/form/sangryu_2@r.png",
+   "readme": [
+    "docs/img/e_sangryu_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "sangryu_3",
+   "name": "대를 무너뜨린 상류",
+   "used": "제11막 · 상류 세 번째 모습",
+   "file": "img/form/sangryu_3.png",
+   "w": 125,
+   "h": 127,
+   "fileR": "img/form/sangryu_3@r.png",
+   "readme": [
+    "docs/img/e_sangryu_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "hwasa",
    "name": "화사",
    "used": "제12막",
    "file": "img/enemy/hwasa.png",
-   "w": 10,
-   "h": 10,
+   "w": 87,
+   "h": 75,
    "fileR": "img/enemy/hwasa@r.png",
    "readme": [
     "docs/img/e_hwasa.png"
@@ -3006,13 +3097,39 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "hwasa_2",
+   "name": "큰물을 부른 화사",
+   "used": "제12막 · 화사 두 번째 모습",
+   "file": "img/form/hwasa_2.png",
+   "w": 122,
+   "h": 100,
+   "fileR": "img/form/hwasa_2@r.png",
+   "readme": [
+    "docs/img/e_hwasa_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "hwasa_3",
+   "name": "물길이 된 화사",
+   "used": "제12막 · 화사 세 번째 모습",
+   "file": "img/form/hwasa_3.png",
+   "w": 129,
+   "h": 124,
+   "fileR": "img/form/hwasa_3@r.png",
+   "readme": [
+    "docs/img/e_hwasa_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "jegang",
    "name": "제강",
    "used": "제13막",
    "file": "img/enemy/jegang.png",
-   "w": 12,
-   "h": 8,
+   "w": 90,
+   "h": 66,
    "fileR": "img/enemy/jegang@r.png",
    "readme": [
     "docs/img/e_jegang.png"
@@ -3020,13 +3137,39 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "jegang_2",
+   "name": "흥이 오른 제강",
+   "used": "제13막 · 제강 두 번째 모습",
+   "file": "img/form/jegang_2.png",
+   "w": 121,
+   "h": 98,
+   "fileR": "img/form/jegang_2@r.png",
+   "readme": [
+    "docs/img/e_jegang_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "jegang_3",
+   "name": "일곱 구멍이 뚫린 혼돈",
+   "used": "제13막 · 제강 세 번째 모습",
+   "file": "img/form/jegang_3.png",
+   "w": 132,
+   "h": 106,
+   "fileR": "img/form/jegang_3@r.png",
+   "readme": [
+    "docs/img/e_jegang_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "gunggi",
    "name": "궁기",
    "used": "제14막",
    "file": "img/enemy/gunggi.png",
-   "w": 10,
-   "h": 9,
+   "w": 97,
+   "h": 70,
    "fileR": "img/enemy/gunggi@r.png",
    "readme": [
     "docs/img/e_gunggi.png"
@@ -3034,13 +3177,39 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "gunggi_2",
+   "name": "날개를 편 궁기",
+   "used": "제14막 · 궁기 두 번째 모습",
+   "file": "img/form/gunggi_2.png",
+   "w": 115,
+   "h": 120,
+   "fileR": "img/form/gunggi_2@r.png",
+   "readme": [
+    "docs/img/e_gunggi_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "gunggi_3",
+   "name": "북풍에서 난 궁기",
+   "used": "제14막 · 궁기 세 번째 모습",
+   "file": "img/form/gunggi_3.png",
+   "w": 131,
+   "h": 109,
+   "fileR": "img/form/gunggi_3@r.png",
+   "readme": [
+    "docs/img/e_gunggi_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "chokeum",
    "name": "촉음",
    "used": "제15막",
    "file": "img/enemy/chokeum.png",
-   "w": 10,
-   "h": 11,
+   "w": 82,
+   "h": 90,
    "fileR": "img/enemy/chokeum@r.png",
    "readme": [
     "docs/img/e_chokeum.png"
@@ -3048,13 +3217,39 @@
    "since": "v22.0"
   },
   {
+   "kind": "form",
+   "id": "chokeum_2",
+   "name": "겨울을 불고 여름을 내쉬는 촉음",
+   "used": "제15막 · 촉음 두 번째 모습",
+   "file": "img/form/chokeum_2.png",
+   "w": 119,
+   "h": 123,
+   "fileR": "img/form/chokeum_2@r.png",
+   "readme": [
+    "docs/img/e_chokeum_2.png"
+   ]
+  },
+  {
+   "kind": "form",
+   "id": "chokeum_3",
+   "name": "아홉 어둠을 비추는 촉룡",
+   "used": "제15막 · 촉음 세 번째 모습",
+   "file": "img/form/chokeum_3.png",
+   "w": 123,
+   "h": 132,
+   "fileR": "img/form/chokeum_3@r.png",
+   "readme": [
+    "docs/img/e_chokeum_3.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "hyo",
    "name": "효",
    "used": "제11막",
    "file": "img/enemy/hyo.png",
-   "w": 12,
-   "h": 16,
+   "w": 53,
+   "h": 71,
    "fileR": "img/enemy/hyo@r.png",
    "readme": [
     "docs/img/e_hyo.png"
@@ -3067,8 +3262,8 @@
    "name": "영어",
    "used": "제12막",
    "file": "img/enemy/yeongeo.png",
-   "w": 12,
-   "h": 16,
+   "w": 82,
+   "h": 52,
    "fileR": "img/enemy/yeongeo@r.png",
    "readme": [
     "docs/img/e_yeongeo.png"
@@ -3081,8 +3276,8 @@
    "name": "비",
    "used": "제13막",
    "file": "img/enemy/bi.png",
-   "w": 12,
-   "h": 16,
+   "w": 87,
+   "h": 49,
    "fileR": "img/enemy/bi@r.png",
    "readme": [
     "docs/img/e_bi.png"
@@ -3095,8 +3290,8 @@
    "name": "주염",
    "used": "제14막",
    "file": "img/enemy/juyeom.png",
-   "w": 12,
-   "h": 16,
+   "w": 77,
+   "h": 57,
    "fileR": "img/enemy/juyeom@r.png",
    "readme": [
     "docs/img/e_juyeom.png"
@@ -3109,8 +3304,8 @@
    "name": "고",
    "used": "제15막",
    "file": "img/enemy/go.png",
-   "w": 12,
-   "h": 16,
+   "w": 58,
+   "h": 60,
    "fileR": "img/enemy/go@r.png",
    "readme": [
     "docs/img/e_go.png"

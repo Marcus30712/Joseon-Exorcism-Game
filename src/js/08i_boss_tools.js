@@ -70,14 +70,21 @@ function bossHold(e) {
   const {lamp, wind, pull} = G;
   dollClear(); // v23.5 염매의 짚 인형
   G.tie = G.nameCall = null;
-  if (lamp && (lamp.shade || lamp.sky)) G.lamp = null;
+  if (lamp && (lamp.shade || lamp.sky || lamp.flip || lamp.wing || lamp.night)) G.lamp = null;
+  if (e) {
+    if (G.rule && G.rule.e === e) G.rule = null;
+    G.haz = G.haz.filter(h => h.e !== e);
+  } else if (G.rule) ruleCalm(G.rule); // 되살아날 때: 쌓인 추위·더위와 밀림을 지운다
   if (wind && wind.hold) G.wind = null;
   if (pull && pull.mag) G.pull = null;
   if (e) bDrop(e);
 }
-/* 기술에 붙어 있던 것(hold: 보스)을 거둔다: 맴도는 머리, 불 고리, 시곗바늘, 장자마리의 띠(e.sp)와 짝(e.tw) */
+/* 기술에 붙어 있던 것(hold: 보스)을 거둔다: 맴도는 머리, 불 고리, 시곗바늘, 장자마리의 띠(e.sp)와 짝(e.tw),
+   그리고 v23.7부터 기술이 벌여 놓은 장판(늪·암초·얼음 가시)과 지쳐 멈춘 시간 */
 function bDrop(e) {
   for (const q of G.ebul) if (q.hold === e) q.life = 0;
+  G.ezones = G.ezones.filter(z => z.hold !== e);
+  e.dazeT = 0;
   for (const z of e.sp || []) z.life = 0;
   e.sp = e.tw = null;
   G.bits = G.bits.filter(f => f.hold !== e);

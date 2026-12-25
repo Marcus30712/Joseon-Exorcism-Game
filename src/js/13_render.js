@@ -1161,9 +1161,11 @@ function render() {
     G.eclipse > 0 ||
     G.mods.gwimun ||
     [G.boss, G.mid].some(q => q && bigBoss(q.kind));
+  drawRule(0); // v23.7 판의 규칙: 바닥
   drawEZones(G.ezones, !VFX_WARN_UP);
   const warns = zWarns();
   for (const w of warns) drawWarn(w, VFX_WARN_UP ? 1 : 0);
+  drawHaz(0); // v23.7
   if (G.shrine) drawShrine(G.shrine);
   if (G.anom) drawAnom(G.anom);
   if (G.trace) drawTrace(G.trace);
@@ -1813,6 +1815,8 @@ function render() {
     b.fillStyle = '#fff';
     b.fillRect(x, y - 1, 1, 1);
   }
+  drawHaz(1); // v23.7
+  drawRule(1);
   drawHold(); // v23.6 오라 · 이름 고리 · 지남철
   drawLamp(); // v23.2 「불 꺼진 산사」
   drawHpBar();

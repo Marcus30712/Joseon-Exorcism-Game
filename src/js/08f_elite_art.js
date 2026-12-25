@@ -277,8 +277,14 @@ const samduAim = e =>
   e.rage
     ? e.rT < 0.35 || e.rT > ELITE_RAGE.samdugumi.cd - 0.3
     : (e.x - G.P.x) ** 2 + (e.y - G.P.y) ** 2 < 34 * 34;
+/* 물웅덩이나 독 땅을 흘리고 다니는 엘리트는 흘린 직후 잠깐 뿜는 장면. e.pt = 다음에 흘릴 때까지 (v23.7) */
+const ELITE_DRIP = {yeongeo: 0.26, bi: 0.32};
 /* 탄만 뿌리는 엘리트(제 행동이 없는 것)는 뿌리기 0.35초 전부터 0.3초 뒤까지 행동 장면. e.et = 다음 탄까지, 뿌리면 3.5초부터 다시 */
 const eliteAim = e =>
   e.elite &&
   newElite(e.kind) &&
-  (e.kind === 'samdugumi' ? samduAim(e) : !EN[e.kind].eai && (e.et < 0.35 || e.et > 3.2));
+  (e.kind === 'samdugumi'
+    ? samduAim(e)
+    : ELITE_DRIP[e.kind]
+      ? e.pt > ELITE_DRIP[e.kind]
+      : !EN[e.kind].eai && (e.et < 0.35 || e.et > 3.2));

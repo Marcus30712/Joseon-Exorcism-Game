@@ -61,7 +61,7 @@ const SPEC={
 };
 /* ① 숫자가 설계서와 같음 · ② 끝나고 남는 것이 없음 */
 for(const k in NEW){const n0=fails.length;SPEC[k](k);if(fails.length>n0)fails.splice(n0,fails.length-n0,...fails.slice(n0,n0+3).map(m=>'① '+m));
- const L=log(k,k==='pearl'?{after:7.4}:{});ok(L.end!==null&&L.end<=12,'② '+k+' 12초 안에 끝남 ('+L.end+')');ok(!L.nan,'② '+k+' 자리에 NaN '+L.nan);ok(L.left.join()==='0,0,0,0,0','② '+k+' 끝나고 5초쯤 뒤 남은 탄·경고·장판·등불·물건 '+L.left);
+ const L=log(k,k==='pearl'?{after:7.4}:{});ok(L.end!==null&&L.end<=12,'② '+k+' 12초 안에 끝남 ('+L.end+')');ok(!L.nan,'② '+k+' 자리에 NaN '+L.nan);ok(!L.left.some(Boolean),'② '+k+' 끝나고 5초쯤 뒤 남은 탄·경고·장판·등불·물건 '+L.left);
  const D=dmgOf(k),S=shotOf(k),sign=L.w.filter(w=>!w.dmg);ok(L.w.every(w=>!w.dmg||[1,.8,1.25,1.3].some(m=>Math.abs(w.dmg-D*m)<.01)),'① '+k+' 경고 피해는 지금 식');ok(L.b.every(b=>Math.abs(b.dmg-S)<.01),'① '+k+' 탄 피해는 지금 식');
  /* 쉬움: 예고와 사이 시간이 1.3배 */
  const q=skillLog(bossStage(NEW[k][0],NEW[k][1],11,{diff:'easy'}),k),A=waves(L.w),B=waves(q.w);if(k==='lampsOut'){eq(q.lamp[0].max/L.lamp[0].max,1.3,'① '+k+' 쉬움 예고',.02);eq((q.lamp[1].at-q.lamp[0].at)/(L.lamp[1].at-L.lamp[0].at),1.3,'① '+k+' 쉬움 사이',.04);}else if(A.length){eq(B[0][0].max/A[0][0].max,1.3,'① '+k+' 쉬움 예고',.02);const n=A.length-1;if(n)eq((B[n][0].at-B[0][0].at)/(A[n][0].at-A[0][0].at),1.3,'① '+k+' 쉬움 사이',.03);}else{const x=waves(L.b),y=waves(q.b);eq((y[1][0].at-y[0][0].at)/(x[1][0].at-x[0][0].at),1.3,'① '+k+' 쉬움 사이',.04);}
@@ -98,7 +98,7 @@ for(const [w,h] of [[390,844],[844,390],[1280,720]]){size(w,h);let out=0,turn=0;
 size(800,600);
 /* ⑩ 다섯 보스의 표 */
 for(const id in B5){const D=BOSS[id],p=D.p2,q=D.p3;ok(p&&q,'⑩ '+id+' 표 없음');if(!p||!q)continue;ok(p.drop.length===2&&p.drop.every(s=>D.skills.includes(s))&&!q.drop,'⑩ '+id+' 빠지는 기술은 원래 기술 가운데 둘');for(const r of [p,q]){ok(r.add.length===2&&[...r.add,r.ult.sk].every(s=>NEW[s]&&NEW[s][0]===id&&NEW[s][1]===(r===p?1:2)),'⑩ '+id+' 새 기술 '+r.add+' · '+r.ult.sk);ok(r.n&&r.say&&/^#[0-9a-f]{6}$/.test(r.col)&&r.ult.n===BSK[r.ult.sk].label,'⑩ '+id+' 이름·말·빛깔·필살기 이름');}}
-ok(Object.keys(NEW).every(k=>!BORROW.includes(k)),'⑩ 빌려 쓰는 목록에 새 기술 없음');ok(Object.keys(BOSS).filter(id=>BOSS[id].p2||BOSS[id].p3).sort().join()===Object.keys(BST).sort().join(),'⑩ 표가 있는 보스는 제1~10막의 열(v23.6)');
+ok(Object.keys(NEW).every(k=>!BORROW.includes(k)),'⑩ 빌려 쓰는 목록에 새 기술 없음');ok(Object.keys(BOSS).filter(id=>BOSS[id].p2||BOSS[id].p3).sort().join()===Object.keys(BST).sort().join(),'⑩ 표가 있는 보스는 제1~15막의 열다섯');
 /* ⑬ 가로지르는 기술: 앞의 질주가 끝난 뒤에 다음 줄의 시작점으로 옮겨 가고, 한 장면만 엉뚱한 곳에 보이는 일이 없다 */
 for(const k of ['skyBurn','lastAscend'])for(const diff of ['normal','easy']){const e=bossStage(NEW[k][0],NEW[k][1],6,{diff}),J=[];let px=e.x,py=e.y,line=null,bad=0;e.act=k;BSK[k].start(e);
  for(let i=0;i<60*14&&e.act;i++){G.P.iframe=1e9;bossStep(e);if(Math.hypot(e.x-px,e.y-py)>30)J.push(i);px=e.x;py=e.y;line=G.warns.filter(q=>q.kind==='line'&&q.dmg).pop()||line;

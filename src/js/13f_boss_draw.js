@@ -28,10 +28,11 @@ function bossNow(e) {
     k = e.kind + n;
   return BOSS_PICS[k + f] || BOSS_PICS[k + (1 - f)] || bossPic(e.kind, n, f);
 }
-/* 큰 그림에서는 피해 숫자를 가슴 높이에 띄운다. 막 보스보다 작은 중간 보스(v23.5)와 커지는 그슨대(v23.6)는 그림 높이에 맞춘다 */
+/* 큰 그림에서는 피해 숫자를 가슴 높이에 띄운다. 막 보스보다 작은 중간 보스(v23.5), 커지는 그슨대(v23.6),
+   키가 저마다 다른 제11막부터의 보스(v23.7)는 그림 높이에 맞춘다 */
 function bossNumAt(e) {
   const x = e.x + vrnd(-14, 14);
-  if (!e.def.m2 && e.kind !== 'geuseunde') return [x, e.y - 34 - (e.pn || 0) * 8 + vrnd(-8, 8)];
+  if (!e.def.m2 && e.kind !== 'geuseunde' && EN[e.kind].st < 11) return [x, e.y - 34 - (e.pn || 0) * 8 + vrnd(-8, 8)];
   const h = bossNow(e).hgt * bossGrow(e);
   return [x, e.y - h * 0.52 + vrnd(-0.13, 0.13) * h];
 }
@@ -42,13 +43,18 @@ function bossFlash(e) {
   if (e.flash > 0 && !(G.time - e.wt < 0.4)) e.wt = G.time;
   return G.time - e.wt < 0.07;
 }
-/* 정면을 보는 그림은 뒤집지 않는다: 업경을 연 대차사, 해(오른쪽)와 달(왼쪽)이 두 눈인 밤 (v23.6) */
-const BOSS_FRONT = {saja: 2, geuseunde: 2};
+/* 정면을 보는 그림(보스 + 모습 번호)은 뒤집지 않는다: 업경을 연 대차사, 해(오른쪽)와 달(왼쪽)이 두 눈인 밤 (v23.6),
+   아홉 머리의 상류, 물 위에 몸을 세운 화사, 얼굴 없는 제강, 성벽 위의 궁기, 얼음 쪽과 불 쪽이 갈린 촉음, 몸이 양쪽으로 갈라진 비유 (v23.7) */
+const BOSS_FRONT = new Set(
+  'saja2 geuseunde2 sangryu0 sangryu1 sangryu2 hwasa1 hwasa2 jegang0 jegang1 jegang2 gunggi2 chokeum0 chokeum1 chokeum2 biyu1'.split(
+    ' '
+  )
+);
 /* 첫 모습의 그슨대는 「커지기」로 맞는 자리(처음 14)가 커진 만큼 그림도 커진다 (v23.6) */
 const bossGrow = e => (e.kind === 'geuseunde' && !e.pn ? e.r / 14 : 1);
 /* 몸: 늘 퇴마사 쪽을 보고, 달리는 동안에는 가는 쪽을 본다 */
 function bossBody(e, s) {
-  const left = BOSS_FRONT[e.kind] !== (e.pn || 0) && (e.dash ? Math.cos(e.dash.a) < 0 : G.P.x < e.x),
+  const left = !BOSS_FRONT.has(e.kind + (e.pn || 0)) && (e.dash ? Math.cos(e.dash.a) < 0 : G.P.x < e.x),
     x = e.x + (G.morph && G.morph.e === e ? vrnd(-1.5, 1.5) : 0);
   drawSpr(s, x, e.y + 5 + s.foot - (e.hop || 0), left, bossFlash(e), bossGrow(e));
 }
@@ -197,13 +203,14 @@ function drawBits() {
 }
 /* 제 그림이 있는 요괴 탄. 떠서 기다리는 동안(닿지 않음)은 흐리게, 달려들기 직전에 또렷해진다 */
 function drawBossBul(q) {
-  const [rot, flip] = q.face ? turnTo(q.vx, q.vy) : [0, false];
+  const [rot, flip] = q.plant ? plantTurn(q) : q.beast ? beastTurn(q) : q.face ? turnTo(q.vx, q.vy) : [0, false];
   blitPic(bitPic(q.spr, Math.floor(G.time * 9 + (q.sd || 0))), q.x, q.y, rot, q.ghost && q.wait > 0.3 ? 0.5 : 1, flip);
 }
 /* 「불 꺼진 산사」: 등불 둘레만 남기고 화면이 어두워진다. 덮치기 직전에는 붉게 깜빡인다 */
 function drawLamp() {
   const J = G.lamp;
   if (!J) return;
+  if (J.flip || J.wing) return drawFlip(J, 1 - J.t / J.max); // v23.7
   if (J.shade || J.sky) return drawSafe(J); // v23.6
   const {x, y} = G.P,
     k = 1 - J.t / J.max,

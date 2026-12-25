@@ -76,6 +76,7 @@ function drawWarnArc(w, k, hot, pass) {
 /* 다치지 않는 길: 가는 주황 점선이 흐른다 */
 function drawThin(w, k, pass) {
   if (pass === 1) return;
+  if (w.wide) return drawWide(w, k); // v23.7
   const c = Math.cos(w.a),
     s = Math.sin(w.a);
   for (const [col, down, al] of [
@@ -111,7 +112,7 @@ Object.assign(BIT_DRAW, {
     const q = clamp((u / f.at - 0.55) / 0.45, 0, 1),
       h = Math.round(s.n.height * q);
     if (!h) return;
-    b.globalAlpha = clamp(1 - (u - f.at) / 0.35, 0, 1);
+    b.globalAlpha = f.stay ? clamp((f.life - u) / 0.3, 0, 1) : clamp(1 - (u - f.at) / 0.35, 0, 1); // v23.7 stay = 때가 다할 때까지 남는다
     b.drawImage(s.n, 0, 0, s.n.width, h, R(f.x - s.n.width / 2), R(f.y + 12 - h), s.n.width, h);
   },
   /* 차례가 적힌 적패지. 제 차례가 가까우면 떤다 */

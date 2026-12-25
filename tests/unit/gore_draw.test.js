@@ -23,8 +23,10 @@
     fR = b.fillRect;
   /* 한 장면을 그리며 쓴 그림과 색을 차례대로 모은다. 땅 조각을 다 굽고 그림을 다 만든 뒤에 모아, 굽느라 부른 것은 뺀다 */
   const shot = () => {
-    for (let i = 0, made = -1; i < 60 && made !== VFXS.made; i++) {
-      made = VFXS.made;
+    // 새 보스와 엘리트의 그림은 한 장면에 한 장씩 미리 만든다(bossWarm). 그것도 끝난 뒤에
+    const all = () => [VFXS, BOSS_PICS, ELITE_PICS].reduce((n, o) => n + (o === VFXS ? o.made : Object.keys(o).length), 0);
+    for (let i = 0, made = -1; i < 60 && made !== all(); i++) {
+      made = all();
       render();
     }
     const im = [],
