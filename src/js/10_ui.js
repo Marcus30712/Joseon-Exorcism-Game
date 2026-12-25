@@ -2491,6 +2491,12 @@ function helpImgs() {
   H.hub = hseal('府', '#2f6b5a');
   H.fallen = hpix(lvArt('dokkaebi', false, true).canvas(0.9), 34, false); // v23.4 피 웅덩이의 몽당빗자루
   H.fallenOff = hpix(lvArt('dokkaebi', false, false).canvas(0.9), 34, false); // 끈 사람에게는 피 없이
+  {
+    // v23.8 까마귀가 앉은 무너진 담
+    const g = new TrG(26, 22);
+    g.mud(2, 9, 22, 11, '#7a6448', 6, 3).rows(9, 2, SC_BIRD.sit, SC_CROW);
+    H.scene = hpix(g.canvas(1), 52, false);
+  }
   const sn = (w, h, fn, box) => {
     const c = hsnap(w, h, fn);
     return c ? hpix(c, box || Math.max(w, h) * 2, false) : '';
@@ -2669,6 +2675,12 @@ function renderHelp() {
           meta.set.gore === 'off' ? I.fallenOff : I.fallen,
           _t(
             '쓰러진 요괴는 <b>몸이나 물건</b>을 남기고 피를 흘린다. 보이기만 하는 그림이라 밟아도 아무 일이 없다. 보고 싶지 않으면 설정에서 <b>「시체와 핏자국」</b>을 끈다.'
+          )
+        ) +
+        r(
+          I.scene,
+          _t(
+            '길가의 무너진 집과 쓰러진 사람, 까마귀와 들개는 <b>그 막에서 있었던 일</b>을 보여 주는 그림이다. 밟고 지나갈 수 있고, 때리거나 맞지 않는다. 다만 <b>홀로 선 무너진 담과 기둥</b>은 나무나 바위처럼 길을 막는다. <b>「시체와 핏자국」</b>을 끄면 보이지 않는다.'
           )
         )
     );

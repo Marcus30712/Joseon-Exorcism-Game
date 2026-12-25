@@ -195,6 +195,10 @@
       ok(made === n, st + 1 + '막 처음 가는 곳에서 만든 그림 ' + (made - n));
     }
     ok(!inside, '조각을 굽다가 만든 그림 ' + inside);
+    ok(
+      [...SC_IMG.keys()].every(k => SC_SCENE[7].some(s => k.startsWith(s.id))) && SC_IMG.size <= 24,
+      '앞 막의 그림이 남음 ' + SC_IMG.size
+    );
     TrG.prototype.canvas = cv0;
     scBake = bake0;
     // 6. 설화 출정은 빌려 쓰는 막의 장면

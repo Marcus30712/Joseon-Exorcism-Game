@@ -134,6 +134,19 @@
         si + 1 + '막에 쓰인 토막 ' + JSON.stringify(c)
       );
     }
+    {
+      /* 손자국: 벽 열에 넷 */
+      let walls = 0,
+        hands = 0;
+      for (let si = 0; si < 15; si++)
+        for (const [tx, ty] of spots) {
+          const s = scRuinAt(si, tx, ty, obstAt(tx, ty));
+          if (!s || !s.hand) continue;
+          walls++;
+          if (scHandAt(s, tx, ty)) hands++;
+        }
+      ok(walls > 800 && hands / walls > 0.32 && hands / walls < 0.48, '손자국 ' + hands + '/' + walls);
+    }
     ok(
       spots.every(([tx, ty, v]) => JSON.stringify(obstAt(tx, ty)) === v),
       '막는 자리가 달라짐'
@@ -148,8 +161,11 @@
     const at = (tx, ty) => {
       D.length = 0;
       plain = [];
-      const o = obstAt(tx, ty);
+      const o = obstAt(tx, ty),
+        r = RNG;
+      RNG = () => (used++, r()); // 새 판이 난수를 새로 심으므로, 부르는 동안에만 센다
       drawObstacles(R(o.x - W / 2), R(o.y - H / 2));
+      RNG = r;
       const s = scRuinAt(vfxSi(), tx, ty, o),
         q = s && D.find(([im, x, y]) => x === R(o.x - s.w / 2) && Math.abs(y + s.h - o.y) <= 7);
       return {o, s, q, old: plain.includes(R(o.x) + ',' + R(o.y))};
@@ -158,9 +174,7 @@
       start(st);
       let miss = 0,
         both = 0,
-        soaked = 0,
-        walls = 0,
-        hands = 0;
+        soaked = 0;
       for (const [tx, ty] of spots.slice(0, 260)) {
         const a = at(tx, ty);
         if (!!a.s === a.old) both++;
@@ -173,14 +187,10 @@
         const z = at(tx, ty);
         if (z.q && z.q[0] !== a.q[0] && z.q[1] === a.q[1] && z.q[2] === a.q[2]) soaked++;
         delete G.splat[tx + ':' + ty];
-        if (a.s.hand) {
-          walls++;
-          if (scHandAt(a.s, tx, ty)) hands++;
-        } else ok(!scHandAt(a.s, tx, ty), a.s.id + '에 손자국');
+        if (!a.s.hand) ok(!scHandAt(a.s, tx, ty), a.s.id + '에 손자국');
       }
       ok(!miss && !both, st + 1 + '막 어긋난 토막 ' + miss + ' · 겹쳐 그린 물건 ' + both);
       ok(soaked > 60, st + 1 + '막 피가 묻은 토막 ' + soaked);
-      ok(walls < 40 || (hands / walls > 0.28 && hands / walls < 0.52), st + 1 + '막 손자국 ' + hands + '/' + walls);
     }
     // 5. 끔이면 옛 그림 그대로. 절약 모드에는 토막이 남는다
     const n0 = spots.filter(([tx, ty]) => scRuinAt(0, tx, ty, obstAt(tx, ty))).length;

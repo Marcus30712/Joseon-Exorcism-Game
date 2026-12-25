@@ -20,7 +20,6 @@
   if (typeof scLive !== 'function' || typeof scBirdImg !== 'function' || typeof scBeastImg !== 'function')
     fails.push('scLive·scBirdImg·scBeastImg가 없음');
   else {
-    const r0 = RNG;
     let used = 0,
       D = [],
       F = [];
@@ -50,7 +49,11 @@
       G.P.y = py;
       const cx = R((q ? q.x + q.s.w / 2 : px) - W / 2),
         cy = R((q ? q.y + q.s.h / 2 : py) - H / 2);
+      /* 새 판(newGame)이 난수를 새로 심으므로, 부르는 동안에만 센다 */
+      const r = RNG;
+      RNG = () => (used++, r());
       scLive(cx, cy);
+      RNG = r;
       return D.filter(q => name.has(q[0])).map(([im, x, y]) => ({
         n: name.get(im),
         x: x + cx,
@@ -70,7 +73,6 @@
     };
     const mine = (L, q) =>
       L.filter(v => v.x + v.w > q.x - 12 && v.x < q.x + q.s.w + 12 && v.y + v.h > q.y - 12 && v.y < q.y + q.s.h + 12);
-    RNG = () => (used++, r0());
     // 1. 까마귀: 멀면 앉아 있고, 46칸 안이면 날아가 사라지고, 그 막에는 돌아오지 않는다
     for (const st of [0, 7]) {
       start(st);
@@ -301,7 +303,6 @@
       scLive = l0;
       ok(n === 1, 'drawFallen이 scLive를 부르지 않음 ' + n);
     }
-    RNG = r0;
     ok(!used, '게임 난수를 씀 ' + used);
     if (di) Object.defineProperty(ctxP, 'drawImage', di);
     else delete ctxP.drawImage;
