@@ -27,6 +27,8 @@ global.setTimeout=(f)=>{f();return 0;};global.clearTimeout=noop;global.navigator
 global.__els=els;
 const html=fs.readFileSync(gamePath,'utf8');
 const game=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
+// v23.3 시험은 완전판으로 시작한다(6막부터도 보게). 무료 플레이는 trial 시험이 fullLock()으로 잠가서 본다
+{const m=game.match(/FULL_HASH = '([0-9a-f]{14})'/);if(m)store['joseon-toema-full']=m[1];}
 // 시험 안의 「// @include 경로」 줄은 그 파일 내용으로 바꿔 넣는다(공용 도우미)
 const test=fs.readFileSync(testPath,'utf8').replace(/^\/\/ @include (\S+)$/mg,(_,f)=>fs.readFileSync(f,'utf8'));
 // 게임과 시험을 한 범위에서 실행(게임의 const/function을 시험이 바로 씀)

@@ -27,7 +27,7 @@ def take_shots(p, D):
     pg.goto((ROOT/'index.html').as_uri()+'?seed=11'); pg.wait_for_timeout(800)
     pg.add_script_tag(content=(ROOT/'tools'/'cards_ff.js').read_text())
     pg.add_style_tag(content='#ach,#toast{display:none!important}')
-    pg.evaluate("()=>{meta.up={hp:3,might:3,spd:2,xp:3};meta.set.nums=true;show(null);newGame('jangsu',[],0,'normal','normal');show(null);}")
+    pg.evaluate("()=>{fullOn=()=>true;meta.up={hp:3,might:3,spd:2,xp:3};meta.set.nums=true;show(null);newGame('jangsu',[],0,'normal','normal');show(null);}")
     print('combat',pg.evaluate(RUN,["G.stage===3&&G.boss&&G.boss.pn===2&&!G.morph",120]))
     pg.evaluate("()=>{joy=null;show(null);}"); render(pg,4); pg.evaluate(HERO); pg.screenshot(path=str(D/'shot_combat.png'))
     print('act10',pg.evaluate(RUN,["G.stage===ACT1_END&&G.bossDone&&(modal==='scene'||modal==='pick')",240]))
@@ -102,7 +102,7 @@ with sync_playwright() as p:
     body=f"""<div class=left><div class=kick>자동 전투 · 레벨업 카드 · 조선 요괴</div>
       <div class=h>요괴가 들끓는<br>조선 팔도를<br><em>퇴마사</em>가 걷는다</div>
       <div class=sub>설치 없이 휴대폰·PC 브라우저에서<br>조선의 직업과 신령으로 요괴를 쓸어요</div></div>
-      <div class=badge>무료 · 한국어 / 简体中文</div>
+      <div class=badge>제5막까지 무료 · 한국어 / 简体中文</div>
       <div class=phone style='left:1120px;top:120px'><img src='{b64(D/"shot_combat.png")}'></div>
       {spr(S['jangsu6'],850,560,9)}"""
     cards.append(page(1,body))

@@ -227,9 +227,15 @@ function bgmTick(nowS) {
   } else if (Math.abs((BGM.play.tgt || 0) - bgmTarget()) > 1e-6) bgmLevel(false);
   // 미리 받기: 막 곡이면 그 보스 판, 보스 판이면 다음 막 곡(꺼져 있을 때는 받지 않음)
   if (G && id !== 'hub' && w.gain > 0) {
-    const n = +id.slice(1);
-    bgmLoad(id[0] === 's' ? 'b' + id.slice(1) : 's' + String((n % (stageEnd() + 1)) + 1).padStart(2, '0')); // v22.0 북으로 간 판은 10 → 11
+    const a = bgmAhead(id, fullOn());
+    if (a) bgmLoad(a);
   }
+}
+/* 다음에 들을 곡: 막 곡 → 그 보스 판, 보스 판 → 다음 막 곡(v22.0 북으로 간 판은 10 → 11). v23.3 무료 플레이는 제6막 곡을 받지 않음 */
+function bgmAhead(id, full) {
+  const n = +id.slice(1);
+  if (id[0] === 's') return 'b' + id.slice(1);
+  return !full && n > TRIAL_END ? null : 's' + String((n % (stageEnd() + 1)) + 1).padStart(2, '0');
 }
 /* 시험·오류 기록용: 지금 상태 */
 function bgmState() {

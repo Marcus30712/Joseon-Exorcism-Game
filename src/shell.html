@@ -299,6 +299,16 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .tag{display:inline-block;font:10px var(--f-pix);padding:1px 5px;background:var(--sumi);color:var(--hanji);vertical-align:middle}
 #diffChips button,#titleDiffChips button{font:15px var(--f-disp);min-width:76px}
 .titlediff{display:flex;flex-direction:column;gap:6px;align-items:center}
+.codebox{display:flex;flex-direction:column;gap:6px;align-items:center;width:100%;max-width:330px;margin:0 auto}
+.codebox[hidden]{display:none}
+.codebox>span{font:13px var(--f-disp);color:var(--gold)}
+.codebox .cf{display:flex;gap:8px;width:100%}
+.codebox .hint{margin:0;text-align:center}
+.codebox .bad{color:#ff9a8a;min-height:1.3em}
+.codebox .bad:empty{display:none}
+.codein{flex:1;min-width:0;height:44px;box-sizing:border-box;background:#17121a;border:1px solid #4a3a30;border-radius:0;color:#efe6d2;font-size:16px;font-family:inherit;padding:0 12px;text-align:center;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.codein:focus{outline:2px solid var(--gold);outline-offset:1px}
+.codebox .btn.small{height:44px}
 .titlediff span{font:13px var(--f-disp);color:var(--gold)}
 .slot.pet{border-color:#d8862a}
 .sthead{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0}
@@ -404,6 +414,10 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
     <p class="hint mig" id="rescueNone" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없고 백업도 없어 처음부터 시작합니다. 저장 코드를 복사해 둔 것이 있다면 설정 → 「저장 코드」에서 불러오세요.</p>
     <div class="chars" id="chars"></div>
     <div class="titlediff"><span>난이도</span><div class="chips" id="titleDiffChips"></div><p class="hint" id="titleDiffDesc"></p></div>
+    <div class="codebox" id="codeBox"><span>무료 플레이 · 제1막~제5막</span>
+      <div class="cf"><input class="codein" id="codeIn" type="text" placeholder="완전판 코드" aria-label="완전판 코드" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn small" id="codeGo">확인</button></div>
+      <p class="hint bad" id="codeMsg" role="status"></p><p class="hint">코드를 넣으면 제6막부터 압록강까지 모두 열립니다.</p></div>
+    <div class="codebox" id="fullBox" hidden><span>완전판</span><p class="hint">코드가 확인되었습니다. 제15막 압록강까지 이어집니다.</p></div>
     <div class="row">
       <button class="btn" id="startBtn" disabled>출정 준비</button>
       <button class="btn ghost" id="helpBtn">도움말 · 팁</button>
@@ -500,6 +514,15 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
     <h2 id="pickTitle"></h2>
     <p class="lede" id="pickLede"></p>
     <div class="cards" id="pickCards"></div>
+  </section>
+
+  <section class="screen" id="code" hidden>
+    <div class="eyebrow">FULL VERSION</div>
+    <h2>완전판 코드</h2>
+    <p class="lede">코드를 넣으면 이 기기에 기억됩니다. 하던 출정은 그대로 이어집니다.</p>
+    <div class="codebox"><div class="cf"><input class="codein" id="codeIn2" type="text" placeholder="완전판 코드" aria-label="완전판 코드" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn small" id="codeGo2">확인</button></div>
+      <p class="hint bad" id="codeMsg2" role="status"></p></div>
+    <div class="row"><button class="btn ghost" id="codeBack">돌아가기</button></div>
   </section>
 
   <section class="screen" id="bless" hidden>

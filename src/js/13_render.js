@@ -1910,7 +1910,7 @@ function hud() {
   $('#clock').textContent = G.boss
     ? 'BOSS'
     : G.mode === 'rush'
-      ? _t('원정 {p}/{length}', {p: G.stage + 1, length: ACT1_END + 1})
+      ? _t('원정 {p}/{length}', {p: G.stage + 1, length: rushEnd() + 1})
       : G.mode === 'tale'
         ? taleClock()
         : G.st >= STAGE_T && G.mid

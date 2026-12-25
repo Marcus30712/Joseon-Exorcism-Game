@@ -679,16 +679,20 @@ function npcReact(id) {
   if (id === 'jumo')
     return l.win
       ? _t('새벽을 맞았다면서요! {p}마리라니, 오늘은 국밥에 고기 두 점 더 얹어 줄게요.', {p: l.kills.toLocaleString()})
-      : _t('지난밤엔 {where}에서 실려 왔어요. 요괴 {p}마리를 잡았다니, 국밥 한 그릇 값은 했네요.', {
-          where: runWhere(l),
-          p: l.kills.toLocaleString()
-        });
+      : l.tr
+        ? _t('제 발로 걸어 돌아오셨네요! {p}마리라니, 오늘 국밥은 큰 그릇으로 드릴게요.', {p: l.kills.toLocaleString()})
+        : _t('지난밤엔 {where}에서 실려 왔어요. 요괴 {p}마리를 잡았다니, 국밥 한 그릇 값은 했네요.', {
+            where: runWhere(l),
+            p: l.kills.toLocaleString()
+          });
   return l.win
     ? _t('그슨대의 그림자가 걷히는 게 여기서도 보였네. {cls}(이)라… 이름값을 했어.', {cls: runCls(l)})
-    : _t('{where}이라. {lvl}레벨이면 나쁘지 않아. 다음엔 내가 조금 더 일찍 내려가 주지.', {
-        where: runWhere(l),
-        lvl: l.lvl
-      });
+    : l.tr
+      ? _t('끝까지 버티고 제 발로 돌아왔군. {lvl}레벨이라… 그 너머가 궁금해지는 솜씨야.', {lvl: l.lvl})
+      : _t('{where}이라. {lvl}레벨이면 나쁘지 않아. 다음엔 내가 조금 더 일찍 내려가 주지.', {
+          where: runWhere(l),
+          lvl: l.lvl
+        });
 }
 function npcHasNew(id) {
   return npcNext(id) >= 0 || !!npcReact(id);
@@ -978,6 +982,7 @@ function archiveRun(win) {
   const A = meta.arch,
     r = snapRun(win),
     R = A.rec;
+  if (G.trialEnd) r.tr = 1; // v23.3 무료 완주
   if (!r.win && !r.loop && !r.kills && r.time < 10) return r; // v21.2.1 「다시 하기」 뒤 바로 나간 빈 판은 기록관에 넣지 않음
   A.runs.unshift(r);
   if (A.runs.length > 50) A.runs.length = 50;
@@ -1069,12 +1074,16 @@ function runLine(r) {
       : r.mode === 'rush'
         ? r.win
           ? _t('원정 완주')
-          : _t('{p}번째 원정에서 쓰러짐', {p: r.stage + 1})
+          : r.tr
+            ? _t('무료 원정 완주')
+            : _t('{p}번째 원정에서 쓰러짐', {p: r.stage + 1})
         : r.win
           ? r.loop
             ? _t('끝없는 밤 {p}바퀴 끝에 새벽', {p: r.loop + 1})
             : _t('새벽을 맞음')
-          : _t('{p}{where}에서 쓰러짐', {p: r.loop ? _t('{p}바퀴 · ', {p: r.loop + 1}) : '', where: runWhere(r)});
+          : r.tr
+            ? _t('무료 완주 · {sub}', {sub: STAGES[r.stage].sub})
+            : _t('{p}{where}에서 쓰러짐', {p: r.loop ? _t('{p}바퀴 · ', {p: r.loop + 1}) : '', where: runWhere(r)});
   return {J, C, res};
 }
 function recCard(title, k, fmt) {

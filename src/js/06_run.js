@@ -1074,14 +1074,16 @@ function rushRound() {
   const r = G.stage,
     S = STAGES,
     pick = new Set([S[r].boss, S[r].mid]);
-  const extra = [S[Math.min(ACT1_END, r + 1)].mid, S[Math.max(0, r - 1)].boss, S[Math.min(ACT1_END, r + 1)].boss].filter(
-    x => !pick.has(x)
-  );
+  const extra = [
+    S[Math.min(rushEnd(), r + 1)].mid,
+    S[Math.max(0, r - 1)].boss,
+    S[Math.min(rushEnd(), r + 1)].boss
+  ].filter(x => !pick.has(x));
   pick.add(extra[(rand() * extra.length) | 0]);
   const ids = [...pick].sort(() => rand() - 0.5),
     gr = GRADES.slice().sort(() => rand() - 0.5);
   openPick(
-    `EXPEDITION · ${r + 1} / ${ACT1_END + 1}`,
+    `EXPEDITION · ${r + 1} / ${rushEnd() + 1}`,
     _t('{p}번째 원정', {p: r + 1}),
     _t(
       '싸울 보스 하나를 고릅니다. 등급이 높을수록 다른 보스의 기술을 빌려 쓰고 체력이 많지만, 넋의 선물을 더 받습니다.'
@@ -1179,6 +1181,13 @@ function rushReward(left) {
 }
 function rushNext() {
   G.rs.rushRounds = (G.rs.rushRounds || 0) + 1;
+  if (trialStop()) {
+    openTrialEnd(() => {
+      nextStage();
+      rushRound();
+    });
+    return;
+  }
   if (G.stage >= ACT1_END) {
     G.rs.rushClear = 1;
     endGame(true);

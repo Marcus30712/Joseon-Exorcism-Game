@@ -79,6 +79,7 @@ function taskOwner(t) {
 const isUnlockTask = t => !!(t.rw.unlock && /^(char|w):/.test(t.rw.unlock));
 function goalOpen(t) {
   if (meta.done.includes(t.id)) return false;
+  if (!fullOn() && needFull(t)) return false; // v23.3 무료로는 이룰 수 없는 과업은 권하지 않음
   const o = taskOwner(t);
   return !o || unlocked('char:' + o);
 }
@@ -1332,6 +1333,10 @@ function tavPrice(it) {
 }
 function openTavern() {
   const s = curStg();
+  if (trialStop()) {
+    openTrialEnd(openTavern); // v23.3 무료 플레이는 제5막까지
+    return;
+  }
   if (G.stage >= stageEnd()) {
     // v22.0: 10막(아직 북으로 안 감) → 본편 결말 → 판의금부사 전갈 / 15막 → 2부 결말 → 끝없는 밤
     const at1 = G.stage === ACT1_END && G.mode === 'normal' && !G.loop; // 1부 끝없는 밤 2바퀴째부터는 전갈 없이(검토 지적)
@@ -1479,7 +1484,7 @@ function nextStage() {
 function statHTML() {
   const P = G.P;
   return [
-    [G.mode === 'rush' ? _t('원정') : _t('막'), G.mode === 'rush' ? `${G.stage + 1} / ${ACT1_END + 1}` : stageLabel()],
+    [G.mode === 'rush' ? _t('원정') : _t('막'), G.mode === 'rush' ? `${G.stage + 1} / ${rushEnd() + 1}` : stageLabel()],
     [_t('버틴 시간'), fmtT(totalTime())],
     [_t('레벨'), P.lvl],
     [_t('처치'), G.kills],
@@ -1554,6 +1559,7 @@ function endGame(win) {
     h.mak += G.rs.mak || 0;
     h.last = {
       win: !!win,
+      tr: r.tr, // v23.3 무료 완주
       kills: G.kills,
       where: r.where,
       cls: r.cls,
@@ -1590,26 +1596,38 @@ function endGame(win) {
     return;
   }
   if (G.mode === 'rush') {
-    $('#overEye').textContent = win ? 'EXPEDITION CLEAR' : 'EXPEDITION';
+    $('#overEye').textContent = win ? 'EXPEDITION CLEAR' : G.trialEnd ? 'FREE PLAY CLEAR' : 'EXPEDITION';
     $('#overTitle').textContent = win
       ? _t('열 번의 원정을 모두 마쳤다')
-      : _t('{p}번째 원정에서 쓰러졌다', {p: G.stage + 1});
+      : G.trialEnd
+        ? _t('무료 원정을 모두 마쳤다')
+        : _t('{p}번째 원정에서 쓰러졌다', {p: G.stage + 1});
     $('#overStats').innerHTML = statHTML() + overExtra(earned);
     showGoals();
     $('#overBuild').innerHTML = buildHTML();
     setTimeout(() => show('over'), win ? 200 : 700);
     return;
   }
-  $('#overEye').textContent = win ? 'VICTORY' : G.loop ? 'ENDLESS NIGHT' : G.north ? 'NORTHERN ROAD' : 'GAME OVER';
+  $('#overEye').textContent = win
+    ? 'VICTORY'
+    : G.trialEnd
+      ? 'FREE PLAY CLEAR'
+      : G.loop
+        ? 'ENDLESS NIGHT'
+        : G.north
+          ? 'NORTHERN ROAD'
+          : 'GAME OVER';
   $('#overTitle').textContent = win
     ? G.loop
       ? _t('끝없는 밤 {p}바퀴 끝에 새벽을 맞았다', {p: G.loop + 1})
       : G.north && G.stage >= ACT2_END
         ? _t('촉음을 잠재우고 압록강에서 새벽을 맞았다')
         : _t('그슨대를 걷어 내고 새벽을 맞았다')
-    : G.loop
-      ? _t('끝없는 밤 {p}바퀴 · {name}에서 쓰러졌다', {p: G.loop + 1, name: curStg().name})
-      : _t('{name}에서 쓰러졌다', {name: curStg().name});
+    : G.trialEnd
+      ? _t('다섯 막을 끝까지 버텼다')
+      : G.loop
+        ? _t('끝없는 밤 {p}바퀴 · {name}에서 쓰러졌다', {p: G.loop + 1, name: curStg().name})
+        : _t('{name}에서 쓰러졌다', {name: curStg().name});
   $('#overStats').innerHTML = statHTML() + overExtra(earned);
   showGoals();
   $('#overBuild').innerHTML = buildHTML();
@@ -1707,6 +1725,7 @@ function renderTitle() {
     }
   }
   $('#startBtn').disabled = !selChar;
+  renderCode();
   diffChips($('#titleDiffChips'), $('#titleDiffDesc'), renderTitle);
   const bst = meta.best
     ? _t(' · 최고 기록 {sub}{p}, 처치 {kills}', {
@@ -1771,8 +1790,11 @@ function taleCards() {
         id,
         state: 'lock',
         name: '???',
-        sub: _t('조각 {f}/3 · {sub} {name}에서 금빛 흔적을 찾자', {f: f, sub: S.sub, name: S.name})
+        sub:
+          _t('조각 {f}/3 · {sub} {name}에서 금빛 흔적을 찾자', {f: f, sub: S.sub, name: S.name}) +
+          (taleFull(id) ? ' · ' + _t('완전판') : '')
       };
+    if (taleFull(id)) return {id, state: 'lock', name: T.n, sub: _t('완전판 코드를 넣으면 나설 수 있다')}; // v23.3
     const base = _t('{name} · {lede} · 보상 {n}', {name: CHARS[T.cid].name, lede: T.lede, n: T.skin.n});
     return D
       ? {
@@ -1912,7 +1934,7 @@ function renderPrep() {
       };
       mc.appendChild(bt);
     }
-    $('#modeDesc').textContent = MODES[prep.mode || 'normal'].d;
+    $('#modeDesc').textContent = MODES[prep.mode || 'normal'].d + freeNote(prep.mode || 'normal');
   }
   const cc = $('#curseChips');
   cc.innerHTML = '';
@@ -3585,6 +3607,7 @@ $('#resetBtn').onclick = () => {
 };
 
 addEventListener('keydown', e => {
+  if (e.target && e.target.className === 'codein') return; // v23.3 코드를 치는 동안은 게임 글쇠로 읽지 않음
   keys[e.code] = true;
   if (modal && PICK_SCREENS.has(modal) && (e.repeat || !armed())) {
     if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Enter') e.preventDefault();
