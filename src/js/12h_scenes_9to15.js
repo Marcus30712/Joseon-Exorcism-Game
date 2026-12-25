@@ -17,7 +17,7 @@ SC_SCENE.push(
           .jijeon(64, 40, 44, 54, 3)
           .sangyeo(38, 8)
           .manjang(10, 6, 28)
-          .manjang(108, 14, 24, '#7a7486')
+          .manjang(108, 14, 24, '#645f70')
           .soban(12, 48)
           .shoe(34, 56)
           .shoe(40, 58, '#7c683e', true)
@@ -744,6 +744,7 @@ SC_SCENE.push(
     }
   ]
 );
+SC_SCENE[8].forEach(s => (s.dim = 0.72)); // 저승길은 땅이 가장 어두워, 그 위의 탄이 묻히지 않게 그림도 더 어둡게 굳힌다(dim이 없으면 0.86)
 Object.assign(SC_FEED, {
   fox9: {k: 'fox', at: [[50, 28, 0]], gash: []},
   horse10: {

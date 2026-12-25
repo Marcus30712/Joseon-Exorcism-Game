@@ -60,7 +60,8 @@ PIXELS = """()=>{meta.set.gore='on';meta.set.vfx='on';LOW=false;const px=c=>c.ge
   const P=G.P,at=(dx,dy)=>{G.enemies.length=G.fallen.length=G.fresh.length=G.due.length=0;G.blood.clear();trReset();P.x=2000;P.y=2000;P.iframe=0;for(let i=0;i<24;i++)render();const c=cvs,x=c.getContext('2d'),A=x.getImageData(0,0,c.width,c.height).data;
    const e=spawnEnemy('sikingyeon',P.x+dx,P.y+dy,{novr:1});e.elite=false;kill(e);VFXS.debris.length=0;G.fx.length=0;G.gems.length=0;G.items.length=0;G.fallen.length=0;G.time+=0.6;render();const B=x.getImageData(0,0,c.width,c.height).data,k=c.width/W;let sx=0,sy=0,m=0;
    for(let i=0;i<A.length;i+=4)if(B[i]-A[i]>14&&B[i]-B[i+1]>30){const q=i/4;sx+=(q%c.width)/k+RCX-P.x-dx;sy+=Math.floor(q/c.width)/k+RCY-P.y-dy;m++;}G.time-=0.6;return [m,sx/m,sy/m];};
-  G.zones.length=0;G.weapons.length=0;R.side=[[60,0],[-60,0],[0,44],[0,-44]].map(d=>[...d,...at(...d)]);return R;}"""
+  /* v23.8 길가의 짐승이 달아나며 드러나는 사체의 붉은색이 섞이지 않게, 이 재기에서만 새와 짐승을 뺀다 */
+  const live=scLive;scLive=()=>{};G.zones.length=0;G.weapons.length=0;R.side=[[60,0],[-60,0],[0,44],[0,-44]].map(d=>[...d,...at(...d)]);scLive=live;return R;}"""
 fails, note = [], []
 def page(br, view, **kw):
     ctx = br.new_context(locale='ko-KR', **{**VIEW[view], **kw}); ctx.add_init_script(INIT); ctx.route('**/fonts.g*/**', lambda r: r.abort())

@@ -1027,7 +1027,7 @@ Object.assign(TrG.prototype, {
     const R1 = '#7a2e28',
       G1 = '#3c5a4a',
       Y1 = '#a8863c',
-      W1 = '#968e7c';
+      W1 = '#787163';
     this.beam(x - 10, y + 28, x + 66, y + 34, '#5e4630', 3).beam(x - 6, y + 20, x + 4, y + 22, '#5e4630', 3);
     this.p(
       [
@@ -1094,7 +1094,7 @@ Object.assign(TrG.prototype, {
     return this.l(x - 3, y + 12, x - 5, y + 22, '#7a4c56').l(x + 58, y + 17, x + 61, y + 27, '#7a4c56');
   },
   /* 만장 */
-  manjang(x, y, h = 26, c = '#8a8474') {
+  manjang(x, y, h = 26, c = '#716b5d') {
     return this.l(x, y + h + 6, x + 5, y - 3, '#5e4630', 2)
       .p(
         [

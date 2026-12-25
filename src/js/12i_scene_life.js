@@ -94,7 +94,7 @@ function scImg(s, flip, fed) {
     const g = new TrG(s.w, s.h);
     s.f(g);
     if (fed) for (const w of SC_FEED[s.id].gash) g.gash(...w);
-    c = g.canvas();
+    c = g.canvas(s.dim);
   }
   SC_IMG.set(key, c);
   return c;
