@@ -431,7 +431,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
       <button class="btn ghost" id="labBtn" hidden>조합 시험장</button>
     </div>
     <p class="coinline" id="titleCoins"></p>
-    <p class="ver" id="verTag">v23.4</p>
+    <p class="ver" id="verTag">v23.4.1</p>
     <p class="hint">이동 <kbd>WASD</kbd> <kbd>방향키</kbd> · 모바일은 화면을 끌어서 이동 · 공격은 자동 · 일시정지 <kbd>ESC</kbd> · 상태창 <kbd>C</kbd><br>레벨 10·20·30·40·50에 전직합니다. 성황당에 머물러 기도하면 신령이 축복을 내립니다.<br>막 사이 주막에서 엽전을 쓰고, 보스의 붉은 예고 장판을 피하세요. 위급할 때는 도사 전우치가 돕습니다.<br>처음에는 선비만 출정할 수 있습니다. 퇴마록 과업을 이루면 다른 퇴마사가 열립니다.</p>
   </section>
 
@@ -10778,7 +10778,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.4',
+const GAME_VER = 'v23.4.1',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
@@ -10894,17 +10894,39 @@ function diagRender(msg) {
   if (cp) cp.disabled = !n;
   if (cl) cl.disabled = !n;
 }
-function diagCopy() {
-  const box = $('#diagText'),
-    t = (box && box.value) || diagText();
-  if (!t) return; // 보이는 글 그대로 복사const pick=()=>{const a=$('#diagText');try{a.focus();a.select();a.setSelectionRange(0,t.length);}catch(e){}diagRender('글상자를 길게 눌러 복사하세요');};
+/* v23.4.1 글 복사(오류 기록·저장 코드가 함께 씀): 클립보드로 → 막혔거나 없으면 글상자를 골라 예전 방식으로 한 번 더 → 그래도 안 되면 골라 둔 채 bad(길게 눌러 복사하라는 안내).
+   다른 앱 안에서 연 창이나 http 주소에서는 클립보드가 없거나 막혀 있을 수 있다 */
+function copyText(box, t, good, bad) {
+  const pick = () => {
+    let done = false;
+    try {
+      box.focus();
+      box.select();
+      box.setSelectionRange(0, t.length);
+      done = document.execCommand('copy');
+    } catch (e) {}
+    (done ? good : bad)();
+  };
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(() => diagRender(_t('복사했습니다')), pick);
+      navigator.clipboard.writeText(t).then(good, pick);
       return;
     }
   } catch (e) {}
   pick();
+}
+/* 보이는 글 그대로 복사. 안내만 바꾼다(글상자를 다시 채우면 골라 둔 것이 풀린다) */
+function diagCopy() {
+  const box = $('#diagText'),
+    t = box.value || diagText(),
+    say = s => ($('#diagN').textContent = s);
+  if (!t) return;
+  copyText(
+    box,
+    t,
+    () => say(_t('복사했습니다')),
+    () => say(_t('글상자를 길게 눌러 복사하세요'))
+  );
 }
 /* 매 장면: 진행 멈춤(창 없이 3초 넘게 시간 정지)·창 없음(2초)·긴 끊김(보이는 동안 한 장면 3초 넘게)·5초마다 마지막 상태 */
 function diagWatch(raw) {
@@ -25672,23 +25694,12 @@ $('#saveCodeCopy').onclick = () => {
     n = $('#saveCodeN'),
     code = saveCode();
   a.value = code;
-  const pick = () => {
-    try {
-      a.focus();
-      a.select();
-      a.setSelectionRange(0, code.length);
-    } catch (e) {}
-    n.textContent = _t('글상자를 길게 눌러 복사하세요');
-  };
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(() => {
-        n.textContent = _t('복사했습니다. 메모 앱 같은 곳에 붙여 두세요');
-      }, pick);
-      return;
-    }
-  } catch (e) {}
-  pick();
+  copyText(
+    a,
+    code,
+    () => (n.textContent = _t('복사했습니다. 메모 앱 같은 곳에 붙여 두세요')),
+    () => (n.textContent = _t('글상자를 길게 눌러 복사하세요'))
+  );
 };
 /* v20.7 불러오기 흐름 하나(저장 코드 글상자·저장 파일이 함께 씀): 'bad' 맞지 않음 · 'cancel' 아니요 · 'ok' 바꿈(부른 쪽이 다시 시작) · 'fail' */
 function saveLoadFlow(code) {

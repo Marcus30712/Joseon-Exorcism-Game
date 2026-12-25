@@ -3457,23 +3457,12 @@ $('#saveCodeCopy').onclick = () => {
     n = $('#saveCodeN'),
     code = saveCode();
   a.value = code;
-  const pick = () => {
-    try {
-      a.focus();
-      a.select();
-      a.setSelectionRange(0, code.length);
-    } catch (e) {}
-    n.textContent = _t('글상자를 길게 눌러 복사하세요');
-  };
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(() => {
-        n.textContent = _t('복사했습니다. 메모 앱 같은 곳에 붙여 두세요');
-      }, pick);
-      return;
-    }
-  } catch (e) {}
-  pick();
+  copyText(
+    a,
+    code,
+    () => (n.textContent = _t('복사했습니다. 메모 앱 같은 곳에 붙여 두세요')),
+    () => (n.textContent = _t('글상자를 길게 눌러 복사하세요'))
+  );
 };
 /* v20.7 불러오기 흐름 하나(저장 코드 글상자·저장 파일이 함께 씀): 'bad' 맞지 않음 · 'cancel' 아니요 · 'ok' 바꿈(부른 쪽이 다시 시작) · 'fail' */
 function saveLoadFlow(code) {
