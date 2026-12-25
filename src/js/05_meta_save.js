@@ -739,17 +739,39 @@ function diagRender(msg) {
   if (cp) cp.disabled = !n;
   if (cl) cl.disabled = !n;
 }
-function diagCopy() {
-  const box = $('#diagText'),
-    t = (box && box.value) || diagText();
-  if (!t) return; // 보이는 글 그대로 복사const pick=()=>{const a=$('#diagText');try{a.focus();a.select();a.setSelectionRange(0,t.length);}catch(e){}diagRender('글상자를 길게 눌러 복사하세요');};
+/* v23.4.1 글 복사(오류 기록·저장 코드가 함께 씀): 클립보드로 → 막혔거나 없으면 글상자를 골라 예전 방식으로 한 번 더 → 그래도 안 되면 골라 둔 채 bad(길게 눌러 복사하라는 안내).
+   다른 앱 안에서 연 창이나 http 주소에서는 클립보드가 없거나 막혀 있을 수 있다 */
+function copyText(box, t, good, bad) {
+  const pick = () => {
+    let done = false;
+    try {
+      box.focus();
+      box.select();
+      box.setSelectionRange(0, t.length);
+      done = document.execCommand('copy');
+    } catch (e) {}
+    (done ? good : bad)();
+  };
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(() => diagRender(_t('복사했습니다')), pick);
+      navigator.clipboard.writeText(t).then(good, pick);
       return;
     }
   } catch (e) {}
   pick();
+}
+/* 보이는 글 그대로 복사. 안내만 바꾼다(글상자를 다시 채우면 골라 둔 것이 풀린다) */
+function diagCopy() {
+  const box = $('#diagText'),
+    t = box.value || diagText(),
+    say = s => ($('#diagN').textContent = s);
+  if (!t) return;
+  copyText(
+    box,
+    t,
+    () => say(_t('복사했습니다')),
+    () => say(_t('글상자를 길게 눌러 복사하세요'))
+  );
 }
 /* 매 장면: 진행 멈춤(창 없이 3초 넘게 시간 정지)·창 없음(2초)·긴 끊김(보이는 동안 한 장면 3초 넘게)·5초마다 마지막 상태 */
 function diagWatch(raw) {
