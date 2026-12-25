@@ -289,7 +289,7 @@ function taskBadge(t) {
       tr = C.branches[sp[2]].tiers[Math.max(0, Math.min(C.branches[sp[2]].tiers.length - 1, sp[3]))];
     spr = charSpr(tr.look).n;
   } else if (sp[0] === 'enemy') {
-    spr = ESPR[sp[1]] ? ESPR[sp[1]].n : null;
+    spr = bigBoss(sp[1]) ? bossFace(sp[1]) : ESPR[sp[1]] ? ESPR[sp[1]].n : null;
   } else if (sp[0] === 'icon') {
     spr = ICS[sp[1]] || null;
   } else if (sp[0] === 'pet') {
@@ -1459,10 +1459,13 @@ function nextStage() {
   tracePlan();
   G.enemies.length = 0;
   G.ebul.length = 0;
+  G.bits = [];
+  G.lamp = null;
   G.warns = [];
   G.scars = [];
   G.ezones = [];
   G.pull = null;
+  G.morph = null;
   G.wind = null;
   G.dark = 0;
   G.zones = G.zones.filter(z => z.follow);
@@ -2086,13 +2089,30 @@ function renderCodex() {
               .map(id => {
                 const e = EN[id],
                   m = meta.seen[id];
-                return `<div class="${m ? '' : 'unk'}"><img src="${big(ESPR[id].n, 3)}" alt=""><p style="margin:0;min-width:0"><b>${m ? e.n : '???'}</b><span>${cat[e.c]}${m ? _t(' · 퇴치 {k}', {k: m.k}) : ''}</span><span>${m ? e.d : _t('아직 만나지 못했다.')}</span>${m && e.src ? `<span class="src">${_t('출처: {s}', {s: e.src})}</span>` : ''}${m && ELITE_RAGE[id] ? `<span class="rage">${_t('성나면: {d}', {d: ELITE_RAGE[id].d})}</span>` : ''}</p></div>`;
+                const p = `<p style="margin:0;min-width:0"><b>${m ? e.n : '???'}</b><span>${cat[e.c]}${m ? _t(' · 퇴치 {k}', {k: m.k}) : ''}</span><span>${m ? e.d : _t('아직 만나지 못했다.')}</span>${m && e.src ? `<span class="src">${_t('출처: {s}', {s: e.src})}</span>` : ''}${m && ELITE_RAGE[id] ? `<span class="rage">${_t('성나면: {d}', {d: ELITE_RAGE[id].d})}</span>` : ''}</p>`;
+                if (m && bigBoss(id)) return `<div class="big"><div class="forms">${bossForms(id)}</div>${p}</div>`; // v23.2
+                return `<div class="${m ? '' : 'unk'}"><img src="${big(ESPR[id].n, bigBoss(id) ? 1 : 3)}" alt="">${p}</div>`;
               })
               .join('')}</div>`
         ).join('')
       }
     );
+    fillForms();
   }
+}
+/* v23.2 만난 막 보스의 세 모습. 그림은 도감을 연 뒤 한 장면에 한 장씩 채운다(한꺼번에 만들면 멈칫한다) */
+const bossForms = id =>
+  [EN[id].n, BOSS[id].p2.n, BOSS[id].p3.n]
+    .map((n, i) => `<figure><img data-form="${id},${i}" alt=""><figcaption>${n}</figcaption></figure>`)
+    .join('');
+function fillForms() {
+  const im = $('#codexBody').querySelector('img[data-form]'),
+    f = im && im.dataset.form;
+  if (!f) return;
+  const [id, n] = f.split(',');
+  im.src = big(bossPic(id, +n, 0).n, 1);
+  im.removeAttribute('data-form');
+  requestAnimationFrame(fillForms);
 }
 function renderShop() {
   $('#shopCoins').textContent = _t('보유 엽전 {coins}닢', {coins: meta.coins});
@@ -2397,7 +2417,7 @@ function helpImgs() {
   H.tier = sp(charSpr(CHARS.seonbi.branches[0].tiers[0].look));
   H.mudang = sp(charSpr(CHARS.mudang.look));
   H.jw = sp(charSpr(JW_BODY));
-  H.boss = sp(ESPR.dokchief);
+  H.boss = hpix(bossFace('dokchief'));
   H.tiger = sp(PSPR.tiger);
   H.bear = sp(PSPR.bear);
   H.falcon = sp(PSPR.falcon);
@@ -2479,16 +2499,16 @@ function helpImgs() {
     drawWarn({kind: 'line', x: 3, y: 17, a: 0, len: 38, w: 12, t: 0.6, max: 1.2, dmg: 1, col: '#ff3a2a', src: 'boss'})
   );
   H.tele = sn(
-    24,
-    24,
+    84,
+    60,
     () => {
-      b.fillStyle = 'rgba(255,60,40,0.35)';
+      b.fillStyle = 'rgba(255,60,40,0.6)';
       b.beginPath();
-      b.ellipse(12, 19, 9, 4.5, 0, 0, TAU);
+      b.ellipse(42, 52, 36, 7, 0, 0, TAU);
       b.fill();
-      drawSpr(ESPR.dokchief, 12, 19, false, false, 1.4);
+      drawSpr(ESPR.gangcheol, 42, 57);
     },
-    32
+    84
   );
   H.ok = true;
   return H;
@@ -2656,10 +2676,10 @@ function renderHelp() {
         )
       ) +
         r(I.ban, _t('원치 않는 무기나 보패가 계속 나오면 <b>봉인</b>으로 그 판에서 지워 버리자.')) +
-        r(
+        rw(
           I.tele,
           _t(
-            '보스 발밑이 붉게 깜빡이면 돌진·순간이동 같은 큰 기술을 준비 중이다. 붉은 장판과 선 예고를 먼저 피하자. 보스 체력 막대의 금색 눈금(60%, 25%)에서 필살기가 나온다. 눈금 직전에 체력을 채워 두자.'
+            '보스 발밑이 붉게 깜빡이면 돌진·순간이동 같은 큰 기술을 준비 중이다. 붉은 장판과 선 예고를 먼저 피하자. 보스 체력 막대의 금색 눈금에서 필살기가 나오고, 흰 눈금에서 모습을 바꾼다. 눈금 직전에 체력을 채워 두자.'
           )
         ) +
         r(I.boss, _t('「홀림」에 걸리면 보스 쪽으로 끌려간다. 반대 방향으로 계속 걸으면 버틸 수 있다.')) +
@@ -3132,9 +3152,17 @@ function renderHelp() {
           '요괴 이름과 유래는 공개 자료를 따랐고 일부는 게임에서 지었다(요괴 도감에 출처 표기). 게임 속 행동은 놀이에 맞게 지어냈다.'
         ),
         _t('중간 보스와 막 보스는 아래 기술을 섞어 쓴다. 어려움에서는 다른 보스의 기술 두 가지가 무작위로 더해진다.'),
-        _t('막 보스는 체력 60%와 25%에서 필살기를 쓴다(그슨대는 70%·40%·15%).'),
         _t(
-          '보스 체력은 그때까지 내가 보여 준 화력(최근 20초 동안 준 피해)에 맞춰 정해진다. 너무 빨리 녹지 않도록, 보스는 1초에 최대 체력의 6%(중간 보스 10%)까지만 피해를 받는다.'
+          '제1~5막의 막 보스는 체력 70%와 40%에서 <b>모습을 바꾼다</b>. 1.5초 동안 모두 멈추고, 그때마다 기술과 필살기가 달라진다. 모습만 커지고 맞는 자리와 빠르기는 그대로다.'
+        ),
+        _t(
+          '막 보스는 체력 60%와 25%에서 필살기를 쓴다. 모습을 바꾸는 보스는 85%·60%·25%, 그슨대는 70%·40%·15%에서 쓴다.'
+        ),
+        _t(
+          '제5막 보스의 필살기 「불 꺼진 산사」만은 거꾸로다. 화면이 어두워지면 금빛 점선을 두른 등불 아래가 안전하고, 그 밖에 있으면 다친다.'
+        ),
+        _t(
+          '보스 체력은 그때까지 내가 보여 준 화력(최근 20초 동안 준 피해)에 맞춰 정해진다. 너무 빨리 녹지 않도록, 보스는 1초에 최대 체력의 6%(중간 보스 10%)까지만 피해를 받는다. 모습을 바꾸는 보스는 두 번째 모습에서 4%, 세 번째 모습에서 3%이고, 쓰지 않은 몫은 3초까지 모인다.'
         ),
         _t('자세한 설명과 처치 수는 퇴마록의 요괴 도감에서 본다.')
       ])
@@ -3144,6 +3172,14 @@ function renderHelp() {
         B = BOSS[s.boss];
       const nm = id => (meta.seen[id] ? EN[id].n : '???');
       const sk = d => d.skills.map(k => BSK[k].label).join(', ');
+      // v23.2 모습마다 새로 쓰는 기술
+      const form = (t, F) =>
+        _t('<p><b>{t}</b> {n} · {s} · <b>필살기</b> {u}</p>', {
+          t,
+          n: meta.seen[s.boss] ? F.n : '???',
+          s: F.add.map(k => BSK[k].label).join(', '),
+          u: F.ult.n
+        });
       h += hcard(
         `${s.sub} ${s.name}`,
         _t(
@@ -3157,7 +3193,7 @@ function renderHelp() {
             p6: sk(B),
             p7: B.ults.map(u => u.n).join(', ')
           }
-        )
+        ) + (B.p2 ? form(_t('두 번째 모습'), B.p2) + form(_t('세 번째 모습'), B.p3) : '')
       );
     });
     h += _t('<p class="credit">아직 만나지 못한 요괴는 ???로 표시된다.</p>');

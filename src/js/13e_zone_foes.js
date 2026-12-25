@@ -403,7 +403,7 @@ function zWarnOver(w, q, night, hot) {
     for (let i = 0; i < P.length; i += 2) b.rect(X + P[i], Y + P[i + 1], 1, 1);
     b.fill();
   }
-  if (q.art && WT[q.mat]) WT[q.mat](w, q);
+  if (q.art && WT[q.mat] && !w.thing) WT[q.mat](w, q); // thing: 제 물건이 따로 떨어지는 경고(v23.2 막 보스)
   b.globalAlpha = 1;
   zPut(zRing(r, hot ? Z_HOT : Z_RED, {out: Z_DARK}), w.x, w.y);
   if (r >= 9)

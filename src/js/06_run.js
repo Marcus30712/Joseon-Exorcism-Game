@@ -101,6 +101,8 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
     enemies: [],
     projs: [],
     ebul: [],
+    bits: [], // v23.2 보스 기술의 물건들(보이기만 함)
+    lamp: null, // v23.2 어둑시니의 등불 {t, max, L}
     gems: [],
     items: [],
     fx: [],
@@ -121,6 +123,7 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
     flash: null,
     shake: 0,
     pull: null,
+    morph: null, // v23.2 보스의 변신 {e, t 남은 시간, to 새 모습의 표, n 몇 번째}
     wind: null,
     dark: 0,
     helper: null,
@@ -1091,13 +1094,14 @@ function rushRound() {
         badge: _t('{n}급 · 선물 {gifts}', {n: g.n, gifts: g.gifts}),
         bc: g.k === 'sang' ? 'hard' : g.k === 'jung' ? 'lb' : 'door',
         name: EN[id].n,
-        desc: _t('{d} 기술: {p}{p2}. 체력 ×{hp}{p3}.', {
-          d: EN[id].d,
-          p: D.skills.map(k => BSK[k].label).join(', '),
-          p2: g.borrow ? _t(' + 빌린 기술 {borrow}', {borrow: g.borrow}) : '',
-          hp: g.hp,
-          p3: g.ult ? _t(' · 필살기 한 번 더') : ''
-        }),
+        desc:
+          _t('{d} 기술: {p}{p2}. 체력 ×{hp}{p3}.', {
+            d: EN[id].d,
+            p: D.skills.map(k => BSK[k].label).join(', '),
+            p2: g.borrow ? _t(' + 빌린 기술 {borrow}', {borrow: g.borrow}) : '',
+            hp: g.hp,
+            p3: g.ult ? _t(' · 필살기 한 번 더') : ''
+          }) + (D.p2 ? _t(' 싸우는 동안 두 번 모습을 바꾼다.') : ''),
         f: () => {
           show(null);
           G.rushG = g;
@@ -1107,7 +1111,7 @@ function rushRound() {
           G.mods.borrow = ob;
           const e = G.boss;
           e.hp = e.maxHp = e.maxHp * g.hp;
-          if (g.ult) e.ults.unshift(0.85);
+          if (g.ult) bossMoreUlt(e);
           toastBig(_t('{p}번째 원정 · {n}급', {p: r + 1, n: g.n}), EN[id].n);
         }
       };
@@ -1926,10 +1930,13 @@ function taleAct(i, heal = true) {
   G.q = null;
   G.enemies.length = 0;
   G.ebul.length = 0;
+  G.bits = [];
+  G.lamp = null;
   G.warns = [];
   G.scars = [];
   G.ezones = [];
   G.pull = null;
+  G.morph = null;
   G.wind = null;
   G.dark = 0;
   G.zones = G.zones.filter(z => z.follow);

@@ -7,7 +7,8 @@ if(src)eval(src);
 const L=typeof assetList==='function'?assetList():[];
 const cnt=k=>L.filter(a=>a.kind===k).length;
 const tiers=Object.values(CHARS).reduce((n,C)=>n+1+C.branches.reduce((m,B)=>m+B.tiers.length,0),0);
-const want={char:tiers,enemy:Object.keys(EN).length,npc:Object.keys(NPCS).length,wander:Object.keys(GNPC).length,sky:Object.keys(SKY).length,pet:Object.keys(PSPR).length,
+const forms=Object.values(BOSS).reduce((n,D)=>n+(D.p2?1:0)+(D.p3?1:0),0); // v23.2 막 보스의 두 번째·세 번째 모습
+const want={char:tiers,enemy:Object.keys(EN).length,form:forms,npc:Object.keys(NPCS).length,wander:Object.keys(GNPC).length,sky:Object.keys(SKY).length,pet:Object.keys(PSPR).length,
  skill:Object.values(WD).filter(d=>d.type==='c').length,passive:Object.keys(PD).length,task:TASKS.length,seal:Object.keys(SEALS).length,
  temper:Object.keys(TEMPER).length,variant:Object.keys(VARIANTS).length,bless:Object.keys(BLESS).length,call:Object.keys(CALL).length,
  duo:Object.keys(DUO).length,path:Object.keys(PATHS).length,gift:Object.keys(GIFTS).length,dkb:Object.keys(DKB).length,ks:Object.keys(KS).length,

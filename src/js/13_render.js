@@ -308,7 +308,13 @@ function emblem(src, x, y, a) {
   if (!src) return;
   if (src !== 'boss') a *= meta.set.fxA;
   if (a <= 0.05) return;
-  EMQ.push(src, x - RCX, y - RCY, Math.min(1, a));
+  x -= RCX;
+  y -= RCY;
+  // v23.2 여러 줄이 한곳에서 뻗을 때 느낌표가 겹겹이 쌓이지 않게, 가까이 겹치면 하나만
+  if (src === 'boss')
+    for (let i = 0; i < EMQ.length; i += 4)
+      if (EMQ[i] === src && Math.abs(EMQ[i + 1] - x) < 13 && Math.abs(EMQ[i + 2] - y) < 13) return;
+  EMQ.push(src, x, y, Math.min(1, a));
 }
 function embInfo(src) {
   if (src === 'boss') return {bg: '#7a2018', bd: '#ff5a3a', bang: 1};
@@ -420,7 +426,9 @@ function drawHeroBody() {
     F = M ? hmFrames(playerLook(), M) : heroFrames(playerLook()),
     k = heroK(),
     mo = meta.set.shake, // 「화면 흔들림」을 끄면 기울기·잔상도 끔
-    wf = Math.floor(G.time * 9) % 4;
+    hold = !!G.morph, // v23.2 보스가 변신하는 동안은 그 순간의 자세로 멈춘다
+    now = hold ? G.time - MORPH_T + G.morph.t : G.time,
+    wf = Math.floor(now * 9) % 4;
   // v22.4 걷기 4장 · 숨쉬기 · 기울기 · 깡충 · 잔상 (v17.2: 돌려 그리지 않음 — 격자를 옮긴 그림을 고름)
   let s = F.stand,
     dx = 0,
@@ -432,7 +440,7 @@ function drawHeroBody() {
   else if (M && M.m === 'kick' && q.p > 0.18 && q.p < 0.62) s = F.walk[3]; // 앞발을 들어 찬다
   else if (P.moving) s = F.walk[wf];
   else if (M) s = mo && q.bx > 1.1 ? F.leanF : mo && q.bx < -1.1 ? F.leanB : q.by > 0.7 ? F.breathe : F.stand;
-  else if (G.time % 1.4 > 0.95) s = F.breathe;
+  else if (now % 1.4 > 0.95) s = F.breathe;
   if (P.hopT > 0) {
     const t = 1 - P.hopT / HOP_T;
     dy = -Math.round(Math.sin(t * Math.PI) * 5) * k;
@@ -441,13 +449,13 @@ function drawHeroBody() {
   if (P.tier >= 6) drawTier6Ring(P.x, P.y, heroU()); // v19.0 6차 발밑 고리
   if (P.fast && mo && P.trail && !LOW)
     P.trail.forEach(([tx, ty], i) => drawSpr(F.walk[(wf + 3 - i) % 4], tx, ty, P.face < 0, false, k, 0.28 - i * 0.08));
-  if (P.iframe > 0 && Math.floor(G.time * 20) % 2) return; // 맞은 뒤 깜빡임
+  if (P.iframe > 0 && !hold && Math.floor(G.time * 20) % 2) return; // 맞은 뒤 깜빡임
   if (M && mo) {
     dx += q.bx * q.s * k;
     dy += Math.min(0, Math.round(q.by)) * k;
   }
   if (M) drawHeroMotion(M, q, P.x + dx, P.y + dy, k, false);
-  drawSpr(s, P.x + dx, P.y + dy, (M ? q.s : P.face) < 0, P.iframe > 0.3, k);
+  drawSpr(s, P.x + dx, P.y + dy, (M ? q.s : P.face) < 0, P.iframe > 0.3 && !hold, k);
   if (M) drawHeroMotion(M, q, P.x + dx, P.y + dy, k, true);
 }
 function drawHpBar() {
@@ -946,19 +954,21 @@ function drawGuideUI() {
       ph = Math.round(fs + 5 * u);
     let bx = Math.round(clamp(q.x * k - pw / 2, 4 * u, VW - pw - 4 * u)),
       by = Math.round(q.y * k - ph - 5 * u);
-    if (bx < px + hw && bx + pw > px - hw && by < py && by + ph > py - hh) by = Math.round(py - hh - ph - 6 * u); // 퇴마사 머리와 겹치면 위로 비킴
+    if (!q.boss && bx < px + hw && bx + pw > px - hw && by < py && by + ph > py - hh) by = Math.round(py - hh - ph - 6 * u); // 퇴마사 머리와 겹치면 위로 비킴
     by = Math.round(clamp(by, 4 * u, VH - ph - 4 * u));
+    if (q.boss) by = bubClear(q, bx, by, pw, ph, [px - hw, q.y * k > py ? 0 : py - hh, px + hw, q.y * k < py - hh ? VH : py], VH); // v23.2 위쪽 표시에 가리지 않고, 퇴마사 건너편으로 넘어가지 않게
     const tx = Math.round(clamp(q.x * k, bx + 3 * u, bx + pw - 3 * u)),
-      d = Math.max(1, Math.round(u));
+      d = Math.max(1, Math.round(u)),
+      up = q.boss && by > q.y * k; // 머리보다 아래로 내려왔으면 꼬리가 위로
     ctx.fillStyle = '#0a080c';
     ctx.fillRect(bx - d, by - d, pw + 2 * d, ph + 2 * d);
-    ctx.fillRect(tx - 2 * d, by + ph, 4 * d, 2 * d);
-    ctx.fillRect(tx - d, by + ph + 2 * d, 2 * d, 2 * d);
+    ctx.fillRect(tx - 2 * d, up ? by - 2 * d : by + ph, 4 * d, 2 * d);
+    ctx.fillRect(tx - d, up ? by - 4 * d : by + ph + 2 * d, 2 * d, 2 * d);
     ctx.fillStyle = q.col;
     ctx.fillRect(bx, by, pw, ph);
     ctx.fillStyle = '#f4ecd8';
     ctx.fillRect(bx + d, by + d, pw - 2 * d, ph - 2 * d);
-    ctx.fillRect(tx - d, by + ph - d, 2 * d, 2 * d);
+    ctx.fillRect(tx - d, up ? by - d : by + ph - d, 2 * d, 2 * d);
     ctx.fillStyle = '#2a1a14';
     ctx.textAlign = 'center';
     ctx.fillText(q.txt, bx + pw / 2, by + ph / 2 + d * 0.5);
@@ -1021,54 +1031,17 @@ function drawGuideUI() {
   }
   ctx.restore();
 }
-function drawImugi(e) {
-  for (let i = e.segs.length - 1; i >= 0; i--) {
-    const s = e.segs[i],
-      r = Math.max(3, 9 - i * 0.4);
-    b.fillStyle = i % 2 ? '#1d4d42' : '#2f6b5a';
-    b.beginPath();
-    b.arc(R(s.x), R(s.y - 4), r, 0, TAU);
-    b.fill();
-    b.fillStyle = '#a8c890';
-    b.fillRect(R(s.x - 1), R(s.y - 4 - r + 1), 2, 1);
+/* 요괴 머리 위의 표시: 독·피 빨기 점, 표적 표식. top = 그림 꼭대기 */
+function drawFoeSigns(e, top) {
+  if (e.dotT > 0) {
+    b.fillStyle = e.drain ? '#ff5a5a' : '#b07fd0';
+    b.fillRect(R(e.x - 1), R(top - 3), 2, 2);
   }
-  const x = R(e.x),
-    y = R(e.y - 5);
-  b.fillStyle = e.flash > 0 ? '#fff' : '#2f7d6b';
-  b.beginPath();
-  b.arc(x, y, 11, 0, TAU);
-  b.fill();
-  b.fillStyle = '#e0b048';
-  b.fillRect(x - 5, y - 3, 3, 3);
-  b.fillRect(x + 2, y - 3, 3, 3);
-  b.fillStyle = '#1a1418';
-  b.fillRect(x - 4, y - 2, 1, 2);
-  b.fillRect(x + 3, y - 2, 1, 2);
-  b.fillStyle = '#efe6d2';
-  b.fillRect(x - 6, y - 12, 2, 4);
-  b.fillRect(x + 4, y - 12, 2, 4);
-  b.fillStyle = '#c23b2a';
-  b.fillRect(x - 3, y + 4, 6, 2);
-}
-function drawEoduk(e) {
-  const r = R(e.sc * 4.5),
-    x = R(e.x),
-    y = R(e.y - r);
-  b.globalAlpha = 0.92;
-  b.fillStyle = e.flash > 0 ? '#5a5060' : '#0a0810';
-  b.beginPath();
-  b.arc(x, y, r, 0, TAU);
-  b.fill();
-  b.strokeStyle = '#5a3a7a';
-  b.lineWidth = 1;
-  b.globalAlpha = 0.5 + Math.sin(G.time * 5) * 0.3;
-  b.beginPath();
-  b.arc(x, y, r + 1 + Math.sin(G.time * 3) * 1.5, 0, TAU);
-  b.stroke();
-  b.globalAlpha = 1;
-  b.fillStyle = '#e0b048';
-  b.fillRect(x - R(r * 0.4), y - 2, 3, 2);
-  b.fillRect(x + R(r * 0.4) - 2, y - 2, 3, 2);
+  if (e.mark > G.time) {
+    b.fillStyle = '#ff5a3a';
+    b.fillRect(R(e.x - 2), R(top - 6), 4, 1);
+    b.fillRect(R(e.x - 1), R(top - 8), 2, 4);
+  }
 }
 function drawGeuseunde(e) {
   const w = R(e.sc * 5),
@@ -1160,6 +1133,7 @@ function render() {
     blit();
     return;
   }
+  bossWarm(); // v23.2 이 막 보스의 그림을 한 장면에 한 장씩 미리
   const P = G.P;
   let cx = R(P.x - W / 2),
     cy = R(P.y - H / 2);
@@ -1196,7 +1170,8 @@ function render() {
       }
   });
   drawDeumeu(b);
-  VFX_WARN_UP = vfxNight() > 0.05 || G.eclipse > 0 || G.mods.gwimun;
+  // 밤이거나(테를 어둠 위에) 새로 그린 큰 보스가 있으면(테가 그림에 가리지 않게, v23.2) 바닥은 발밑에, 테는 요괴 위에 그린다
+  VFX_WARN_UP = vfxNight() > 0.05 || G.eclipse > 0 || G.mods.gwimun || !!(G.boss && bigBoss(G.boss.kind));
   drawEZones(G.ezones, !VFX_WARN_UP);
   const warns = zWarns();
   for (const w of warns) drawWarn(w, VFX_WARN_UP ? 1 : 0);
@@ -1242,10 +1217,7 @@ function render() {
     b.beginPath();
     for (const e of G.enemies) {
       if (e.hidden || e.x < vx0 || e.x > vx1 || e.y < vy0 || e.y > vy1) continue;
-      if (e.boss) {
-        const pk = EN[e.kind].proc;
-        if (pk === 'imugi' || pk === 'eoduk' || pk === 'geuseunde') continue;
-      }
+      if (e.boss && (bigBoss(e.kind) || EN[e.kind].proc === 'geuseunde')) continue; // 그림자를 저마다 따로 그림
       const r = e.prop ? 4 : e.r * entK(e);
       b.rect(R(e.x - r), R(e.y - 1), R(r * 2), 2);
     }
@@ -1258,16 +1230,11 @@ function render() {
       b.drawImage(e.flash > 0 ? ICS.pot : ICS.pot, R(e.x - 4), R(e.y - 8));
       continue;
     }
-    const pk = EN[e.kind].proc;
-    if (pk === 'imugi' && e.boss) {
-      drawImugi(e);
+    if (e.boss && bigBoss(e.kind)) {
+      drawFoeSigns(e, drawBigBoss(e)); // v23.2
       continue;
     }
-    if (pk === 'eoduk' && e.boss) {
-      drawEoduk(e);
-      continue;
-    }
-    if (pk === 'geuseunde' && e.boss) {
+    if (EN[e.kind].proc === 'geuseunde' && e.boss) {
       drawGeuseunde(e);
       continue;
     }
@@ -1312,15 +1279,7 @@ function render() {
       pxRing(e.x, e.y, (e.r + 2) * entK(e), (e.r + 2) * 0.45 * entK(e), V.col, G.time * 8, 3, 2);
       b.globalAlpha = 1;
     }
-    if (e.dotT > 0) {
-      b.fillStyle = e.drain ? '#ff5a5a' : '#b07fd0';
-      b.fillRect(R(e.x - 1), R(e.y - s.hgt * esc - 3), 2, 2);
-    }
-    if (e.mark > G.time) {
-      b.fillStyle = '#ff5a3a';
-      b.fillRect(R(e.x - 2), R(e.y - s.hgt * esc - 6), 4, 1);
-      b.fillRect(R(e.x - 1), R(e.y - s.hgt * esc - 8), 2, 4);
-    }
+    drawFoeSigns(e, e.y - s.hgt * esc);
     if (e.elite) {
       const w = 16;
       b.fillStyle = '#000';
@@ -1331,6 +1290,7 @@ function render() {
   }
   for (const s of G.spirits) drawSpirit(s);
   for (const m of G.movers) drawShip(m);
+  drawBits(); // v23.2 보스 기술의 물건들
   drawPet();
   drawAp(); // v22.1 견습
   drawJW();
@@ -1846,6 +1806,10 @@ function render() {
   for (const f of G.fx) if (f.t === 'num') drawNum(f, f.max ? f.life / f.max : 1);
   /* v16.2 요괴 탄은 내 효과 위에, 언제나 또렷하게 */
   for (const q of G.ebul) {
+    if (q.spr) {
+      drawBossBul(q);
+      continue;
+    }
     const x = R(q.x),
       y = R(q.y);
     b.fillStyle = q.col || '#ff5a8a';
@@ -1854,6 +1818,7 @@ function render() {
     b.fillStyle = '#fff';
     b.fillRect(x, y - 1, 1, 1);
   }
+  drawLamp(); // v23.2 「불 꺼진 산사」
   drawHpBar();
   if (window.__occ) window.__occ(cx, cy);
   b.restore();
@@ -2006,8 +1971,11 @@ function hud() {
     bb.hidden = false;
     bb.classList.toggle('mid', !!bt.mid);
     const a = bt.act;
-    $('#bossname').textContent = EN[bt.bossKind].n + (a ? ` · ${BSK[a].label}` : '');
-    const marks = bt.ults.map(u => `<s style="left:${u * 100}%"></s>`).join('');
+    $('#bossname').textContent = (hasPhase(bt) ? bossName(bt) : EN[bt.bossKind].n) + (a ? ` · ${BSK[a].label}` : '');
+    const morphs = hasPhase(bt) ? PHASE_AT.slice(bt.pn || 0) : [], // v23.2 흰 눈금: 모습을 바꾸는 체력
+      marks =
+        bt.ults.map(u => `<s style="left:${u * 100}%"></s>`).join('') +
+        morphs.map(u => `<s class="m" style="left:${u * 100}%"></s>`).join('');
     const box = $('#bossbb');
     if (box.dataset.m !== marks) {
       box.dataset.m = marks;
@@ -2034,10 +2002,11 @@ function toastBig(sub, main) {
   box.innerHTML = '';
   box.appendChild(d);
 }
-function toastUlt(who, name) {
+/* hint = 피하는 법 한 줄(v23.2, 없으면 이름만) */
+function toastUlt(who, name, hint) {
   const d = document.createElement('div');
   d.className = 'ult';
-  d.innerHTML = _t('<small>{who}의 필살기</small>{name}', {who: who, name: name});
+  d.innerHTML = _t('<small>{who}의 필살기</small>{name}', {who: who, name: name}) + (hint ? `<em>${hint}</em>` : '');
   const box = $('#toast');
   box.innerHTML = '';
   box.appendChild(d);

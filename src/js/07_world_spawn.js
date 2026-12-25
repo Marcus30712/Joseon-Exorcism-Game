@@ -132,8 +132,12 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
     const ap = !!(HSRC && HSRC.startsWith('ap:')),
       kT = ap ? 'capApT' : 'capT',
       kD = ap ? 'capApD' : 'capD';
-    const cap = e.maxHp * (e.mid ? MID_CAP : BOSS_CAP) * (ap ? apBossCapF() : 1);
-    if (G.time - (e[kT] ?? -9) >= 1) {
+    const cap = e.maxHp * bossCap(e) * (ap ? apBossCapF() : 1);
+    if (hasPhase(e)) {
+      // v23.2 변신하는 보스는 안 쓴 몫을 CAP_SAVE초까지 모아 둔다: 쓴 몫(kD)이 시간만큼 줄어 빚이 아니라 저축이 된다
+      e[kD] = Math.max(-(CAP_SAVE - 1) * cap, (e[kD] || 0) - cap * (G.time - (e[kT] ?? G.time)));
+      e[kT] = G.time;
+    } else if (G.time - (e[kT] ?? -9) >= 1) {
       e[kT] = G.time;
       e[kD] = 0;
     }
@@ -171,17 +175,19 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
       e.dotT = 2.5;
     }
   }
-  if (meta.set.nums && G.fx.length < CAP.n)
+  if (meta.set.nums && G.fx.length < CAP.n) {
+    const [x, y] = e.boss && bigBoss(e.kind) ? bossNumAt(e) : [e.x + vrnd(-2, 2), e.y - e.r - 2];
     G.fx.push({
       t: 'num',
-      x: e.x + vrnd(-2, 2),
-      y: e.y - e.r - 2,
+      x,
+      y,
       v: dmg,
       life: 0.5,
       max: 0.5,
       big: crit || dmg >= 80,
       crit
     });
+  }
   const now = performance.now();
   if (now - lastHit > 45) {
     lastHit = now;
@@ -794,8 +800,7 @@ const BSK = {
           const a = ((i + o) / n) * TAU;
           const c = spawnEnemy('baekyeou', P.x + Math.cos(a) * 95, P.y + Math.sin(a) * 75, {
             clone: true,
-            spr: e.spr,
-            sc: 2,
+            ...(bigBoss(e.kind) ? {spr: e.kind + '_s', sc: 1, big: true} : {spr: e.spr, sc: 2}), // v23.2
             r: 7,
             mode: 'tele',
             mt: 0.9
@@ -1510,11 +1515,7 @@ function spawnBoss(id, isMid) {
         (G.mods.eHp > 1 ? Math.sqrt(G.mods.eHp) : 1)
     )
   );
-  let ults = [];
-  if (!isMid) {
-    ults = (D.thr || [0.6, 0.25]).slice();
-    if (G.mods.extraUlt) ults.unshift(0.85);
-  } else if (G.mods.midUlt) ults = [0.5];
+  const ults = bossUlts(D, isMid);
   const e = spawnEnemy(id, G.P.x + Math.cos(a) * R0, G.P.y + Math.sin(a) * R0, {
     boss: true,
     mid: isMid,
@@ -1563,15 +1564,25 @@ function spawnBoss(id, isMid) {
 const bnm = e => e.taleN || EN[e.bossKind].n;
 function bossAI(e, dt) {
   const D = e.def;
+  if (phaseNext(e)) {
+    morphStart(e); // v23.2 필살기를 쓰는 중이어도 끊고 변신한다
+    return;
+  }
+  bMove(e, dt);
   if (e.ults.length && e.hp / e.maxHp <= e.ults[0] && !e.ulting) {
     e.ults.shift();
     G.pull = null;
+    bLand(e);
     if (e.inv) {
       e.inv = false;
       e.hidden = false;
     }
     let sk, name;
-    if (D.ults) {
+    const N = phaseDef(e);
+    if (N) {
+      sk = N.ult.sk;
+      name = N.ult.n;
+    } else if (D.ults) {
       const u = D.ults[e.ultI % D.ults.length];
       e.ultI++;
       sk = u.sk;
@@ -1583,7 +1594,7 @@ function bossAI(e, dt) {
     e.act = sk;
     e.ulting = true;
     BSK[sk].start(e);
-    toastUlt(bnm(e), name);
+    toastUlt(bnm(e), name, BSK[sk].hint && BSK[sk].hint());
     if (!G.flash) flash('120,0,0', 0.4);
     snd(60, 0.8, 'sawtooth', 0.07);
     return;
@@ -1599,7 +1610,10 @@ function bossAI(e, dt) {
   }
   e.cd -= dt;
   if (e.cd <= 0) {
-    if (G.mods.bossOrder) {
+    if (e.first) {
+      e.act = e.first;
+      e.first = null;
+    } else if (G.mods.bossOrder) {
       e.act = e.skills[e.si++ % e.skills.length];
     } else {
       const opts = e.skills.filter(s => s !== e.last);
@@ -1610,6 +1624,7 @@ function bossAI(e, dt) {
 }
 function bossDown(e) {
   G.pull = null;
+  if (G.morph && G.morph.e === e) G.morph = null;
   if (!e.mid && G.mode === 'normal' && STAGE_VFX[vfxSi()].dawn) G.dawnT = G.time; // v18.2 제10막 막 보스 뒤 새벽
 
   for (let i = 0; i < (e.mid ? 6 : 14); i++)
@@ -1645,6 +1660,8 @@ function bossDown(e) {
     }
   G.mid = null;
   G.ebul.length = 0;
+  G.bits.length = 0;
+  G.lamp = null;
   G.warns = G.warns.filter(w => w.friendly);
   G.ezones.length = 0;
   G.clearT = 1.8;
@@ -1655,6 +1672,10 @@ function update(dt) {
   const P = G.P;
   G.time += dt;
   G.dtNow = dt;
+  if (G.morph) {
+    morphTick(dt); // v23.2 보스가 변신하는 1.5초 동안 모두 멈춘다
+    return;
+  }
   if (G.clearT !== undefined) {
     G.clearT -= dt;
     if (G.clearT <= 0) {
@@ -1934,6 +1955,7 @@ function update(dt) {
     if (w.t <= 0) resolveWarn(w);
   }
   G.warns = G.warns.filter(w => w.t > 0);
+  if (G.lamp) lampTick(dt); // v23.2
   updEnemies(dt, P);
   for (const q of G.ebul) {
     if (q.hom) {
@@ -1945,10 +1967,15 @@ function update(dt) {
       q.vx = Math.cos(na) * s;
       q.vy = Math.sin(na) * s;
     }
+    if (q.path) q.path(q, dt, P); // v23.2 제 길로 움직이는 탄
+    if (q.emit && (q.et -= dt) <= 0) {
+      q.et += q.ev;
+      q.emit(q);
+    }
     q.x += q.vx * dt;
     q.y += q.vy * dt;
     q.life -= dt;
-    if (q.life > 0) {
+    if (q.life > 0 && !q.ghost) {
       const dd = (q.x - P.x) ** 2 + (q.y - P.y + 3) ** 2,
         hr = q.r + P.r - 1;
       if (dd < hr * hr) {
@@ -1965,6 +1992,7 @@ function update(dt) {
     }
   }
   G.ebul = G.ebul.filter(q => q.life > 0);
+  if (G.bits.length) G.bits = G.bits.filter(f => G.time - f.t0 < f.life);
   const mg = P.magnet;
   for (const g of G.gems) {
     const dx = P.x - g.x,
@@ -2492,7 +2520,7 @@ function updEnemies(dt, P) {
       }
       if (!e.fly) pushOut(e, e.r);
     }
-    if (d < e.r + P.r && P.iframe <= 0 && e.frz <= 0 && !e.inv && !(e.clT > 0) && !(e.prepT > 0)) {
+    if (d < e.r + P.r && P.iframe <= 0 && e.frz <= 0 && !e.inv && !(e.clT > 0) && !(e.prepT > 0) && !(e.hop > 0)) {
       damageFrom(e.elite ? e.kind : e.ek || null, e.dmg);
       if (e.vr === 'hex') P.slowT = 1.5;
     }
@@ -3259,6 +3287,8 @@ function damagePlayer(dmg) {
           e.ky += Math.sin(a) * 300;
         }
       G.ebul.length = 0;
+      G.bits = G.bits.filter(f => f.on); // 용오름의 물기둥은 장판이 남으므로 그림도 남긴다
+      G.lamp = null;
       G.warns = G.warns.filter(w => w.friendly);
       return;
     }

@@ -6,6 +6,7 @@ const ASSET_KINDS = [
   // [종류, 이름, README 접두, 기본 배율]
   ['char', '퇴마사·전직', 'char', 4],
   ['enemy', '요괴', 'e', 3],
+  ['form', '막 보스의 모습', 'e', 2],
   ['npc', '본부 사람', 'npc', 3],
   ['wander', '길에서 만나는 이', null, 3],
   ['sky', '하늘 손님', 'sky', 3],
@@ -52,8 +53,13 @@ function assetList() {
     );
   }
   for (const id in EN) {
-    const e = EN[id];
-    add('enemy', id, e.n, {t: 'spr', en: id}, {refine: true, used: e.st ? `제${e.st}막` : e.tale ? '설화' : ''});
+    const e = EN[id],
+      big = bigBoss(id); // v23.2 새로 그린 막 보스: 세 모습, 큰 그림이라 ×2
+    add('enemy', id, e.n, {t: 'spr', en: id}, {refine: true, used: e.st ? `제${e.st}막` : e.tale ? '설화' : '', ...(big ? {scale: 2} : {})});
+    if (big)
+      [BOSS[id].p2, BOSS[id].p3].forEach((F, i) =>
+        add('form', `${id}_${i + 2}`, F.n, {t: 'spr', en: id, form: i + 1}, {refine: true, used: `제${e.st}막 · ${e.n} ${i ? '세' : '두'} 번째 모습`})
+      );
   }
   for (const id in NPCS) add('npc', id, NPCS[id].n, {t: 'spr', npcLook: id}, {refine: true, used: NPCS[id].role || ''});
   // 장소 안내인(06_run.js GUIDE의 설명: 성황당 = 당 지기 할머니, 괴이 = 포도청 포졸, 샛길 = 길잡이 도깨비)
@@ -102,7 +108,7 @@ function assetSpr(d) {
       C = CHARS[cid];
     return charSpr(bi === undefined ? C.look : C.branches[bi].tiers[ti].look);
   }
-  if (d.en) return ESPR[d.en];
+  if (d.en) return d.form ? bossPic(d.en, d.form, 0) : ESPR[d.en];
   if (d.npcLook) {
     const l = NPCS[d.npcLook].look();
     return l ? charSpr(l) : GNPC[d.npcLook] || null; // 도깨비는 차림 대신 떠돌이 도깨비 그림

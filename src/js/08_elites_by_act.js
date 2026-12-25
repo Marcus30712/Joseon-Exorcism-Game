@@ -29,7 +29,7 @@ function playerMoveMul() {
 }
 /* 행동 전 경고(0.6~1초) — 퇴마사 쪽 피해는 없다(표시만) */
 function eWarn(x, y, r, t, by) {
-  warn({x, y, r, t, dmg: 0, col: '#ff8a3a', by}); // by: 그 자리에서 몸으로 치는 요괴(그림이 붉은 테로 그리게)
+  warn({x, y, r, t, dmg: 0, col: '#ff8a3a', by, el: 1}); // by: 그 자리에서 몸으로 치는 요괴(그림이 붉은 테로 그리게) · el: 엘리트가 하던 예고(막 보스가 변신하며 치울 때 남긴다, v23.2)
   return G.warns[G.warns.length - 1];
 } // 쓰러지면 거둘 수 있게 돌려줌
 

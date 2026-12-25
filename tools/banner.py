@@ -137,7 +137,7 @@ def at(frac):
     t=frac*tot; j=max(k for k in range(3600) if L[k]<=t) if t>0 else 0; return pts[j]
 for i,f in enumerate(bs):
     a=at((i+0.5)/len(bs))
-    items.append((cx+ORX*math.cos(a), cy+ORY*math.sin(a), up(f,5), 'boss%d'%i))
+    items.append((cx+ORX*math.cos(a), cy+ORY*math.sin(a), up(f,2 if f.width>=40 else 5), 'boss%d'%i))   # v23.2 새로 그린 큰 보스는 퇴마사와 같은 2배
 # 그림자 + 뒤에서 앞으로
 for x,y,im,k in sorted(items,key=lambda t:t[1]):
     sh=Image.new('RGBA',(im.width,8),(0,0,0,0)); ImageDraw.Draw(sh).ellipse([4,0,im.width-4,7],fill=(0,0,0,110))
