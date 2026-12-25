@@ -27,6 +27,11 @@ class BPX extends SPX {
     this.g.l(...this.at(x0, y0), ...this.at(x1, y1), c, Math.max(1, Math.round(t * this.k)));
     return this;
   }
+  // 점 하나
+  d(x, y, c) {
+    this.g.d(...this.at(x, y), c);
+    return this;
+  }
   // 네모: 아무리 작아도 한 칸은 칠한다
   r(x, y, w, h, c) {
     const [X, Y] = this.at(x, y),
@@ -929,14 +934,17 @@ function bitPic(name, k = 0) {
 }
 /* 도감·원정 고르기·설화 장면처럼 요괴 그림 표(ESPR)를 쓰는 곳은 1단계 첫 장을 받는다.
    이름 뒤에 _s가 붙은 것은 「천년 환영」 분신: 맞는 자리(7칸)에 어울리게 도형째 작게 다시 칠한 그림 */
-for (const id of Object.keys(BOSS_ART)) {
-  Object.defineProperty(ESPR, id, {configurable: true, enumerable: true, get: () => bossPic(id, 0, 0)});
-  const s = id + '_s';
-  Object.defineProperty(ESPR, s, {
-    configurable: true,
-    get: () => BOSS_PICS[s] || (BOSS_PICS[s] = BOSS_ART[id][0](0, 0.67))
-  });
+function regBossArt(ids) {
+  for (const id of ids) {
+    Object.defineProperty(ESPR, id, {configurable: true, enumerable: true, get: () => bossPic(id, 0, 0)});
+    const s = id + '_s';
+    Object.defineProperty(ESPR, s, {
+      configurable: true,
+      get: () => BOSS_PICS[s] || (BOSS_PICS[s] = BOSS_ART[id][0](0, 0.67))
+    });
+  }
 }
+regBossArt(Object.keys(BOSS_ART));
 /* 과업 배지·도움말처럼 작은 칸에는 1단계 얼굴만 28×28칸 오려 쓴다: [왼쪽, 위] */
 const BOSS_FACE = {dokchief: [11, 2], gumiho: [17, 1], gangcheol: [45, 3], imugi: [39, 4], eoduk: [15, 16]};
 function bossFace(id) {

@@ -105,6 +105,7 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
     ebul: [],
     bits: [], // v23.2 보스 기술의 물건들(보이기만 함)
     lamp: null, // v23.2 어둑시니의 등불 {t, max, L}
+    doll: null, // v23.5 염매의 짚 인형 {x, y, px, py, hit}
     gems: [],
     items: [],
     fx: [],
@@ -1105,7 +1106,7 @@ function rushRound() {
             p2: g.borrow ? _t(' + 빌린 기술 {borrow}', {borrow: g.borrow}) : '',
             hp: g.hp,
             p3: g.ult ? _t(' · 필살기 한 번 더') : ''
-          }) + (D.p2 ? _t(' 싸우는 동안 두 번 모습을 바꾼다.') : ''),
+          }) + (D.p2 ? _t(' 싸우는 동안 두 번 모습을 바꾼다.') : D.m2 ? _t(' 싸우는 동안 한 번 모습을 바꾼다.') : ''),
         f: () => {
           show(null);
           G.rushG = g;
@@ -1944,6 +1945,7 @@ function taleAct(i, heal = true) {
   G.ebul.length = 0;
   G.bits = [];
   G.lamp = null;
+  G.doll = null;
   G.warns = [];
   G.scars = [];
   G.ezones = [];

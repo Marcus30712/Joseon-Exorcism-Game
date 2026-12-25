@@ -46,7 +46,7 @@ const Z_RED = '#ff5040',
 function zDanger(o) {
   if (o.friendly) return 'mine';
   if (o.slow) return 'slow';
-  return o.dmg === 0 && !o.by && !o.leap ? 'sign' : 'hurt';
+  return o.dmg === 0 && !o.by && !o.leap && !o.hex ? 'sign' : 'hurt'; // hex = 짚 인형이 맞으면 내가 다치는 것(v23.5)
 }
 /* 그리는 크기 = 맞는 크기. 몸으로 치는 것(by)은 경고 자체의 피해가 0이고 그 요괴의 몸에 닿으면 다친다 */
 const zHalfW = w => (w.by ? w.by.r : w.w / 2),
@@ -404,6 +404,7 @@ function zWarnOver(w, q, night, hot) {
     b.fill();
   }
   if (q.art && WT[q.mat] && !w.thing) WT[q.mat](w, q); // thing: 제 물건이 따로 떨어지는 경고(v23.2 막 보스)
+  if (w.num) drawHoleNum(w, q.k); // v23.5 체 구멍이 터지는 차례(절약 모드에서도)
   b.globalAlpha = 1;
   zPut(zRing(r, hot ? Z_HOT : Z_RED, {out: Z_DARK}), w.x, w.y);
   if (r >= 9)

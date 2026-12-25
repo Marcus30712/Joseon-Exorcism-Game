@@ -3,7 +3,7 @@ const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 const set=(st)=>{newGame('seonbi',null,0,'normal');G.queue.length=0;show(null);G.stage=st;G.midDone=true;G.mid=null;G.enemies.length=0;G.weapons.length=0;G.P.hp=G.P.maxHp=1e9;};
 const run=(sec,each)=>{for(let i=0;i<Math.round(sec*60);i++){G.P.hp=G.P.maxHp;G.P.xp=0;G.queue.length=0;if(modal)show(null);G.eliteT=999;G.spawnT=999;G.potT=999;if(each&&each(i)===false)break;update(1/60);}};
 const SB=[['beomnam',2],['gomnaru',3],['gildal',4]];
-for(const [id,st] of SB){ok(STAGES[st].elite2===id,(st+1)+'막 elite2 '+id);ok(ESPR2[id]&&ESPR2[id].length===3&&ESPR2[id].every(v=>v.w===12&&v.hgt===16),id+' 세 장 12×16');}
+for(const [id,st] of SB){ok(STAGES[st].elite2===id,(st+1)+'막 elite2 '+id);ok(ESPR2[id]&&ESPR2[id].length===3&&ESPR2[id].every((v,f)=>v===elitePic(id,f)),id+' 세 장(v23.5 새 그림, 크기는 elite_art)');}
 ok(EN.gomsaekki&&EN.gomsaekki.helper&&!DOGAM_IDS.includes('gomsaekki'),'새끼 곰 = 보조물');
 if(EN.beomnam){
  // ① 범: 웅크림(경고 1초, 떨어질 자리) 뒤에만 도약 · 7초 간격 · 반지름 40 안만 다침

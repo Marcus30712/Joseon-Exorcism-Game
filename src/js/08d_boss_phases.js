@@ -1,25 +1,41 @@
-/* ======================= v23.2 막 보스의 변신 =======================
-   설계: docs/superpowers/specs/2026-12-24-act-bosses-design.md
-   체력 70%와 40%에서 1.5초 동안 모두 멈추고 모습이 바뀐다. 단계마다 기술과 필살기가 다르다.
+/* ======================= v23.2 막 보스의 변신 · v23.5 중간 보스의 변신 =======================
+   설계: docs/superpowers/specs/2026-12-24-act-bosses-design.md · 2026-12-25-mids-and-elites-design.md
+   막 보스는 체력 70%와 40%에서 1.5초 동안 모두 멈추고 모습이 바뀐다. 단계마다 기술과 필살기가 다르다.
    표는 BOSS[id].p2 · p3 = {n 이름, col 빛깔, drop 빠지는 기술(2단계만), add 새 기술, ult {n, sk}, say 한마디}.
-   표가 없는 보스와 중간 보스로 나온 보스는 예전과 똑같이 돈다. 체력·피해·맞는 자리·빠르기는 바꾸지 않는다 */
+   중간 보스는 체력 50%에서 한 번, 1.1초. 표는 BOSS[id].m2 = {n, col, add, say, hint 새 기술을 피하는 법}이고, 지금 기술은 하나도 빠지지 않는다.
+   표가 없는 보스는 예전과 똑같이 돈다. 체력·피해·맞는 자리·빠르기는 바꾸지 않는다 */
 const PHASE_AT = [0.7, 0.4],
   PHASE_CAP = [0.06, 0.04, 0.03], // 단계마다 1초에 깎일 수 있는 최대 체력
   CAP_SAVE = 3, //                  안 쓴 몫을 몇 초까지 모아 두는가. 1초마다 셈을 새로 하면 가끔 크게 때리는 무기의 한 방이 잘려 1막 보스전이 1.6배 길어졌다
   MORPH_T = 1.5,
+  MID_AT = 0.5,
+  MORPH_MID = 1.1,
   SAY_T = 2.6; // 새 모습이 하는 말이 떠 있는 시간
-const hasPhase = e => !e.mid && !!(e.def && e.def.p2);
-/* 지금 모습의 표(1단계면 null). e.pn = 지금까지 변신한 횟수 */
-const phaseDef = e => (e.pn ? (e.pn === 2 ? e.def.p3 : e.def.p2) : null);
+/* 모습을 바꾸는 체력과 그때의 표 [[체력, 표], …] */
+const formsOf = D =>
+  D.p2
+    ? [
+        [PHASE_AT[0], D.p2],
+        [PHASE_AT[1], D.p3]
+      ]
+    : D.m2
+      ? [[MID_AT, D.m2]]
+      : [];
+/* 두 번 변하는 막 보스가 중간 보스로 나오면 변하지 않는다. 한 번 변하는 중간 보스는 막 보스 자리(원정)에서도 변한다 */
+const phases = e => (!e.def || (e.mid && e.def.p2) ? [] : formsOf(e.def));
+const hasPhase = e => phases(e).length > 0;
+/* 지금 모습의 표(첫 모습이면 null). e.pn = 지금까지 변신한 횟수 */
+const phaseDef = e => (e.pn ? (formsOf(e.def)[e.pn - 1] || [])[1] || null : null);
 const phaseNext = e => {
-  const n = e.pn || 0,
-    to = hasPhase(e) && (n ? n === 1 && e.def.p3 : e.def.p2);
-  return to && e.hp / e.maxHp <= PHASE_AT[n] ? to : null;
+  const q = phases(e)[e.pn || 0];
+  return q && e.hp / e.maxHp <= q[0] ? q[1] : null;
 };
-const bossCap = e => (hasPhase(e) ? PHASE_CAP[e.pn || 0] : e.mid ? MID_CAP : BOSS_CAP);
-/* 필살기를 쓰는 체력 */
+/* 1초에 깎일 수 있는 최대 체력. 단계마다 다르고 안 쓴 몫을 모아 두는 것은 두 번 변하는 막 보스뿐 */
+const capSaves = e => hasPhase(e) && !!e.def.p2;
+const bossCap = e => (e.mid ? MID_CAP : capSaves(e) ? PHASE_CAP[e.pn || 0] : BOSS_CAP);
+/* 필살기를 쓰는 체력. 중간 보스는 어려움과 액운 8에서만 쓰는데, 절반에서 모습을 바꾸는 중간 보스는 그 자리를 비켜 25%에 */
 function bossUlts(D, mid) {
-  if (mid) return G.mods.midUlt ? [0.5] : [];
+  if (mid) return G.mods.midUlt ? [D.m2 ? 0.25 : 0.5] : [];
   const l = D.p2 ? [0.85, 0.6, 0.25] : (D.thr || [0.6, 0.25]).slice();
   if (G.mods.extraUlt) l.unshift(D.p2 ? 0.95 : 0.85);
   return l;
@@ -36,6 +52,7 @@ function bossClear(e) {
   e.inv = e.hidden = false;
   bLand(e);
   G.lamp = null;
+  dollClear(); // v23.5
   G.bits.length = 0;
   G.pull = null;
   G.wind = null;
@@ -48,19 +65,22 @@ function bossClear(e) {
 }
 function morphStart(e) {
   const n = e.pn || 0,
-    to = n ? e.def.p3 : e.def.p2;
-  e.ults = e.ults.filter(u => u <= PHASE_AT[n]); // 쓰지 못하고 지나간 필살기는 버린다
+    [at, to] = phases(e)[n],
+    t = e.def.m2 ? MORPH_MID : MORPH_T;
+  e.ults = e.ults.filter(u => u <= at); // 쓰지 못하고 지나간 필살기는 버린다
   bossClear(e);
   e.flash = 0;
-  G.morph = {e, t: MORPH_T, to, n: n + 1};
-  toastMorph(bnm(e), to.n);
+  G.morph = {e, t, max: t, to, n: n + 1};
+  toastMorph(bnm(e), to.n, to.hint);
   flash('255,240,220', 0.35);
   snd(70, 1.2, 'sawtooth', 0.07);
 }
-function toastMorph(who, name) {
+/* hint = 새 기술을 피하는 법 한 줄(중간 보스만) */
+function toastMorph(who, name, hint) {
   const d = document.createElement('div');
   d.className = 'ult';
-  d.innerHTML = _t('<small>{who}, 모습을 바꾸다</small>{name}', {who: who, name: name});
+  d.innerHTML =
+    _t('<small>{who}, 모습을 바꾸다</small>{name}', {who: who, name: name}) + (hint ? `<em>${hint}</em>` : '');
   const box = $('#toast');
   box.innerHTML = '';
   box.appendChild(d);
@@ -84,7 +104,7 @@ function morphTick(dt) {
     G.flash.t -= dt;
     if (G.flash.t <= 0) G.flash = null;
   }
-  if (was > MORPH_T * 0.4 && M.t <= MORPH_T * 0.4) {
+  if (was > M.max * 0.4 && M.t <= M.max * 0.4) {
     e.pn = M.n; // 여기서부터 새 모습
     e.sayT = G.time + SAY_T;
     particle(e.x, e.y - 30, M.to.col, 40, 150, 0.8);
@@ -92,7 +112,7 @@ function morphTick(dt) {
   }
   if (M.t > 1e-6) return;
   const D = M.to,
-    drop = D.drop || e.def.skills; // 3단계에는 1단계 기술이 하나도 남지 않는다. 빌린 기술은 남는다
+    drop = e.def.m2 ? [] : D.drop || e.def.skills; // 막 보스의 3단계에는 1단계 기술이 하나도 남지 않는다. 빌린 기술은 남는다. 중간 보스는 모두 남는다
   G.morph = null;
   e.pn = M.n;
   e.skills = D.add.concat(e.skills.filter(k => !drop.includes(k) && !D.add.includes(k)));
@@ -151,9 +171,13 @@ function orbitPath(q, dt) {
 }
 const bFire = (x, y, r, life) => G.ezones.push({x, y, r, life, max: life, dmg: 6 + G.stage * 3, col: '#ff6a3a'});
 /* 뛰어올라 (x, y)에 내려앉는다. 예고의 뒤쪽 절반 동안 날고(e.hop = 그림이 떠오른 높이), 떠 있는 동안에는 몸에 닿아도 다치지 않는다 */
-function bLeap(e, x, y, r, t, o, h = 46) {
+function bHop(e, x, y, t, h = 46) {
   e.dash = e.at = null;
   e.lp = {x0: e.x, y0: e.y, x, y, t, max: t, h};
+}
+/* 뛰어내리며 내려앉는 원 안을 때린다 */
+function bLeap(e, x, y, r, t, o, h) {
+  bHop(e, x, y, t, h);
   warn({x, y, r, t, dmg: bdmg(), fx: 'slam', ...o});
 }
 function bPlace(e, x, y) {

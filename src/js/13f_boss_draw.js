@@ -1,19 +1,24 @@
 /* ======================= v23.2 새 막 보스 그리기 =======================
    그림과 그림 고르기는 02b에 있다. 여기서는 판의 난수(rand·rnd)를 쓰지 않는다 */
-/* 이 막에 나올 보스의 여섯 장을 한 장면에 한 장씩 미리 만든다(한 장에 14밀리초쯤이라 한꺼번에 만들면 멈칫한다) */
+/* 이 막에 나올 큰 그림을 나오는 차례대로: 엘리트 → 중간 보스 → 그 뒤의 엘리트 → 막 보스 (v23.5) */
+function warmIds() {
+  if (G.boss) return [G.boss.kind];
+  const s = curStg();
+  if (G.mode === 'tale') return [s.elite, TALES[G.tale.id].acts[G.tale.act].boss];
+  return G.mode === 'normal' ? [s.elite, s.mid, s.elite2, s.boss] : [];
+}
+/* 한 장면에 한 장씩 미리 만든다(큰 보스는 한 장에 14밀리초쯤이라 한꺼번에 만들면 멈칫한다) */
 function bossWarm() {
-  const id = G.boss
-    ? G.boss.kind
-    : G.mode === 'normal'
-      ? curStg().boss
-      : G.mode === 'tale' && TALES[G.tale.id].acts[G.tale.act].boss;
-  if (!bigBoss(id)) return;
-  for (let k = 0; k < 6; k++) {
-    const n = k >> 1;
-    if (BOSS_PICS[id + n + (k & 1)]) continue;
-    bossPic(id, n, k & 1).n; // n을 읽어야 다듬은 그림까지 만들어진다
-    if (id === 'imugi') for (let j = 0; j < 4; j++) segPic(n, j).n; // 몸마디는 아주 작다
-    return;
+  for (const id of warmIds()) {
+    const big = bigBoss(id),
+      N = big ? BOSS_ART[id].length * 2 : newElite(id) ? 3 : 0;
+    for (let k = 0; k < N; k++) {
+      const n = k >> 1;
+      if (big ? BOSS_PICS[id + n + (k & 1)] : ELITE_PICS[id + k]) continue;
+      (big ? bossPic(id, n, k & 1) : elitePic(id, k)).n; // n을 읽어야 다듬은 그림까지 만들어진다
+      if (id === 'imugi') for (let j = 0; j < 4; j++) segPic(n, j).n; // 몸마디는 아주 작다
+      return;
+    }
   }
 }
 /* 지금 그릴 그림. 아직 만들지 않은 장면이면 다른 장면으로 대신한다 */
@@ -23,8 +28,13 @@ function bossNow(e) {
     k = e.kind + n;
   return BOSS_PICS[k + f] || BOSS_PICS[k + (1 - f)] || bossPic(e.kind, n, f);
 }
-/* 큰 그림에서는 피해 숫자를 가슴 높이에 띄운다 */
-const bossNumAt = e => [e.x + vrnd(-14, 14), e.y - 34 - (e.pn || 0) * 8 + vrnd(-8, 8)];
+/* 큰 그림에서는 피해 숫자를 가슴 높이에 띄운다. 막 보스보다 작은 중간 보스는 그림 높이에 맞춘다(v23.5) */
+function bossNumAt(e) {
+  const x = e.x + vrnd(-14, 14);
+  if (!e.def.m2) return [x, e.y - 34 - (e.pn || 0) * 8 + vrnd(-8, 8)];
+  const h = bossNow(e).hgt;
+  return [x, e.y - h * 0.52 + vrnd(-0.13, 0.13) * h];
+}
 /* 하얗게 보일 때인가. 맞으면 하얘지되, 여러 무기에 쉴 새 없이 맞아도 그림이 보이게 0.4초에 한 번 0.07초까지만(e.wt = 마지막으로 하얘진 때, 여기서만 읽음).
    변신할 때는 빠르게 번쩍인다. 설정 「화면 번쩍임」을 끄면 하얀 채로 있다가 바뀐다 */
 function bossFlash(e) {
@@ -94,8 +104,9 @@ function bubClear(q, x, y, w, h, hero, VH) {
   const g = Math.round(h * 0.2),
     tight = -Math.round(h * 0.1), // 글 위아래의 빈 곳은 높이의 5분의 1쯤
     seen = note ? all.concat([note]) : all,
-    to = near(seen, g) ?? near(seen, tight) ?? near(all, g) ?? near(all, tight) ?? y,
-    M = bubMove,
+    to = near(seen, g) ?? near(seen, tight) ?? near(all, g) ?? near(all, tight) ?? y;
+  if (q.call) return Math.round(to); // 부르는 자리는 땅에 박혀 있다
+  const M = bubMove,
     same = M.txt === q.txt && G.time - M.at < 0.3;
   bubMove = {txt: q.txt, at: G.time, dy: same ? M.dy + (to - y - M.dy) * 0.3 : to - y}; // 자리가 바뀌면 미끄러지듯
   return Math.round(y + bubMove.dy);
@@ -161,7 +172,18 @@ const BIT_DRAW = {
 function drawBits() {
   for (const f of G.bits) {
     const u = G.time - f.t0;
-    if (u >= 0 && u < f.life) BIT_DRAW[f.m](f, u, bitPic(f.spr, Math.floor(G.time * 10)));
+    if (u < 0 || u >= f.life) continue;
+    BIT_DRAW[f.m](f, u, bitPic(f.spr, Math.floor(G.time * 10)));
+    // 장산범이 부르는 말(v23.5)
+    if (f.say)
+      BUBQ.push({
+        x: f.x - RCX,
+        y: f.y - 10 - RCY,
+        txt: f.say,
+        col: '#8a6ac0',
+        call: 1,
+        a: clamp((f.life - u) / 0.2, 0, 1)
+      });
   }
   b.globalAlpha = 1;
 }

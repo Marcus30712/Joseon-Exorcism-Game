@@ -485,6 +485,7 @@ function entK(e) {
   if (!hdOn()) return 1;
   const k = meta.set.ent;
   if (!e) return k;
+  if (newElite(e.kind)) return 1; // v23.5 새 그림의 엘리트도 1배
   if (e.boss || e.clone) {
     if (e.big || (e.boss && (bigBoss(e.kind) || (EN[e.kind] && EN[e.kind].proc === 'geuseunde')))) return 1; // v23.2 새 그림의 보스(와 그 분신)는 이미 커서 1배
     return Math.min(k, 1.5);
@@ -622,7 +623,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.4.1',
+const GAME_VER = 'v23.5',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};

@@ -25,7 +25,8 @@ const BL_SIZE = [
   {rx: 33, ry: 13, len: 74},
   {rx: 54, ry: 20, len: 104}
 ];
-const blSizeOf = e => (e.boss ? (bigBoss(e.kind) ? 3 : 2) : e.elite || entK(e) >= 1.5 ? 1 : 0); // 「캐릭터·요괴 크기」를 키우면 피도 한 단계 크게
+const blSizeOf = e =>
+  e.boss ? (bigBoss(e.kind) && BOSS_ART[e.kind].length > 2 ? 3 : 2) : e.elite || entK(e) >= 1.5 ? 1 : 0; // 「캐릭터·요괴 크기」를 키우면 피도 한 단계 크게
 /* f 밝은 피 · w 젖은 빛 · m 마르는 피 · d 마른 피 · o 마른 가장자리. 붉은 쪽도 경고의 붉은색(#ff3a2a)에서 멀리 둔다 */
 const BL_HUE = {
   [TRB]: {f: '#7e0f18', w: '#94161e', m: '#5a0c14', d: '#3e090f', o: '#2c0a0e'},
