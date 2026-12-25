@@ -22,7 +22,7 @@ def run(path, rich):
         if rich: pg.evaluate(RICH)
         for i, (name, js) in enumerate(SCEN):
             if i: pg.reload(); pg.wait_for_timeout(350)
-            pg.evaluate("()=>{const f=Math.random;Math.random=()=>f();}")   # v20.3.1 불러온 뒤 감싸 새 판의 판 난수도 시험 난수를 따르게   # 화면마다 새로 열어 앞 화면의 상태가 새지 않게
+            pg.evaluate("()=>{const f=Math.random;Math.random=()=>f();if(typeof fullOn==='function'){fullOn=()=>true;for(const e of document.querySelectorAll('#title .codebox'))e.style.display='none';}}")   # v20.3.1 불러온 뒤 감싸 새 판의 판 난수도 시험 난수를 따르게   # 화면마다 새로 열어 앞 화면의 상태가 새지 않게
             pg.evaluate(f"()=>{{window.__seed({i+7});window.__txt=[];try{{if(typeof G!=='undefined'&&G&&modal)show(null);}}catch(e){{}}try{{{js}}}catch(e){{window.__err=String(e);}}}}")
             pg.wait_for_timeout(250)
             snap = pg.evaluate(SNAP, name); snap['err'] = pg.evaluate("()=>{const e=window.__err||'';window.__err='';return e;}")

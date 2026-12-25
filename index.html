@@ -299,6 +299,16 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .tag{display:inline-block;font:10px var(--f-pix);padding:1px 5px;background:var(--sumi);color:var(--hanji);vertical-align:middle}
 #diffChips button,#titleDiffChips button{font:15px var(--f-disp);min-width:76px}
 .titlediff{display:flex;flex-direction:column;gap:6px;align-items:center}
+.codebox{display:flex;flex-direction:column;gap:6px;align-items:center;width:100%;max-width:330px;margin:0 auto}
+.codebox[hidden]{display:none}
+.codebox>span{font:13px var(--f-disp);color:var(--gold)}
+.codebox .cf{display:flex;gap:8px;width:100%}
+.codebox .hint{margin:0;text-align:center}
+.codebox .bad{color:#ff9a8a;min-height:1.3em}
+.codebox .bad:empty{display:none}
+.codein{flex:1;min-width:0;height:44px;box-sizing:border-box;background:#17121a;border:1px solid #4a3a30;border-radius:0;color:#efe6d2;font-size:16px;font-family:inherit;padding:0 12px;text-align:center;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.codein:focus{outline:2px solid var(--gold);outline-offset:1px}
+.codebox .btn.small{height:44px}
 .titlediff span{font:13px var(--f-disp);color:var(--gold)}
 .slot.pet{border-color:#d8862a}
 .sthead{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0}
@@ -404,6 +414,10 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
     <p class="hint mig" id="rescueNone" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없고 백업도 없어 처음부터 시작합니다. 저장 코드를 복사해 둔 것이 있다면 설정 → 「저장 코드」에서 불러오세요.</p>
     <div class="chars" id="chars"></div>
     <div class="titlediff"><span>난이도</span><div class="chips" id="titleDiffChips"></div><p class="hint" id="titleDiffDesc"></p></div>
+    <div class="codebox" id="codeBox"><span>무료 플레이 · 제1막~제5막</span>
+      <div class="cf"><input class="codein" id="codeIn" type="text" placeholder="완전판 코드" aria-label="완전판 코드" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn small" id="codeGo">확인</button></div>
+      <p class="hint bad" id="codeMsg" role="status"></p><p class="hint">코드를 넣으면 제6막부터 압록강까지 모두 열립니다.</p></div>
+    <div class="codebox" id="fullBox" hidden><span>완전판</span><p class="hint">코드가 확인되었습니다. 제15막 압록강까지 이어집니다.</p></div>
     <div class="row">
       <button class="btn" id="startBtn" disabled>출정 준비</button>
       <button class="btn ghost" id="helpBtn">도움말 · 팁</button>
@@ -415,7 +429,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
       <button class="btn ghost" id="labBtn" hidden>조합 시험장</button>
     </div>
     <p class="coinline" id="titleCoins"></p>
-    <p class="ver" id="verTag">v23.2.1</p>
+    <p class="ver" id="verTag">v23.3</p>
     <p class="hint">이동 <kbd>WASD</kbd> <kbd>방향키</kbd> · 모바일은 화면을 끌어서 이동 · 공격은 자동 · 일시정지 <kbd>ESC</kbd> · 상태창 <kbd>C</kbd><br>레벨 10·20·30·40·50에 전직합니다. 성황당에 머물러 기도하면 신령이 축복을 내립니다.<br>막 사이 주막에서 엽전을 쓰고, 보스의 붉은 예고 장판을 피하세요. 위급할 때는 도사 전우치가 돕습니다.<br>처음에는 선비만 출정할 수 있습니다. 퇴마록 과업을 이루면 다른 퇴마사가 열립니다.</p>
   </section>
 
@@ -500,6 +514,15 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
     <h2 id="pickTitle"></h2>
     <p class="lede" id="pickLede"></p>
     <div class="cards" id="pickCards"></div>
+  </section>
+
+  <section class="screen" id="code" hidden>
+    <div class="eyebrow">FULL VERSION</div>
+    <h2>완전판 코드</h2>
+    <p class="lede">코드를 넣으면 이 기기에 기억됩니다. 하던 출정은 그대로 이어집니다.</p>
+    <div class="codebox"><div class="cf"><input class="codein" id="codeIn2" type="text" placeholder="완전판 코드" aria-label="완전판 코드" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn small" id="codeGo2">확인</button></div>
+      <p class="hint bad" id="codeMsg2" role="status"></p></div>
+    <div class="row"><button class="btn ghost" id="codeBack">돌아가기</button></div>
   </section>
 
   <section class="screen" id="bless" hidden>
@@ -799,6 +822,7 @@ Object.assign(I18N.zh,{"나리":"大人","의원님":"大夫","만신님":"万�
 Object.assign(I18N.zh,{"대장장이":"铁匠","무기 하나를 내려놓고 셋 가운데 하나로 바꾼다(레벨 −1).":"放下一件武器，从三件中换一件（等级 −1）。","보패상":"法器商","보패 하나를 내려놓고 셋 가운데 하나로 바꾼다(레벨 −1).":"放下一件法器，从三件中换一件（等级 −1）。","바꿀 수 있는 무기가 없다.":"没有可以更换的武器。","바꿀 수 있는 보패가 없다.":"没有可以更换的法器。","합공":"合击","★진화":"★进化","인장 {n}":"印章 {n}","한계 돌파 +{n}":"极限突破 +{n}","그만두기":"作罢","엽전을 내지 않고 주막으로 돌아간다.":"不付铜钱，回到酒馆。","{n} 대신 들 무기":"代替{n}的武器","{n} 대신 찰 보패":"代替{n}的法器","들어올 것은 Lv {lv}로 받는다. 값 {p}닢.":"换来的以 Lv {lv} 获得。价格 {p} 枚。","Lv {lv}":"Lv {lv}","{a} → {b}":"{a} → {b}","대장장이 · 내려놓을 무기":"铁匠 · 要放下的武器","보패상 · 내려놓을 보패":"法器商 · 要放下的法器","내려놓은 무기 자리에 다른 무기를 들인다. 시작 무기와 직업 기술은 바꿀 수 없다.":"在放下的武器位置换上别的武器。初始武器和职业技能不能更换。","내려놓은 보패 자리에 다른 보패를 찬다.":"在放下的法器位置佩上别的法器。","바꾸면 사라짐: {l}":"更换后失去：{l}","Lv {lv}로 바뀐다.":"换后为 Lv {lv}。"});   // 80_tav_swap.json
 Object.assign(I18N.zh,{"한국민족문화대백과사전 「도깨비」(도깨비불)":"韩国民族文化大百科辞典《鬼怪》（鬼火）","『도시전승설화자료집성』(민속원, 2009)에 실렸다는 현대 구전 괴담":"据称收录于《都市传承说话资料集成》（民俗苑，2009）的现代口传怪谈","한국민족문화대백과사전 「도깨비」":"韩国民族文化大百科辞典《鬼怪》","둔갑한 쥐":"化人鼠","사람으로 둔갑하는 쥐. 떼로 빠르게 달려든다.":"会变成人的老鼠。成群飞快地扑来。","한국민족문화대백과사전 「쥐둔갑 설화」":"韩国民族文化大百科辞典《老鼠变人传说》","한국민족문화대백과사전 「여우」":"韩国民族文化大百科辞典《狐狸》","승냥이":"豺","산에서 내려온 굶주린 승냥이.":"从山里下来的饿豺。","게임에서 지은 요괴":"本游戏原创妖怪","한국민속대백과사전 「호환」":"韩国民俗大百科辞典《虎患》","세눈박이":"三眼犬","갯도깨비":"海滩鬼怪","물고기 탈을 쓴 듯한 갯가의 도깨비. 뛰어오르며 다가온다.":"像戴着鱼面具的海边鬼怪。蹦跳着逼近。","금비늘":"金鳞","한국민족문화대백과사전 「인어」":"韩国民族文化大百科辞典《人鱼》","민간에 두루 전하는 귀신 이야기":"民间广为流传的鬼故事","한국민족문화대백과사전 「몽달귀신」":"韩国民族文化大百科辞典《光棍鬼》","한국민족문화대백과사전 「메뚜기」(메뚜기 떼의 피해)":"韩国民族文化大百科辞典《蝗虫》（蝗灾）","어미 황충":"母蝗","독침벌레":"毒针虫","한국민족문화대백과사전 「주둥이 닷 발 꽁지 닷 발」(조마구 설화)":"韩国民族文化大百科辞典《嘴长五庹尾长五庹》（矮鬼传说）","설산야차":"雪山夜叉","한국민족문화대백과사전 「천룡팔부」(야차)":"韩国民族文化大百科辞典《天龙八部》（夜叉）","예부터 두루 쓰이는 말":"自古通用的说法","검은 물수리":"黑鹗","밤울음새":"夜啼鸟","밤에 우는 새. 내리꽂힌다.":"在夜里啼叫的鸟。会俯冲而下。","한국민족문화대백과사전 「혼쥐 설화」":"韩国民族文化大百科辞典《魂鼠传说》","예부터 두루 쓰이는 말(귀신의 울음소리)":"自古通用的说法（鬼的哭声）","두루 쓰이는 말":"通用的说法","제주 전승으로 알려진 이름":"据传出自济州的名称","한국민족문화대백과사전 「경주 왕가수」(두두리)":"韩国民族文化大百科辞典《庆州王家薮》（木魅）","민간에 전하는 이야기":"民间流传的故事","예부터 두루 쓰이는 말(배를 삼킬 만한 물고기)":"自古通用的说法（大得能吞舟的鱼）","키다리귀":"高个鬼","지붕보다 키가 큰 귀신.":"个子比屋顶还高的鬼。","네머리 지네":"四头蜈蚣","머리가 넷인 지네.":"长着四个脑袋的蜈蚣。","한국민족문화대백과사전 「귀신」":"韩国民族文化大百科辞典《鬼神》","한국민족문화대백과사전 「영노」":"韩国民族文化大百科辞典《影奴》","한국민족문화대백과사전 「야광이 쫓기」":"韩国民族文化大百科辞典《驱夜光鬼》","2000년대부터 퍼진 현대 괴담":"2000年代起流传的现代怪谈","한국민족문화대백과사전 「최고운전」":"韩国民族文化大百科辞典《崔孤云传》","새우 대왕":"虾大王","집채만 한 새우.":"有房子那么大的虾。","조선왕조실록 중종 1년 9월 2일 기사(염매)":"《朝鲜王朝实录》中宗1年9月2日条（厌魅）","한국민족문화대백과사전 「잡귀」":"韩国民族文化大百科辞典《杂鬼》","설산 괴수":"雪山怪兽","눈 덮인 산에 산다는 흰 괴수.":"相传住在雪山上的白色怪兽。","한국민족문화대백과사전 「심화요탑 설화」":"韩国民族文化大百科辞典《心火绕塔传说》","한국민족문화대백과사전 「강릉 관노탈놀이」":"韩国民族文化大百科辞典《江陵官奴假面戏》","게임에서 지은 요괴(전우치는 고전소설 『전우치전』의 인물)":"本游戏原创妖怪（田禹治是古典小说《田禹治传》中的人物）","한국민족문화대백과사전 「여우」(구미호)":"韩国民族文化大百科辞典《狐狸》（九尾狐）","용이 되지 못해 심술을 부린다는 짐승. 바람과 우박을 몰고 온다.":"相传因没能化龙而作恶的野兽。会招来狂风和冰雹。","향토문화전자대전 「용이 못된 강철」(창원) · 바람과 우박은 게임 속 각색":"乡土文化电子大典《没能化龙的罡铁》（昌原）· 狂风和冰雹为游戏改编","한국민속대백과사전 「이무기」":"韩国民俗大百科辞典《蛟》","한국민족문화대백과사전 「잡귀」(두억시니) · 표준어는 「어둑서니」":"韩国民族文化大百科辞典《杂鬼》（同类恶鬼）· 韩语标准词形略有不同","쇠를 먹고 커지는 괴물. 죽일 수 없다지만 불에는 약하다.":"吃铁长大的怪物。据说杀不死，却怕火。","한국민족문화대백과사전 「불가사리」":"韩国民族文化大百科辞典《不可杀》","한국민족문화대백과사전 「삼재」(머리 셋에 몸 하나인 매 부적)":"韩国民族文化大百科辞典《三灾》（三头一身的鹰符）","한국민족문화대백과사전 「저승사자」":"韩国民族文化大百科辞典《阴间使者》","현평효 『제주도방언연구』(1985)에 실렸다는 제주 말":"据称收录于玄平孝《济州岛方言研究》（1985）的济州方言","<div class=\"dogam\">{p}</div><p class=\"credit\">요괴 이름과 유래는 한국민족문화대백과사전·한국민속대백과사전 등 공개 자료를 따랐고(요괴마다 출처 표기), 일부는 게임에서 지었습니다. 2부 요괴는 『산해경』을 따랐습니다. 게임 속 행동은 놀이에 맞게 지어냈습니다. 참고 문헌: 고성배, 『한국 요괴 도감』(위즈덤하우스, 2019).</p>":"<div class=\"dogam\">{p}</div><p class=\"credit\">妖怪的名称与来历依据韩国民族文化大百科辞典、韩国民俗大百科辞典等公开资料（每种妖怪均标注出处），一部分为本游戏原创。第2部的妖怪依据《山海经》。游戏中的行为则为配合玩法而创作。参考文献：高成培《韩国妖怪图鉴》（Wisdom House，2019）。</p>","출처: {s}":"出处：{s}","요괴 이름과 유래는 공개 자료를 따랐고 일부는 게임에서 지었다(요괴 도감에 출처 표기). 게임 속 행동은 놀이에 맞게 지어냈다.":"妖怪的名称与来历依据公开资料，一部分为本游戏原创（妖怪图鉴中标注出处）。游戏中的行为为配合玩法而创作。"});   // 81_yokai_src.json
 Object.assign(I18N.zh,{"금방망이 내려치기":"金棒槌猛砸","엽전 회오리":"铜钱旋风","금벼락":"金霹雳","절굿공이 찧기":"木杵连捣","빗자루 쓸기":"扫帚横扫","살림살이 한마당":"家什齐上阵","아홉 꼬리 채찍":"九尾之鞭","여우불 홀리기":"狐火魅惑","여우구슬":"狐珠","세 번 덮치기":"三连扑击","아홉 꼬리 내려찍기":"九尾连砸","아홉 여우가 달린다":"九狐奔袭","불비":"火雨","타는 하늘 질주":"燃空疾驰","갈라지는 땅":"大地龟裂","바위 두 쪽 내기":"巨岩两断","벼락 뿔":"霹雳之角","하늘 가득 불":"漫天烈火","여의주 굴리기":"滚动如意珠","파도 세 겹":"三重浪","용오름":"龙吸水","매 발톱":"鹰爪","벼락 구름":"雷云","마지막 승천":"最后的升天","올려다보지 마라":"切莫仰望","발밑 그림자":"脚下暗影","불 꺼진 산사":"熄灯的山寺","문짝 닫기":"门扇合拢","풍경 소리":"檐铃声","처마 밑 그림자 손":"檐下影手","금에 눈먼 대장":"被黄金迷了眼的头领","금 나와라, 더 나와라! 세상 금은 다 내 것이다!":"金子出来，再出来！天下的金子全是我的！","손때 묻은 본모습":"用旧了的真身","버려진 솥, 닳은 빗자루… 그것이 우리다!":"被丢弃的锅，磨秃的扫帚……那就是我们！","탈을 벗은 여우":"揭下假面的狐狸","들켰네. 이제 이 고운 얼굴도 소용없지!":"被识破了呢。这张俏脸也没用了！","천 년 묵은 본모습":"千年真身","하루만 더 참았으면 사람이 되었을 것을!":"只要再忍一天，我就能变成人了！","하늘에 불 지른 꽝철이":"点燃天空的罡铁","비는 없다. 한 방울도 내리지 않는다!":"没有雨。一滴也不会下！","용이 못 된 한":"未能化龙之恨","그 기침 한 번만 아니었으면, 나는 용이었다!":"要不是那一声咳嗽，我早就是龙了！","여의주를 문 이무기":"口衔如意珠的蛟","여의주를 얻었다. 이제 하늘이 멀지 않다!":"如意珠到手了。如今离天不远了！","오르다 만 용":"升天未竟的龙","천 년을 기다렸다. 여기서 떨어질 수는 없다!":"我等了一千年。绝不能在这里坠落！","올려다본 어둠":"被仰望的黑暗","올려다보아라. 볼수록 커질 것이다!":"抬头看吧。你越看，我越大！","산사를 삼킨 어둠":"吞没山寺的黑暗","절도, 종소리도, 등불도 모두 내 배 속에 있다.":"寺庙、钟声、灯火，全在我肚子里。","금 기둥 사이 빈 줄로 옮겨 다니세요":"请往金柱之间空出的一列移动","버려진 살림살이가 쏟아진다. 빈칸으로!":"被丢弃的家什倾泻而下。快去空格！","여우구슬이 기운을 빨아들인다. 구슬에서 멀어지세요":"狐珠正在吸取精气。请远离珠子","여우 사이의 틈으로 피하세요":"请躲进狐狸之间的空隙","금과 금 사이에 서세요":"请站在裂缝与裂缝之间","불 고리가 조여 온다. 터진 쪽으로 빠져나가세요":"火环正在收紧。请从缺口逃出去","용오름이 돈다. 기둥 사이로 빠져나가세요":"龙吸水在旋转。请从水柱之间穿出去","용이 하늘을 가로지른다. 지나갈 길에서 비켜서세요":"龙正横越天空。请让开它要经过的路","쳐다보면 커진다. 등을 돌리고 물러나세요":"越看它越大。请转过身去，往远处退","등불 아래로! 어둠 속에 있으면 다칩니다":"快到灯下！待在黑暗里会受伤","걸음을 멈추지 말고, 마지막에는 가운데에 가만히 서세요":"不要停下脚步，最后请站在正中间别动","보스 발밑이 붉게 깜빡이면 돌진·순간이동 같은 큰 기술을 준비 중이다. 붉은 장판과 선 예고를 먼저 피하자. 보스 체력 막대의 금색 눈금에서 필살기가 나오고, 흰 눈금에서 모습을 바꾼다. 눈금 직전에 체력을 채워 두자.":"头目脚下闪红光时，表示正在准备冲撞·瞬移等大招，请先躲开红色地带与线形预告。头目血条到金色刻度处会放出必杀技，到白色刻度处会变换形态。到刻度前先把体力补满。","제1~5막의 막 보스는 체력 70%와 40%에서 <b>모습을 바꾼다</b>. 1.5초 동안 모두 멈추고, 그때마다 기술과 필살기가 달라진다. 모습만 커지고 맞는 자리와 빠르기는 그대로다.":"第1~5幕的幕头目在体力 70% 与 40% 时<b>变换形态</b>。届时一切停止 1.5 秒，每次变换后技能与必杀技都会不同。只有外形变大，受击范围与速度不变。","막 보스는 체력 60%와 25%에서 필살기를 쓴다. 모습을 바꾸는 보스는 85%·60%·25%, 그슨대는 70%·40%·15%에서 쓴다.":"幕头目在体力 60% 与 25% 时使用必杀技。会变换形态的头目为 85%·60%·25%，黑影巨人为 70%·40%·15%。","제5막 보스의 필살기 「불 꺼진 산사」만은 거꾸로다. 화면이 어두워지면 금빛 점선을 두른 등불 아래가 안전하고, 그 밖에 있으면 다친다.":"唯独第5幕头目的必杀技「熄灯的山寺」正好相反：画面变暗后，金色虚线圈住的灯下才是安全的，待在外面会受伤。","보스 체력은 그때까지 내가 보여 준 화력(최근 20초 동안 준 피해)에 맞춰 정해진다. 너무 빨리 녹지 않도록, 보스는 1초에 최대 체력의 6%(중간 보스 10%)까지만 피해를 받는다. 모습을 바꾸는 보스는 두 번째 모습에서 4%, 세 번째 모습에서 3%이고, 쓰지 않은 몫은 3초까지 모인다.":"头目体力根据你此前展现的火力（最近 20 秒造成的伤害）决定。为避免被秒杀，头目每 1 秒最多只承受最大体力 6%（中头目 10%）的伤害。会变换形态的头目在第二形态为 4%，第三形态为 3%，没用完的份额最多可攒 3 秒。","<p><b>{t}</b> {n} · {s} · <b>필살기</b> {u}</p>":"<p><b>{t}</b> {n} · {s} · <b>必杀技</b> {u}</p>","두 번째 모습":"第二形态","세 번째 모습":"第三形态"," 싸우는 동안 두 번 모습을 바꾼다.":"战斗中会两次变换形态。","<small>{who}, 모습을 바꾸다</small>{name}":"<small>{who}，变换形态</small>{name}"});   // 82_act_bosses.json
+Object.assign(I18N.zh,{"무료 플레이는 다섯 번째까지입니다.":"免费试玩到第五次远征为止。","무료 플레이에서는 『전우치전』을 할 수 있습니다.":"免费试玩可以体验『田禹治传』。","무료 플레이는 제5막까지입니다.":"免费试玩到第5幕为止。","무료 플레이는 여기까지입니다":"免费试玩到此为止","다섯 번의 원정을 마쳤습니다. 완전판 코드를 넣으면 지금 이 출정 그대로 여섯 번째 원정으로 이어집니다.":"五次远征已经完成。输入完整版激活码，本次出征即可原样继续，前往第六次远征。","다섯 막을 버텨 냈습니다. 완전판 코드를 넣으면 지금 이 출정 그대로 제6막으로 이어집니다.":"你撑过了五幕。输入完整版激活码，本次出征即可原样继续，前往第6幕。","완전판":"完整版","코드를 넣고 여섯 번째 원정으로":"输入激活码，前往第六次远征","코드를 넣고 제6막으로":"输入激活码，前往第6幕","가진 무기와 레벨이 그대로 이어집니다.":"现有的武器和等级全部保留。","무료 플레이":"免费试玩","여기서 마친다":"到此结束","무료 완주로 기록되고 엽전을 받습니다.":"记为免费试玩通关，并获得铜钱。","코드가 맞지 않습니다. 다시 확인해 주세요.":"激活码不正确，请重新确认。","무료 플레이 · 제1막~제5막":"免费试玩 · 第1幕～第5幕","완전판 코드":"完整版激活码","확인":"确认","코드를 넣으면 제6막부터 압록강까지 모두 열립니다.":"输入激活码，即可开启从第6幕到鸭绿江的全部内容。","코드가 확인되었습니다. 제15막 압록강까지 이어집니다.":"激活码已确认，可以一直打到第15幕鸭绿江。","코드를 넣으면 이 기기에 기억됩니다. 하던 출정은 그대로 이어집니다.":"输入后会记在这台设备上，当前的出征原样继续。","제 발로 걸어 돌아오셨네요! {p}마리라니, 오늘 국밥은 큰 그릇으로 드릴게요.":"你是自己走回来的呀！打了 {p} 只，今天的汤饭给你盛大碗的。","끝까지 버티고 제 발로 돌아왔군. {lvl}레벨이라… 그 너머가 궁금해지는 솜씨야.":"撑到了最后，还自己走了回来。{lvl} 级啊……这身手，真让人想看看你能走多远。","무료 원정 완주":"免费远征通关","무료 완주 · {sub}":"免费试玩通关 · {sub}","무료 원정을 모두 마쳤다":"完成了全部免费远征","다섯 막을 끝까지 버텼다":"撑过了全部五幕","완전판 코드를 넣으면 나설 수 있다":"输入完整版激活码后即可出征"});   // 83_full_code.json
 /* ======================= pixel sprite toolkit ======================= */
 const PAL = {
   k: '#1a1418',
@@ -10746,7 +10770,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.2.1',
+const GAME_VER = 'v23.3',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
@@ -11232,9 +11256,15 @@ function bgmTick(nowS) {
   } else if (Math.abs((BGM.play.tgt || 0) - bgmTarget()) > 1e-6) bgmLevel(false);
   // 미리 받기: 막 곡이면 그 보스 판, 보스 판이면 다음 막 곡(꺼져 있을 때는 받지 않음)
   if (G && id !== 'hub' && w.gain > 0) {
-    const n = +id.slice(1);
-    bgmLoad(id[0] === 's' ? 'b' + id.slice(1) : 's' + String((n % (stageEnd() + 1)) + 1).padStart(2, '0')); // v22.0 북으로 간 판은 10 → 11
+    const a = bgmAhead(id, fullOn());
+    if (a) bgmLoad(a);
   }
+}
+/* 다음에 들을 곡: 막 곡 → 그 보스 판, 보스 판 → 다음 막 곡(v22.0 북으로 간 판은 10 → 11). v23.3 무료 플레이는 제6막 곡을 받지 않음 */
+function bgmAhead(id, full) {
+  const n = +id.slice(1);
+  if (id[0] === 's') return 'b' + id.slice(1);
+  return !full && n > TRIAL_END ? null : 's' + String((n % (stageEnd() + 1)) + 1).padStart(2, '0');
 }
 /* 시험·오류 기록용: 지금 상태 */
 function bgmState() {
@@ -11254,6 +11284,154 @@ function bgmUnlock() {
   resumeAudio();
 }
 for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, bgmUnlock, {capture: true, passive: true});
+/* ======================= v23.3 무료 플레이와 완전판 =======================
+   무료는 제1~5막(원정은 다섯 번째까지, 설화는 『전우치전』), 완전판은 제15막 압록강·끝없는 밤까지. 완전판 코드를 넣으면 이 기기에 기억한다.
+   코드 원문은 저장소 어디에도 적지 않는다. 여기에는 되돌려 읽을 수 없는 값(FULL_HASH)만 있다. 바꾸려면 node tools/full_code.js <새 코드>.
+   게임 파일이 공개라 가벼운 자물쇠다: 코드를 고칠 줄 아는 사람은 풀 수 있다.
+   함수 이름은 자매 게임 어둠 퇴마록의 05c_trial.js와 같다(옮기기 쉽게). */
+const TRIAL_END = 4, // 제5막
+  FULL_KEY = 'joseon-toema-full';
+let FULL_HASH = '48d5762b2abb6d',
+  FULL_LOADED; // 저장 칸에서 읽은 값(없으면 null, 아직 안 읽었으면 undefined)
+/* 대소문자·빈칸·줄표는 가리지 않는다 */
+function codeHash(s) {
+  const t =
+    'JOSEON TOEMA|' +
+    String(s == null ? '' : s)
+      .normalize('NFKC')
+      .toUpperCase()
+      .replace(/[^0-9A-Z가-힣]/g, '');
+  let a = 0x9e3779b9,
+    b = 0x5bd1e995;
+  for (let n = 0; n < 4000; n++)
+    for (let i = 0; i < t.length; i++) {
+      a = Math.imul(a ^ (t.charCodeAt(i) + n), 2654435761);
+      b = Math.imul(b ^ (a >>> 13) ^ t.charCodeAt(i), 1597334677);
+      a ^= b >>> 11;
+    }
+  return (a >>> 0).toString(16).padStart(8, '0') + (b >>> 8).toString(16).padStart(6, '0');
+}
+function fullOn() {
+  if (FULL_LOADED === undefined) {
+    FULL_LOADED = null;
+    try {
+      FULL_LOADED = localStorage.getItem(FULL_KEY);
+    } catch (e) {}
+  }
+  return FULL_LOADED === FULL_HASH;
+}
+function tryCode(s) {
+  if (codeHash(s) !== FULL_HASH) return false;
+  FULL_LOADED = FULL_HASH;
+  try {
+    localStorage.setItem(FULL_KEY, FULL_HASH);
+  } catch (e) {} // 저장이 막힌 브라우저에서는 창을 닫을 때까지만
+  return true;
+}
+/* 무료로 되돌림(시험이 씀) */
+function fullLock() {
+  FULL_LOADED = null;
+  try {
+    localStorage.removeItem(FULL_KEY);
+  } catch (e) {}
+}
+const rushEnd = () => (fullOn() ? ACT1_END : TRIAL_END);
+/* 방금 끝난 막·원정이 무료 플레이의 끝인가 */
+const trialStop = () => !fullOn() && G.stage >= TRIAL_END && (G.mode === 'normal' || G.mode === 'rush');
+/* 6막 뒤의 장소가 하나라도 나오는 설화는 완전판에서만 */
+const taleFull = id => !fullOn() && TALES[id].acts.some(a => a.st > TRIAL_END);
+/* 무료로는 이룰 수 없는 과업: 결과 화면·본부의 「가까운 과업」에서만 뺀다(퇴마록 목록에는 그대로) */
+const FULL_TASK =
+  /^(clears|clear_\w+|curseClear|hyungClear|hyungKinds|bestLoop|rushClear|ending|north\w+|boss_(bulgasari|jiha|samdu|saja|geuseunde))$/;
+const needFull = t =>
+  FULL_TASK.test(t.key) ||
+  (/^(maxStage|elite2Kinds)$/.test(t.key) && t.need > TRIAL_END + 1) ||
+  (t.key === 'codex' && t.need > 35); // 제1~5막에서 만나는 요괴는 35종
+/* 출정 준비의 「출정 방식」 설명 끝에 붙는 한 줄 */
+function freeNote(mode) {
+  if (fullOn()) return '';
+  return (
+    (LANG === 'ko' ? ' ' : '') +
+    (mode === 'rush'
+      ? _t('무료 플레이는 다섯 번째까지입니다.')
+      : mode === 'tale'
+        ? _t('무료 플레이에서는 『전우치전』을 할 수 있습니다.')
+        : _t('무료 플레이는 제5막까지입니다.'))
+  );
+}
+function openTrialEnd(next) {
+  const rush = G.mode === 'rush';
+  openPick(
+    'FREE PLAY CLEAR',
+    _t('무료 플레이는 여기까지입니다'),
+    rush
+      ? _t('다섯 번의 원정을 마쳤습니다. 완전판 코드를 넣으면 지금 이 출정 그대로 여섯 번째 원정으로 이어집니다.')
+      : _t('다섯 막을 버텨 냈습니다. 완전판 코드를 넣으면 지금 이 출정 그대로 제6막으로 이어집니다.'),
+    [
+      {
+        ic: '<span class="seal" style="background:#2f6b5a">六</span>',
+        badge: _t('완전판'),
+        name: rush ? _t('코드를 넣고 여섯 번째 원정으로') : _t('코드를 넣고 제6막으로'),
+        desc: _t('가진 무기와 레벨이 그대로 이어집니다.'),
+        f: () => openCode(next)
+      },
+      {
+        ic: '<span class="seal" style="background:#7a2018">終</span>',
+        badge: _t('무료 플레이'),
+        bc: 'door',
+        name: _t('여기서 마친다'),
+        desc: _t('무료 완주로 기록되고 엽전을 받습니다.'),
+        f: () => {
+          G.trialEnd = 1;
+          show(null);
+          endGame(false);
+        }
+      }
+    ]
+  );
+}
+const CODE_BAD = () => _t('코드가 맞지 않습니다. 다시 확인해 주세요.');
+/* 출정 도중의 코드 창 */
+function openCode(next) {
+  $('#codeIn2').value = '';
+  $('#codeMsg2').textContent = '';
+  $('#codeGo2').onclick = () => {
+    if (!tryCode($('#codeIn2').value)) {
+      $('#codeMsg2').textContent = CODE_BAD();
+      return;
+    }
+    renderCode();
+    show(null);
+    next();
+  };
+  $('#codeBack').onclick = () => openTrialEnd(next);
+  show('code');
+}
+/* 시작 화면의 칸 */
+function renderCode() {
+  const f = fullOn();
+  $('#codeBox').hidden = f;
+  $('#fullBox').hidden = !f;
+}
+$('#codeGo').onclick = () => {
+  const good = tryCode($('#codeIn').value);
+  $('#codeMsg').textContent = good ? '' : CODE_BAD();
+  if (good) {
+    $('#codeIn').value = '';
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+  renderCode();
+};
+for (const [i, b] of [
+  ['#codeIn', '#codeGo'],
+  ['#codeIn2', '#codeGo2']
+])
+  $(i).addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      $(b).onclick();
+    }
+  });
 /* ======================= run state ======================= */
 /* v19.3 점괘 패는 세 장까지: 글자 한 장(옛 기록·옛 호출)이나 배열을 받아 없는 패·같은 패를 거르고 세 장으로 자름 */
 const CARD_MAX = 3;
@@ -12330,14 +12508,16 @@ function rushRound() {
   const r = G.stage,
     S = STAGES,
     pick = new Set([S[r].boss, S[r].mid]);
-  const extra = [S[Math.min(ACT1_END, r + 1)].mid, S[Math.max(0, r - 1)].boss, S[Math.min(ACT1_END, r + 1)].boss].filter(
-    x => !pick.has(x)
-  );
+  const extra = [
+    S[Math.min(rushEnd(), r + 1)].mid,
+    S[Math.max(0, r - 1)].boss,
+    S[Math.min(rushEnd(), r + 1)].boss
+  ].filter(x => !pick.has(x));
   pick.add(extra[(rand() * extra.length) | 0]);
   const ids = [...pick].sort(() => rand() - 0.5),
     gr = GRADES.slice().sort(() => rand() - 0.5);
   openPick(
-    `EXPEDITION · ${r + 1} / ${ACT1_END + 1}`,
+    `EXPEDITION · ${r + 1} / ${rushEnd() + 1}`,
     _t('{p}번째 원정', {p: r + 1}),
     _t(
       '싸울 보스 하나를 고릅니다. 등급이 높을수록 다른 보스의 기술을 빌려 쓰고 체력이 많지만, 넋의 선물을 더 받습니다.'
@@ -12435,6 +12615,13 @@ function rushReward(left) {
 }
 function rushNext() {
   G.rs.rushRounds = (G.rs.rushRounds || 0) + 1;
+  if (trialStop()) {
+    openTrialEnd(() => {
+      nextStage();
+      rushRound();
+    });
+    return;
+  }
   if (G.stage >= ACT1_END) {
     G.rs.rushClear = 1;
     endGame(true);
@@ -21135,16 +21322,20 @@ function npcReact(id) {
   if (id === 'jumo')
     return l.win
       ? _t('새벽을 맞았다면서요! {p}마리라니, 오늘은 국밥에 고기 두 점 더 얹어 줄게요.', {p: l.kills.toLocaleString()})
-      : _t('지난밤엔 {where}에서 실려 왔어요. 요괴 {p}마리를 잡았다니, 국밥 한 그릇 값은 했네요.', {
-          where: runWhere(l),
-          p: l.kills.toLocaleString()
-        });
+      : l.tr
+        ? _t('제 발로 걸어 돌아오셨네요! {p}마리라니, 오늘 국밥은 큰 그릇으로 드릴게요.', {p: l.kills.toLocaleString()})
+        : _t('지난밤엔 {where}에서 실려 왔어요. 요괴 {p}마리를 잡았다니, 국밥 한 그릇 값은 했네요.', {
+            where: runWhere(l),
+            p: l.kills.toLocaleString()
+          });
   return l.win
     ? _t('그슨대의 그림자가 걷히는 게 여기서도 보였네. {cls}(이)라… 이름값을 했어.', {cls: runCls(l)})
-    : _t('{where}이라. {lvl}레벨이면 나쁘지 않아. 다음엔 내가 조금 더 일찍 내려가 주지.', {
-        where: runWhere(l),
-        lvl: l.lvl
-      });
+    : l.tr
+      ? _t('끝까지 버티고 제 발로 돌아왔군. {lvl}레벨이라… 그 너머가 궁금해지는 솜씨야.', {lvl: l.lvl})
+      : _t('{where}이라. {lvl}레벨이면 나쁘지 않아. 다음엔 내가 조금 더 일찍 내려가 주지.', {
+          where: runWhere(l),
+          lvl: l.lvl
+        });
 }
 function npcHasNew(id) {
   return npcNext(id) >= 0 || !!npcReact(id);
@@ -21434,6 +21625,7 @@ function archiveRun(win) {
   const A = meta.arch,
     r = snapRun(win),
     R = A.rec;
+  if (G.trialEnd) r.tr = 1; // v23.3 무료 완주
   if (!r.win && !r.loop && !r.kills && r.time < 10) return r; // v21.2.1 「다시 하기」 뒤 바로 나간 빈 판은 기록관에 넣지 않음
   A.runs.unshift(r);
   if (A.runs.length > 50) A.runs.length = 50;
@@ -21525,12 +21717,16 @@ function runLine(r) {
       : r.mode === 'rush'
         ? r.win
           ? _t('원정 완주')
-          : _t('{p}번째 원정에서 쓰러짐', {p: r.stage + 1})
+          : r.tr
+            ? _t('무료 원정 완주')
+            : _t('{p}번째 원정에서 쓰러짐', {p: r.stage + 1})
         : r.win
           ? r.loop
             ? _t('끝없는 밤 {p}바퀴 끝에 새벽', {p: r.loop + 1})
             : _t('새벽을 맞음')
-          : _t('{p}{where}에서 쓰러짐', {p: r.loop ? _t('{p}바퀴 · ', {p: r.loop + 1}) : '', where: runWhere(r)});
+          : r.tr
+            ? _t('무료 완주 · {sub}', {sub: STAGES[r.stage].sub})
+            : _t('{p}{where}에서 쓰러짐', {p: r.loop ? _t('{p}바퀴 · ', {p: r.loop + 1}) : '', where: runWhere(r)});
   return {J, C, res};
 }
 function recCard(title, k, fmt) {
@@ -22082,6 +22278,7 @@ function taskOwner(t) {
 const isUnlockTask = t => !!(t.rw.unlock && /^(char|w):/.test(t.rw.unlock));
 function goalOpen(t) {
   if (meta.done.includes(t.id)) return false;
+  if (!fullOn() && needFull(t)) return false; // v23.3 무료로는 이룰 수 없는 과업은 권하지 않음
   const o = taskOwner(t);
   return !o || unlocked('char:' + o);
 }
@@ -23335,6 +23532,10 @@ function tavPrice(it) {
 }
 function openTavern() {
   const s = curStg();
+  if (trialStop()) {
+    openTrialEnd(openTavern); // v23.3 무료 플레이는 제5막까지
+    return;
+  }
   if (G.stage >= stageEnd()) {
     // v22.0: 10막(아직 북으로 안 감) → 본편 결말 → 판의금부사 전갈 / 15막 → 2부 결말 → 끝없는 밤
     const at1 = G.stage === ACT1_END && G.mode === 'normal' && !G.loop; // 1부 끝없는 밤 2바퀴째부터는 전갈 없이(검토 지적)
@@ -23482,7 +23683,7 @@ function nextStage() {
 function statHTML() {
   const P = G.P;
   return [
-    [G.mode === 'rush' ? _t('원정') : _t('막'), G.mode === 'rush' ? `${G.stage + 1} / ${ACT1_END + 1}` : stageLabel()],
+    [G.mode === 'rush' ? _t('원정') : _t('막'), G.mode === 'rush' ? `${G.stage + 1} / ${rushEnd() + 1}` : stageLabel()],
     [_t('버틴 시간'), fmtT(totalTime())],
     [_t('레벨'), P.lvl],
     [_t('처치'), G.kills],
@@ -23557,6 +23758,7 @@ function endGame(win) {
     h.mak += G.rs.mak || 0;
     h.last = {
       win: !!win,
+      tr: r.tr, // v23.3 무료 완주
       kills: G.kills,
       where: r.where,
       cls: r.cls,
@@ -23593,26 +23795,38 @@ function endGame(win) {
     return;
   }
   if (G.mode === 'rush') {
-    $('#overEye').textContent = win ? 'EXPEDITION CLEAR' : 'EXPEDITION';
+    $('#overEye').textContent = win ? 'EXPEDITION CLEAR' : G.trialEnd ? 'FREE PLAY CLEAR' : 'EXPEDITION';
     $('#overTitle').textContent = win
       ? _t('열 번의 원정을 모두 마쳤다')
-      : _t('{p}번째 원정에서 쓰러졌다', {p: G.stage + 1});
+      : G.trialEnd
+        ? _t('무료 원정을 모두 마쳤다')
+        : _t('{p}번째 원정에서 쓰러졌다', {p: G.stage + 1});
     $('#overStats').innerHTML = statHTML() + overExtra(earned);
     showGoals();
     $('#overBuild').innerHTML = buildHTML();
     setTimeout(() => show('over'), win ? 200 : 700);
     return;
   }
-  $('#overEye').textContent = win ? 'VICTORY' : G.loop ? 'ENDLESS NIGHT' : G.north ? 'NORTHERN ROAD' : 'GAME OVER';
+  $('#overEye').textContent = win
+    ? 'VICTORY'
+    : G.trialEnd
+      ? 'FREE PLAY CLEAR'
+      : G.loop
+        ? 'ENDLESS NIGHT'
+        : G.north
+          ? 'NORTHERN ROAD'
+          : 'GAME OVER';
   $('#overTitle').textContent = win
     ? G.loop
       ? _t('끝없는 밤 {p}바퀴 끝에 새벽을 맞았다', {p: G.loop + 1})
       : G.north && G.stage >= ACT2_END
         ? _t('촉음을 잠재우고 압록강에서 새벽을 맞았다')
         : _t('그슨대를 걷어 내고 새벽을 맞았다')
-    : G.loop
-      ? _t('끝없는 밤 {p}바퀴 · {name}에서 쓰러졌다', {p: G.loop + 1, name: curStg().name})
-      : _t('{name}에서 쓰러졌다', {name: curStg().name});
+    : G.trialEnd
+      ? _t('다섯 막을 끝까지 버텼다')
+      : G.loop
+        ? _t('끝없는 밤 {p}바퀴 · {name}에서 쓰러졌다', {p: G.loop + 1, name: curStg().name})
+        : _t('{name}에서 쓰러졌다', {name: curStg().name});
   $('#overStats').innerHTML = statHTML() + overExtra(earned);
   showGoals();
   $('#overBuild').innerHTML = buildHTML();
@@ -23710,6 +23924,7 @@ function renderTitle() {
     }
   }
   $('#startBtn').disabled = !selChar;
+  renderCode();
   diffChips($('#titleDiffChips'), $('#titleDiffDesc'), renderTitle);
   const bst = meta.best
     ? _t(' · 최고 기록 {sub}{p}, 처치 {kills}', {
@@ -23774,8 +23989,11 @@ function taleCards() {
         id,
         state: 'lock',
         name: '???',
-        sub: _t('조각 {f}/3 · {sub} {name}에서 금빛 흔적을 찾자', {f: f, sub: S.sub, name: S.name})
+        sub:
+          _t('조각 {f}/3 · {sub} {name}에서 금빛 흔적을 찾자', {f: f, sub: S.sub, name: S.name}) +
+          (taleFull(id) ? ' · ' + _t('완전판') : '')
       };
+    if (taleFull(id)) return {id, state: 'lock', name: T.n, sub: _t('완전판 코드를 넣으면 나설 수 있다')}; // v23.3
     const base = _t('{name} · {lede} · 보상 {n}', {name: CHARS[T.cid].name, lede: T.lede, n: T.skin.n});
     return D
       ? {
@@ -23915,7 +24133,7 @@ function renderPrep() {
       };
       mc.appendChild(bt);
     }
-    $('#modeDesc').textContent = MODES[prep.mode || 'normal'].d;
+    $('#modeDesc').textContent = MODES[prep.mode || 'normal'].d + freeNote(prep.mode || 'normal');
   }
   const cc = $('#curseChips');
   cc.innerHTML = '';
@@ -25588,6 +25806,7 @@ $('#resetBtn').onclick = () => {
 };
 
 addEventListener('keydown', e => {
+  if (e.target && e.target.className === 'codein') return; // v23.3 코드를 치는 동안은 게임 글쇠로 읽지 않음
   keys[e.code] = true;
   if (modal && PICK_SCREENS.has(modal) && (e.repeat || !armed())) {
     if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Enter') e.preventDefault();
@@ -28669,7 +28888,7 @@ function hud() {
   $('#clock').textContent = G.boss
     ? 'BOSS'
     : G.mode === 'rush'
-      ? _t('원정 {p}/{length}', {p: G.stage + 1, length: ACT1_END + 1})
+      ? _t('원정 {p}/{length}', {p: G.stage + 1, length: rushEnd() + 1})
       : G.mode === 'tale'
         ? taleClock()
         : G.st >= STAGE_T && G.mid

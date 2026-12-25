@@ -72,7 +72,7 @@ with sync_playwright() as p:
             if pg.evaluate("()=>modal") == 'over': break
             pg.wait_for_timeout(100)
         # 2) 설화 목록 세 모양
-        pg.evaluate("()=>{meta.tale.frag={woochi:3,jiha:1,bari:3};meta.tale.done={bari:{best:221,n:1}};saveMeta();show('title');selChar='seonbi';openPrep();}")
+        pg.evaluate("()=>{fullOn=()=>true;meta.tale.frag={woochi:3,jiha:1,bari:3};meta.tale.done={bari:{best:221,n:1}};saveMeta();show('title');selChar='seonbi';openPrep();}")
         pg.wait_for_timeout(300)
         pg.locator('#modeChips button', has_text='설화 출정').click(); pg.wait_for_timeout(300)
         st = pg.evaluate("""()=>({w:!$('#tale-woochi').disabled,j:$('#tale-jiha').disabled,b:$('#tale-bari').textContent,
