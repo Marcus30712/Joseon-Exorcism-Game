@@ -536,7 +536,8 @@ function vfxChunk(si, ix, iy) {
     g.fillRect(0, 0, VFX_CH, VFX_CH);
     vfxGroundTiles(g, st, ox, oy, ox, oy, ox + VFX_CH, oy + VFX_CH);
     vfxDeco(g, V, ox, oy);
-    blBake(g, si, ix, iy); // v23.4 마른 피
+    scBake(g, si, ox, oy); // v23.8 막마다의 장면
+    blBake(g, si, ix, iy); // v23.4 마른 피(장면 위에 스민다)
   });
   VFXS.chunks.set(key, c);
   VFXS.made = (VFXS.made || 0) + 1;
@@ -553,6 +554,7 @@ function vfxGroundChunks(cx, cy) {
     M.clear();
     VFXS.chunkSi = si;
   }
+  scFrame(si);
   const x0 = Math.floor(cx / VFX_CH),
     y0 = Math.floor(cy / VFX_CH),
     x1 = Math.floor((cx + W - 1) / VFX_CH),
@@ -562,7 +564,7 @@ function vfxGroundChunks(cx, cy) {
     for (let ix = x0; ix <= x1; ix++) {
       const key = si + ':' + ix + ':' + iy;
       let c = M.get(key);
-      if (!c && budget > 0) {
+      if (!c && budget > 0 && scReady(si, ix * VFX_CH, iy * VFX_CH)) {
         c = vfxChunk(si, ix, iy);
         budget--;
       }
@@ -582,11 +584,12 @@ function vfxGroundChunks(cx, cy) {
   for (let iy = y0 - 1; iy <= y1 + 1 && budget > 0; iy++)
     for (let ix = x0 - 1; ix <= x1 + 1 && budget > 0; ix++) {
       if (iy >= y0 && iy <= y1 && ix >= x0 && ix <= x1) continue;
-      if (!M.has(si + ':' + ix + ':' + iy)) {
+      if (!M.has(si + ':' + ix + ':' + iy) && scReady(si, ix * VFX_CH, iy * VFX_CH)) {
         vfxChunk(si, ix, iy);
         budget--;
       }
     }
+  scWarm(si);
   const cap = Math.max(64, (x1 - x0 + 3) * (y1 - y0 + 3) + 8);
   while (M.size > cap) M.delete(M.keys().next().value); // 보이는 조각은 방금 맨 뒤로 옮겼으니 앞쪽(오래된 것)만 버린다
   return true;
