@@ -3,7 +3,7 @@ const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 const set=(st)=>{newGame('seonbi',null,0,'normal');G.queue.length=0;show(null);G.stage=st;G.midDone=true;G.mid=null;G.enemies.length=0;G.weapons.length=0;G.P.hp=G.P.maxHp=1e9;};
 const run=(sec,each)=>{for(let i=0;i<Math.round(sec*60);i++){G.P.hp=G.P.maxHp;G.P.xp=0;G.queue.length=0;if(modal)show(null);G.eliteT=999;G.spawnT=999;G.potT=999;if(each)each(i);update(1/60);}};
 {
-ok(STAGES[9].elite2==='hwama','10막 elite2 hwama');ok(ESPR2.hwama&&ESPR2.hwama.length===3&&ESPR2.hwama.every(v=>v.w===12&&v.hgt===16),'화마 세 장 12×16');
+ok(STAGES[9].elite2==='hwama','10막 elite2 hwama');ok(ESPR2.hwama&&ESPR2.hwama.length===4&&ESPR2.hwama.every((v,f)=>v===elitePic('hwama',f)),'화마 세 장과 젖어 움츠린 장면(v23.6 새 그림, 크기는 elite_art_b)');
 if(EN.hwama){
  set(9);spawnElite();const e=G.enemies.find(x=>x.elite);e.x=G.P.x+200;e.y=G.P.y;e.inv=true;run(0.1);
  const D=G.deumeu||[];ok(D.length===2&&D.every(d=>{const r=Math.hypot(d.x-G.P.x,d.y-G.P.y),q={x:d.x,y:d.y};pushOut(q,6);return r>=59&&r<=111&&Math.abs(q.x-d.x)<0.01&&Math.abs(q.y-d.y)<0.01;}),'드므 둘, 60~110 떨어진 곳·장애물 밖 '+JSON.stringify(D.map(d=>Math.round(Math.hypot(d.x-G.P.x,d.y-G.P.y)))));

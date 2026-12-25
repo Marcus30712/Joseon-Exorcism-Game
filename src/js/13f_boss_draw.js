@@ -23,16 +23,16 @@ function bossWarm() {
 }
 /* 지금 그릴 그림. 아직 만들지 않은 장면이면 다른 장면으로 대신한다 */
 function bossNow(e) {
-  const n = e.pn || 0,
+  const n = e.act === 'yardSweep' ? 0 : e.pn || 0, // v23.6 마당을 여는 동안 둘은 갈라져 하나씩 선다(짝은 13f의 물건으로)
     f = Math.floor(G.time * (n ? 4 : 2.6)) % 2,
     k = e.kind + n;
   return BOSS_PICS[k + f] || BOSS_PICS[k + (1 - f)] || bossPic(e.kind, n, f);
 }
-/* 큰 그림에서는 피해 숫자를 가슴 높이에 띄운다. 막 보스보다 작은 중간 보스는 그림 높이에 맞춘다(v23.5) */
+/* 큰 그림에서는 피해 숫자를 가슴 높이에 띄운다. 막 보스보다 작은 중간 보스(v23.5)와 커지는 그슨대(v23.6)는 그림 높이에 맞춘다 */
 function bossNumAt(e) {
   const x = e.x + vrnd(-14, 14);
-  if (!e.def.m2) return [x, e.y - 34 - (e.pn || 0) * 8 + vrnd(-8, 8)];
-  const h = bossNow(e).hgt;
+  if (!e.def.m2 && e.kind !== 'geuseunde') return [x, e.y - 34 - (e.pn || 0) * 8 + vrnd(-8, 8)];
+  const h = bossNow(e).hgt * bossGrow(e);
   return [x, e.y - h * 0.52 + vrnd(-0.13, 0.13) * h];
 }
 /* 하얗게 보일 때인가. 맞으면 하얘지되, 여러 무기에 쉴 새 없이 맞아도 그림이 보이게 0.4초에 한 번 0.07초까지만(e.wt = 마지막으로 하얘진 때, 여기서만 읽음).
@@ -42,15 +42,20 @@ function bossFlash(e) {
   if (e.flash > 0 && !(G.time - e.wt < 0.4)) e.wt = G.time;
   return G.time - e.wt < 0.07;
 }
+/* 정면을 보는 그림은 뒤집지 않는다: 업경을 연 대차사, 해(오른쪽)와 달(왼쪽)이 두 눈인 밤 (v23.6) */
+const BOSS_FRONT = {saja: 2, geuseunde: 2};
+/* 첫 모습의 그슨대는 「커지기」로 맞는 자리(처음 14)가 커진 만큼 그림도 커진다 (v23.6) */
+const bossGrow = e => (e.kind === 'geuseunde' && !e.pn ? e.r / 14 : 1);
 /* 몸: 늘 퇴마사 쪽을 보고, 달리는 동안에는 가는 쪽을 본다 */
 function bossBody(e, s) {
-  const left = e.dash ? Math.cos(e.dash.a) < 0 : G.P.x < e.x,
+  const left = BOSS_FRONT[e.kind] !== (e.pn || 0) && (e.dash ? Math.cos(e.dash.a) < 0 : G.P.x < e.x),
     x = e.x + (G.morph && G.morph.e === e ? vrnd(-1.5, 1.5) : 0);
-  drawSpr(s, x, e.y + 5 + s.foot - (e.hop || 0), left, bossFlash(e));
+  drawSpr(s, x, e.y + 5 + s.foot - (e.hop || 0), left, bossFlash(e), bossGrow(e));
 }
 /* 보스 한 마리. 돌려주는 값 = 그림 꼭대기 높이 */
 function drawBigBoss(e) {
-  const s = bossNow(e);
+  const s = bossNow(e),
+    grow = bossGrow(e);
   if (e.segs) drawImugi(e);
   else {
     const foot = (w, h, col) => {
@@ -59,12 +64,13 @@ function drawBigBoss(e) {
       b.ellipse(e.x, e.y + 2, w, h, 0, 0, TAU);
       b.fill();
     };
-    foot(s.w * 0.36, 5.5, 'rgba(0,0,0,0.38)');
+    foot(s.w * 0.36 * grow, 5.5, 'rgba(0,0,0,0.38)');
     // 큰 기술을 준비하는 표시. 치맛자락이나 발에 가려지지 않게 그림자보다 조금 넓다
-    if (e.act && BSK[e.act].mv === 0 && Math.floor(G.time * 10) % 2) foot(s.w * 0.36 + 7, 9, 'rgba(255,60,40,0.42)');
+    if (e.act && BSK[e.act].mv === 0 && Math.floor(G.time * 10) % 2)
+      foot(s.w * 0.36 * grow + 7, 9, 'rgba(255,60,40,0.42)');
     bossBody(e, s);
   }
-  const top = e.y + 5 + s.foot - (e.hop || 0) - s.hgt,
+  const top = e.y + 5 + s.foot - (e.hop || 0) - s.hgt * grow,
     say = e.sayT > G.time && phaseDef(e);
   if (say)
     BUBQ.push({
@@ -173,12 +179,14 @@ function drawBits() {
   for (const f of G.bits) {
     const u = G.time - f.t0;
     if (u < 0 || u >= f.life) continue;
-    BIT_DRAW[f.m](f, u, bitPic(f.spr, Math.floor(G.time * 10)));
-    // 장산범이 부르는 말(v23.5)
+    // blink = 뜨고 감을 때만 둘째 장면(어둠 속의 눈), 나머지는 두 장면이 번갈아
+    const k = f.blink ? (u > 0.2 && f.life - u > 0.2 ? 0 : 1) : Math.floor(G.time * 10);
+    BIT_DRAW[f.m](f, u, f.spr && bitPic(f.spr, k));
+    // 장산범이 부르는 말(v23.5) · 탈이 내는 추임새(v23.6, 춤추는 그슨대를 따라다닌다)
     if (f.say)
       BUBQ.push({
-        x: f.x - RCX,
-        y: f.y - 10 - RCY,
+        x: f.x + (f.on ? f.on.x : 0) - RCX,
+        y: f.y + (f.on ? f.on.y : 0) - 10 - RCY,
         txt: f.say,
         col: '#8a6ac0',
         call: 1,
@@ -196,6 +204,7 @@ function drawBossBul(q) {
 function drawLamp() {
   const J = G.lamp;
   if (!J) return;
+  if (J.shade || J.sky) return drawSafe(J); // v23.6
   const {x, y} = G.P,
     k = 1 - J.t / J.max,
     all = () => b.rect(x - W, y - H, W * 2, H * 2);

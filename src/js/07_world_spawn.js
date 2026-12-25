@@ -509,14 +509,11 @@ const BOSS = {
   jiha: {skills: ['heads', 'summon', 'slam', 'ring'], minion: 'baekduyacha', ults: [{n: '아홉 머리', sk: 'nineHeads'}]},
   samdu: {skills: ['dive', 'feather', 'tailFan', 'foxOrbs'], ults: [{n: '세 머리 급강하', sk: 'tripleDive'}]},
   saja: {skills: ['ledger', 'gate', 'blink', 'ring2'], minion: 'jibak', ults: [{n: '명부 집행', sk: 'judgement'}]},
+  // v23.6 필살기 자리를 다른 막 보스처럼(85·60·25%) 옮기며 「칠흑」을 뺐다. 셋째 모습의 「해와 달」이 그 몫을 한다(08k)
   geuseunde: {
     skills: ['shadowWall', 'ledger', 'gate', 'grow'],
     minion: 'kkeomeok',
-    ults: [
-      {n: '그림자 장막', sk: 'eclipse'},
-      {n: '칠흑', sk: 'blackout'}
-    ],
-    thr: [0.7, 0.4, 0.15]
+    ults: [{n: '그림자 장막', sk: 'eclipse'}]
   }
 };
 const BORROW = [
@@ -1576,7 +1573,7 @@ function bossAI(e, dt) {
     G.pull = null;
     bLand(e);
     e.inv = e.hidden = false; // v23.5 땅속의 금돼지는 inv 없이 숨는다
-    dollClear();
+    bossHold(e);
     let sk, name;
     const N = phaseDef(e);
     if (N && N.ult) {
@@ -1624,7 +1621,7 @@ function bossAI(e, dt) {
 }
 function bossDown(e) {
   G.pull = null;
-  dollClear(); // v23.5
+  bossHold(e);
   if (G.morph && G.morph.e === e) G.morph = null;
   if (!e.mid && G.mode === 'normal' && STAGE_VFX[vfxSi()].dawn) G.dawnT = G.time; // v18.2 제10막 막 보스 뒤 새벽
 
@@ -1768,6 +1765,8 @@ function update(dt) {
   }
   pushOut(P, P.r);
   dollTick(); // v23.5 내 자리가 정해진 뒤에
+  if (G.tie) tieTick(dt); // v23.6
+  if (G.nameCall) callTick(dt);
   G.dark = Math.max(0, G.dark - dt);
   P.iframe -= dt;
   if (P.hp < P.maxHp) heal(P.regen * dt);
@@ -2126,11 +2125,22 @@ function resolveWarn(w) {
   let hit = false;
   if (w.kind === 'line')
     hit = segDist(P.x, P.y - 3, w.x, w.y, w.x + Math.cos(w.a) * w.len, w.y + Math.sin(w.a) * w.len) < w.w / 2 + P.r;
+  else if (w.kind === 'arc')
+    hit = arcHit(w, P.x, P.y, P.r); // v23.6
   else hit = (P.x - w.x) ** 2 + (P.y - w.y) ** 2 < (w.r + P.r) ** 2;
   if (w.dmg && hit && P.iframe <= 0) {
+    /* v23.6 맞으면 걸리는 것(오라에 묶임). 막아 낸 것은 걸리지 않고, 쓰러졌다 되살아나면 풀려 있게 다치기 전에 건다 */
+    if (w.onHit && !willBlock(P)) w.onHit(w);
     if (w.own) damageFrom(w.own, w.dmg);
     else damagePlayer(w.dmg);
   } // v21.2 엘리트 성난 행동의 경고는 그 엘리트 몫
+  if (w.kind === 'arc') {
+    // v23.6 부채꼴과 도넛은 자국 대신 온 자리가 번쩍인다
+    if (w.on2) w.on2(w);
+    bBit({m: 'burst', w, life: 0.3});
+    G.shake = Math.max(G.shake, 3);
+    return;
+  }
   if (!w.leap) pushScar(w); // v23.1 터진 자리(보이기만 함). 덮치기는 내려앉을 때(08) 남긴다
   if (w.on2) w.on2(w); // v21.2 경고가 끝나면 남는 것(여귀 독 안개)
   if (w.kind !== 'line') {
@@ -3209,6 +3219,8 @@ function drawPet() {
     b.stroke();
   }
 }
+/* 철갑이나 껍데기가 이번 한 번을 막아 주는가 */
+const willBlock = P => G.guardT > 0 || (P.shieldCd && P.shieldT <= 0);
 function damagePlayer(dmg) {
   const P = G.P;
   if (G.over) return;
@@ -3264,7 +3276,7 @@ function damagePlayer(dmg) {
       P.hp = P.maxHp * 0.6;
       P.iframe = 2;
       toast(_t('회생'), 'big');
-      dollClear(); // v23.5 염매의 인형
+      bossHold();
       flash('150,255,180', 0.4);
       if (hs.lv >= 5)
         G.fx.push({
@@ -3293,7 +3305,7 @@ function damagePlayer(dmg) {
           e.ky += Math.sin(a) * 300;
         }
       G.ebul.length = 0;
-      dollClear(); // v23.5 염매의 인형
+      bossHold();
       G.bits = G.bits.filter(f => f.on); // 용오름의 물기둥은 장판이 남으므로 그림도 남긴다
       G.lamp = null;
       G.warns = G.warns.filter(w => w.friendly);

@@ -1,6 +1,6 @@
 """README 맨 위 그림(docs/img/banner-<판>.png) 만들기 (v22.2, 판 번호 이름 v22.3)
 
-퇴마사 일곱이 가운데 견습 둘(복돌·연이)을 둘러싸고, 바깥 큰 고리에 1~15막 막 보스가 둘러선 그림.
+퇴마사 일곱이 가운데 견습 둘(복돌·연이)을 둘러싸고, 그 둘레에 1~15막 막 보스가 둘러선 그림. 앞쪽은 비워 퇴마사가 가려지지 않게 한다(v23.6, 새로 그린 보스가 크다).
 그림(퇴마사·견습·보스)은 게임의 그리기 함수로 빌드된 index.html에서 뽑고, 제목 글씨는 docs/img/banner_title.png.
   python3 tools/banner.py        # docs/img/banner-<판>.png로 다시 만들고 README 주소도 바꿈(같은 게임이면 같은 그림)
 배경의 성곽·문루는 지어낸 모양이다(실제 건물 아님).
@@ -9,7 +9,7 @@ import sys,pathlib,math,random,base64,io
 from PIL import Image,ImageDraw
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent
-H=460; W=960
+H=536; W=960
 def sprites():
     with sync_playwright() as p:
         b=p.chromium.launch(); pg=b.new_page(); pg.goto((ROOT/'index.html').as_uri()); pg.wait_for_timeout(800)
@@ -100,7 +100,7 @@ for _ in range(70):
 t=Image.open(ROOT/'docs'/'img'/'banner_title.png').convert('RGBA')
 c.alpha_composite(t,TITLE[:2])
 up=lambda im,k: im.resize((im.width*k,im.height*k),Image.NEAREST)
-cx,cy=W//2, top+80+ (H-(top+80))//2 + 6
+cx,cy=W//2, top+80+ (H-(top+80))//2 + 14
 d=ImageDraw.Draw(c)
 # 결계 고리: 바깥(보스 자리)·안(퇴마사 자리) — 금빛 점선
 def ring(rx,ry,col,step):
@@ -132,12 +132,17 @@ pts=[(-math.pi/2+2*math.pi*j/3600) for j in range(3600)]
 L=[0]
 for j in range(1,3600):
     a0,a1=pts[j-1],pts[j]; L.append(L[-1]+math.hypot(ORX*(math.cos(a1)-math.cos(a0)),ORY*(math.sin(a1)-math.sin(a0))))
-tot=L[-1]+math.hypot(ORX*(math.cos(pts[0])-math.cos(pts[-1])),ORY*(math.sin(pts[0])-math.sin(pts[-1])))
+# 앞쪽(아래 한가운데)에서 양옆으로 OPEN만큼은 비운다. pts는 위쪽에서 시작해 오른쪽으로 돈다
+OPEN=math.radians(40); lo,hi=[next(j for j in range(3600) if pts[j]>=v) for v in (math.pi/2-OPEN,math.pi/2+OPEN)]
+free=[j for j in list(range(hi,3600))+list(range(0,lo))]; S2=[0]
+for a,b in zip(free,free[1:]): S2.append(S2[-1]+math.hypot(ORX*(math.cos(pts[b])-math.cos(pts[a])),ORY*(math.sin(pts[b])-math.sin(pts[a]))))
 def at(frac):
-    t=frac*tot; j=max(k for k in range(3600) if L[k]<=t) if t>0 else 0; return pts[j]
+    t=frac*S2[-1]; return pts[free[max(k for k in range(len(S2)) if S2[k]<=t)]]
+bs=[up(f,2 if f.width>=40 else 5) for f in bs]   # v23.2 새로 그린 큰 보스는 퇴마사와 같은 2배
+room=[f.width+24 for f in bs]   # 큰 보스일수록 자리를 넓게
 for i,f in enumerate(bs):
-    a=at((i+0.5)/len(bs))
-    items.append((cx+ORX*math.cos(a), cy+ORY*math.sin(a), up(f,2 if f.width>=40 else 5), 'boss%d'%i))   # v23.2 새로 그린 큰 보스는 퇴마사와 같은 2배
+    a=at((sum(room[:i])+room[i]/2-room[0]/2)/(sum(room)-room[0]/2-room[-1]/2))   # 제1막은 왼쪽 앞, 제15막은 오른쪽 앞
+    items.append((cx+ORX*math.cos(a), cy+ORY*math.sin(a), f, 'boss%d'%i))
 # 그림자 + 뒤에서 앞으로
 for x,y,im,k in sorted(items,key=lambda t:t[1]):
     sh=Image.new('RGBA',(im.width,8),(0,0,0,0)); ImageDraw.Draw(sh).ellipse([4,0,im.width-4,7],fill=(0,0,0,110))

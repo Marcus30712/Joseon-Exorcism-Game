@@ -3,7 +3,7 @@ const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 const set=(st)=>{newGame('seonbi',null,0,'normal');G.queue.length=0;show(null);G.stage=st;G.midDone=true;G.mid=null;G.enemies.length=0;G.weapons.length=0;G.P.hp=G.P.maxHp=1e9;};
 const run=(sec,each)=>{for(let i=0;i<Math.round(sec*60);i++){G.P.hp=G.P.maxHp;G.P.xp=0;G.queue.length=0;if(modal)show(null);G.eliteT=999;G.spawnT=999;G.potT=999;if(each)each(i);update(1/60);}};
 {
-for(const [id,st] of [['yeogwi',5],['heukryong',6]]){ok(STAGES[st].elite2===id,(st+1)+'막 elite2 '+id);ok(ESPR2[id]&&ESPR2[id].length===3&&ESPR2[id].every(v=>v.w===12&&v.hgt===16),id+' 세 장 12×16');}
+for(const [id,st] of [['yeogwi',5],['heukryong',6]]){ok(STAGES[st].elite2===id,(st+1)+'막 elite2 '+id);ok(ESPR2[id]&&ESPR2[id].length===3&&ESPR2[id].every((v,f)=>v===elitePic(id,f)),id+' 세 장(v23.6 새 그림, 크기는 elite_art_b)');}
 if(EN.yeogwi){
  set(5);spawnElite();const e=G.enemies.find(x=>x.elite);e.x=G.P.x+80;e.y=G.P.y;e.inv=true;let mx=0,firstAt=-1,born=[];
  run(20,i=>{const z=G.ezones.filter(z=>z.kind==='miasma');mx=Math.max(mx,z.length);if(z.length&&firstAt<0)firstAt=i/60;for(const q of z)if(!q.__seen){q.__seen=i/60;born.push(q);}});

@@ -7,7 +7,7 @@ const ok = (c, m) => {
 // @include tests/lib/tale_helpers.js
 // @include tests/lib/boss_helpers.js
 {
-  const IDS = Object.keys(MIDS),
+  const IDS = Object.keys(MST), // 제1~10막(v23.6)
     bar = () => {
       hud();
       return $('#bossbb').innerHTML;
@@ -31,7 +31,7 @@ const ok = (c, m) => {
     G.mods.midUlt = false;
     e.ults = [];
     e.pn = 1;
-    e.act = MIDS[id][1];
+    e.act = MST[id][1];
     h = bar();
     ok(marks(h, 1) === '' && name() === BOSS[id].m2.n + ' · ' + BSK[e.act].label, '① ' + id + ' 둘째 모습 ' + name());
   }
@@ -75,29 +75,36 @@ const ok = (c, m) => {
   /* ③ 도감: 만난 중간 보스는 두 모습과 두 이름. 못 만나면 ???. 새 엘리트는 두 배로 그린 그림을 위에 */
   {
     const sv = meta.seen;
-    meta.seen = {yagwang: {k: 3}, yeommae: {k: 1}, yeoksin: {k: 2}, heukho: {k: 4}};
+    meta.seen = {yagwang: {k: 3}, yeommae: {k: 1}, yeoksin: {k: 2}, jangjamari: {k: 1}, heukho: {k: 4}, hwama: {k: 1}, [STAGES[10].mid]: {k: 2}};
     codexTab = 'dogam';
     renderCodex();
     const h = $('#codexBody').innerHTML;
-    for (const id of ['yagwang', 'yeommae']) {
+    for (const id of ['yagwang', 'yeommae', 'yeoksin', 'jangjamari']) {
       ok(
         [0, 1].every(n => h.includes(`data-form="${id},${n}"`)) && !h.includes(`data-form="${id},2"`),
         '③ ' + id + ' 두 모습'
       );
       ok(h.includes(EN[id].n) && h.includes(BOSS[id].m2.n), '③ ' + id + ' 두 이름');
     }
-    for (const id of ['jangsan', 'geodaeha'])
+    for (const id of ['jangsan', 'geodaeha', 'bulgae', 'jigwi'])
       ok(
         !h.includes(BOSS[id].m2.n) && !h.includes(EN[id].d) && !h.includes(`data-form="${id},1"`),
         '③ 못 만난 ' + id + '는 ???'
       );
-    ok(!h.includes('data-form="yeoksin') && h.includes(EN.yeoksin.d), '③ 제6막 중간 보스는 예전 그대로');
     ok(
-      h.includes('<div class="mon"><div class="forms"><img data-form="heukho,0" data-k="2"') && h.includes(EN.heukho.d),
+      !h.includes(`data-form="${STAGES[10].mid}`) && h.includes(EN[STAGES[10].mid].d),
+      '③ 제11막 중간 보스는 예전 그대로'
+    );
+    ok(
+      ['heukho', 'hwama'].every(
+        id => h.includes(`<div class="mon"><div class="forms"><img data-form="${id},0" data-k="2"`) && h.includes(EN[id].d)
+      ),
       '③ 만난 엘리트는 큰 그림 칸'
     );
     ok(
-      h.includes('<div class="unk"><img data-form="geolgwi,0"') && !h.includes(EN.geolgwi.d),
+      ['geolgwi', 'daein', 'taejagwi'].every(
+        id => h.includes(`<div class="unk"><img data-form="${id},0"`) && !h.includes(EN[id].d)
+      ),
       '③ 못 만난 엘리트는 ???'
     );
     meta.seen = sv;
@@ -153,8 +160,8 @@ const ok = (c, m) => {
     ok(/중간 보스는 체력 절반에서 한 번 모습을 바꾼다/.test(t) && /1\.1초/.test(t), '④ 변신 규칙');
     ok(/인형이 맞으면/.test(t), '④ 짚 인형을 읽는 법');
     ok(
-      IDS.every(id => t.includes(BSK[MIDS[id][1]].label)),
-      '④ 새 기술 다섯의 이름'
+      IDS.every(id => t.includes(BSK[MST[id][1]].label)) && /제1~10막의 중간 보스/.test(t),
+      '④ 새 기술 열의 이름, 제1~10막'
     );
     ok(t.includes(BOSS.yagwang.m2.n) && !t.includes(BOSS.jangsan.m2.n), '④ 만난 것만 둘째 모습의 이름이 보임');
     meta.seen = sv;
@@ -184,7 +191,7 @@ const ok = (c, m) => {
       }
     }
     openPick = p0;
-    ok(seen['한 번'] && seen['두 번'] && seen[''], '⑤ 세 가지가 다 나옴');
+    ok(seen['한 번'] && seen['두 번'] && !seen[''], '⑤ 원정에 나오는 보스는 모두 모습을 바꾼다 (' + Object.keys(seen) + ')');
     // 골라서 싸우면 막 보스 자리에서 진짜로 한 번 변한다
     newGame('seonbi', null, 0, 'normal', 'rush', 3);
     show(null);
@@ -212,14 +219,14 @@ const ok = (c, m) => {
           BOSS[id].m2.n,
           BOSS[id].m2.say,
           BOSS[id].m2.hint,
-          BSK[MIDS[id][1]].label,
+          BSK[MST[id][1]].label,
           ...(BOSS[id].m2.calls || [])
         ]),
       ko = all();
     setLang('zh', false);
     const zh = all();
     ok(
-      zh.length === 23 && zh.every((s, i) => s && s !== ko[i] && !/[가-힣]/.test(s)),
+      zh.length === 43 && zh.every((s, i) => s && s !== ko[i] && !/[가-힣]/.test(s)),
       '⑥ 간체로 안 바뀐 것: ' + zh.filter((s, i) => s === ko[i] || /[가-힣]/.test(s))
     );
     helpTab = 'foe';
@@ -228,6 +235,41 @@ const ok = (c, m) => {
       !/[가-힣]/.test(text($('#helpBody').innerHTML)),
       '⑥ 도움말에 남은 한글: ' + (text($('#helpBody').innerHTML).match(/[가-힣][가-힣 ]*/g) || []).slice(0, 4)
     );
+    // 기술을 쓰는 동안 싸움터에 뜨는 말(부르는 이름 · 「얼쑤!」 · 부르는 목소리)과 필살기 안내도 모두 간체
+    const said = new Map(),
+      T = $('#toast'),
+      ap = T.appendChild,
+      hear = (k, s) => /[가-힣]/.test(text(String(s))) && said.set(k, text(String(s)));
+    T.appendChild = d => hear('안내', d.innerHTML);
+    let heard = 0;
+    for (const id in BST)
+      for (const [pn, F] of [
+        [1, BOSS[id].p2],
+        [2, BOSS[id].p3]
+      ])
+        for (const k of [...F.add, F.ult.sk]) {
+          const e = bossStage(id, pn, 3);
+          if (k === F.ult.sk) (e.ults = [pn === 1 ? 0.6 : 0.25]), (e.hp = e.maxHp * (pn === 1 ? 0.59 : 0.24));
+          skillLog(e, k, {
+            after: 0.1,
+            see() {
+              render();
+              for (const q of BUBQ) (heard++, hear(k, q.txt));
+              if (G.nameCall) (heard++, hear(k, G.nameCall.txt));
+            }
+          });
+        }
+    for (const id of IDS)
+      skillLog(midStage(id, 1, 3), MST[id][1], {
+        after: 0.1,
+        see() {
+          render();
+          for (const q of BUBQ) (heard++, hear(MST[id][1], q.txt));
+        }
+      });
+    T.appendChild = ap;
+    ok(heard > 50, '⑥ 싸움터의 말을 못 들음 ' + heard);
+    ok(!said.size, '⑥ 싸움터에 뜨는 말에 남은 한글: ' + [...said].map(q => q.join(' ')).join(', '));
     setLang('ko', false);
     ok(all().join() === ko.join(), '⑥ 한국어로 되돌아옴');
   }

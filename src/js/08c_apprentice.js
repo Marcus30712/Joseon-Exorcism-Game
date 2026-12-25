@@ -237,6 +237,10 @@ function apSafe(A, tx, ty, boy) {
   for (let it = 0; it < 2; it++)
     for (const w of G.warns) {
       if (w.friendly || !(w.dmg > 0) || w.kind === 'line') continue;
+      if (w.kind === 'arc') {
+        [tx, ty] = arcOut(w, tx, ty, 9); // v23.6 부채꼴·도넛
+        continue;
+      }
       const R0 = w.r + 9,
         dx = tx - w.x,
         dy = ty - w.y,
@@ -351,7 +355,13 @@ function apTick(dt) {
       break;
     }
   for (const w of G.warns)
-    if (!w.friendly && w.dmg > 0 && w.t <= dt && w.kind !== 'line' && (w.x - A.x) ** 2 + (w.y - A.y) ** 2 < (w.r + hitR) ** 2) {
+    if (
+      !w.friendly &&
+      w.dmg > 0 &&
+      w.t <= dt &&
+      w.kind !== 'line' &&
+      (w.kind === 'arc' ? arcHit(w, A.x, A.y, hitR) : (w.x - A.x) ** 2 + (w.y - A.y) ** 2 < (w.r + hitR) ** 2)
+    ) {
       apHit(w.dmg * AP_TAKE);
       break;
     }

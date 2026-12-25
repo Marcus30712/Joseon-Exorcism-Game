@@ -262,10 +262,23 @@ ELITE_ART.gildal = eliteArt(42, 42, (c, f) => {
 /* ======================= 그림 고르기 ======================= 처음 쓸 때 만들어 기억한다. 옛 표의 자리에 끼워, 그림을 읽는 곳(도감·쓰러진 몸·그리기)이 저절로 따라온다 */
 const newElite = id => !!ELITE_ART[id];
 const elitePic = (id, f) => ELITE_PICS[id + f] || (ELITE_PICS[id + f] = ELITE_ART[id](f));
-for (const id of Object.keys(ELITE_ART)) {
-  const pic = f => ({configurable: true, enumerable: true, get: () => elitePic(id, f)});
-  Object.defineProperty(ESPR, id, pic(0));
-  ESPR2[id] = Object.defineProperties([], {0: pic(0), 1: pic(1), 2: pic(2)});
+function regEliteArt(ids, n = 3) {
+  for (const id of ids) {
+    const pic = f => ({configurable: true, enumerable: true, get: () => elitePic(id, f)});
+    Object.defineProperty(ESPR, id, pic(0));
+    ESPR2[id] = [];
+    for (let f = 0; f < n; f++) Object.defineProperty(ESPR2[id], f, pic(f));
+  }
 }
+regEliteArt(Object.keys(ELITE_ART));
+/* 삼두구미의 제 행동은 쓰러졌다 일어나는 것뿐이다. 그래서 덤벼들 만큼 가까우면 앞발을 들고,
+   다시 일어나 성난 뒤에는 세 갈래 탄(08 ELITE_RAGE)의 앞뒤에 든다 (v23.6) */
+const samduAim = e =>
+  e.rage
+    ? e.rT < 0.35 || e.rT > ELITE_RAGE.samdugumi.cd - 0.3
+    : (e.x - G.P.x) ** 2 + (e.y - G.P.y) ** 2 < 34 * 34;
 /* 탄만 뿌리는 엘리트(제 행동이 없는 것)는 뿌리기 0.35초 전부터 0.3초 뒤까지 행동 장면. e.et = 다음 탄까지, 뿌리면 3.5초부터 다시 */
-const eliteAim = e => e.elite && newElite(e.kind) && !EN[e.kind].eai && (e.et < 0.35 || e.et > 3.2);
+const eliteAim = e =>
+  e.elite &&
+  newElite(e.kind) &&
+  (e.kind === 'samdugumi' ? samduAim(e) : !EN[e.kind].eai && (e.et < 0.35 || e.et > 3.2));

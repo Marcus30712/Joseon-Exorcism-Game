@@ -37,7 +37,7 @@ function trClear() {
   trReset();
 }
 
-/* ---------- 요괴마다 남기는 것 ---------- [남기는 법, 피 색(없으면 0), 색1, 색2]
+/* ---------- 요괴마다 남기는 것 ---------- [남기는 법, 피 색(없으면 0), 색1, 색2, 크기(ash)]
    몸이 남는 법: side 모로 누움(바로 서서 이쪽을 보는 그림) · flat 엎드림(옆모습 그림) · sprawl 네발짐승이 주저앉음 · sleep 모로 누워 잠듦(신, 피 없음)
    나머지는 LV_THING의 물건. none은 아무것도 남기지 않음 */
 const LV_BODY = new Set(['side', 'flat', 'sprawl', 'sleep']);
@@ -114,6 +114,7 @@ const LV_ID = {
   gwihwa: ['ash', 0, '#2f5f86', '#5a9cc0'], // 도깨비불은 푸른 불씨
   gwigok: ['ash', 0, '#4a3466', '#7a5aa0'],
   bulgae: ['ash'],
+  hwama: ['ash', 0, '#a8481c', '#d8842c', 13], // v23.6 새 그림이 커서 그을음도 넓게
   hyeongcheon: ['axe'],
   samdugumi: ['side', TRB_INK],
   bi: ['side', TRB], // 같은 몸틀이어도 이쪽을 보고 선 그림
@@ -336,9 +337,9 @@ const LV_THING = {
     g.blot(x, y, r, r * 0.42, '#0e0b14', 3, '#08060c').dots(x, y, big ? 30 : 8, r * 1.3, '#0e0b14', 5);
   },
   /* 그을음과 불씨 */
-  ash(g, x, y, big, c = '#a8481c', c2 = '#d8842c') {
-    const r = big ? 24 : 7,
-      n = big ? 14 : 5;
+  ash(g, x, y, big, c = '#a8481c', c2 = '#d8842c', r0 = 7) {
+    const r = big ? 24 : r0,
+      n = big ? 14 : r0 > 7 ? 9 : 5;
     g.blot(x, y, r, r * 0.42, '#100c0e', big ? 8 : 7, '#1a1416').dots(x, y, big ? 24 : 9, r * 1.2, '#1c1618', 3);
     for (let i = 0; i < n; i++) {
       const q = Math.sqrt((i + 0.5) / n) * r * 0.72; // 불씨: 고르게 흩어진 자리
@@ -510,12 +511,12 @@ const LV_PLUS = {
 const LV_BIG = new Set(['iron', 'armor', 'screen', 'sack', 'foxrobe', 'axe']);
 /* 물건의 그림판. pool이면 피 웅덩이까지(절약 모드는 땅에 피를 새기지 않는다) */
 function lvArt(id, big, pool) {
-  const [how, bl, c, c2] = lvOf(id),
+  const [how, bl, c, c2, r0] = lvOf(id),
     g = new TrG(big ? 78 : 34, big ? 50 : 20),
     x = g.w / 2,
     y = g.h / 2;
   if (pool && bl) lvPool(g, bl, id.length + 2);
-  if (LV_THING[how]) LV_THING[how](g, x, y, big, c, c2);
+  if (LV_THING[how]) LV_THING[how](g, x, y, big, c, c2, r0);
   if (LV_PLUS[id]) LV_PLUS[id](g, x, y);
   return g;
 }
@@ -529,7 +530,7 @@ const lvPool = (g, bl, sd) =>
 const LV_FRAME = {gildal: 3, gomnaru: 2};
 function lvSrc(e) {
   if (e.boss && bigBoss(e.kind)) return bossPic(e.kind, e.pn || 0, 0);
-  if (newElite(e.kind)) return elitePic(e.kind, LV_FRAME[e.kind] || 0);
+  if (newElite(e.kind)) return elitePic(e.spr2 || e.kind, LV_FRAME[e.kind] || 0); // 다시 일어섰던 삼두구미는 머리 둘
   const L = ESPR2[e.spr2 || e.kind];
   return L ? L[0] : ESPR[e.spr] || ESPR[e.kind];
 }

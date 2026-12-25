@@ -91,7 +91,7 @@ with sync_playwright() as p:
     g=br.new_page(); g.goto((ROOT/'index.html').as_uri()); g.wait_for_timeout(800)
     S=g.evaluate("""()=>{const o={};const U=l=>big(charSpr(l).n,1);
       for(const id in CHARS){o[id]=U(CHARS[id].look);o[id+'6']=U(CHARS[id].branches[0].tiers[5].look);o[id+'6b']=U(CHARS[id].branches[1].tiers[5].look);}
-      o.boy=U(AP_KIDS.boy.look);o.girl=U(AP_KIDS.girl.look);o.bosses=STAGES.map(s=>[big(ESPR[s.boss].n,1),s.sub,EN[s.boss].n,ESPR[s.boss].n.width,ESPR[s.boss].n.height]);
+      o.boy=U(AP_KIDS.boy.look);o.girl=U(AP_KIDS.girl.look);o.bosses=STAGES.map(s=>[big(ESPR[s.boss].n,ESPR[s.boss].n.width>=40?4:1),s.sub,EN[s.boss].n,ESPR[s.boss].n.width,ESPR[s.boss].n.height]);
       o.names=Object.fromEntries(Object.keys(CHARS).map(k=>[k,CHARS[k].name]));return o;}""")
     (HW,HH),(KW,KH)=g.evaluate("()=>[CHARS.seonbi,AP_KIDS.boy].map(o=>{const c=charSpr(o.look).n;return [c.width,c.height];})")   # 그림 크기: 퇴마사 · 견습
     g.close()
@@ -120,10 +120,11 @@ with sync_playwright() as p:
     # 3 막과 요괴
     bg=''
     for i,(u,sub,nm,bw,bh) in enumerate(S['bosses']):
-        x=960+(i%5)*120; y=150+(i//5)*270
-        k=2 if bw>=40 else 7   # v23.2 새로 그린 큰 보스는 2배, 옛 도트는 7배
+        x=944+(i%5)*133; y=150+(i//5)*270
+        k=min(2,130/bw) if bw>=40 else 7   # v23.2 새로 그린 큰 보스는 2배(v23.6 옆 보스와 겹치지 않게 칸의 폭 130까지), 옛 도트는 7배
         # v22.3 그림 제 크기(늘이지 않음), 발끝을 맞춤 · 아래에 막과 보스 이름(v22.3~v22.8에는 주석에 딸려 들어가 빠져 있었음)
-        bg+=spr(u,x+(14*7-bw*k)//2,y+16*7-bh*k-7,k,bw,bh)+f"<div class=cap style='left:{x-20}px;top:{y+112}px;width:140px;font-size:20px'>{sub}<br><span style='color:#efe6d2'>{nm}</span></div>"
+        pic=spr(u,x+(14*7-bw*k)//2,y+16*7-bh*k-7,k,bw,bh)
+        bg+=(pic.replace("class=px","class=px data-big").replace("style='","style='image-rendering:auto;") if bw>=40 else pic)+f"<div class=cap style='left:{x-20}px;top:{y+112}px;width:140px;font-size:20px'>{sub}<br><span style='color:#efe6d2'>{nm}</span></div>"
     body=f"""<div class=left><div class=kick>1부 조선 팔도 · 2부 압록강까지</div>
       <div class=h>한양 저잣거리에서<br>의주 <em>압록강</em>까지</div>
       <div class=sub>1부는 옛이야기 속 요괴와 열 막<br>2부는 『산해경』의 요괴와 다섯 막</div></div>
