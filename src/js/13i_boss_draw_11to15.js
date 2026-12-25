@@ -168,6 +168,17 @@ const HZ = {
       b.fillStyle = dith('#6f9e3a', true);
       b.globalAlpha *= 0.5;
       b.fillRect(...vrect());
+      /* 늪의 물결과 거품 */
+      b.globalAlpha = (hot ? 0.8 : 0.15 + k * 0.4) * out;
+      const [vx, vy, vw, vh] = vrect();
+      for (let i = 0; i < (LOW ? 40 : 90); i++) {
+        const u = (hash(i, 6) + G.time * 0.22) % 1,
+          x = vx + hash(i, 1) * vw,
+          y = vy + hash(i, 2) * vh;
+        b.fillStyle = i % 3 ? '#8fb84a' : '#c8e08a';
+        if (i % 3) b.fillRect(R(x + Math.sin(G.time + i) * 3), R(y), 6 + (i % 4) * 2, 1);
+        else if (u < 0.8) b.fillRect(R(x), R(y - u * 5), u > 0.55 ? 3 : 2, u > 0.55 ? 3 : 2);
+      }
       b.restore();
       b.globalAlpha = 0.5 * out;
       b.fillStyle = '#c8b890';
@@ -753,7 +764,7 @@ const RD = {
       const n = R0.seq.length,
         w = 24,
         x0 = clamp(R0.x, G.P.x - W / 2 + (n * w) / 2 + 6, G.P.x + W / 2 - (n * w) / 2 - 6) - (n * w) / 2,
-        y = Math.max(R0.y - 92, G.P.y - H / 2 + 46),
+        y = scoreY(R0),
         k = Math.min(1, R0.t / 0.2);
       b.globalAlpha = k;
       b.fillStyle = '#14101c';
@@ -776,6 +787,21 @@ const RD = {
     }
   ]
 };
+/* 차례표의 높이: 머리 위. 위쪽의 시계와 체력 막대에 가리면 그 아래로, 그래서 머리에 닿으면(눕힌 휴대폰) 발밑으로.
+   위쪽 표시의 높이는 차례표마다, 그리고 화면을 돌렸을 때 한 번씩만 잰다 */
+let scoreHud = {};
+function scoreY(R0) {
+  const P = G.P;
+  if (scoreHud.r !== R0 || scoreHud.w !== W) {
+    const top = cvs.getBoundingClientRect().top,
+      low = ['.hudrow .center', '#bossbar']
+        .map(s => $(s).getBoundingClientRect())
+        .map(r => (r.height ? r.bottom - top : 0));
+    scoreHud = {r: R0, w: W, low: Math.max(...low) / S};
+  }
+  const up = Math.max(R0.y - 92, P.y - H / 2 + scoreHud.low + 17);
+  return up < P.y - 50 ? up : Math.min(R0.y + 62, P.y + H / 2 - 18);
+}
 /* 춤사위 하나의 그림: 붉은 데가 다치는 곳 */
 function danceIcon(m, x, y, s) {
   b.fillStyle = '#c8b894';

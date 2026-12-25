@@ -272,6 +272,7 @@ const ok = (c, m) => {
         P.x += dx;
         const x = P.x;
         let slow = 0,
+          early = 0,
           moved = 0;
         for (let i = 0; i < sec * 60; i++) {
           P.iframe = 0;
@@ -279,14 +280,15 @@ const ok = (c, m) => {
           e.cd = 1e9;
           const d = bossStep(e);
           if (d) at.push([(i + 1) / 60, d]);
-          if (P.slowT > 0) slow++;
+          if (P.slowT > 0) (slow++, i < 126 && early++); // 2.1초까지는 배가 떠 있다
           if (i === 119) moved = P.x - x;
         }
-        return {at, slow, moved, R};
+        return {at, slow, early, moved, R};
       };
       const on = run(0),
         off = run(120);
       ok(!on.at.filter(q => q[0] < 2.2).length && !on.at.some(q => q[0] < 2.3), '⑧ 배 위는 안전 ' + JSON.stringify(on.at.slice(0, 2)));
+      ok(!on.early && off.early > 60, '⑧ 배 위에서는 느려지지 않음 ' + [on.early, off.early]);
       near(on.moved, 11 * (2 - 0.3), '⑧ 배가 싣고 간다', 2);
       ok(on.at.length && on.at[0][0] > 2.2, '⑧ 가라앉으면 물속');
       ok(off.at.length && Math.abs(off.at[0][0] - 1) < 0.05 && Math.abs(off.at[1][0] - off.at[0][0] - 0.55) < 0.05, '⑧ 물속은 0.55초마다 ' + off.at.map(q => q[0].toFixed(2)));
@@ -368,6 +370,32 @@ const ok = (c, m) => {
         near(w.at + w.t, 1.1 + (i + 1), '⑪ ' + (i + 1) + '번째 박자에 터짐', 0.04);
         near(w.t, 0.62, '⑪ 예고', 0.001);
       });
+      /* 그림의 붉은 쪽 = 실제로 터지는 쪽. 가운데에서 본 [왼, 오른, 위, 아래, 한가운데, 먼 곳] */
+      const SPOT = [[-30, 0], [30, 0], [0, -30], [0, 30], [0, 0], [70, 0]],
+        /* 반쪽을 치는 것은 가운데 줄이 경계라 맞은편끼리만 본다(-는 보지 않음) */
+        WANT = {L: '10----', R: '01----', U: '--10--', D: '--01--', I: '111110', O: '000001'};
+      for (const m in WANT) {
+        G.warns.length = 0;
+        danceHit({x: P.x, y: P.y}, m);
+        const w = G.warns[0],
+          hit = SPOT.map(([dx, dy]) => {
+            const [x, y] = [P.x + dx, P.y + dy];
+            return +(w.kind === 'arc' ? arcHit(w, x, y, 0) : w.kind === 'line' ? segDist(x, y, w.x, w.y, w.x + Math.cos(w.a) * w.len, w.y + Math.sin(w.a) * w.len) < w.w / 2 : Math.hypot(x - w.x, y - w.y) < w.r);
+          }).join('');
+        ok([...WANT[m]].every((c, i) => c === '-' || c === hit[i]), '⑪ ' + m + ' 터지는 쪽 ' + hit);
+        /* 그림: 18칸 네모 안에서 붉게 칠한 자리 */
+        const red = [],
+          f0 = b.fillRect,
+          a0 = b.arc;
+        b.fillRect = (x, y, w1, h1) => b.fillStyle === '#d8301c' && red.push([x, y, w1, h1]);
+        b.arc = (x, y) => red.push(['원', b.fillStyle]);
+        danceIcon(m, 0, 0, 18);
+        b.fillRect = f0;
+        b.arc = a0;
+        const pic = {L: '0,0,9,18', R: '9,0,9,18', U: '0,0,18,9', D: '0,9,18,9', I: '원,#d8301c', O: '0,0,18,18|원,#f4ecd4'}[m];
+        ok(red.join('|') === pic, '⑪ ' + m + ' 그림의 붉은 데 ' + red.join('|'));
+      }
+      G.warns.length = 0;
     }
     /* ⑫ 규칙은 한 번에 하나 · 남의 것은 치우지 않음 · 끊기면 end를 부르지 않음 · 되살아나면 쌓인 것만 지움 */
     {

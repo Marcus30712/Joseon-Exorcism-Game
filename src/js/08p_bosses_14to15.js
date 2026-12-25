@@ -508,17 +508,16 @@ Object.assign(BSK, {
       if (day) {
         /* 기둥 셋: 하나는 보스와 퇴마사 사이에 */
         const a0 = Math.atan2(P.y - e.y, P.x - e.x),
-          D = clamp(Math.hypot(P.x - e.x, P.y - e.y) - 26, 62, 120);
+          D = clamp(Math.hypot(P.x - e.x, P.y - e.y) - 26, 62, 120),
+          [vw, vh] = [W / 2 - 26, H / 2 - 26]; // 좁은 화면에서는 화면 안으로 당긴다
         e.pil = [0, 0.95, -0.95].map((d, k) => {
-          const a = a0 + (k ? d + rnd(-0.14, 0.14) : rnd(-0.5, 0.5)),
-            r = D + (k ? rnd(-6, 16) : 0);
-          return {
-            x: e.x + Math.cos(a) * r,
-            y: e.y + Math.sin(a) * r,
-            r: 13,
-            lx: e.x + Math.cos(a) * (r - 46),
-            ly: e.y + Math.sin(a) * (r - 46)
-          };
+          const a1 = a0 + (k ? d + rnd(-0.14, 0.14) : rnd(-0.5, 0.5)),
+            r1 = D + (k ? rnd(-6, 16) : 0),
+            x = clamp(e.x + Math.cos(a1) * r1, P.x - vw, P.x + vw),
+            y = clamp(e.y + Math.sin(a1) * r1, P.y - vh, P.y + vh),
+            a = Math.atan2(y - e.y, x - e.x),
+            r = Math.hypot(x - e.x, y - e.y) - 46;
+          return {x, y, r: 13, lx: e.x + Math.cos(a) * r, ly: e.y + Math.sin(a) * r};
         });
         const life = t + ez([2.3, 0, 2, 0, 1.8][i]) + 0.5;
         for (const l of e.pil) bBit({m: 'pop', spr: 'pillar', x: l.x, y: l.y, at: 0.5, life, stay: 1, hold: e});
@@ -528,7 +527,6 @@ Object.assign(BSK, {
         for (const l of e.pil)
           bBit({m: 'pop', spr: 'lamp', x: l.lx, y: l.ly, at: 0.3, life: t + 0.3, stay: 1, hold: e});
       }
-      e.lidT = day ? 1 : -1;
       bBit({
         m: 'say',
         on: e,

@@ -57,6 +57,7 @@ const ok = (c, m) => {
         ok(all(L.w, w => Math.abs(side(w, {x: G.P.x, y: G.P.y})) < 12), k + ' 퇴마사 쪽으로');
         ok(L.h.length === 9 && all(L.h, (h, i) => h.k === 'neck' && h.life === 2.3 && Math.abs(h.at - L.w[i].at - 0.78) < 0.04 && h.a === L.w[i].a && h.len === L.w[i].len), k + ' 뻗은 목은 줄 그대로 2.3초 (' + L.h.length + ')');
         ok(L.B.size === 1 && [...L.B][0].life === 1.4, k + ' 다 뻗으면 1.4초 멈춤 ' + L.B.size);
+        ok(L.end - L.w[8].at - 0.78 > 1.38, k + ' 별이 도는 동안은 움직이지 않음 ' + (L.end - L.w[8].at - 0.78).toFixed(2));
       },
       marshSpread(k) {
         const top = new Map(),
@@ -88,6 +89,19 @@ const ok = (c, m) => {
         ok(Math.abs(L.p[0] - x) < 1 && L.p[1] < y - 90, k + ' 상류는 똬리 위쪽에 앉음 ' + (y - L.p[1]).toFixed(0));
         /* 두 바퀴 사이의 길은 몸 크기 5의 사람이 지나갈 만하다 */
         ok(46 - 2 * (COIL_R + 5) >= 20, k + ' 길의 너비');
+        /* 나무와 바위 사이에서는 나갈 길이 가장 덜 막히는 쪽으로 감는다 */
+        let pick = 0;
+        for (let s = 1; s <= 24; s++) {
+          const q = bossStage('sangryu', 1, s, {at: [((s * 313) % 1700) + 200, ((s * 577) % 1700) + 200]});
+          q.act = k;
+          BSK[k].start(q);
+          const c = G.haz[0],
+            R = [];
+          for (let i = 0; i < 24; i++) R.push(coilRoom({...c, a: c.a + ((i >> 1) / 12) * TAU, dir: i % 2 ? -1 : 1}));
+          if (Math.min(...R) < Math.max(...R) - 3) pick++; // 어느 쪽인지가 중요한 자리
+          ok(coilRoom(c) > Math.max(...R) - 0.51, k + ' 씨앗 ' + s + ': 덜 막히는 쪽이 있음 ' + [coilRoom(c), Math.max(...R)].map(v => v.toFixed(1)));
+        }
+        ok(pick > 12, k + ' 나무 곁의 자리 ' + pick);
       },
       terraceFall(k) {
         const e = at0(k),

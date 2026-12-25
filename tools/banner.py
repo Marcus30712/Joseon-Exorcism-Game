@@ -138,11 +138,11 @@ free=[j for j in list(range(hi,3600))+list(range(0,lo))]; S2=[0]
 for a,b in zip(free,free[1:]): S2.append(S2[-1]+math.hypot(ORX*(math.cos(pts[b])-math.cos(pts[a])),ORY*(math.sin(pts[b])-math.sin(pts[a]))))
 def at(frac):
     t=frac*S2[-1]; return pts[free[max(k for k in range(len(S2)) if S2[k]<=t)]]
-bs=[up(f,2 if f.width>=40 else 5) for f in bs]   # v23.2 새로 그린 큰 보스는 퇴마사와 같은 2배
+bs=[up(f,2) for f in bs]   # 새로 그린 큰 보스는 퇴마사와 같은 2배(v23.7부터 열다섯 모두)
 room=[f.width+24 for f in bs]   # 큰 보스일수록 자리를 넓게
 for i,f in enumerate(bs):
     a=at((sum(room[:i])+room[i]/2-room[0]/2)/(sum(room)-room[0]/2-room[-1]/2))   # 제1막은 왼쪽 앞, 제15막은 오른쪽 앞
-    items.append((cx+ORX*math.cos(a), cy+ORY*math.sin(a), f, 'boss%d'%i))
+    items.append((min(max(cx+ORX*math.cos(a),f.width/2+8),W-f.width/2-8), cy+ORY*math.sin(a), f, 'boss%d'%i))   # 그림 밖으로 나가지 않게
 # 그림자 + 뒤에서 앞으로
 for x,y,im,k in sorted(items,key=lambda t:t[1]):
     sh=Image.new('RGBA',(im.width,8),(0,0,0,0)); ImageDraw.Draw(sh).ellipse([4,0,im.width-4,7],fill=(0,0,0,110))

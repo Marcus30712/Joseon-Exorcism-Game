@@ -3,7 +3,7 @@
    짜는 법은 08e · 08j와 같다. 여기서 새로 쓰는 도구(bHaz · bRule · bRibbon …)는 08n에 있다. 표는 맨 아래 */
 
 /* ---------- 제11막 상류 ---------- */
-/* 번지는 늪: 4초 동안 커졌다가 마른다. z.R = 가장 클 때 */
+/* 번지는 늪: 3.6초 동안 커졌다가 마른다. z.R = 가장 클 때 */
 function bogGo(z) {
   const u = z.max - z.life;
   z.r = z.life < 0.9 ? z.R * Math.max(0.2, z.life / 0.9) : Math.min(z.R, 11 + (z.R - 11) * (u / 3.6));
@@ -12,7 +12,7 @@ const bBog = (e, x, y, R1 = 42, life = 5.2) =>
   bZone(x, y, 11, life, '#5f8a3a', {R: R1, go: bogGo, look: 'bog', hold: e.act === 'fillThree' ? e : null});
 Object.assign(BSK, {
   /* 목 아홉이 차례로 뻗고, 뻗은 목은 한동안 길을 막는다. 한쪽으로 계속 돌면 엉킨다 */
-  neckWeb: bRep('엉키는 아홉 목', 9, 0.42, 1.9, 0, (e, i) => {
+  neckWeb: bRep('엉키는 아홉 목', 9, 0.42, 2.2, 0, (e, i) => {
     const P = G.P,
       x = e.x,
       y = e.y - 10,
