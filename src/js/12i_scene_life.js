@@ -2,11 +2,14 @@
    보이기만 한다. 규칙은 읽기만 하고 게임 난수를 쓰지 않는다. 설계 docs/superpowers/specs/2026-12-25-battle-traces-design.md §5.2
    - 장면은 땅 조각(vfxChunk)을 구울 때 한 번 새긴다(scBake). 그래서 매 장면 드는 시간이 없다. 절약 모드는 땅 조각을 쓰지 않으므로 장면도 없다
    - 자리는 막 번호와 눈금으로만 정해진다(scAt). 되돌아가면 그 자리에 그대로 있다
+   - 길을 막는 물건의 절반 남짓은 그 막의 무너진 토막으로 그림만 바뀐다(drawObstacles가 scRuinAt에 물어봄). 막는 자리와 크기(obstAt)는 그대로다
    - 그림은 처음 쓸 때 만들되 한 프레임에 한 장까지(scReady · scWarm). 아직 만들지 않은 그림이 걸린 땅 조각은 다음 프레임에 굽는다 */
 const SC_CELL = 190, // 눈금
   SC_RATE = 0.765, // 장면을 두려는 눈금의 몫. 물건에 막혀 못 놓는 자리를 빼고 열에 일곱
   SC_TRY = 8, // 물건을 피해 자리를 옮겨 보는 횟수
-  SC_EATEN = 0.6; // 뜯을 것이 있는 장면에 짐승이 와 있는 몫
+  SC_EATEN = 0.6, // 뜯을 것이 있는 장면에 짐승이 와 있는 몫
+  SC_BROKEN = 0.6, // 길을 막는 물건 가운데 무너진 토막으로 바뀌는 몫
+  SC_HANDS = 0.4; // 토막의 벽에 손자국이 찍힌 몫
 
 /* ---------- 자리 ---------- */
 const SC_AT = new Map();
@@ -30,7 +33,7 @@ function scPut(si, gx, gy) {
   for (let t = 0; t < SC_TRY; t++) {
     const x = gx * SC_CELL + 2 + Math.round(hash(X + 2 + t * 31, Y) * (SC_CELL - 4 - s.w)),
       y = gy * SC_CELL + 2 + Math.round(hash(X, Y + 2 + t * 17) * (SC_CELL - 4 - s.h));
-    if (scFree(x, y, s))
+    if (scFree(si, x, y, s))
       return {
         s,
         x,
@@ -41,12 +44,20 @@ function scPut(si, gx, gy) {
   }
   return null;
 }
-/* 길을 막는 물건이 장면 위에 서거나, 바로 아래에 서서 장면을 가리지 않는 자리인가 */
-function scFree(x, y, s) {
+/* 길을 막는 물건이나 등불 기둥이 장면 위에 서거나, 바로 아래에 서서 장면을 가리지 않는 자리인가 */
+function scFree(si, x, y, s) {
   for (let ty = Math.floor((y - 8) / OT) - 1; ty <= Math.floor((y + s.h + 22) / OT); ty++)
     for (let tx = Math.floor((x - 14) / OT) - 1; tx <= Math.floor((x + s.w + 14) / OT); tx++) {
       const o = obstAt(tx, ty);
       if (o && o.x + o.r + 2 > x && o.x - o.r - 2 < x + s.w && o.y > y + 3 && o.y < y + s.h + 22) return false;
+    }
+  const T = VFX_LAMP_T;
+  for (let ty = Math.floor((y - 50) / T); ty <= Math.floor((y + s.h - 36) / T); ty++)
+    for (let tx = Math.floor((x - 50) / T); tx <= Math.floor((x + s.w - 40) / T); tx++) {
+      if (!vfxLampAt(tx, ty, si)) continue;
+      const lx = tx * T + 40,
+        ly = ty * T + 50;
+      if (lx + 9 > x && lx < x + s.w && ly > y + 5 && ly < y + s.h + 14) return false;
     }
   return true;
 }
@@ -121,4 +132,72 @@ function scWarm(si) {
 function scBake(g, si, ox, oy) {
   if (!trGore()) return;
   for (const q of scIn(si, ox, oy, VFX_CH, VFX_CH)) g.drawImage(scImg(q.s, q.flip, q.fed), q.x - ox, q.y - oy);
+}
+
+/* ---------- 무너진 토막 ---------- */
+SC_RUIN.forEach(L => L.sort((a, c) => a.w - c.w)); // 너비 차례: 작은 물건에는 앞의 것만 선다
+/* 길을 막는 물건 o 대신 설 토막. 그림이 막는 너비보다 양쪽 5칸 넘게 넓은 것은 쓰지 않는다. 없으면 null(옛 그림) */
+function scRuinAt(si, tx, ty, o) {
+  if (!trGore() || hash(tx * 7 + 3, ty * 11 + 9) > SC_BROKEN) return null;
+  const L = SC_RUIN[si];
+  let n = 0;
+  while (n < L.length && L[n].w <= 2 * (o.r + 5)) n++;
+  if (!n) return null;
+  const h = hash(tx * 5 + si, ty * 3 + 17); // 절반은 들어가는 것 가운데 가장 넓은 것(큰 물건이 드물어 넓은 토막이 거의 안 나오므로)
+  return L[h < 0.5 ? n - 1 : Math.floor((h - 0.5) * 2 * n)];
+}
+const scHandAt = (s, tx, ty) => !!s.hand && hash(tx * 3 + 2, ty * 13 + 1) < SC_HANDS;
+/* 벽을 짚고 미끄러진 손: f 손바닥과 손가락 · m 흘러내린 것 */
+const SC_HAND = [
+  '..f.f..',
+  '..f.f.f',
+  'f.f.f.f',
+  'ff.fff.',
+  '.fffff.',
+  '..ffff.',
+  '..fff..',
+  '.m..m..',
+  '.m.....',
+  '.m.....'
+];
+const SC_RIMG = new Map();
+/* sp = 튄 피 {n 1~3, bl 색} 또는 null */
+function scRuinImg(s, flip, hand, sp) {
+  const key = s.id + (flip ? '<' : '') + (hand ? 'h' : '') + (sp ? sp.n + sp.bl : '');
+  let c = SC_RIMG.get(key);
+  if (c) return c;
+  if (sp) c = blSoak(scRuinImg(s, flip, hand, null), sp.n, s.id.length + s.w, 0.25, false, sp.bl);
+  else if (flip || hand) {
+    const a = scRuinImg(s, false, false, null);
+    c = vfxCanvas(s.w, s.h, x => {
+      if (flip) {
+        x.translate(s.w, 0);
+        x.scale(-1, 1);
+      }
+      x.drawImage(a, 0, 0);
+      if (!hand) return;
+      x.globalCompositeOperation = 'source-atop'; // 벽 밖으로 나가지 않게
+      SC_HAND.forEach((r, j) => {
+        for (let i = 0; i < r.length; i++)
+          if (r[i] !== '.') {
+            x.fillStyle = r[i] === 'f' ? SC_WET : SC_DRY;
+            x.fillRect(s.hand[0] + i, s.hand[1] + j, 1, 1);
+          }
+      });
+    });
+  } else {
+    const g = new TrG(s.w, s.h);
+    s.f(g);
+    c = g.canvas();
+  }
+  SC_RIMG.set(key, c);
+  return c;
+}
+/* 그림의 아래 가운데가 막는 자리의 가운데(조금 아래)에 온다 */
+function scRuinDraw(s, tx, ty, o) {
+  const x = R(o.x - s.w / 2),
+    y = R(o.y);
+  b.fillStyle = 'rgba(0,0,0,0.35)';
+  b.fillRect(x + 2, y + 2, s.w - 4, 3);
+  b.drawImage(scRuinImg(s, hash(tx, ty + 7) < 0.5, scHandAt(s, tx, ty), blSplat(tx + ':' + ty)), x, y - s.h + 5);
 }

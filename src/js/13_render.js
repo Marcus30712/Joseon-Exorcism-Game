@@ -76,7 +76,8 @@ function drawGround(cx, cy) {
 }
 function drawObstacles(cx, cy) {
   const st = curStg(),
-    k = st.ob;
+    k = st.ob,
+    si = vfxSi();
   const tx0 = Math.floor(cx / OT) - 1,
     ty0 = Math.floor(cy / OT) - 1,
     tx1 = Math.floor((cx + W) / OT) + 1,
@@ -85,6 +86,11 @@ function drawObstacles(cx, cy) {
     for (let tx = tx0; tx <= tx1; tx++) {
       const o = obstAt(tx, ty);
       if (!o) continue;
+      const ru = scRuinAt(si, tx, ty, o); // v23.8 무너진 토막
+      if (ru) {
+        scRuinDraw(ru, tx, ty, o);
+        continue;
+      }
       drawOb(k, R(o.x), R(o.y), o.r);
       const sp = blSplat(tx + ':' + ty); // v23.4 튄 피
       if (sp) blObDots(k, R(o.x), R(o.y), o.r, sp.n, tx * 7 + ty, sp.bl);
@@ -440,7 +446,8 @@ function drawHeroBody() {
     s = F.leanB;
     dx = -(P.face || 1) * k;
   } else if (P.turnT > 0 && mo) s = F.leanF;
-  else if (M && M.m === 'kick' && q.p > 0.18 && q.p < 0.62) s = F.walk[3]; // 앞발을 들어 찬다
+  else if (M && M.m === 'kick' && q.p > 0.18 && q.p < 0.62)
+    s = F.walk[3]; // 앞발을 들어 찬다
   else if (P.moving) s = F.walk[wf];
   else if (M) s = mo && q.bx > 1.1 ? F.leanF : mo && q.bx < -1.1 ? F.leanB : q.by > 0.7 ? F.breathe : F.stand;
   else if (now % 1.4 > 0.95) s = F.breathe;
@@ -1156,11 +1163,7 @@ function render() {
   });
   drawDeumeu(b);
   // 밤이거나(테를 어둠 위에) 새로 그린 큰 보스가 있으면(테가 그림에 가리지 않게, v23.2) 바닥은 발밑에, 테는 요괴 위에 그린다
-  VFX_WARN_UP =
-    vfxNight() > 0.05 ||
-    G.eclipse > 0 ||
-    G.mods.gwimun ||
-    [G.boss, G.mid].some(q => q && bigBoss(q.kind));
+  VFX_WARN_UP = vfxNight() > 0.05 || G.eclipse > 0 || G.mods.gwimun || [G.boss, G.mid].some(q => q && bigBoss(q.kind));
   drawRule(0); // v23.7 판의 규칙: 바닥
   drawEZones(G.ezones, !VFX_WARN_UP);
   const warns = zWarns();
@@ -2108,7 +2111,7 @@ function frame(now) {
         else openLevel();
       }
     }
-    if (!G || G.over || modal) stepAcc = 0;   // 창이 열리거나 판이 끝나면 남은 시간은 버린다(창이 닫히면 새로 셈)
+    if (!G || G.over || modal) stepAcc = 0; // 창이 열리거나 판이 끝나면 남은 시간은 버린다(창이 닫히면 새로 셈)
     if (stepAcc < 0) stepAcc = 0;
     if (!document.hidden) {
       render();
@@ -2136,7 +2139,7 @@ function frame(now) {
 }
 function onVisibility() {
   last = performance.now();
-  stepAcc = 0;   // v20.3 떠났다 돌아오면 모아 둔 시간도 버림
+  stepAcc = 0; // v20.3 떠났다 돌아오면 모아 둔 시간도 버림
   if (document.hidden && DIAG.hb) {
     DIAG.hb.hidden = true;
     diagSave();

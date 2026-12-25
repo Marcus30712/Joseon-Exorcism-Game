@@ -626,12 +626,13 @@ function vfxDebris(e) {
   }
   if (D.length > cap) D.splice(0, D.length - cap);
 }
-function vfxLampAt(tx, ty) {
-  const L = VFX_LAMP[STAGE_VFX[vfxSi()].lamp];
+const VFX_LAMP_T = 96; // 등불 기둥의 눈금
+function vfxLampAt(tx, ty, si = vfxSi()) {
+  const L = VFX_LAMP[STAGE_VFX[si].lamp];
   return L && L.post && hash(tx * 11 + 3, ty * 7 + 5) < L.d;
 }
 function vfxEachLamp(cx, cy, f) {
-  const T = 96;
+  const T = VFX_LAMP_T;
   for (let ty = Math.floor(cy / T) - 1; ty <= Math.floor((cy + H) / T) + 1; ty++)
     for (let tx = Math.floor(cx / T) - 1; tx <= Math.floor((cx + W) / T) + 1; tx++)
       if (vfxLampAt(tx, ty)) f(tx * T + 40, ty * T + 50, tx);

@@ -376,10 +376,10 @@ function blEmbers(cx, cy) {
 
 /* ---------- 옷과 물건에 묻은 피 ---------- */
 /* 그림 안쪽에만 칠한다. lv 1~3, y0 위에서 얼마만큼은 깨끗하게 */
-function blSoak(img, lv, sd, y0, flip) {
+function blSoak(img, lv, sd, y0, flip, bl = TRB) {
   const w = img.width,
     h = img.height,
-    C = blHue(TRB);
+    C = blHue(bl);
   return vfxCanvas(w, h, x => {
     x.drawImage(img, 0, 0);
     x.globalCompositeOperation = 'source-atop';
