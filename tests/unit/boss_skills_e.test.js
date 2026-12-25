@@ -213,30 +213,38 @@ const ok = (c, m) => {
         ok(d > 55 && d < 82, k + ' 가운데 줄은 가까이에 ' + d.toFixed(0));
       },
       straightGaze(k) {
-        let rate = 0,
-          was = null;
-        const e = at0(k),
-          L = skillLog(e, k, {
-            max: 20,
-            /* 보스 둘레를 멀찍이 돌아 빛을 끝까지 돌게 한다 */
-            drive: (t, q) => {
-              const a = Math.atan2(G.P.y - q.y, G.P.x - q.x) + 0.03;
-              [G.P.x, G.P.y] = [q.x + Math.cos(a) * 90, q.y + Math.sin(a) * 90];
-            },
-            see: (t, q) => {
-              const h = q.gz && q.gz[0];
-              if (h && was !== null && q.act === k && h.t > h.on + 0.1) rate = Math.max(rate, Math.abs(turn(h.a, was)) * 60);
-              was = h ? h.a : null;
-            }
-          }),
+        /* 보스 둘레를 r칸 떨어져 빠르게 돌아 빛을 끝까지 돌게 한다 → [기록, 1초에 돈 각] */
+        const spin = r => {
+            let rate = 0,
+              was = null;
+            const e = at0(k),
+              L = skillLog(e, k, {
+                max: 20,
+                drive: (t, q) => {
+                  const a = Math.atan2(G.P.y - q.y, G.P.x - q.x) + 0.03;
+                  [G.P.x, G.P.y] = [q.x + Math.cos(a) * r, q.y + Math.sin(a) * r];
+                },
+                see: (t, q) => {
+                  const h = q.gz && q.gz[0];
+                  if (h && was !== null && q.act === k && h.t > h.on + 0.1) rate = Math.max(rate, Math.abs(turn(h.a, was)) * 60);
+                  was = h ? h.a : null;
+                }
+              });
+            return [L, rate];
+          },
+          [L, near] = spin(60),
           [a, b1] = L.h;
         ok(L.h.length === 2 && all(L.h, h => h.k === 'gaze' && h.w === 24), k + ' 두 줄기, 폭 24 (' + L.h.length + ')');
         eq(a.life - a.on, 5.4, k + ' 5.4초', 0.001);
         eq(a.on, 1.15, k + ' 예고', 0.001);
         eq(b1.at, a.on + 2.7, k + ' 절반이 지나면 뒤로도', 0.05);
         ok(b1.on === 0.9, k + ' 뒤쪽 빛의 예고 ' + b1.on);
-        eq((rate * 180) / Math.PI, 34, k + ' 1초에 34도까지', 1);
-        ok((62 / 60) > (34 * Math.PI) / 180, k + ' 예순 칸 안에서는 걸어서 앞지를 수 있음');
+        eq((near * 180) / Math.PI, 34, k + ' 1초에 34도까지', 1);
+        /* 멀수록 천천히: 어디에 있든 빛은 퇴마사의 걸음(1초에 62칸)보다 느리다 */
+        for (const r of [100, 150, 220]) {
+          const v = spin(r)[1] * r;
+          ok(v > 44 && v < 55, k + ' ' + r + '칸 떨어진 곳에서 빛의 빠르기 ' + v.toFixed(0));
+        }
       },
       thousandLi(k) {
         const e = at0(k),
@@ -336,6 +344,59 @@ const ok = (c, m) => {
       e.hp = e.maxHp * 0.84;
       bossStep(e);
       ok(e.ulting && e.act === D.ults[0].sk, '⑦ 촉음 85%에서 「눈을 감다」');
+    }
+    /* ⑨ 부적으로 되살아나면 두 넋도 다른 탄과 함께 사라진다. 없어진 자리에서 가시가 터지거나 없는 넋끼리 다투지 않는다 */
+    {
+      const e = at0('twoBeasts', {}, 3),
+        P = G.P,
+        run = n => {
+          let most = 0,
+            daze = false;
+          for (let i = 0; i < n && e.act; i++) {
+            P.iframe = e.cd = 1e9;
+            steer2(Math.cos(i / 50), Math.sin(i / 50));
+            bossStep(e);
+            most = Math.max(most, G.ebul.length);
+            daze = daze || G.bits.some(f => f.m === 'daze');
+          }
+          return [most, daze];
+        };
+      e.act = 'twoBeasts';
+      BSK.twoBeasts.start(e);
+      ok(run(150)[0] === 2, '⑨ 두 넋');
+      P.maxHp = 100;
+      P.hp = P.revive = 1;
+      P.iframe = 0;
+      damagePlayer(1e6);
+      P.maxHp = 1e9;
+      const [n, d] = run(900);
+      ok(!n && !d && !e.act, '⑨ 되살아난 뒤 생긴 탄 ' + n + ' · 없는 넋끼리 다툼 ' + d + ' · 남은 기술 ' + e.act);
+    }
+    /* ⑨ 멈춘 눈의 점선은 정말 나아갈 만큼. 액운으로 탄이 빨라져도 */
+    for (const m of [1, 1.4]) {
+      const e = at0('blinkStep');
+      let q = null,
+        from = null,
+        dot = 0,
+        go = 0;
+      G.mods.eBul = m;
+      skillLog(e, 'blinkStep', {
+        see: () => {
+          if (go || e.act !== 'blinkStep') return;
+          if (!q && !e.lid.go && G.ebul.length) {
+            const all0 = G.ebul,
+              r0 = b.rect;
+            q = all0[0];
+            from = [q.x, q.y];
+            G.ebul = [q];
+            b.rect = (x, y) => (dot = Math.max(dot, gap([x, y], from)));
+            BIT_DRAW.lids({o: e.lid, on: e});
+            b.rect = r0;
+            G.ebul = all0;
+          } else if (q && !e.lid.go && gap([q.x, q.y], from) > 1) go = gap([q.x, q.y], from);
+        }
+      });
+      ok(go > 80 && dot < go + 2 && dot > go - 12, '⑨ 눈의 점선 ' + dot.toFixed(0) + '칸, 정말 가는 길 ' + go.toFixed(0) + '칸(탄 빠르기 ' + m + '배)');
     }
     /* ⑧ 화면: 가장 좁은 화면에서도 기둥과 등불, 날개 밑이 화면 안(부지런히 피하는 사람 기준) */
     for (const [w, h, z] of VIEWS) {

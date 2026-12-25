@@ -106,10 +106,11 @@ Object.assign(BSK, {
       );
     },
     tick(e, dt) {
-      const [A, B] = e.duo;
+      const [A, B] = e.duo,
+        on = q => q.life > 0 && G.ebul.includes(q); // 부적으로 되살아나면 넋도 다른 탄과 함께 사라진다
       e.k -= dt;
       if (e.kt > 0) return (e.kt -= dt) <= 0;
-      if (A.life > 0 && B.life > 0 && !A.ghost && Math.hypot(A.x - B.x, A.y - B.y) < 23) {
+      if (on(A) && on(B) && !A.ghost && Math.hypot(A.x - B.x, A.y - B.y) < 23) {
         const x = (A.x + B.x) / 2,
           y = (A.y + B.y) / 2;
         A.life = B.life = 0;
@@ -123,7 +124,7 @@ Object.assign(BSK, {
       }
       if (e.k > 0.3) return false;
       for (const q of [A, B])
-        if (q.life > 0) {
+        if (on(q)) {
           q.life = 0;
           bBurst(q.x, q.y, 11, 74, quillOf(e));
         }
@@ -279,7 +280,10 @@ Object.assign(BSK, {
 });
 
 /* ---------- 제15막 촉음 ---------- */
-/* 눈이 감긴 동안에만 나아가는 탄. q.o.go = 지금 나아가는가 */
+/* 눈이 감긴 동안에만 나아가는 탄. q.o.go = 지금 나아가는가. 한 번에 eyeStep()칸 */
+const EYE_V = 176,
+  EYE_SHUT = 0.5,
+  eyeStep = () => EYE_V * EYE_SHUT * G.mods.eBul;
 function blinkPath(q, dt) {
   const v = q.o.go ? q.sp * G.mods.eBul : 0;
   q.spr = q.o.go ? 'eyeshut' : 'eyebul';
@@ -314,7 +318,7 @@ Object.assign(BSK, {
           on2() {
             if (e.act !== act) return;
             bZone(x, y, 8, 2, '#8fc4e8', {hold: e});
-            bBit({m: 'stand', spr: 'icespike', x, y: y - 9, life: 2, hold: e});
+            bBit({m: 'stand', spr: 'icespike', on: G.ezones[G.ezones.length - 1], x: 0, y: -9, life: 2, hold: e});
           }
         });
       }
@@ -344,7 +348,7 @@ Object.assign(BSK, {
         }
       } else if (e.k) {
         o.go = 1;
-        e.kt += 0.5;
+        e.kt += EYE_SHUT;
         snd(70, 0.25, 'sine', 0.06);
         return false;
       }
@@ -353,7 +357,17 @@ Object.assign(BSK, {
       if (i < 5) {
         /* 보스에게서 퍼지는 고리와, 옆에서 가로지르는 줄이 번갈아 */
         const put = (x, y, a) =>
-          bBul(x, y, a, 0, {spr: 'eyebul', r: 5, col: '#ffd86a', life: 2.2, sp: 176, ta: a, o, path: blinkPath});
+          bBul(x, y, a, 0, {
+            spr: 'eyebul',
+            r: 5,
+            col: '#ffd86a',
+            life: 2.2,
+            sp: EYE_V,
+            ta: a,
+            o,
+            path: blinkPath,
+            hold: e
+          });
         if (i % 2) {
           const a = rand() * TAU,
             c = Math.cos(a),
@@ -423,7 +437,8 @@ Object.assign(BSK, {
       return e.k <= 0;
     }
   },
-  /* 곧게 선 눈의 빛이 뒤쫓는다. 가까이에서 돌수록 따라오지 못한다 */
+  /* 곧게 선 눈의 빛이 뒤쫓는다. 1초에 34도까지, 멀리 있으면 빛 끝이 걸음(1초에 62칸)보다 느린 50칸까지만 돈다.
+     그래서 어디에 있든 옆으로 꾸준히 걸으면 따돌리고, 가까이에서 돌수록 쉽다 */
   straightGaze: {
     label: '곧은 눈빛',
     mv: 0,
@@ -439,9 +454,12 @@ Object.assign(BSK, {
         P = G.P;
       e.k -= dt;
       if (g.t > g.on) {
-        const to = Math.atan2(P.y - 3 - e.y + 8, P.x - e.x),
-          da = Math.atan2(Math.sin(to - g.a), Math.cos(to - g.a));
-        g.a += clamp(da, -0.6 * dt, 0.6 * dt);
+        const dx = P.x - e.x,
+          dy = P.y - 3 - e.y + 8,
+          to = Math.atan2(dy, dx),
+          da = Math.atan2(Math.sin(to - g.a), Math.cos(to - g.a)),
+          w = Math.min(0.6, 50 / (Math.hypot(dx, dy) || 1)) * dt;
+        g.a += clamp(da, -w, w);
         if (e.gz[1]) e.gz[1].a = g.a + Math.PI;
       }
       /* 절반이 지나면 뒤쪽으로도 뻗는다 */

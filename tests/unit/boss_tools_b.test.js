@@ -258,8 +258,10 @@ const ok = (c, m) => {
       const a1 = Math.atan2(P.y - R.y, P.x - R.x);
       go(e, 0.5);
       ok(Math.atan2(P.y - R.y, P.x - R.x) < a1, '⑦ 반대로도 돈다');
-      const [vx, vy] = swirlV(R, R.x + 260, R.y);
-      ok(Math.abs(vy) < 0.01 && Math.abs(vx) <= 24, '⑦ 멀리서는 돌지 않음 ' + [vx, vy]);
+      /* 그린 물은 반지름 168칸이다. 물 밖에서는 돌지도 끌리지도 않는다 */
+      const pull = d => Math.hypot(...swirlV(R, R.x + d, R.y));
+      ok(pull(160) > 30, '⑦ 물 안에서는 돈다 ' + pull(160).toFixed(1));
+      ok([181, 220, 260, 400].every(d => pull(d) === 0), '⑦ 물 밖에서는 끌리지 않음 ' + [181, 220, 260, 400].map(d => pull(d).toFixed(1)));
     }
     /* ⑧ 나룻배: 물은 젖을수록 아프고 느리다. 배 위는 안전하고 배가 싣고 간다 */
     {
@@ -528,6 +530,81 @@ const ok = (c, m) => {
         if (ob) tight = Math.max(tight, 23 - coilRoom({...O, x: ob.x - Math.cos(1.2) * 68, y: ob.y - Math.sin(1.2) * 68}));
       }
       ok(tight > 20, '⑯ 길 위의 나무를 알아봄 ' + tight.toFixed(1));
+    }
+    /* ⑱ 끊긴 기술의 장판은 걷힌다. 되살아날 때는 기술이 이어지므로 그대로 */
+    {
+      const e = stage(),
+        other = {};
+      G.ezones.length = 0;
+      for (const o of [{hold: e}, {hold: other}, {}]) bZone(0, 0, 10, 5, '#ffffff', o);
+      bossHold();
+      ok(G.ezones.length === 3, '⑱ 되살아날 때 남은 장판 ' + G.ezones.length);
+      bossHold(e);
+      ok(G.ezones.length === 2 && !G.ezones.some(z => z.hold === e), '⑱ 끊긴 뒤 남은 장판 ' + G.ezones.length);
+    }
+    /* ⑲ 지쳐 멈춘 보스는 정말 멈춘다. 기술이 끊기면 다시 걷는다 */
+    {
+      const e = stage(),
+        walk = sec => {
+          const [x, y] = [e.x, e.y];
+          G.P.iframe = 1e9;
+          go(e, sec);
+          return Math.hypot(e.x - x, e.y - y);
+        };
+      ok(walk(0.5) > 5, '⑲ 여느 때는 걷는다');
+      bDaze(e, 1);
+      const a = walk(0.95),
+        c = (walk(0.1), walk(0.5));
+      ok(a < 0.01 && c > 5, '⑲ 멈춘 동안 걸은 칸 ' + a.toFixed(2) + ', 그 뒤 ' + c.toFixed(2));
+      bDaze(e, 9);
+      bossHold(e);
+      ok(walk(0.5) > 5, '⑲ 끊기면 다시 걷는다');
+    }
+    /* ⑳ 네모 물결은 on초까지 제자리에서 기다린 뒤에 번진다 */
+    {
+      const h = {s0: 14, v: 60, on: 0.7},
+        S = [0, 0.69, 0.7, 1.7].map(t => sqHalf(h, t));
+      ok(S.every((s, i) => Math.abs(s - [14, 14, 14, 74][i]) < 0.01), '⑳ 네모의 크기 ' + S.map(s => s.toFixed(1)));
+    }
+    /* ㉑ 차례표에서 밝은 카드 = 다음에 터질 춤사위 */
+    {
+      const e = stage(),
+        P = G.P,
+        R = bRule(e, 'score', 9, {x: P.x, y: P.y, seq: ['L', 'I', 'O', 'R'], beat: 1, lead: 1.1, i: 0}),
+        lit = t => {
+          const L = [],
+            f0 = b.fillRect;
+          R.t = t;
+          R.i = R.seq.filter((_, i) => t >= R.lead + (i + 1) * R.beat - DANCE_WARN).length; // 게임에서처럼: 예고를 이미 깐 수
+          b.fillRect = (x, y, w1, h1) => w1 === 24 && h1 === 23 && L.push(x);
+          RD.score[1](R);
+          b.fillRect = f0;
+          return L;
+        },
+        x0 = lit(1.2)[0];
+      let bad = [];
+      for (let i = 0; i < 4; i++)
+        for (const d of [-0.95, -0.61, -0.3, -0.02]) {
+          const L = lit(R.lead + (i + 1) * R.beat + d);
+          if (L.length !== 1 || Math.round((L[0] - x0) / 24) !== i) bad.push(i + 1 + '번째 ' + -d + '초 전');
+        }
+      ok(!bad.length, '㉑ 엉뚱한 카드가 밝음: ' + bad.slice(0, 5));
+      ok(!lit(R.lead + 4 * R.beat + 0.1).length, '㉑ 다 터진 뒤에는 밝은 카드가 없음');
+    }
+    /* ㉒ 얼음은 번지는 동안에만 둥글다. 다 번진 뒤에는 멀리 미끄러져 가도 끝이 없다 */
+    {
+      const e = stage(),
+        R = bRule(e, 'ice', 6, {on: 0.9, grip: 2.7, vx: 0, vy: 0, ox: e.x - 600, oy: e.y}),
+        cut = t => {
+          let n = 0;
+          const c0 = b.clip;
+          b.clip = () => n++;
+          R.t = t;
+          RD.ice[0](R);
+          b.clip = c0;
+          return n;
+        };
+      ok(cut(0.4) === 1 && cut(2) === 0, '㉒ 얼음의 끝 ' + [cut(0.4), cut(2)]);
     }
     /* ⑰ 그리기: 모든 모양과 규칙을 처음부터 끝까지 그려도 판의 난수를 쓰지 않고 판이 바뀌지 않는다 */
     {

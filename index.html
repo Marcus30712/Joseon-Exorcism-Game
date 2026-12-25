@@ -20326,7 +20326,7 @@ function updEnemies(dt, P) {
       bossAI(e, dt);
       CUR_SRC = null;
       if (e.dead) continue;
-      mv = e.act ? BSK[e.act].mv : 1;
+      mv = e.dazeT > G.time ? 0 : e.act ? BSK[e.act].mv : 1; // v23.7 지쳐 멈춘 동안에는 걷지 않는다
       if (e.hidden) continue;
     }
     const dx = P.x - e.x,
@@ -25886,9 +25886,12 @@ function bossHold(e) {
   if (pull && pull.mag) G.pull = null;
   if (e) bDrop(e);
 }
-/* 기술에 붙어 있던 것(hold: 보스)을 거둔다: 맴도는 머리, 불 고리, 시곗바늘, 장자마리의 띠(e.sp)와 짝(e.tw) */
+/* 기술에 붙어 있던 것(hold: 보스)을 거둔다: 맴도는 머리, 불 고리, 시곗바늘, 장자마리의 띠(e.sp)와 짝(e.tw),
+   그리고 v23.7부터 기술이 벌여 놓은 장판(늪·암초·얼음 가시)과 지쳐 멈춘 시간 */
 function bDrop(e) {
   for (const q of G.ebul) if (q.hold === e) q.life = 0;
+  G.ezones = G.ezones.filter(z => z.hold !== e);
+  e.dazeT = 0;
   for (const z of e.sp || []) z.life = 0;
   e.sp = e.tw = null;
   G.bits = G.bits.filter(f => f.hold !== e);
@@ -27636,8 +27639,9 @@ function bClear(x, y, r = 12) {
 }
 /* 화면 안의 네모: 가운데에서 가로·세로 m칸까지(좁은 화면에서는 화면만큼) */
 const bView = (m, edge = 12) => [Math.min(m, W / 2 - edge), Math.min(m, H / 2 - edge)];
-/* 지쳐 멈춘 보스: t초 동안 아무것도 하지 않고 머리 위에 별이 돈다 */
+/* 지쳐 멈춘 보스: t초 동안 한 걸음도 옮기지 않고 머리 위에 별이 돈다 */
 function bDaze(e, t, say) {
+  e.dazeT = G.time + t;
   bBit({m: 'daze', on: e, x: 0, y: 0, life: t, hold: e});
   if (say) bBit({m: 'say', on: e, x: 0, y: -84, life: Math.min(t, 1.6), hold: e, say});
 }
@@ -27706,9 +27710,11 @@ HAZ.coil = (h, x, y, pr, t) => {
   }
   return false;
 };
-/* 번져 가는 네모 물결. h.u = 오른쪽·아래·왼쪽·위의 문 자리(-1~1). 문은 언제나 48칸 */
-const SQ_DOOR = 24;
-const sqHalf = (h, t) => h.s0 + h.v * t;
+/* 번져 가는 네모 물결. h.u = 오른쪽·아래·왼쪽·위의 문 자리(-1~1). 문은 언제나 48칸.
+   on초까지는 제자리(s0)에 있다. 그동안 그림이 문이 날 자리(SQ_SHOW칸 밖)를 미리 보여 준다 */
+const SQ_DOOR = 24,
+  SQ_SHOW = 62;
+const sqHalf = (h, t) => h.s0 + h.v * Math.max(0, t - h.on);
 HAZ.square = (h, x, y, pr, t) => {
   const dx = x - h.x,
     dy = y - h.y,
@@ -27841,13 +27847,15 @@ const flowV = (R, n) => (n % 2 ? -1 : 1) * R.dir * (26 + 8 * hash(n, R.sd));
 RULE.flow = (R, dt, P) => {
   if (R.t > R.on) ruleMove(P, flowV(R, flowRow(R, P.y)) * Math.min(1, (R.t - R.on) / 0.6) * dt, 0);
 };
-/* 소용돌이: 가운데(R.x, R.y)를 돌며 조금씩 빨려든다 */
+/* 소용돌이: 가운데(R.x, R.y)를 돌며 조금씩 빨려든다. 물(반지름 SWIRL_R) 밖에서는 힘이 없다 */
+const SWIRL_R = 168;
 const swirlV = (R, x, y) => {
   const dx = x - R.x,
     dy = y - R.y,
     d = Math.hypot(dx, dy) || 1,
-    v = R.v * Math.min(1, d / 46) * clamp((250 - d) / 60, 0, 1),
-    p = d > 20 ? (d > 120 ? 24 : 9) : 0;
+    k = clamp((SWIRL_R + 12 - d) / 12, 0, 1),
+    v = R.v * Math.min(1, d / 46) * k,
+    p = d > 20 ? (d > 120 ? 24 : 9) * k : 0;
   return [(-dy / d) * v * R.dir - (dx / d) * p, (dx / d) * v * R.dir - (dy / d) * p];
 };
 RULE.swirl = (R, dt, P) => {
@@ -27917,6 +27925,8 @@ function danceHit(R, m) {
   else if (m === 'I') warn({x: R.x, y: R.y, r: 42, t: DANCE_WARN, dmg: bdmg(), ...o});
   else bArc(R.x, R.y, 40, 170, 0, Math.PI, DANCE_WARN, o);
 }
+/* 다음에 터질 춤사위(차례표에서 밝힐 카드) */
+const scoreNow = R => Math.max(0, Math.floor((R.t - R.lead) / R.beat));
 RULE.score = R => {
   const at = R.lead + (R.i + 1) * R.beat - DANCE_WARN;
   if (R.i >= R.seq.length || R.t < at) return;
@@ -27934,13 +27944,13 @@ function ruleCalm(R) {
    짜는 법은 08e · 08j와 같다. 여기서 새로 쓰는 도구(bHaz · bRule · bRibbon …)는 08n에 있다. 표는 맨 아래 */
 
 /* ---------- 제11막 상류 ---------- */
-/* 번지는 늪: 3.6초 동안 커졌다가 마른다. z.R = 가장 클 때 */
+/* 번지는 늪: 3.6초 동안 커졌다가 마른다. z.R = 가장 클 때. 기술이 끊기면 걷힌다 */
 function bogGo(z) {
   const u = z.max - z.life;
   z.r = z.life < 0.9 ? z.R * Math.max(0.2, z.life / 0.9) : Math.min(z.R, 11 + (z.R - 11) * (u / 3.6));
 }
 const bBog = (e, x, y, R1 = 42, life = 5.2) =>
-  bZone(x, y, 11, life, '#5f8a3a', {R: R1, go: bogGo, look: 'bog', hold: e.act === 'fillThree' ? e : null});
+  bZone(x, y, 11, life, '#5f8a3a', {R: R1, go: bogGo, look: 'bog', hold: e});
 Object.assign(BSK, {
   /* 목 아홉이 차례로 뻗고, 뻗은 목은 한동안 길을 막는다. 한쪽으로 계속 돌면 엉킨다 */
   neckWeb: bRep('엉키는 아홉 목', 9, 0.42, 2.2, 0, (e, i) => {
@@ -27964,9 +27974,10 @@ Object.assign(BSK, {
     const [ax, ay] = i % 2 ? ahead(48) : ahead(0),
       x = ax + rnd(-9, 9),
       y = ay + rnd(-7, 7),
-      t = ez(0.9);
+      t = ez(0.9),
+      act = e.act;
     bBit({m: 'lob', spr: 'bogglob', x: e.x, y: e.y - 40, x1: x, y1: y, life: t});
-    warn({x, y, r: 16, t, dmg: bdmg(), col: '#7fd06a', on2: () => bBog(e, x, y)});
+    warn({x, y, r: 16, t, dmg: bdmg(), col: '#7fd06a', on2: () => e.act === act && bBog(e, x, y)});
   }),
   /* 스스로 고리를 이룬다: 똬리 속에서 몸 사이의 길을 따라 빠져나간다 */
   coilMaze: {
@@ -27999,16 +28010,18 @@ Object.assign(BSK, {
       return (e.k -= dt) <= 0;
     }
   },
-  /* 흙으로 쌓은 네모난 대가 무너지며 네모꼴로 번진다. 문은 가운데에서 보아 언제나 같은 쪽에 있다 */
-  terraceFall: bRep('무너지는 대', 5, 1.12, 3, 0, (e, i) => {
-    const u = i % 2 ? -1 : 1;
+  /* 흙으로 쌓은 네모난 대가 무너지며 네모꼴로 번진다. 문은 가운데에서 보아 언제나 같은 쪽에 있다.
+     벽마다 0.7초 동안 문이 날 자리를 먼저 보여 준다 */
+  terraceFall: bRep('무너지는 대', 5, 1.12, 3.5, 0, (e, i) => {
+    const u = i % 2 ? -1 : 1,
+      on = ez(0.7);
     if (!i) e.gu = rnd(0.12, 0.3);
-    bHaz(e, 'square', 3.6, {
+    bHaz(e, 'square', on + 3.5, {
       x: e.x,
       y: e.y,
       s0: 14,
       v: 60,
-      on: 0.12,
+      on,
       u: [0, 1, 2, 3].map(k => u * (e.gu + (k % 2 ? 0.1 : 0))),
       dmg: bdmg() * 0.8
     });
@@ -28078,7 +28091,7 @@ Object.assign(BSK, {
               dmg: bdmg(),
               col: '#7fd06a',
               fx: 'slam',
-              on2: () => bBog(e, l.x, l.y, 34, 3.4)
+              on2: () => e.act === 'fillThree' && bBog(e, l.x, l.y, 34, 3.4)
             });
             bBurst(l.x, l.y, 9, 56, {col: '#9fe06a'});
           }
@@ -28252,7 +28265,7 @@ Object.assign(BSK, {
           on2() {
             if (e.act !== act) return;
             bZone(X, Y, 10, 5.4, '#5a6a7a', {hold: e, bare: 1});
-            bBit({m: 'stand', spr: 'reef', x: X, y: Y - 6, life: 5.4, hold: e});
+            bBit({m: 'stand', spr: 'reef', on: G.ezones[G.ezones.length - 1], x: 0, y: -6, life: 5.4, hold: e}); // 되살아나도 장판과 함께 남게
           }
         });
       }
@@ -28726,10 +28739,11 @@ Object.assign(BSK, {
       );
     },
     tick(e, dt) {
-      const [A, B] = e.duo;
+      const [A, B] = e.duo,
+        on = q => q.life > 0 && G.ebul.includes(q); // 부적으로 되살아나면 넋도 다른 탄과 함께 사라진다
       e.k -= dt;
       if (e.kt > 0) return (e.kt -= dt) <= 0;
-      if (A.life > 0 && B.life > 0 && !A.ghost && Math.hypot(A.x - B.x, A.y - B.y) < 23) {
+      if (on(A) && on(B) && !A.ghost && Math.hypot(A.x - B.x, A.y - B.y) < 23) {
         const x = (A.x + B.x) / 2,
           y = (A.y + B.y) / 2;
         A.life = B.life = 0;
@@ -28743,7 +28757,7 @@ Object.assign(BSK, {
       }
       if (e.k > 0.3) return false;
       for (const q of [A, B])
-        if (q.life > 0) {
+        if (on(q)) {
           q.life = 0;
           bBurst(q.x, q.y, 11, 74, quillOf(e));
         }
@@ -28899,7 +28913,10 @@ Object.assign(BSK, {
 });
 
 /* ---------- 제15막 촉음 ---------- */
-/* 눈이 감긴 동안에만 나아가는 탄. q.o.go = 지금 나아가는가 */
+/* 눈이 감긴 동안에만 나아가는 탄. q.o.go = 지금 나아가는가. 한 번에 eyeStep()칸 */
+const EYE_V = 176,
+  EYE_SHUT = 0.5,
+  eyeStep = () => EYE_V * EYE_SHUT * G.mods.eBul;
 function blinkPath(q, dt) {
   const v = q.o.go ? q.sp * G.mods.eBul : 0;
   q.spr = q.o.go ? 'eyeshut' : 'eyebul';
@@ -28934,7 +28951,7 @@ Object.assign(BSK, {
           on2() {
             if (e.act !== act) return;
             bZone(x, y, 8, 2, '#8fc4e8', {hold: e});
-            bBit({m: 'stand', spr: 'icespike', x, y: y - 9, life: 2, hold: e});
+            bBit({m: 'stand', spr: 'icespike', on: G.ezones[G.ezones.length - 1], x: 0, y: -9, life: 2, hold: e});
           }
         });
       }
@@ -28964,7 +28981,7 @@ Object.assign(BSK, {
         }
       } else if (e.k) {
         o.go = 1;
-        e.kt += 0.5;
+        e.kt += EYE_SHUT;
         snd(70, 0.25, 'sine', 0.06);
         return false;
       }
@@ -28973,7 +28990,17 @@ Object.assign(BSK, {
       if (i < 5) {
         /* 보스에게서 퍼지는 고리와, 옆에서 가로지르는 줄이 번갈아 */
         const put = (x, y, a) =>
-          bBul(x, y, a, 0, {spr: 'eyebul', r: 5, col: '#ffd86a', life: 2.2, sp: 176, ta: a, o, path: blinkPath});
+          bBul(x, y, a, 0, {
+            spr: 'eyebul',
+            r: 5,
+            col: '#ffd86a',
+            life: 2.2,
+            sp: EYE_V,
+            ta: a,
+            o,
+            path: blinkPath,
+            hold: e
+          });
         if (i % 2) {
           const a = rand() * TAU,
             c = Math.cos(a),
@@ -29043,7 +29070,8 @@ Object.assign(BSK, {
       return e.k <= 0;
     }
   },
-  /* 곧게 선 눈의 빛이 뒤쫓는다. 가까이에서 돌수록 따라오지 못한다 */
+  /* 곧게 선 눈의 빛이 뒤쫓는다. 1초에 34도까지, 멀리 있으면 빛 끝이 걸음(1초에 62칸)보다 느린 50칸까지만 돈다.
+     그래서 어디에 있든 옆으로 꾸준히 걸으면 따돌리고, 가까이에서 돌수록 쉽다 */
   straightGaze: {
     label: '곧은 눈빛',
     mv: 0,
@@ -29059,9 +29087,12 @@ Object.assign(BSK, {
         P = G.P;
       e.k -= dt;
       if (g.t > g.on) {
-        const to = Math.atan2(P.y - 3 - e.y + 8, P.x - e.x),
-          da = Math.atan2(Math.sin(to - g.a), Math.cos(to - g.a));
-        g.a += clamp(da, -0.6 * dt, 0.6 * dt);
+        const dx = P.x - e.x,
+          dy = P.y - 3 - e.y + 8,
+          to = Math.atan2(dy, dx),
+          da = Math.atan2(Math.sin(to - g.a), Math.cos(to - g.a)),
+          w = Math.min(0.6, 50 / (Math.hypot(dx, dy) || 1)) * dt;
+        g.a += clamp(da, -w, w);
         if (e.gz[1]) e.gz[1].a = g.a + Math.PI;
       }
       /* 절반이 지나면 뒤쪽으로도 뻗는다 */
@@ -36434,8 +36465,8 @@ const LV_THING = {
   },
   /* 제강의 빈 자루 */
   sack(g, x, y) {
-    g.cloth(x - 22, y - 8, 44, 18, '#6e5a2e', 4).cloth(x - 12, y - 4, 26, 11, '#7e683a', 6);
-    g.l(x - 16, y - 2, x - 8, y + 6, '#4a3a20').l(x + 14, y - 5, x + 8, y + 5, '#4a3a20');
+    g.cloth(x - 22, y - 8, 44, 18, '#5c4b26', 4).cloth(x - 12, y - 4, 26, 11, '#6a5730', 6);
+    g.l(x - 16, y - 2, x - 8, y + 6, '#3e301a').l(x + 14, y - 5, x + 8, y + 5, '#3e301a');
   },
   /* 지하국대적의 빈 갑옷과 철퇴 */
   armor(g, x, y) {
@@ -42941,32 +42972,142 @@ function bigArrow(x, y, a, s, col) {
 }
 
 /* ======================= 모양 ======================= HZ[k] = [바닥에 그릴 것, 위에 그릴 것] */
-const HZ = {
-  /* 뻗은 목: 마디와 끝의 얼굴 */
-  neck: [
-    h => {
-      const L = neckLen(h, h.t);
-      for (let d = 6; d < L - 8; d += 7) {
-        const u = Math.sin(d * 0.09 + G.time * 5 + h.n) * 2.4 * Math.min(1, d / 40);
-        blitPic(
-          bitPic('srneck'),
-          h.x + Math.cos(h.a) * d - Math.sin(h.a) * u,
-          h.y + Math.sin(h.a) * d + Math.cos(h.a) * u,
-          0,
-          1
-        );
-      }
-      if (L > 20)
-        blitPic(
-          bitPic('srhead', h.n + Math.floor(G.time * 5)),
-          h.x + Math.cos(h.a) * L,
-          h.y + Math.sin(h.a) * L - 5,
-          0,
-          1,
-          Math.cos(h.a) < 0
-        );
+/* 보스의 큰 몸에 가린 만큼은 몸 위에 한 번 더 그린다(비쳐 보이게). 그래야 몸 뒤에 선 퇴마사도 다치는 자리를 본다 */
+function overBody(e, draw) {
+  const s = bossNow(e),
+    z = bossGrow(e),
+    foot = e.y + 5 + s.foot - (e.hop || 0);
+  b.save();
+  b.beginPath();
+  b.rect(R(e.x - (s.w * z) / 2), R(foot - s.hgt * z), R(s.w * z), R(s.hgt * z));
+  b.clip();
+  draw();
+  b.restore();
+}
+/* 뻗은 목: 마디와 끝의 얼굴 */
+function drawNeck(h, al) {
+  const L = neckLen(h, h.t),
+    c = Math.cos(h.a),
+    s = Math.sin(h.a);
+  for (let d = 6; d < L - 8; d += 7) {
+    const u = Math.sin(d * 0.09 + G.time * 5 + h.n) * 2.4 * Math.min(1, d / 40);
+    blitPic(bitPic('srneck'), h.x + c * d - s * u, h.y + s * d + c * u, 0, al);
+  }
+  if (L > 20) blitPic(bitPic('srhead', h.n + Math.floor(G.time * 5)), h.x + c * L, h.y + s * L - 5, 0, al, c < 0);
+}
+/* 네모의 둘레에서 side번째 변의 c칸 자리(가운데가 0) */
+const sqAt = (h, s, side, c) => [h.x + [s, c, -s, c][side], h.y + [c, s, c, -s][side]];
+/* 네모꼴로 번지는 벽돌과, 문의 금빛 기둥 둘 */
+function drawBricks(h, al) {
+  const s = sqHalf(h, h.t),
+    a = al * clamp((h.life - h.t) / 0.3, 0, 1) * clamp((h.t - h.on) / 0.15, 0, 1),
+    n = Math.max(2, Math.round((2 * s) / 13));
+  if (!a) return;
+  for (let side = 0; side < 4; side++)
+    for (let i = 0; i <= n; i++) {
+      const c = -s + (i / n) * 2 * s;
+      if (Math.abs(c - h.u[side] * s) < SQ_DOOR - 3) continue;
+      const [x, y] = sqAt(h, s, side, c);
+      blitPic(bitPic('brick'), x, y + (((i + side) % 2) * 2 - 1), 0, a);
     }
-  ],
+  sqDoors(h, s, a);
+}
+function sqDoors(h, s, al) {
+  b.globalAlpha = al;
+  b.fillStyle = '#ffd070';
+  for (let side = 0; side < 4; side++)
+    for (const d of [-SQ_DOOR, SQ_DOOR]) {
+      const [x, y] = sqAt(h, s, side, clamp(h.u[side] * s + d, -s, s));
+      b.fillRect(R(x - 1), R(y - 6), 3, 9);
+    }
+  b.globalAlpha = 1;
+}
+/* 곧 번질 네모: 지나갈 자리는 주황 점선, 문이 날 자리는 금빛 기둥과 화살. 앞의 네모가 여기를 지나가면 다음 것을 보인다 */
+function sqAhead(h) {
+  const s = SQ_SHOW,
+    first = G.haz.find(q => q.k === 'square' && q.e === h.e && sqHalf(q, q.t) < s);
+  if (first !== h) return;
+  for (let side = 0; side < 4; side++) {
+    const m = h.u[side] * s;
+    for (const [c0, c1] of [
+      [-s, m - SQ_DOOR],
+      [m + SQ_DOOR, s]
+    ])
+      dashLine(...sqAt(h, s, side, c0), ...sqAt(h, s, side, c1), '#ffb84a', 3, 3, 0);
+    const [x, y] = sqAt(h, s, side, m);
+    bigArrow(x, y, (side * Math.PI) / 2, 5, '#ffe08a');
+  }
+  sqDoors(h, s, 1);
+}
+/* 곧 뻗을 눈빛: 붉은 테 안이 다칠 자리 */
+function drawBeamAhead(h) {
+  const x = h.e.x,
+    y = h.e.y - 8,
+    c = Math.cos(h.a) * 420,
+    s = Math.sin(h.a) * 420,
+    k = h.t / h.on;
+  dashLine(x, y, x + c, y + s, '#ffb84a', 5, 4, 60);
+  b.globalAlpha = 0.14 + 0.2 * k;
+  b.fillStyle = dith('#ff5a3a', true);
+  rotRect(x, y, h.a, 420, h.w);
+  b.fill();
+  b.globalAlpha = 1;
+  b.fillStyle = k > 0.6 ? HD_HOT() : Z_RED;
+  b.beginPath();
+  for (const o of [-h.w / 2, h.w / 2]) {
+    const X = x - Math.sin(h.a) * o,
+      Y = y + Math.cos(h.a) * o;
+    zPxl(X, Y, X + c, Y + s);
+  }
+  b.fill();
+}
+/* 곧은 눈빛: 네 겹의 빛줄기 */
+function drawBeam(h, al) {
+  const w = h.w * (1 + Math.sin(G.time * 34) * 0.08);
+  for (const [z, col, a] of [
+    [1.25, '#ff6a1e', 0.55],
+    [1, '#ffb43a', 0.85],
+    [0.62, '#ffe88a', 0.95],
+    [0.28, '#ffffff', 1]
+  ]) {
+    b.globalAlpha = a * al;
+    b.fillStyle = col;
+    rotRect(h.e.x, h.e.y - 8, h.a, 420, w * z);
+    b.fill();
+  }
+  b.globalAlpha = 1;
+}
+/* 휘두르는 두 몸의 땅에 닿은 데. 아치로 솟은 곳은 그림자와 금빛 문턱만 */
+function drawTwin(h, m) {
+  const on = h.t >= h.on,
+    al = m * (on ? clamp((h.life - h.t) / 0.3, 0, 1) : 0.3 + 0.5 * (h.t / h.on));
+  TWIN_GAP.forEach(([g0, g1], i) => {
+    const a = twinAng(h, i, h.t),
+      c = Math.cos(a),
+      s = Math.sin(a);
+    for (let d = 16; d < TWIN_LEN; d += 10) {
+      const x = h.e.x + c * d,
+        y = h.e.y + s * d;
+      if (d > g0 && d < g1) {
+        b.globalAlpha = 0.35 * al;
+        b.fillStyle = '#000000';
+        b.beginPath();
+        b.ellipse(R(x), R(y + 2), 6, 3, 0, 0, TAU);
+        b.fill();
+      } else blitPic(bitPic('bysg'), x, y, 0, al);
+    }
+    b.globalAlpha = al;
+    for (const d of [g0 + 3, g1 - 3]) {
+      b.fillStyle = '#ffd070';
+      b.beginPath();
+      zPxl(h.e.x + c * d - s * 9, h.e.y + s * d + c * 9, h.e.x + c * d + s * 9, h.e.y + s * d - c * 9);
+      b.fill();
+    }
+    b.globalAlpha = 1;
+  });
+}
+const HZ = {
+  neck: [h => drawNeck(h, 1), h => overBody(h.e, () => drawNeck(h, 0.6))],
   /* 똬리: 들어올 길은 주황 점선, 빠져나갈 길은 금빛 화살 */
   coil: [
     h => {
@@ -43001,39 +43142,11 @@ const HZ = {
       b.globalAlpha = 1;
     }
   ],
-  /* 네모꼴로 번지는 벽돌 */
   square: [
+    h => drawBricks(h, 1),
     h => {
-      const s = sqHalf(h, h.t),
-        a = clamp((h.life - h.t) / 0.3, 0, 1) * Math.min(1, h.t / 0.15),
-        n = Math.max(2, Math.round((2 * s) / 13));
-      for (let side = 0; side < 4; side++)
-        for (let i = 0; i <= n; i++) {
-          const c = -s + (i / n) * 2 * s;
-          if (Math.abs(c - h.u[side] * s) < SQ_DOOR - 3) continue;
-          const [x, y] = [
-            [s, c],
-            [c, s],
-            [-s, c],
-            [c, -s]
-          ][side];
-          blitPic(bitPic('brick'), h.x + x, h.y + y + (((i + side) % 2) * 2 - 1), 0, a);
-        }
-      /* 문: 금빛 기둥 둘 */
-      b.globalAlpha = a;
-      for (let side = 0; side < 4; side++)
-        for (const d of [-SQ_DOOR, SQ_DOOR]) {
-          const c = clamp(h.u[side] * s + d, -s, s),
-            [x, y] = [
-              [s, c],
-              [c, s],
-              [-s, c],
-              [c, -s]
-            ][side];
-          b.fillStyle = '#ffd070';
-          b.fillRect(R(h.x + x - 1), R(h.y + y - 6), 3, 9);
-        }
-      b.globalAlpha = 1;
+      sqAhead(h);
+      if (sqHalf(h, h.t) < 110) overBody(h.e, () => drawBricks(h, 0.7));
     }
   ],
   /* 대: 돌바닥 밖은 늪 */
@@ -43191,68 +43304,14 @@ const HZ = {
   ],
   /* 곧은 눈빛 */
   gaze: [
-    h => {
-      const x = h.e.x,
-        y = h.e.y - 8,
-        c = Math.cos(h.a),
-        s = Math.sin(h.a);
-      if (h.t < h.on) {
-        dashLine(x, y, x + c * 420, y + s * 420, '#ffb84a', 5, 4, 60);
-        const k = h.t / h.on;
-        b.globalAlpha = 0.14 + 0.2 * k;
-        b.fillStyle = dith('#ff5a3a', true);
-        rotRect(x, y, h.a, 420, h.w);
-        b.fill();
-        b.globalAlpha = 1;
-        return;
-      }
-      const w = h.w * (1 + Math.sin(G.time * 34) * 0.08);
-      for (const [z, col, al] of [
-        [1.25, '#ff6a1e', 0.55],
-        [1, '#ffb43a', 0.85],
-        [0.62, '#ffe88a', 0.95],
-        [0.28, '#ffffff', 1]
-      ]) {
-        b.globalAlpha = al;
-        b.fillStyle = col;
-        rotRect(x, y, h.a, 420, w * z);
-        b.fill();
-      }
-      b.globalAlpha = 1;
-    }
+    h => (h.t < h.on ? drawBeamAhead(h) : drawBeam(h, 1)),
+    h => overBody(h.e, () => (h.t < h.on ? drawBeamAhead(h) : drawBeam(h, 0.6)))
   ],
-  /* 두 몸: 아치로 솟은 곳은 그림자와 금빛 문턱 */
   twin: [
-    h => {
-      const on = h.t >= h.on,
-        al = on ? clamp((h.life - h.t) / 0.3, 0, 1) : 0.3 + 0.5 * (h.t / h.on);
-      TWIN_GAP.forEach(([g0, g1], i) => {
-        const a = twinAng(h, i, h.t),
-          c = Math.cos(a),
-          s = Math.sin(a);
-        for (let d = 16; d < TWIN_LEN; d += 10) {
-          const x = h.e.x + c * d,
-            y = h.e.y + s * d;
-          if (d > g0 && d < g1) {
-            b.globalAlpha = 0.35 * al;
-            b.fillStyle = '#000000';
-            b.beginPath();
-            b.ellipse(R(x), R(y + 2), 6, 3, 0, 0, TAU);
-            b.fill();
-          } else blitPic(bitPic('bysg'), x, y, 0, al);
-        }
-        b.globalAlpha = al;
-        for (const d of [g0 + 3, g1 - 3]) {
-          b.fillStyle = '#ffd070';
-          b.beginPath();
-          zPxl(h.e.x + c * d - s * 9, h.e.y + s * d + c * 9, h.e.x + c * d + s * 9, h.e.y + s * d - c * 9);
-          b.fill();
-        }
-        b.globalAlpha = 1;
-      });
-    },
+    h => drawTwin(h, 1),
     /* 솟은 몸은 퇴마사 위로 지나간다 */
     h => {
+      overBody(h.e, () => drawTwin(h, 0.6));
       const al = h.t >= h.on ? clamp((h.life - h.t) / 0.3, 0, 1) : 0.3 + 0.5 * (h.t / h.on);
       TWIN_GAP.forEach(([g0, g1], i) => {
         const a = twinAng(h, i, h.t);
@@ -43334,9 +43393,12 @@ const RD = {
         a = Math.min(1, (R0.life - R0.t) / 0.5),
         P = G.P;
       b.save();
-      b.beginPath();
-      b.arc(R0.ox, R0.oy, 20 + k * (W + H) * 0.7, 0, TAU);
-      b.clip();
+      /* 번지는 동안에만 둥글다. 다 번지면 온 땅이 얼음이다 */
+      if (k < 1) {
+        b.beginPath();
+        b.arc(R0.ox, R0.oy, 20 + k * (W + H) * 0.7, 0, TAU);
+        b.clip();
+      }
       b.globalAlpha = 0.34 * a;
       b.fillStyle = '#bfe4fa';
       b.fillRect(...vrect());
@@ -43493,7 +43555,7 @@ const RD = {
       b.globalAlpha = 0.42 * k;
       b.fillStyle = '#1f5f96';
       b.beginPath();
-      b.arc(R0.x, R0.y, 168, 0, TAU);
+      b.arc(R0.x, R0.y, SWIRL_R, 0, TAU);
       b.fill();
       for (let arm = 0; arm < 5; arm++)
         for (let i = 0; i < 40; i++) {
@@ -43650,7 +43712,8 @@ const RD = {
         w = 24,
         x0 = clamp(R0.x, G.P.x - W / 2 + (n * w) / 2 + 6, G.P.x + W / 2 - (n * w) / 2 - 6) - (n * w) / 2,
         y = scoreY(R0),
-        k = Math.min(1, R0.t / 0.2);
+        k = Math.min(1, R0.t / 0.2),
+        next = scoreNow(R0);
       b.globalAlpha = k;
       b.fillStyle = '#14101c';
       b.fillRect(R(x0 - 3), R(y - 13), n * w + 6, 27);
@@ -43659,8 +43722,8 @@ const RD = {
       for (let i = 0; i < n; i++) {
         const X = R(x0 + i * w),
           Y = R(y - 11),
-          now = i === R0.i && R0.t > R0.lead * 0.6,
-          past = i < R0.i;
+          now = i === next && R0.t > R0.lead * 0.6,
+          past = i < next;
         if (now) {
           b.fillStyle = Math.floor(G.time * 8) % 2 ? '#ffd24a' : '#ffb04a';
           b.fillRect(X, Y, w, 23);
@@ -43775,7 +43838,7 @@ Object.assign(BIT_DRAW, {
       if (q.o !== f.o) continue;
       const c = Math.cos(q.ta),
         s = Math.sin(q.ta);
-      for (let d = 15; d < 88; d += 9) b.rect(R(q.x + c * d), R(q.y + s * d), 2, 1);
+      for (let d = 15; d < eyeStep(); d += 9) b.rect(R(q.x + c * d), R(q.y + s * d), 2, 1);
     }
     b.fill();
     b.globalAlpha = 1;

@@ -22,11 +22,12 @@ K = dict(BB=dict(sangryu=10, hwasa=11, jegang=12, gunggi=13, chokeum=14), MM=dic
 # 기술을 sec초 돌린 뒤의 한 장면. walk = 조종(초 → [x, y])
 RUN = r"""()=>{window.__run=(id,pn,sk,sec,walk,seed=3)=>{const e=__foe(id,pn);G.seed=seed*911+5;for(let i=0;i<seed;i++)rand();for(let i=0;i<6;i++)render();e.act=sk;BSK[sk].start(e);for(let i=0;i<sec*60;i++){__calm();e.cd=1e9;const w=walk&&walk(i/60,e);joy=w?{id:1,active:true,ox:0,oy:0,x:w[0]*40,y:w[1]*40}:null;update(1/60);if(modal)show(null);}joy=null;G.shake=0;render();return e;};
  window.__shot=()=>{const m=buf.width/W,d=__grab();return {m,d,at:(x,y)=>(Math.round(y*m)*buf.width+Math.round(x*m))*4};};}"""
-# 다치는데 그려지지 않은 자리가 있는가: 모양을 지우고 그린 장면과 견주어, 닿는 칸마다 둘레 6칸 안에 달라진 점이 있는지
-AREA = r"""()=>{const out={};for(const [k,id,pn,sk,sec] of [['neck','sangryu',1,'neckWeb',2.2],['coil','sangryu',1,'coilMaze',2.4],['coil','sangryu',1,'coilMaze',4.6],['square','sangryu',2,'terraceFall',2.2],['dais','sangryu',2,'cornerSnakes',3],['tide','hwasa',2,'tideLine',2.4],['icewall','gunggi',2,'northWind',2.5],['gaze','chokeum',2,'straightGaze',4.6],['wall','chokeum',2,'thousandLi',3.4],['wheel','jegeon',1,'tailWheel',1.5],['twin','biyu',1,'twinSweep',2.6]]){
-   __run(id,pn,sk,sec);const L=G.haz.filter(h=>h.k===k&&h.t>=h.on),A=__shot(),h0=G.haz,b0=drawBigBoss;G.haz=[];drawBigBoss=()=>0;render();const B=__shot();G.haz=h0;drawBigBoss=b0;let n=0,hid=0;const bad=[];/* 보스의 몸에 덮인 자리도 보이는 자리 */
+# 다치는데 그려지지 않은 자리가 있는가: 모양을 지우고 그린 장면과 견주어, 닿는 칸마다 둘레 6칸 안에 달라진 점이 있는지.
+# 보스의 큰 몸에 가린 자리는 보이지 않는 자리로 친다(own = 구르는 몸이 곧 다치는 모양이거나, 화면을 덮는 물과 늪이라 둘레로 아는 것, pre = 아직 예고인 때)
+AREA = r"""()=>{const out={};for(const [k,id,pn,sk,sec,own,pre] of [['neck','sangryu',1,'neckWeb',2.2],['coil','sangryu',1,'coilMaze',2.4],['coil','sangryu',1,'coilMaze',4.6],['square','sangryu',2,'terraceFall',1.1],['square','sangryu',2,'terraceFall',1.5],['square','sangryu',2,'terraceFall',2.8],['dais','sangryu',2,'cornerSnakes',3,1],['tide','hwasa',2,'tideLine',2.4,1],['icewall','gunggi',2,'northWind',2.5,1],['gaze','chokeum',2,'straightGaze',.8,0,1],['gaze','chokeum',2,'straightGaze',2],['gaze','chokeum',2,'straightGaze',4.6],['wall','chokeum',2,'thousandLi',3.4],['wheel','jegeon',1,'tailWheel',1.5,1],['twin','biyu',1,'twinSweep',2.6]]){
+   __run(id,pn,sk,sec);const L=G.haz.filter(h=>h.k===k&&(pre||h.t>=h.on)),A=__shot(),h0=G.haz,b0=drawBigBoss;G.haz=[];if(own)drawBigBoss=()=>0;render();const B=__shot();G.haz=h0;drawBigBoss=b0;let n=0,hid=0;const bad=[];
    const diff=(x,y)=>{const i=A.at(x,y);return Math.abs(A.d[i]-B.d[i])+Math.abs(A.d[i+1]-B.d[i+1])+Math.abs(A.d[i+2]-B.d[i+2])>9;};/* 밤의 어두운 귀퉁이에서는 차이가 작다 */
-   for(let sx=9;sx<W-9;sx+=4)for(let sy=9;sy<H-9;sy+=4){const x=sx+RCX,y=sy+RCY;if(!L.some(h=>HAZ[k](h,x,y,0,h.t)))continue;n++;let see=false;for(let dx=-6;dx<=6&&!see;dx+=2)for(let dy=-8;dy<=6&&!see;dy+=2)see=diff(sx+dx,sy+dy);if(!see){hid++;if(bad.length<3)bad.push([Math.round(sx),Math.round(sy)]);}}
+   for(let sx=9;sx<W-9;sx+=4)for(let sy=9;sy<H-9;sy+=4){const x=sx+RCX,y=sy+RCY;if(!L.some(h=>HAZ[k](h,x,y,0,h.t)))continue;n++;let see=false;for(let dx=-6;dx<=6&&!see;dx+=3)for(let dy=-7;dy<=6&&!see;dy+=2)see=diff(sx+dx,sy+dy);/* 한 칸 걸러 찍은 무늬도 놓치지 않게 홀수와 짝수를 섞는다 */if(!see){hid++;if(bad.length<3)bad.push([Math.round(sx),Math.round(sy)]);}}
    out[k+' '+sec]=[L.length,n,hid,bad];}
   /* 굽은 띠 */
   {__run('hwasa',1,'serpentRun',.7);const L=G.warns.filter(w=>w.rib),A=__shot(),w0=G.warns;G.warns=[];render();const B=__shot();G.warns=w0;let n=0,hid=0;for(const w of L)for(let d=0;d<w.len;d+=4)for(const o of [-12,0,12]){const sx=w.x+Math.cos(w.a)*d-Math.sin(w.a)*o-RCX,sy=w.y+Math.sin(w.a)*d+Math.cos(w.a)*o-RCY;if(sx<4||sy<4||sx>W-4||sy>H-4)continue;n++;let see=false;for(let dx=-3;dx<=3&&!see;dx++)for(let dy=-3;dy<=3&&!see;dy++){const i=A.at(sx+dx,sy+dy);see=Math.abs(A.d[i]-B.d[i])+Math.abs(A.d[i+1]-B.d[i+1])+Math.abs(A.d[i+2]-B.d[i+2])>30;}if(!see)hid++;}out['굽은 띠']=[L.length,n,hid,[]];}
@@ -39,6 +40,7 @@ RULES = r"""(mode)=>{meta.set.vfx=mode==='분위기 끔'?'off':'on';meta.set.fla
   meta.set.vfx='on';meta.set.flash=true;meta.set.perf='auto';applyPerf();return out;}"""
 # 그 밖에 꼭 봐야 하는 것: 지우고 그리면 달라진다
 MUST = r"""(vfx)=>{meta.set.vfx=vfx;const R={},gone=f=>{const a=__grab(),back=f();render();const c=__grab();back();return __diff(a,c,60);},swap=(o,k,v)=>gone(()=>{const q=o[k];o[k]=v;return ()=>{o[k]=q;};}),bits=f=>gone(()=>{const L=G.bits.slice();G.bits=G.bits.filter(q=>!f(q));return ()=>{G.bits=L;};}),warns=f=>gone(()=>{const L=G.warns.slice();G.warns=G.warns.filter(q=>!f(q));return ()=>{G.warns=L;};});
+ __run('sangryu',2,'terraceFall',.45);R['문이 날 자리']=swap(G,'haz',[]);
  __run('jegang',2,'insideOut',2);R['원 안만 안전']=swap(G,'lamp',null);
  __run('gunggi',2,'underWing',1.4);R['날개 밑']=swap(G,'lamp',null);
  __run('chokeum',2,'dayNight',2);R['낮의 그늘']=swap(G,'lamp',null);

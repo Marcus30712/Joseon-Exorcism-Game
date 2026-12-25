@@ -108,11 +108,31 @@ const ok = (c, m) => {
           [ex, ey] = [e.x, e.y],
           L = stand(e, k),
           H = L.h;
-        ok(H.length === 5 && all(H, h => h.k === 'square' && h.v === 60 && Math.abs(h.life - 3.6) < 0.001 && h.x === ex && h.y === ey), k + ' 다섯 겹, 빠르기 60 (' + H.length + ')');
+        ok(H.length === 5 && all(H, h => h.k === 'square' && h.v === 60 && h.on === 0.7 && Math.abs(h.life - 4.2) < 0.001 && h.x === ex && h.y === ey), k + ' 다섯 겹, 0.7초 기다렸다가 3.5초 동안 빠르기 60 (' + H.length + ')');
         H.forEach((h, i) => eq(h.at, 0.12 + 1.12 * i, k + ' ' + (i + 1) + '번째 때', 0.03));
         ok(SQ_DOOR * 2 === 48, k + ' 문 48칸');
         for (let i = 1; i < 5; i++) ok(all([0, 1, 2, 3], s => H[i].u[s] * H[i - 1].u[s] < 0), k + ' 다음 벽의 문은 반대쪽 ' + i);
         ok(all(H, h => all(h.u, u => Math.abs(u) >= 0.12 && Math.abs(u) <= 0.4)), k + ' 문은 귀퉁이에 걸리지 않음');
+        /* 문이 날 자리를 먼저 보인다: 첫 벽은 닿기 1초 전부터, 다음 벽은 앞의 벽이 지나간 뒤부터. 한 번에 한 벽의 것만 */
+        const q = at0(k),
+          show = [],
+          d0 = sqDoors;
+        let now = 0,
+          two = 0;
+        skillLog(q, k, {
+          after: 0,
+          see: t => {
+            let n = 0;
+            sqDoors = (h, s) => s === SQ_SHOW && (n++, h !== show[show.length - 1]?.[0] && show.push([h, t]));
+            for (const h of G.haz) if (h.k === 'square') sqAhead(h);
+            now = t;
+            if (n > 1) two++;
+          }
+        });
+        sqDoors = d0;
+        const reach = H.map(h => h.at + h.on + (SQ_SHOW - h.s0) / h.v);
+        ok(show.length === 5 && !two, k + ' 문의 예고는 한 번에 하나, 모두 다섯 (' + show.length + ', 겹친 장면 ' + two + ')');
+        ok(show.every((v, i) => reach[i] - v[1] > 1.05), k + ' 문을 보여 준 뒤 벽이 거기 닿기까지 ' + list(show.map((v, i) => reach[i] - v[1])));
       },
       cornerSnakes(k) {
         const e = at0(k),

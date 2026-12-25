@@ -3,13 +3,13 @@
    짜는 법은 08e · 08j와 같다. 여기서 새로 쓰는 도구(bHaz · bRule · bRibbon …)는 08n에 있다. 표는 맨 아래 */
 
 /* ---------- 제11막 상류 ---------- */
-/* 번지는 늪: 3.6초 동안 커졌다가 마른다. z.R = 가장 클 때 */
+/* 번지는 늪: 3.6초 동안 커졌다가 마른다. z.R = 가장 클 때. 기술이 끊기면 걷힌다 */
 function bogGo(z) {
   const u = z.max - z.life;
   z.r = z.life < 0.9 ? z.R * Math.max(0.2, z.life / 0.9) : Math.min(z.R, 11 + (z.R - 11) * (u / 3.6));
 }
 const bBog = (e, x, y, R1 = 42, life = 5.2) =>
-  bZone(x, y, 11, life, '#5f8a3a', {R: R1, go: bogGo, look: 'bog', hold: e.act === 'fillThree' ? e : null});
+  bZone(x, y, 11, life, '#5f8a3a', {R: R1, go: bogGo, look: 'bog', hold: e});
 Object.assign(BSK, {
   /* 목 아홉이 차례로 뻗고, 뻗은 목은 한동안 길을 막는다. 한쪽으로 계속 돌면 엉킨다 */
   neckWeb: bRep('엉키는 아홉 목', 9, 0.42, 2.2, 0, (e, i) => {
@@ -33,9 +33,10 @@ Object.assign(BSK, {
     const [ax, ay] = i % 2 ? ahead(48) : ahead(0),
       x = ax + rnd(-9, 9),
       y = ay + rnd(-7, 7),
-      t = ez(0.9);
+      t = ez(0.9),
+      act = e.act;
     bBit({m: 'lob', spr: 'bogglob', x: e.x, y: e.y - 40, x1: x, y1: y, life: t});
-    warn({x, y, r: 16, t, dmg: bdmg(), col: '#7fd06a', on2: () => bBog(e, x, y)});
+    warn({x, y, r: 16, t, dmg: bdmg(), col: '#7fd06a', on2: () => e.act === act && bBog(e, x, y)});
   }),
   /* 스스로 고리를 이룬다: 똬리 속에서 몸 사이의 길을 따라 빠져나간다 */
   coilMaze: {
@@ -68,16 +69,18 @@ Object.assign(BSK, {
       return (e.k -= dt) <= 0;
     }
   },
-  /* 흙으로 쌓은 네모난 대가 무너지며 네모꼴로 번진다. 문은 가운데에서 보아 언제나 같은 쪽에 있다 */
-  terraceFall: bRep('무너지는 대', 5, 1.12, 3, 0, (e, i) => {
-    const u = i % 2 ? -1 : 1;
+  /* 흙으로 쌓은 네모난 대가 무너지며 네모꼴로 번진다. 문은 가운데에서 보아 언제나 같은 쪽에 있다.
+     벽마다 0.7초 동안 문이 날 자리를 먼저 보여 준다 */
+  terraceFall: bRep('무너지는 대', 5, 1.12, 3.5, 0, (e, i) => {
+    const u = i % 2 ? -1 : 1,
+      on = ez(0.7);
     if (!i) e.gu = rnd(0.12, 0.3);
-    bHaz(e, 'square', 3.6, {
+    bHaz(e, 'square', on + 3.5, {
       x: e.x,
       y: e.y,
       s0: 14,
       v: 60,
-      on: 0.12,
+      on,
       u: [0, 1, 2, 3].map(k => u * (e.gu + (k % 2 ? 0.1 : 0))),
       dmg: bdmg() * 0.8
     });
@@ -147,7 +150,7 @@ Object.assign(BSK, {
               dmg: bdmg(),
               col: '#7fd06a',
               fx: 'slam',
-              on2: () => bBog(e, l.x, l.y, 34, 3.4)
+              on2: () => e.act === 'fillThree' && bBog(e, l.x, l.y, 34, 3.4)
             });
             bBurst(l.x, l.y, 9, 56, {col: '#9fe06a'});
           }
@@ -321,7 +324,7 @@ Object.assign(BSK, {
           on2() {
             if (e.act !== act) return;
             bZone(X, Y, 10, 5.4, '#5a6a7a', {hold: e, bare: 1});
-            bBit({m: 'stand', spr: 'reef', x: X, y: Y - 6, life: 5.4, hold: e});
+            bBit({m: 'stand', spr: 'reef', on: G.ezones[G.ezones.length - 1], x: 0, y: -6, life: 5.4, hold: e}); // 되살아나도 장판과 함께 남게
           }
         });
       }

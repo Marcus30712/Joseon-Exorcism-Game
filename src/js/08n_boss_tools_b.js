@@ -51,8 +51,9 @@ function bClear(x, y, r = 12) {
 }
 /* 화면 안의 네모: 가운데에서 가로·세로 m칸까지(좁은 화면에서는 화면만큼) */
 const bView = (m, edge = 12) => [Math.min(m, W / 2 - edge), Math.min(m, H / 2 - edge)];
-/* 지쳐 멈춘 보스: t초 동안 아무것도 하지 않고 머리 위에 별이 돈다 */
+/* 지쳐 멈춘 보스: t초 동안 한 걸음도 옮기지 않고 머리 위에 별이 돈다 */
 function bDaze(e, t, say) {
+  e.dazeT = G.time + t;
   bBit({m: 'daze', on: e, x: 0, y: 0, life: t, hold: e});
   if (say) bBit({m: 'say', on: e, x: 0, y: -84, life: Math.min(t, 1.6), hold: e, say});
 }
@@ -121,9 +122,11 @@ HAZ.coil = (h, x, y, pr, t) => {
   }
   return false;
 };
-/* 번져 가는 네모 물결. h.u = 오른쪽·아래·왼쪽·위의 문 자리(-1~1). 문은 언제나 48칸 */
-const SQ_DOOR = 24;
-const sqHalf = (h, t) => h.s0 + h.v * t;
+/* 번져 가는 네모 물결. h.u = 오른쪽·아래·왼쪽·위의 문 자리(-1~1). 문은 언제나 48칸.
+   on초까지는 제자리(s0)에 있다. 그동안 그림이 문이 날 자리(SQ_SHOW칸 밖)를 미리 보여 준다 */
+const SQ_DOOR = 24,
+  SQ_SHOW = 62;
+const sqHalf = (h, t) => h.s0 + h.v * Math.max(0, t - h.on);
 HAZ.square = (h, x, y, pr, t) => {
   const dx = x - h.x,
     dy = y - h.y,
@@ -256,13 +259,15 @@ const flowV = (R, n) => (n % 2 ? -1 : 1) * R.dir * (26 + 8 * hash(n, R.sd));
 RULE.flow = (R, dt, P) => {
   if (R.t > R.on) ruleMove(P, flowV(R, flowRow(R, P.y)) * Math.min(1, (R.t - R.on) / 0.6) * dt, 0);
 };
-/* 소용돌이: 가운데(R.x, R.y)를 돌며 조금씩 빨려든다 */
+/* 소용돌이: 가운데(R.x, R.y)를 돌며 조금씩 빨려든다. 물(반지름 SWIRL_R) 밖에서는 힘이 없다 */
+const SWIRL_R = 168;
 const swirlV = (R, x, y) => {
   const dx = x - R.x,
     dy = y - R.y,
     d = Math.hypot(dx, dy) || 1,
-    v = R.v * Math.min(1, d / 46) * clamp((250 - d) / 60, 0, 1),
-    p = d > 20 ? (d > 120 ? 24 : 9) : 0;
+    k = clamp((SWIRL_R + 12 - d) / 12, 0, 1),
+    v = R.v * Math.min(1, d / 46) * k,
+    p = d > 20 ? (d > 120 ? 24 : 9) * k : 0;
   return [(-dy / d) * v * R.dir - (dx / d) * p, (dx / d) * v * R.dir - (dy / d) * p];
 };
 RULE.swirl = (R, dt, P) => {
@@ -332,6 +337,8 @@ function danceHit(R, m) {
   else if (m === 'I') warn({x: R.x, y: R.y, r: 42, t: DANCE_WARN, dmg: bdmg(), ...o});
   else bArc(R.x, R.y, 40, 170, 0, Math.PI, DANCE_WARN, o);
 }
+/* 다음에 터질 춤사위(차례표에서 밝힐 카드) */
+const scoreNow = R => Math.max(0, Math.floor((R.t - R.lead) / R.beat));
 RULE.score = R => {
   const at = R.lead + (R.i + 1) * R.beat - DANCE_WARN;
   if (R.i >= R.seq.length || R.t < at) return;

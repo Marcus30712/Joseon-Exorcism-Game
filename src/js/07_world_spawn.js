@@ -2402,7 +2402,7 @@ function updEnemies(dt, P) {
       bossAI(e, dt);
       CUR_SRC = null;
       if (e.dead) continue;
-      mv = e.act ? BSK[e.act].mv : 1;
+      mv = e.dazeT > G.time ? 0 : e.act ? BSK[e.act].mv : 1; // v23.7 지쳐 멈춘 동안에는 걷지 않는다
       if (e.hidden) continue;
     }
     const dx = P.x - e.x,
