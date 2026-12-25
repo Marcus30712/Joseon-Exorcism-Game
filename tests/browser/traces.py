@@ -43,7 +43,7 @@ DRAW = """(o)=>{const P=G.P;meta.set.gore=o.gore;trReset();G.warns.length=0;G.eb
 DIFF = """()=>{const A=window.__on,B=window.__off;let ch=0,red=0;const n=A.length/3,D=(q,i)=>Math.hypot(q[i]-255,q[i+1]-58,q[i+2]-42);
  for(let i=0;i<A.length;i+=3){if(Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2])>14)ch++;if(D(A,i)<100&&D(B,i)>=100)red++;}return [ch/n,red/n];}"""
 # 요괴마다 산 그림과 남은 그림의 평균 밝기(비지 않은 칸만)와 칸 수
-FORMS = "const boss='bm'.includes(EN[k].c);if(lvOf(k)[0]==='none')continue;for(const pn of boss&&bigBoss(k)?[0,1,2]:[0]){const e={kind:k,spr:k,boss,pn,sc:1};"
+FORMS = "const boss='bm'.includes(EN[k].c);if(lvOf(k)[0]==='none')continue;for(const pn of boss&&bigBoss(k)?BOSS_ART[k].map((_,i)=>i):[0]){const e={kind:k,spr:k,boss,pn,sc:1};"
 DARK = """(lv)=>{const mean=c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let s=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>40){s+=(0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2])*d[i+3]/255;n++;}return n?[s/n,n]:[0,0];};
  meta.set.gore=lv;meta.set.vfx='on';const R=[];for(const k in EN){""" + FORMS + """const [a,an]=mean(lvSrc(e).n),[c,cn]=mean(lvImg({e,flip:false}));R.push([EN[k].n+(pn?' '+(pn+1):''),a,c,LV_BODY.has(lvOf(k)[0]),cn/an]);}}return R;}"""
 # 「진하게」: 부서진 몸에 정말 틈이 있는지, 짐승은 뼈가 드러나는지

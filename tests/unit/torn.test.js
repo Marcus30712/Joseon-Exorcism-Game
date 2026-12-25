@@ -101,6 +101,11 @@
       }
     }
     ok(torn >= 25, '부서지는 요괴 ' + torn + '가지');
+    // v23.5 장산범의 둘째 모습은 사람 탈을 달고 사람처럼 선다
+    ok(
+      tnKind(rec('jangsan')) === 'flesh' && tnKind(rec('jangsan', {pn: 1})) === null,
+      '사람 탈을 달고 선 장산범이 부서짐'
+    );
     // 막 보스는 강철이와 이무기만, 세 모습 모두
     for (const id in EN)
       if (EN[id].c === 'b')
@@ -188,7 +193,8 @@
       return r0();
     };
     LV_IMG.clear();
-    for (const id in EN) if (lvOf(id)[0] !== 'none') for (const pn of BOSS[id] ? [0, 1, 2] : [0]) img(id, {pn});
+    for (const id in EN)
+      if (lvOf(id)[0] !== 'none') for (const pn of bigBoss(id) ? BOSS_ART[id].map((_, i) => i) : [0]) img(id, {pn}); // 막 보스는 세 모습, 중간 보스는 둘(v23.5)
     RNG = r0;
     ok(calls === 0, '게임 난수를 ' + calls + '번 씀');
   }

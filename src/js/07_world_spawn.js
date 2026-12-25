@@ -133,8 +133,8 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
       kT = ap ? 'capApT' : 'capT',
       kD = ap ? 'capApD' : 'capD';
     const cap = e.maxHp * bossCap(e) * (ap ? apBossCapF() : 1);
-    if (hasPhase(e)) {
-      // v23.2 변신하는 보스는 안 쓴 몫을 CAP_SAVE초까지 모아 둔다: 쓴 몫(kD)이 시간만큼 줄어 빚이 아니라 저축이 된다
+    if (capSaves(e)) {
+      // v23.2 두 번 변신하는 보스는 안 쓴 몫을 CAP_SAVE초까지 모아 둔다: 쓴 몫(kD)이 시간만큼 줄어 빚이 아니라 저축이 된다
       e[kD] = Math.max(-(CAP_SAVE - 1) * cap, (e[kD] || 0) - cap * (G.time - (e[kT] ?? G.time)));
       e[kT] = G.time;
     } else if (G.time - (e[kT] ?? -9) >= 1) {
@@ -459,12 +459,12 @@ function spawnEnemy(id, x, y, opt = {}) {
     frz: 0,
     vx: 0,
     bob: rand() * TAU,
-    sc: d.sc || 1,
+    sc: newElite(id) ? 1 : d.sc || 1, // v23.5 새 그림은 이미 크다
     spr: id,
     dot: 0,
     dotT: 0,
     dotTick: 0,
-    left: LEFT_FACING.has(d.t)
+    left: LEFT_FACING.has(d.t) && !newElite(id)
   };
   Object.assign(e, opt);
   G.enemies.push(e);
@@ -1575,13 +1575,11 @@ function bossAI(e, dt) {
     e.ults.shift();
     G.pull = null;
     bLand(e);
-    if (e.inv) {
-      e.inv = false;
-      e.hidden = false;
-    }
+    e.inv = e.hidden = false; // v23.5 땅속의 금돼지는 inv 없이 숨는다
+    dollClear();
     let sk, name;
     const N = phaseDef(e);
-    if (N) {
+    if (N && N.ult) {
       sk = N.ult.sk;
       name = N.ult.n;
     } else if (D.ults) {
@@ -1626,6 +1624,7 @@ function bossAI(e, dt) {
 }
 function bossDown(e) {
   G.pull = null;
+  dollClear(); // v23.5
   if (G.morph && G.morph.e === e) G.morph = null;
   if (!e.mid && G.mode === 'normal' && STAGE_VFX[vfxSi()].dawn) G.dawnT = G.time; // v18.2 제10막 막 보스 뒤 새벽
 
@@ -1768,6 +1767,7 @@ function update(dt) {
     if (G.wind.t <= 0) G.wind = null;
   }
   pushOut(P, P.r);
+  dollTick(); // v23.5 내 자리가 정해진 뒤에
   G.dark = Math.max(0, G.dark - dt);
   P.iframe -= dt;
   if (P.hp < P.maxHp) heal(P.regen * dt);
@@ -3264,6 +3264,7 @@ function damagePlayer(dmg) {
       P.hp = P.maxHp * 0.6;
       P.iframe = 2;
       toast(_t('회생'), 'big');
+      dollClear(); // v23.5 염매의 인형
       flash('150,255,180', 0.4);
       if (hs.lv >= 5)
         G.fx.push({
@@ -3292,6 +3293,7 @@ function damagePlayer(dmg) {
           e.ky += Math.sin(a) * 300;
         }
       G.ebul.length = 0;
+      dollClear(); // v23.5 염매의 인형
       G.bits = G.bits.filter(f => f.on); // 용오름의 물기둥은 장판이 남으므로 그림도 남긴다
       G.lamp = null;
       G.warns = G.warns.filter(w => w.friendly);

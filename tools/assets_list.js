@@ -54,10 +54,10 @@ function assetList() {
   }
   for (const id in EN) {
     const e = EN[id],
-      big = bigBoss(id); // v23.2 새로 그린 막 보스: 세 모습, 큰 그림이라 ×2
+      big = bigBoss(id) || newElite(id); // v23.2 새로 그린 막 보스: 세 모습, v23.5 중간 보스: 두 모습, 엘리트. 큰 그림이라 ×2
     add('enemy', id, e.n, {t: 'spr', en: id}, {refine: true, used: e.st ? `제${e.st}막` : e.tale ? '설화' : '', ...(big ? {scale: 2} : {})});
-    if (big)
-      [BOSS[id].p2, BOSS[id].p3].forEach((F, i) =>
+    if (bigBoss(id))
+      formsOf(BOSS[id]).forEach(([, F], i) =>
         add('form', `${id}_${i + 2}`, F.n, {t: 'spr', en: id, form: i + 1}, {refine: true, used: `제${e.st}막 · ${e.n} ${i ? '세' : '두'} 번째 모습`})
       );
   }

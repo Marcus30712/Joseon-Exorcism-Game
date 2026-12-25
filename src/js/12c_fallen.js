@@ -98,7 +98,7 @@ const LV_ID = {
   changgwi: ['shroud', 0, '#5a6670', '#4c5660'],
   jibak: ['shroud', 0, '#4a4652', '#3e3a48'],
   geolgwi: ['shroud', 0, '#5e664e', '#525a46'],
-  palcheok: ['shroud', 0, '#3c3a46', '#302e3a'],
+  palcheok: ['robe', 0, '#77767e'], // v23.5 새 그림이 갓과 도포 차림
   gaekgwi: ['shroud', 0, '#77736a', '#6c685f'],
   yeogwi: ['shroud', 0, '#6a7a6a', '#5a6a5e'],
   saja: ['robe', 0, '#1c1a24'],
@@ -504,14 +504,7 @@ const LV_PLUS = {
         Y = y + (hash(i, 23) - 0.5) * 32;
       g.u.l(X, Y, X + 4, Y + 1.4, i % 2 ? '#4a3a28' : '#352820').d(X + 4, Y + 1, '#66573c');
     }
-  },
-  /* 길달의 관모(사모): 양쪽으로 뻗은 뿔 */
-  gildal: (g, x, y) =>
-    g.rows(x + 5, y + 2, ['...kkkk...', '...kLLk...', 'hhhkkkkhhh', '..kkkkkk..'], {
-      k: '#2b2833',
-      L: '#4c4658',
-      h: '#7a7488'
-    })
+  }
 };
 /* 보스가 아니어도 큰 그림판에 그리는 것 */
 const LV_BIG = new Set(['iron', 'armor', 'screen', 'sack', 'foxrobe', 'axe']);
@@ -532,11 +525,13 @@ const lvPool = (g, bl, sd) =>
     .dots(g.w / 2, g.h / 2, g.w > 40 ? 22 : 9, g.w * 0.43, bl, sd);
 
 /* ---------- 누운 몸 ---------- */
-/* 살아 있을 때의 그림. 모습을 바꾸는 보스는 지금 모습, 길달은 여우로 돌아온 모습 */
+/* 살아 있을 때의 그림. 모습을 바꾸는 보스는 지금 모습, 길달은 여우로 돌아온 모습(푸른 불은 꺼짐), 곰나루 암곰은 등에 새끼가 없는 모습 */
+const LV_FRAME = {gildal: 3, gomnaru: 2};
 function lvSrc(e) {
   if (e.boss && bigBoss(e.kind)) return bossPic(e.kind, e.pn || 0, 0);
+  if (newElite(e.kind)) return elitePic(e.kind, LV_FRAME[e.kind] || 0);
   const L = ESPR2[e.spr2 || e.kind];
-  return L ? L[e.kind === 'gildal' ? 2 : 0] : ESPR[e.spr] || ESPR[e.kind];
+  return L ? L[0] : ESPR[e.spr] || ESPR[e.kind];
 }
 /* 살아 있는 그림을 어둡게 하고 눕힌다. 눕히는 법은 lvOf의 첫 칸 */
 function lvBody(e, pool) {
@@ -612,7 +607,7 @@ const LV_IMG = new Map();
 /* 보스의 누운 그림은 커서, 체력이 줄면 미리 만들어 둔다(쓰러지는 순간 멈칫하지 않게) */
 let lvWarmed = '';
 function lvWarm() {
-  const B = G.boss,
+  const B = G.boss || G.mid,
     L = B && B.hp < B.maxHp * 0.3 && lvOf(B.kind);
   if (!L || L[0] === 'none') return;
   const k = B.kind + (B.pn || 0) + LOW + trMax();

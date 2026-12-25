@@ -25,7 +25,7 @@ if(typeof addElite2==='function'){
  G.time=0.1;const f0=eliteFrame(e);G.time=0.35;const f1=eliteFrame(e);G.time=0.6;const f2=eliteFrame(e);ok(f0!==f1&&f0===f2&&[0,1].includes(f0),'걷기 0.25초마다 0↔1: '+[f0,f1,f2]);
  e.eact='x';ok(eliteFrame(e)===2,'행동 중 2');
  let rerr='';try{render();e.frz=2;render();kill(e);render();}catch(x){rerr=x.message;}ok(!rerr,'행동 그림인 채 얼림·쓰러짐 그리기 오류 없음 '+rerr);
- ok(eliteFrame({kind:'geolgwi'})===0,'장면 없는 요괴는 0');
+ ok(eliteFrame({kind:'gwihwa'})===0,'장면 없는 요괴는 0'); // 걸귀는 v23.5부터 세 장
  // ③ 보조물: 도감 만남·상자·엘리트 수 없음, 퇴치 수는 셈
  newGame('seonbi',null,0,'normal');G.queue.length=0;show(null);G.enemies.length=0;const k0=G.kills,el0=G.rs.elites,it0=G.items.filter(i=>i.k==='chest').length;
  const h=spawnEnemy('__h',G.P.x+60,G.P.y);ok(!G.rs.seen.__h,'보조물은 만남에 안 셈');kill(h);

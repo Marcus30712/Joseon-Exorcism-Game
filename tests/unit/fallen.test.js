@@ -264,7 +264,10 @@
     for (const id of ['gangcheol', 'imugi'])
       for (const pn of [0, 1, 2])
         ok(lvSrc({kind: id, spr: id, boss: true, pn}) === bossPic(id, pn, 0), `${EN[id].n} ${pn + 1}번째 모습의 그림`);
-    ok(lvSrc({kind: 'gomnaru', spr: 'gomnaru'}) === ESPR2.gomnaru[0], '곰나루 암곰은 새 엘리트 그림');
+    ok(
+      lvSrc({kind: 'gomnaru', spr: 'gomnaru'}) === ESPR2.gomnaru[2],
+      '곰나루 암곰은 등에 새끼가 없는 새 그림(새끼까지 눕지 않게)'
+    );
     start(3);
     spawnBoss('imugi', false);
     G.boss.pn = 2;
@@ -368,6 +371,18 @@
       }
       ok(!err && LV_IMG.size === 0, `${boss.kind || '이름 없는'} 보스: ${err || LV_IMG.size + '장을 만듦'}`);
     }
+    // v23.5 새로 그린 중간 보스의 누운 그림도 크다. 막 보스가 없을 때 미리 만든다
+    start(2);
+    spawnBoss('geumdwaeji', true);
+    G.mid.pn = 1;
+    G.mid.hp = G.mid.maxHp * 0.2;
+    LV_IMG.clear();
+    drawFallen(0, 0);
+    ok(
+      LV_IMG.size === 2 && [...LV_IMG.keys()].every(k => k.startsWith('geumdwaeji:')),
+      '중간 보스의 누운 그림도 미리 만듦: ' + [...LV_IMG.keys()]
+    );
+    G.mid = null;
     // 9. 끔 · 보통 · 진하게로 돌린 판이 똑같이 흐른다(게임 난수를 쓰지 않음). 그린 판과 안 그린 판도 같다
     const digest = (gore, draw = true) => {
       G = null;

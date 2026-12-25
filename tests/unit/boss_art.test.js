@@ -7,17 +7,17 @@ const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 const has=typeof bossPic==='function';ok(has,'bossPic 없음');
 if(has){
 const IDS=Object.keys(B5);
-/* ② 켤 때는 한 장도 만들지 않고, 막이 시작되면 한 장면에 한 장씩 */
-{const have=()=>Object.keys(BOSS_PICS).length;ok(!have(),'② 켤 때 만든 그림 '+have()+'장');newGame('seonbi',null,0,'normal','normal',3);show(null);const N=[];for(let i=0;i<8;i++){const m=have();render();N.push(have()-m);}
- ok(N.every(n=>n<=1),'② 한 장면에 한 장까지 ('+N+')');ok(Object.keys(BOSS_PICS).filter(k=>k.startsWith('dokchief')).length===6&&N[7]===0,'② 여섯 장면 뒤 제1막 보스 여섯 장 ('+Object.keys(BOSS_PICS)+')');
- G.stage=4;for(let i=0;i<7;i++)render();ok(Object.keys(BOSS_PICS).filter(k=>k.startsWith('eoduk')).length===6,'② 제5막이 되면 어둑시니');G.stage=6;const n0=have();render();render();ok(have()===n0,'② 새 그림이 없는 막은 만들지 않음');}
+/* ② 켤 때는 한 장도 만들지 않고, 막이 시작되면 한 장면에 한 장씩. v23.5부터 엘리트 셋 → 중간 보스 넷 → 엘리트 셋 → 막 보스 여섯, 모두 열여섯 장(차례는 mid_art) */
+{const have=()=>Object.keys(BOSS_PICS).length;ok(!have(),'② 켤 때 만든 그림 '+have()+'장');newGame('seonbi',null,0,'normal','normal',3);show(null);const N=[];for(let i=0;i<18;i++){const m=have();render();N.push(have()-m);}
+ ok(N.every(n=>n<=1),'② 한 장면에 한 장까지 ('+N+')');ok(Object.keys(BOSS_PICS).filter(k=>k.startsWith('dokchief')).length===6&&N[17]===0,'② 열여섯 장면 뒤 제1막 보스 여섯 장 ('+Object.keys(BOSS_PICS)+')');
+ G.stage=4;for(let i=0;i<17;i++)render();ok(Object.keys(BOSS_PICS).filter(k=>k.startsWith('eoduk')).length===6,'② 제5막이 되면 어둑시니');G.stage=6;const n0=have();render();render();ok(have()===n0,'② 새 그림이 없는 막은 만들지 않음');}
 /* ① 크기 · 두 장면 · 세 모습 · 잘린 곳 없음 */
 {const RANGE=[[48,72,58,70],[69,92,75,104],[103,117,86,119]],all={};let last=null;const pc=pxCanvas;pxCanvas=(m,w,h)=>{last={m,w,h};return pc(m,w,h);};
  for(const id of IDS)for(let n=0;n<3;n++)for(let f=0;f<2;f++){const s=BOSS_ART[id][n](f),{m,w,h}=last,[a,c,d,e]=RANGE[n],k=id+(n+1)+'-'+(f+1);const X=[],Y=[];m.forEach((q,i)=>{if(q){X.push(i%w);Y.push(i/w|0);}});const sw=Math.max(...X)-Math.min(...X)+3,sh=Math.max(...Y)-Math.min(...Y)+3;ok(sw>=a&&sw<=c&&sh>=d&&sh<=e,`① ${k} 칠한 크기 ${sw}×${sh} (설계 ${a}~${c}×${d}~${e})`);
   const cnt={};for(const q of m)if(q)cnt[q]=(cnt[q]||0)+1;const edge=[];for(let x=0;x<w;x++)edge.push(m[x],m[(h-1)*w+x]);for(let y=0;y<h;y++)edge.push(m[y*w],m[y*w+w-1]);const line=[...new Set(edge.filter(Boolean))];ok(line.length<=1,`① ${k} 가장자리에서 잘림 (${line})`);
   const key=m.join();ok(!all[key],`① ${k} = ${all[key]} 같은 그림`);all[key]=k;}
- /* ⑥ 물건 스물일곱 */
- const names=Object.keys(BIT_ART),seen={};ok(names.length===27,'⑥ 물건 '+names.length+'가지');for(const n of names){const L=[].concat(BIT_ART[n]);L.forEach((fn,i)=>{fn();const key=last.m.join();ok(last.m.some(Boolean)&&!seen[key],'⑥ '+n+' 그림이 비었거나 '+seen[key]+'와 같음');seen[key]=n+i;if(n==='coin')ok(last.m.some(q=>q&&/^#(e0301c|[c-f][0-9a-f][0-5][0-9a-f][0-4][0-9a-f])$/i.test(q)),'⑥ 보스의 엽전 '+(i+1)+'에 붉은 테');});ok(bitPic(n)&&bitPic(n)===bitPic(n)||L.length>1,'⑥ '+n+' 기억함');}
+ /* ⑥ 물건 스물일곱(막 보스) + 아홉(v23.5 중간 보스) */
+ const names=Object.keys(BIT_ART),seen={};ok(names.length===36,'⑥ 물건 '+names.length+'가지');for(const n of names){const L=[].concat(BIT_ART[n]);L.forEach((fn,i)=>{fn();const key=last.m.join();ok(last.m.some(Boolean)&&!seen[key],'⑥ '+n+' 그림이 비었거나 '+seen[key]+'와 같음');seen[key]=n+i;if(n==='coin')ok(last.m.some(q=>q&&/^#(e0301c|[c-f][0-9a-f][0-5][0-9a-f][0-4][0-9a-f])$/i.test(q)),'⑥ 보스의 엽전 '+(i+1)+'에 붉은 테');});ok(bitPic(n)&&bitPic(n)===bitPic(n)||L.length>1,'⑥ '+n+' 기억함');}
  pxCanvas=pc;}
 /* 그림을 그리는 동안 판의 난수를 쓰지 않음 */
 {let n=0;const r0=RNG,m0=Math.random;const e=bossStage('dokchief',2,5);e.act='household';BSK.household.start(e);for(let i=0;i<70;i++)bossStep(e);bBul(e.x,e.y,0,10,{spr:'coin'});lampStart([{x:0,y:0,r:25}],2);RNG=()=>{n++;return r0();};Math.random=()=>{n++;return m0();};for(const id of IDS)for(let k=0;k<3;k++)BOSS_ART[id][k](0);for(let i=0;i<5;i++)render();RNG=r0;Math.random=m0;ok(!n,'⑥ 그리면서 판 난수를 '+n+'번 씀');}

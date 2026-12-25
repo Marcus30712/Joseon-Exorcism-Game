@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.2",
+ "version": "v23.5",
  "kinds": [
   {
    "kind": "char",
@@ -16,7 +16,7 @@ window.ASSETS = {
   {
    "kind": "form",
    "name": "막 보스의 모습",
-   "count": 10
+   "count": 15
   },
   {
    "kind": "npc",
@@ -1740,8 +1740,8 @@ window.ASSETS = {
    "name": "걸귀",
    "used": "제1막",
    "file": "img/enemy/geolgwi.png",
-   "w": 8,
-   "h": 12,
+   "w": 31,
+   "h": 31,
    "fileR": "img/enemy/geolgwi@r.png",
    "readme": [
     "docs/img/e_geolgwi.png"
@@ -1754,8 +1754,8 @@ window.ASSETS = {
    "name": "삼족구",
    "used": "제2막",
    "file": "img/enemy/samjokgu.png",
-   "w": 10,
-   "h": 8,
+   "w": 38,
+   "h": 34,
    "fileR": "img/enemy/samjokgu@r.png",
    "readme": [
     "docs/img/e_samjokgu.png"
@@ -1768,8 +1768,8 @@ window.ASSETS = {
    "name": "흑호",
    "used": "제3막",
    "file": "img/enemy/heukho.png",
-   "w": 12,
-   "h": 9,
+   "w": 46,
+   "h": 33,
    "fileR": "img/enemy/heukho@r.png",
    "readme": [
     "docs/img/e_heukho.png"
@@ -1782,8 +1782,8 @@ window.ASSETS = {
    "name": "탄주어",
    "used": "제4막",
    "file": "img/enemy/tanju.png",
-   "w": 10,
-   "h": 6,
+   "w": 47,
+   "h": 37,
    "fileR": "img/enemy/tanju@r.png",
    "readme": [
     "docs/img/e_tanju.png"
@@ -1796,8 +1796,8 @@ window.ASSETS = {
    "name": "키다리귀",
    "used": "제5막",
    "file": "img/enemy/palcheok.png",
-   "w": 6,
-   "h": 16,
+   "w": 38,
+   "h": 63,
    "fileR": "img/enemy/palcheok@r.png",
    "readme": [
     "docs/img/e_palcheok.png"
@@ -1880,8 +1880,8 @@ window.ASSETS = {
    "name": "야광귀",
    "used": "제1막",
    "file": "img/enemy/yagwang.png",
-   "w": 10,
-   "h": 11,
+   "w": 47,
+   "h": 52,
    "fileR": "img/enemy/yagwang@r.png",
    "readme": [
     "docs/img/e_yagwang.png"
@@ -1889,13 +1889,26 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "yagwang_2",
+   "name": "체 구멍을 세는 야광귀",
+   "used": "제1막 · 야광귀 두 번째 모습",
+   "file": "img/form/yagwang_2.png",
+   "w": 54,
+   "h": 62,
+   "fileR": "img/form/yagwang_2@r.png",
+   "readme": [
+    "docs/img/e_yagwang_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "jangsan",
    "name": "장산범",
    "used": "제2막",
    "file": "img/enemy/jangsan.png",
-   "w": 12,
-   "h": 9,
+   "w": 62,
+   "h": 44,
    "fileR": "img/enemy/jangsan@r.png",
    "readme": [
     "docs/img/e_jangsan.png"
@@ -1903,13 +1916,26 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "jangsan_2",
+   "name": "목소리를 쓴 장산범",
+   "used": "제2막 · 장산범 두 번째 모습",
+   "file": "img/form/jangsan_2.png",
+   "w": 56,
+   "h": 62,
+   "fileR": "img/form/jangsan_2@r.png",
+   "readme": [
+    "docs/img/e_jangsan_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "geumdwaeji",
    "name": "금돼지",
    "used": "제3막",
    "file": "img/enemy/geumdwaeji.png",
-   "w": 12,
-   "h": 8,
+   "w": 62,
+   "h": 46,
    "fileR": "img/enemy/geumdwaeji@r.png",
    "readme": [
     "docs/img/e_geumdwaeji.png"
@@ -1917,13 +1943,26 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "geumdwaeji_2",
+   "name": "털을 세운 금돼지",
+   "used": "제3막 · 금돼지 두 번째 모습",
+   "file": "img/form/geumdwaeji_2.png",
+   "w": 72,
+   "h": 56,
+   "fileR": "img/form/geumdwaeji_2@r.png",
+   "readme": [
+    "docs/img/e_geumdwaeji_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "geodaeha",
    "name": "새우 대왕",
    "used": "제4막",
    "file": "img/enemy/geodaeha.png",
-   "w": 10,
-   "h": 6,
+   "w": 62,
+   "h": 59,
    "fileR": "img/enemy/geodaeha@r.png",
    "readme": [
     "docs/img/e_geodaeha.png"
@@ -1931,18 +1970,44 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "form",
+   "id": "geodaeha_2",
+   "name": "허물을 벗은 새우 대왕",
+   "used": "제4막 · 새우 대왕 두 번째 모습",
+   "file": "img/form/geodaeha_2.png",
+   "w": 64,
+   "h": 70,
+   "fileR": "img/form/geodaeha_2@r.png",
+   "readme": [
+    "docs/img/e_geodaeha_2.png"
+   ]
+  },
+  {
    "kind": "enemy",
    "id": "yeommae",
    "name": "염매",
    "used": "제5막",
    "file": "img/enemy/yeommae.png",
-   "w": 6,
-   "h": 8,
+   "w": 50,
+   "h": 56,
    "fileR": "img/enemy/yeommae@r.png",
    "readme": [
     "docs/img/e_yeommae.png"
    ],
    "since": "v9 이전"
+  },
+  {
+   "kind": "form",
+   "id": "yeommae_2",
+   "name": "풀려난 저주",
+   "used": "제5막 · 염매 두 번째 모습",
+   "file": "img/form/yeommae_2.png",
+   "w": 70,
+   "h": 64,
+   "fileR": "img/form/yeommae_2@r.png",
+   "readme": [
+    "docs/img/e_yeommae_2.png"
+   ]
   },
   {
    "kind": "enemy",
@@ -2318,8 +2383,8 @@ window.ASSETS = {
    "name": "객귀",
    "used": "제1막",
    "file": "img/enemy/gaekgwi.png",
-   "w": 12,
-   "h": 16,
+   "w": 42,
+   "h": 38,
    "fileR": "img/enemy/gaekgwi@r.png",
    "readme": [
     "docs/img/e_gaekgwi.png"
@@ -2332,8 +2397,8 @@ window.ASSETS = {
    "name": "죽통 나그네",
    "used": "제2막",
    "file": "img/enemy/juktong.png",
-   "w": 12,
-   "h": 16,
+   "w": 42,
+   "h": 43,
    "fileR": "img/enemy/juktong@r.png",
    "readme": [
     "docs/img/e_juktong.png"
@@ -2360,8 +2425,8 @@ window.ASSETS = {
    "name": "범이 된 남편",
    "used": "제3막",
    "file": "img/enemy/beomnam.png",
-   "w": 12,
-   "h": 16,
+   "w": 37,
+   "h": 44,
    "fileR": "img/enemy/beomnam@r.png",
    "readme": [
     "docs/img/e_beomnam.png"
@@ -2374,8 +2439,8 @@ window.ASSETS = {
    "name": "곰나루 암곰",
    "used": "제4막",
    "file": "img/enemy/gomnaru.png",
-   "w": 12,
-   "h": 16,
+   "w": 43,
+   "h": 42,
    "fileR": "img/enemy/gomnaru@r.png",
    "readme": [
     "docs/img/e_gomnaru.png"
@@ -2402,8 +2467,8 @@ window.ASSETS = {
    "name": "길달",
    "used": "제5막",
    "file": "img/enemy/gildal.png",
-   "w": 12,
-   "h": 16,
+   "w": 43,
+   "h": 45,
    "fileR": "img/enemy/gildal@r.png",
    "readme": [
     "docs/img/e_gildal.png"

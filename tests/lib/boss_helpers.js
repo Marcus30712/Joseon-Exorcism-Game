@@ -1,9 +1,14 @@
 // v23.2 막 보스의 새 기술을 하나씩 떼어 돌리는 도우미 (tale_helpers.js 뒤에 붙인다)
 const B5={dokchief:0,gumiho:1,gangcheol:2,imugi:3,eoduk:4};
+/* v23.5 제1~5막 중간 보스와 저마다의 새 기술 */
+const MIDS={yagwang:[0,'sieveCount'],jangsan:[1,'voiceCall'],geumdwaeji:[2,'goldBurrow'],geodaeha:[3,'snapClaw'],yeommae:[4,'dollHex']};
 const DIR17=[[0,0]];for(let i=0;i<16;i++)DIR17.push([Math.cos(i/16*TAU),Math.sin(i/16*TAU)]);
 /* 그 막의 보스와 퇴마사만 남긴 싸움터. 졸개·무기가 없고 보스는 쓰러지지 않는다. pn = 지금 모습(0·1·2) */
 function bossStage(id,pn=1,seed=1,o={}){newGame('seonbi',null,0,o.diff||'normal','normal',seed);show(null);G.stage=B5[id];G.queue.length=0;G.st=70;G.shrineN=9;G.midDone=G.swarmDone=true;G.weapons.length=0;G.enemies.length=0;G.ap=null;joy=null;
  const P=G.P;P.maxHp=P.hp=1e9;P.regen=0;if(o.at)[P.x,P.y]=o.at;spawnBoss(id,false);const e=G.boss;e.hp=e.maxHp=1e12;e.x=P.x+(o.dx===undefined?90:o.dx);e.y=P.y+(o.dy===undefined?-10:o.dy);e.pn=pn;e.ults=[];e.cd=1e9;return e;}
+/* 중간 보스와 퇴마사만 남긴 싸움터. o.main = 원정처럼 막 보스 자리에 */
+function midStage(id,pn=1,seed=1,o={}){newGame('seonbi',null,0,o.diff||'normal','normal',seed);show(null);G.stage=o.st===undefined?MIDS[id][0]:o.st;G.queue.length=0;G.st=70;G.shrineN=9;G.midDone=G.swarmDone=true;G.weapons.length=0;G.enemies.length=0;G.ap=null;joy=null;
+ const P=G.P;P.maxHp=P.hp=1e9;P.regen=0;if(o.at)[P.x,P.y]=o.at;spawnBoss(id,!o.main);G.enemies=G.enemies.filter(q=>q.boss);const e=o.main?G.boss:G.mid;e.hp=e.maxHp=1e12;e.x=P.x+(o.dx===undefined?90:o.dx);e.y=P.y+(o.dy===undefined?-10:o.dy);e.pn=pn;e.ults=[];e.cd=1e9;return e;}
 /* 한 걸음. 졸개·괴이·창 같은 곁가지는 막는다. 돌려주는 값 = 이 걸음에 맞은 피해 */
 function bossStep(e){G.spawnT=G.eliteT=G.potT=1e9;G.anom=G.trace=G.shrine=G.dk=null;G.skyAt=G.tmAt=undefined;G.queue.length=0;const P=G.P;P.hp=P.maxHp;const h=P.hp;
  for(const z of G.ezones){z._x=z.x;z._y=z.y;}update(1/60);for(const z of G.ezones)if(z._x!==undefined){z._vx=(z.x-z._x)*60;z._vy=(z.y-z._y)*60;}
@@ -29,6 +34,7 @@ function bossDanger(e){const P=G.P,pr=P.r+1.5,N=13,S=[];for(let i=0;i<=N;i++)S.p
  const F=[];for(const q of G.ebul){const c={...q,emit:null},rr=(q.r+pr)**2;for(let i=1;i<=N;i++){for(let k=0;k<3;k++){if(c.path)c.path(c,1/30,P);c.x+=c.vx/30;c.y+=c.vy/30;c.life-=1/30;}if(c.life<=0)break;if(!c.ghost){const X=c.x,Y=c.y+3;S[i].push((x,y)=>(X-x)**2+(Y-y)**2<rr?6:0);}}}
  for(const z of G.ezones){if(z.slow)continue;const rr=(z.r+2)**2;for(let i=1;i<=N&&z.life>i/10;i++){const X=z.x+(z._vx||0)*i/10,Y=z.y+(z._vy||0)*i/10;S[i].push((x,y)=>(X-x)**2+(Y-y)**2<rr?5:0);}}
  if(G.lamp&&G.lamp.max-G.lamp.t>=dodgeReact){const i=Math.ceil(G.lamp.t*10),A=G.lamp.L;if(i<=N)S[Math.max(1,i)].push((x,y)=>A.some(l=>(x-l.x)**2+(y-l.y)**2<l.r**2)?0:14);}
+ const D=G.doll;if(D)for(const w of G.warns)if(w.hex&&w.max-w.t>=dodgeReact){const i=Math.max(1,Math.ceil(w.t*10));if(i<=N)S[i].push((x,y)=>Math.hypot(D.x+x-P.x-w.x,D.y+y-P.y-w.y)<w.r+3?10:0);}
  const br=(e.r+pr+2)**2;if(!e.hidden)for(let i=1;i<=N;i++)S[i].push((x,y)=>(x-e.x)**2+(y-e.y)**2<br?5:0);return S;}
 let dodgeLast=DIR17[0];
 /* 열일곱 방향을 1.3초 앞까지 재어 가장 덜 맞는 쪽으로 간다(0.1초마다 다시 고름). far = 보스와 이만큼까지 떨어져도 됨 · foes = 졸개도 피함 */
@@ -36,10 +42,10 @@ function dodge(e,far=130,foes=false){const P=G.P,sp=62*P.spd*playerMoveMul(),S=b
  for(const d of DIR17){let c=0;for(let i=1;i<S.length;i++){const m=sp*i/10,x=P.x+d[0]*m,y=P.y+d[1]*m;for(const f of S[i])c+=f(x,y)/(0.6+i/10);}
   const fx=P.x+d[0]*sp*0.6,fy=P.y+d[1]*sp*0.6,bd=Math.hypot(fx-e.x,fy-e.y);c+=bd<55?(55-bd)*0.02:bd>far?(bd-far)*0.012:0;if(foes)for(const q of G.enemies)if(q!==e&&!q.dead&&!q.prop&&(q.x-fx)**2+(q.y-fy)**2<(q.r+9)**2)c+=2.5;if(lamp)c+=Math.hypot(fx-lamp.x,fy-lamp.y)*0.05;if(d===dodgeLast)c-=0.05;if(!d[0]&&!d[1])c+=0.02;if(c<best){best=c;bi=d;}}
  dodgeLast=bi;steer2(bi[0],bi[1]);}
-/* 기술 하나만 0.9초 쉬며 되풀이하는 싸움. 씨앗마다 싸우는 자리(나무·바위)와 보스가 오는 쪽이 다르다. mode 1 = 보고 피함, 2 = 경고를 0.4초 늦게 알아채고 0.2초마다만 마음을 바꾸는 서툰 사람, 0 = 막 걸음. 돌려주는 값: 10초에 받은 피해·맞은 횟수 */
-function bossDuel(id,pn,sk,mode,seed,sec){const e=bossStage(id,pn,seed,{at:[seed*313%700,seed*577%700],dx:Math.cos(seed*2.4)*90,dy:Math.sin(seed*2.4)*70});let gap=0.6,dec=0,dmg=0,hits=0,s=seed*7919+17;const slow=mode===2;dodgeReact=slow?0.4:0;const rr=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};dodgeLast=DIR17[0];
+/* 기술 하나만 0.9초 쉬며 되풀이하는 싸움. 씨앗마다 싸우는 자리(나무·바위)와 보스가 오는 쪽이 다르다. mode 1 = 보고 피함, 2 = 경고를 0.4초 늦게 알아채고 0.2초마다만 마음을 바꾸는 서툰 사람, 0 = 막 걸음. o.slow = 신발을 빼앗겨 내내 느려진 채, o.ghost = 보스의 몸에 부딪힌 것은 빼고(떠 있는 것으로 쳐서). 돌려주는 값: 10초에 받은 피해·맞은 횟수 */
+function bossDuel(id,pn,sk,mode,seed,sec,o={}){const e=(MIDS[id]?midStage:bossStage)(id,pn,seed,{at:[seed*313%700,seed*577%700],dx:Math.cos(seed*2.4)*90,dy:Math.sin(seed*2.4)*70});let gap=0.6,dec=0,dmg=0,hits=0,s=seed*7919+17;const slow=mode===2;dodgeReact=slow?0.4:0;const rr=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};dodgeLast=DIR17[0];
  for(let T=0;T<sec;T+=1/60){e.cd=1e9;if(!e.act){gap-=1/60;if(gap<=0){gap=0.9;e.act=sk;BSK[sk].start(e);}}
   dec-=1/60;if(dec<=0){if(mode){dec=slow?0.2:0.1;dodge(e);}else{dec=0.8;const a=rr()*TAU;if(rr()<0.8)steer2(Math.cos(a),Math.sin(a));else steer2(0,0);}}
-  const d=bossStep(e);if(d){dmg+=d;hits++;}}
+  if(o.slow)G.P.slowT=9;if(o.ghost&&!(e.hop>0))e.hop=0.01;const d=bossStep(e);if(d){dmg+=d;hits++;}}
  joy=null;dodgeReact=0;return {dmg:dmg/sec*10,hits:hits/sec*10};}
-const duelAvg=(id,pn,sk,mode,n=4,sec=30)=>{let d=0,h=0;for(let s=1;s<=n;s++){const r=bossDuel(id,pn,sk,mode,s,sec);d+=r.dmg/n;h+=r.hits/n;}return {dmg:d,hits:h};};
+const duelAvg=(id,pn,sk,mode,n=4,sec=30,o)=>{let d=0,h=0;for(let s=1;s<=n;s++){const r=bossDuel(id,pn,sk,mode,s,sec,o);d+=r.dmg/n;h+=r.hits/n;}return {dmg:d,hits:h};};

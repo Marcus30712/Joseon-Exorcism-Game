@@ -430,7 +430,7 @@ function drawHeroBody() {
     k = heroK(),
     mo = meta.set.shake, // 「화면 흔들림」을 끄면 기울기·잔상도 끔
     hold = !!G.morph, // v23.2 보스가 변신하는 동안은 그 순간의 자세로 멈춘다
-    now = hold ? G.time - MORPH_T + G.morph.t : G.time,
+    now = hold ? G.time - G.morph.max + G.morph.t : G.time,
     wf = Math.floor(now * 9) % 4;
   // v22.4 걷기 4장 · 숨쉬기 · 기울기 · 깡충 · 잔상 (v17.2: 돌려 그리지 않음 — 격자를 옮긴 그림을 고름)
   let s = F.stand,
@@ -957,12 +957,15 @@ function drawGuideUI() {
       ph = Math.round(fs + 5 * u);
     let bx = Math.round(clamp(q.x * k - pw / 2, 4 * u, VW - pw - 4 * u)),
       by = Math.round(q.y * k - ph - 5 * u);
-    if (!q.boss && bx < px + hw && bx + pw > px - hw && by < py && by + ph > py - hh) by = Math.round(py - hh - ph - 6 * u); // 퇴마사 머리와 겹치면 위로 비킴
+    if (!q.boss && !q.call && bx < px + hw && bx + pw > px - hw && by < py && by + ph > py - hh)
+      by = Math.round(py - hh - ph - 6 * u); // 퇴마사 머리와 겹치면 위로 비킴
     by = Math.round(clamp(by, 4 * u, VH - ph - 4 * u));
-    if (q.boss) by = bubClear(q, bx, by, pw, ph, [px - hw, q.y * k > py ? 0 : py - hh, px + hw, q.y * k < py - hh ? VH : py], VH); // v23.2 위쪽 표시에 가리지 않고, 퇴마사 건너편으로 넘어가지 않게
+    const cl = q.boss || q.call; // 보스가 하는 말(v23.2)과 장산범이 부르는 말(v23.5): 위쪽 표시에 가리지 않고, 퇴마사 건너편으로 넘어가지 않게
+    if (cl)
+      by = bubClear(q, bx, by, pw, ph, [px - hw, q.y * k > py ? 0 : py - hh, px + hw, q.y * k < py - hh ? VH : py], VH);
     const tx = Math.round(clamp(q.x * k, bx + 3 * u, bx + pw - 3 * u)),
       d = Math.max(1, Math.round(u)),
-      up = q.boss && by > q.y * k; // 머리보다 아래로 내려왔으면 꼬리가 위로
+      up = cl && by > q.y * k; // 머리보다 아래로 내려왔으면 꼬리가 위로
     ctx.fillStyle = '#0a080c';
     ctx.fillRect(bx - d, by - d, pw + 2 * d, ph + 2 * d);
     ctx.fillRect(tx - 2 * d, up ? by - 2 * d : by + ph, 4 * d, 2 * d);
@@ -1174,7 +1177,11 @@ function render() {
   });
   drawDeumeu(b);
   // 밤이거나(테를 어둠 위에) 새로 그린 큰 보스가 있으면(테가 그림에 가리지 않게, v23.2) 바닥은 발밑에, 테는 요괴 위에 그린다
-  VFX_WARN_UP = vfxNight() > 0.05 || G.eclipse > 0 || G.mods.gwimun || !!(G.boss && bigBoss(G.boss.kind));
+  VFX_WARN_UP =
+    vfxNight() > 0.05 ||
+    G.eclipse > 0 ||
+    G.mods.gwimun ||
+    [G.boss, G.mid].some(q => q && bigBoss(q.kind));
   drawEZones(G.ezones, !VFX_WARN_UP);
   const warns = zWarns();
   for (const w of warns) drawWarn(w, VFX_WARN_UP ? 1 : 0);
@@ -1220,7 +1227,7 @@ function render() {
     b.beginPath();
     for (const e of G.enemies) {
       if (e.hidden || e.x < vx0 || e.x > vx1 || e.y < vy0 || e.y > vy1) continue;
-      if (e.boss && (bigBoss(e.kind) || EN[e.kind].proc === 'geuseunde')) continue; // 그림자를 저마다 따로 그림
+      if (newElite(e.kind) || (e.boss && (bigBoss(e.kind) || EN[e.kind].proc === 'geuseunde'))) continue; // 그림자를 저마다 따로 그림
       const r = e.prop ? 4 : e.r * entK(e);
       b.rect(R(e.x - r), R(e.y - 1), R(r * 2), 2);
     }
@@ -1242,7 +1249,14 @@ function render() {
       continue;
     }
     const s = ESPR2[e.spr2 || e.kind] ? ESPR2[e.spr2 || e.kind][eliteFrame(e)] : ESPR[e.spr] || ESPR[e.kind],
+      nel = newElite(e.kind), // v23.5 새로 그린 엘리트
       esc = e.sc * entK(e);
+    if (nel) {
+      b.fillStyle = 'rgba(0,0,0,0.36)';
+      b.beginPath();
+      b.ellipse(e.x, e.y + 1, s.w * 0.34, 3.6, 0, 0, TAU);
+      b.fill();
+    }
     const flip = e.left ? e.vx > 0 : e.vx < 0;
     const bob = e.fly ? Math.sin(e.bob) * 1.5 - 2 : Math.sin(e.bob) > 0 ? -1 : 0;
     if (e.boss && e.act && BSK[e.act].mv === 0 && Math.floor(G.time * 10) % 2) {
@@ -1258,7 +1272,7 @@ function render() {
     drawSpr(
       s,
       e.x,
-      e.y + bob,
+      e.y + bob + (nel ? 3 + s.foot : 0),
       flip,
       e.flash > 0,
       esc,
@@ -1284,15 +1298,18 @@ function render() {
     }
     drawFoeSigns(e, e.y - s.hgt * esc);
     if (e.elite) {
-      const w = 16;
+      const w = nel ? 22 : 16,
+        y = R(e.y) + (nel ? 6 : 2);
       b.fillStyle = '#000';
-      b.fillRect(R(e.x - w / 2), R(e.y + 2), w, 2);
+      b.fillRect(R(e.x - w / 2), y, w, 2);
       b.fillStyle = '#e0b048';
-      b.fillRect(R(e.x - w / 2), R(e.y + 2), R(w * Math.max(0, e.hp / e.maxHp)), 2);
+      b.fillRect(R(e.x - w / 2), y, R(w * Math.max(0, e.hp / e.maxHp)), 2);
     }
   }
   for (const s of G.spirits) drawSpirit(s);
   for (const m of G.movers) drawShip(m);
+  drawBurrow(); // v23.5 금돼지의 굴과 명주실
+  drawDoll(); // v23.5 염매의 짚 인형
   drawBits(); // v23.2 보스 기술의 물건들
   drawPet();
   drawAp(); // v22.1 견습
@@ -1975,7 +1992,9 @@ function hud() {
     bb.classList.toggle('mid', !!bt.mid);
     const a = bt.act;
     $('#bossname').textContent = (hasPhase(bt) ? bossName(bt) : EN[bt.bossKind].n) + (a ? ` · ${BSK[a].label}` : '');
-    const morphs = hasPhase(bt) ? PHASE_AT.slice(bt.pn || 0) : [], // v23.2 흰 눈금: 모습을 바꾸는 체력
+    const morphs = phases(bt)
+        .slice(bt.pn || 0)
+        .map(q => q[0]), // v23.2 흰 눈금: 모습을 바꾸는 체력
       marks =
         bt.ults.map(u => `<s style="left:${u * 100}%"></s>`).join('') +
         morphs.map(u => `<s class="m" style="left:${u * 100}%"></s>`).join('');

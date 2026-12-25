@@ -20,7 +20,10 @@ const TN_WHOLE = new Set([
   ...['sangryu', 'gunggi'] // 그 밖의 막 보스
 ]);
 /* 이 몸이 부서지면 재질(flesh·soft·shell), 아니면 null */
-const tnKind = e => (LOW || !trMax() || e.burn || TN_WHOLE.has(e.kind) ? null : TN_TEAR[e.kind] || null);
+const tnKind = e =>
+  LOW || !trMax() || e.burn || TN_WHOLE.has(e.kind) || (e.kind === 'jangsan' && e.pn) // 장산범의 둘째 모습은 사람 탈을 달고 사람처럼 선다
+    ? null
+    : TN_TEAR[e.kind] || null;
 
 /* 길이 len인 몸을 자르는 자리: 작은 것은 머리 쪽, 큰 것은 한가운데 */
 const tnCut = (len, big, sd) => Math.round(len * (big ? 0.44 + hash(sd, 41) * 0.12 : 0.28 + hash(sd, 41) * 0.1));
