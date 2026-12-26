@@ -29,15 +29,18 @@ SPOT = """(o)=>{const st=o.st,s=SC_SCENE[st][o.i];let q=null;for(let r=2;r<60&&!
  const R=[];for(let ty=Math.floor((Y-H/2)/OT);ty<=Math.floor((Y+H/2)/OT);ty++)for(let tx=Math.floor((X-W/2)/OT);tx<=Math.floor((X+W/2)/OT);tx++){const b1=obstAt(tx,ty);if(b1&&scRuinAt(st,tx,ty,b1)&&Math.abs(b1.x-X)<W/2-24&&Math.abs(b1.y-Y)<H/2-40&&Math.hypot(b1.x-X,b1.y-Y)>30)R.push([b1.x,b1.y-6]);}
  for(let k=0;k<Math.min(4,R.length);k++)P.push(['ruin',...R[k*Math.max(1,Math.floor(R.length/4))%R.length]]);
  return {X,Y,P,w:[[q.x+s.w*0.28,q.y+s.h*0.5],[q.x+s.w*0.74,q.y+s.h*0.6]],box:[q.x,q.y,s.w,s.h],id:s.id};}"""
+# 탄과 구슬은 서로 24칸 넘게 떨어진 것끼리 나누어 재고, 경고 원은 따로 잰다(곁의 탄에서 번진 빛이나 경고의 붉은 테가 섞이면 그 자리의 또렷함이 아니다)
 DRAW = """(o)=>{const P=G.P;window.__bare(o.bare);G.warns.length=G.ebul.length=G.gems.length=G.items.length=0;G.fx.length=0;G.flown={};G.fled={};window.__t=100000;P.x=o.X;P.y=o.Y;P.iframe=P.hitT=0;P.hp=1e9;G.time=200;for(let i=0;i<60;i++)render();
- const pts=[];for(const [k,x,y] of o.probe?o.P:[]){pts.push([k,x,y]);if(k==='gem')G.gems.push({x,y,v:1,mag:false});else G.ebul.push({x,y,vx:0,vy:0,r:2,dmg:0,life:99,col:'#ff5a8a'});}
- if(o.probe)for(const [x,y] of o.w){warn({x,y,r:20,t:1,dmg:5,col:'#ff3a2a'});const r=zHitR(G.warns[G.warns.length-1]);for(let j=0;j<8;j++)pts.push(['warn',x+Math.cos(j*0.785)*r,y+Math.sin(j*0.785)*r]);}
- render();const c=document.getElementById('game'),x=c.getContext('2d'),k=c.width/W,I=x.getImageData(0,0,c.width,c.height).data,w=c.width,at=(X,Y)=>{const i=(Math.max(0,Math.min(c.height-1,Y))*w+Math.max(0,Math.min(w-1,X)))*4;return [I[i],I[i+1],I[i+2]];},L=p=>0.2126*p[0]+0.7152*p[1]+0.0722*p[2];
- const res=pts.map(([kind,wx,wy])=>{const sx=Math.round((wx-RCX)*k),sy=Math.round((wy-RCY)*k);let hi=0,red=0;const ring=[],r=Math.round((kind==='warn'?3:2.5)*k),r2=Math.round(9*k);
-  for(let y=-r2;y<=r2;y++)for(let X=-r2;X<=r2;X++){const p=at(sx+X,sy+y),d=Math.hypot(X,y);if(d<=r){hi=Math.max(hi,L(p));red=Math.max(red,p[0]-Math.max(p[1],p[2]));}else if(d>5.5*k)ring.push(L(p));}
-  ring.sort((a,b)=>a-b);return [kind,hi-ring[ring.length>>1],red];});
- if(!o.probe){const N=w*c.height,small=new Uint8Array(Math.ceil(N/4)*3);let n=0;for(let i=0;i<N;i+=4){const j=i*4;small[n++]=I[j];small[n++]=I[j+1];small[n++]=I[j+2];}window[o.bare?'__off':'__on']=small;}
- return res;}"""
+ const c=document.getElementById('game'),x=c.getContext('2d'),k=c.width/W,w=c.width,L=p=>0.2126*p[0]+0.7152*p[1]+0.0722*p[2];let I;
+ const pass=pts=>{render();I=x.getImageData(0,0,c.width,c.height).data;const at=(X,Y)=>{const i=(Math.max(0,Math.min(c.height-1,Y))*w+Math.max(0,Math.min(w-1,X)))*4;return [I[i],I[i+1],I[i+2]];};
+  return pts.map(([kind,wx,wy])=>{const sx=Math.round((wx-RCX)*k),sy=Math.round((wy-RCY)*k);let hi=0,red=0;const ring=[],r=Math.round((kind==='warn'?3:2.5)*k),r2=Math.round(9*k);
+   for(let y=-r2;y<=r2;y++)for(let X=-r2;X<=r2;X++){const p=at(sx+X,sy+y),d=Math.hypot(X,y);if(d<=r){hi=Math.max(hi,L(p));red=Math.max(red,p[0]-Math.max(p[1],p[2]));}else if(d>5.5*k)ring.push(L(p));}
+   ring.sort((a,b)=>a-b);return [kind,hi-ring[ring.length>>1],red];});};
+ if(!o.probe){pass([]);const N=w*c.height,small=new Uint8Array(Math.ceil(N/4)*3);let n=0;for(let i=0;i<N;i+=4){const j=i*4;small[n++]=I[j];small[n++]=I[j+1];small[n++]=I[j+2];}window[o.bare?'__off':'__on']=small;return [];}
+ const sets=[],rim=[];let res=[];for(const q of o.P){let g=sets.find(g=>g.every(p=>Math.hypot(p[1]-q[1],p[2]-q[2])>24));if(!g)sets.push((g=[]));g.push(q);}
+ for(const g of sets){for(const [k,x,y] of g)if(k==='gem')G.gems.push({x,y,v:1,mag:false});else G.ebul.push({x,y,vx:0,vy:0,r:2,dmg:0,life:99,col:'#ff5a8a'});res=res.concat(pass(g));G.ebul.length=G.gems.length=0;}
+ for(const [x,y] of o.w){warn({x,y,r:20,t:1,dmg:5,col:'#ff3a2a'});const r=zHitR(G.warns[G.warns.length-1]);for(let j=0;j<8;j++)rim.push(['warn',x+Math.cos(j*0.785)*r,y+Math.sin(j*0.785)*r]);}
+ return res.concat(pass(rim));}"""
 # 달라진 자리의 몫(장면 네모 안 · 화면 전체)과 경고처럼 붉어진 자리
 DIFF = """(o)=>{const A=window.__on,B=window.__off,c=document.getElementById('game'),k=c.width/W,w=c.width;let ch=0,all=0,red=0,n=0;const D=(q,i)=>Math.hypot(q[i]-255,q[i+1]-58,q[i+2]-42),[bx,by,bw,bh]=o.box||[0,0,0,0];
  for(let i=0;i<A.length;i+=3){const p=i/3*4,x=(p%w)/k+RCX,y=Math.floor(p/w)/k+RCY,d=Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2])>14,inn=x>=bx&&x<bx+bw&&y>=by&&y<by+bh;if(inn){n++;if(d)ch++;}if(d)all++;if(D(A,i)<100&&D(B,i)>=100)red++;}return [n?ch/n:0,all/(A.length/3),red/(A.length/3)];}"""
@@ -116,8 +119,8 @@ MAKE = """()=>{const R=[];for(let si=0;si<15;si++)for(const s of SC_SCENE[si]){l
 BAKE = """()=>{let top=[0];for(let si=0;si<15;si++)for(let iy=-20;iy<20;iy++)for(let ix=-20;ix<20;ix++){let a=0;for(const q of scIn(si,ix*VFX_CH,iy*VFX_CH,VFX_CH,VFX_CH))a+=(Math.min(q.x+q.s.w,(ix+1)*VFX_CH)-Math.max(q.x,ix*VFX_CH))*(Math.min(q.y+q.s.h,(iy+1)*VFX_CH)-Math.max(q.y,iy*VFX_CH));if(a>top[0])top=[a,si,ix,iy];}
  const [a,si,ix,iy]=top,k=si+':'+ix+':'+iy,T=[];G.stage=si;for(const q of scIn(si,ix*VFX_CH,iy*VFX_CH,VFX_CH,VFX_CH))scImg(q.s,q.flip,q.fed);for(let i=0;i<9;i++){VFXS.chunks.delete(k);const t=performance.now();vfxChunk(si,ix,iy).getContext('2d').getImageData(0,0,1,1);T.push(performance.now()-t);}return [T.sort((p,q)=>p-q)[4],Math.round(a/VFX_CH/VFX_CH*100)];}"""
 LIVE = """()=>{let best=[0];for(let st=0;st<15;st++){G.stage=st;for(let y=-8;y<8;y++)for(let x=-8;x<8;x++){const cx=x*190,cy=y*190,N=scNear(cx,cy),n=N.birds.length+N.beasts.length*2;if(n>best[0])best=[n,st,cx,cy];}}
- G.stage=best[1];const cx=best[2],cy=best[3];G.P.x=1e6;G.fallen=[];for(let i=0;i<12;i++)G.fallen.push({e:{kind:'sikingyeon',spr:'sikingyeon',sc:1,pn:0},x:cx+40+i*20,y:cy+100+i*30,t:G.time-9,life:1e9,flip:false});b.getImageData(0,0,1,1);const T=[];
- for(let r=0;r<9;r++){const t=performance.now();for(let i=0;i<40;i++)scLive(cx,cy);b.getImageData(0,0,1,1);T.push((performance.now()-t)/40);}const N=scNear(cx,cy);return [T.sort((p,q)=>p-q)[4],N.birds.length,N.beasts.length];}"""
+ G.stage=best[1];const cx=best[2],cy=best[3];G.P.x=1e6;G.fallen=[];for(let i=0;i<12;i++)G.fallen.push({e:{kind:'sikingyeon',spr:'sikingyeon',sc:1,pn:0},x:cx+40+i*20,y:cy+100+i*30,t:G.time-9,life:1e9,flip:false});VFXS.chunks.has=()=>true;b.getImageData(0,0,1,1);const T=[],d0=b.drawImage;let im=0;b.drawImage=function(...a){im++;return d0.apply(this,a);};scLive(cx,cy);b.drawImage=d0;
+ for(let r=0;r<9;r++){const t=performance.now();for(let i=0;i<40;i++)scLive(cx,cy);b.getImageData(0,0,1,1);T.push((performance.now()-t)/40);}delete VFXS.chunks.has;const N=scNear(cx,cy);return [T.sort((p,q)=>p-q)[4],N.birds.length,N.beasts.length,im];}"""
 # 막이 시작한 뒤와, 처음 가는 곳으로 달릴 때 땅에 드는 시간(한 프레임마다). 프레임 사이에는 실제처럼 숨을 돌린다(브라우저가 쓰고 버린 것을 치우는 일이 재는 사이에 몰리지 않게)
 WALK = """async()=>{const R=[],rest=()=>new Promise(r=>setTimeout(r,4));for(const st of [0,6,10,14]){SC_IMG.clear();scNow=-1;VFXS.chunks.clear();VFXS.chunkSi=-1;G.stage=st;let hi=0,run=0;const one=(x,y)=>{const t=performance.now();vfxGroundChunks(x,y);b.getImageData(0,0,1,1);return performance.now()-t;};
  for(let i=0;i<60;i++){hi=Math.max(hi,one(400,300));await rest();}for(let i=0;i<60;i++){run=Math.max(run,one(400+i*7,300+i*7));await rest();}R.push([hi,run]);}return R;}"""
@@ -133,6 +136,7 @@ if make[0][0] > 40: fails.append(f'장면 그림 만들기 {[f"{n} {v:.0f}ms" fo
 bake = min(slow(BAKE) for _ in range(2))
 if bake[0] > 15: fails.append(f'장면이 걸린 땅 조각 굽기 {bake[0]:.0f}ms > 15ms')
 live = min(slow(LIVE) for _ in range(2))
+if live[3] < live[1]: fails.append(f'새와 짐승을 그리지 않고 잼 {live}')
 if live[0] > 1: fails.append(f'새 {live[1]}마리와 짐승 {live[2]}마리, 파리 {live[0]:.2f}ms > 1ms')
 walks = [slow(WALK) for _ in range(2)]; hi, run = (max(min(w[i][j] for w in walks) for i in range(4)) for j in (0, 1))
 if hi > 60: fails.append(f'막이 시작한 뒤 땅에 드는 시간 {hi:.0f}ms > 60ms')
