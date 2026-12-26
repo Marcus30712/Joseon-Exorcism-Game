@@ -1,7 +1,7 @@
 """흉괘 준비 화면 (v21.2, 실제 브라우저)
 사용: python3 tests/browser/hyung_prep.py [게임.html] [캡처 폴더]
- - 제10막을 깨기 전: 흉괘 버튼 0 · 「제10막을 한 번 깨면」 안내
- - 깬 뒤: 흉괘 버튼 7 · 세 장 고르면 나머지 잠김 · 머리글 「흉괘 3/3 · 엽전 +52%」
+ - 제10막을 깨기 전: 칸은 「잠김」, 일곱 장 모두 눌리지 않고 「제10막을 한 번 깨면」 안내
+ - 깬 뒤: 일곱 장이 눌림 · 세 장 고르면 나머지 잠김 · 칸에 「3/3」, 안내에 「지금 +52%」
  - 출정 → G.hyung 세 장 · 엽전 배율 · 귀문관살이면 화면 가장자리가 어두움(모서리 밝기 < 가운데)
  - 설화 출정 모드에서는 흉괘 묶음이 숨음
  - 휴대폰·PC 가로 넘침 0 · 페이지 오류 0
@@ -25,18 +25,17 @@ with sync_playwright() as p:
         ctx.route('**/fonts.g*/**', lambda r: r.abort()); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto('file://' + str(game)); pg.wait_for_timeout(500)
         pg.evaluate(OPEN, 0); pg.wait_for_timeout(150)
-        n, desc = pg.evaluate("()=>[document.querySelectorAll('#hyungList button').length,document.getElementById('hyungDesc').textContent]")
-        ok(n == 0 and '제10막' in desc, f"{tag}: 깨기 전 버튼 {n} · 안내 「{desc}」")
+        pg.click('#ptab-hyung'); n, desc, tab = pg.evaluate("()=>[document.querySelectorAll('#hyungList button:not([disabled])').length,document.getElementById('hyungHint').textContent,document.getElementById('ptab-hyung').textContent]")
+        ok(n == 0 and '제10막' in desc and '잠김' in tab, f"{tag}: 깨기 전 눌리는 것 {n} · 안내 「{desc}」 · 칸 「{tab}」")
         pg.evaluate(OPEN, 1); pg.wait_for_timeout(150)
-        n = pg.evaluate("()=>document.querySelectorAll('#hyungList button').length")
+        n = pg.evaluate("()=>document.querySelectorAll('#hyungList button:not([disabled])').length")
         ok(n == 7, f"{tag}: 깬 뒤 흉괘 버튼 {n}")
         for id in ('gongmang', 'yangin', 'gwimun'):
             pg.click(f'#hyung-{id}'); pg.wait_for_timeout(80)
-        head, dis = pg.evaluate("()=>[document.getElementById('hyungHead').textContent,[...document.querySelectorAll('#hyungList button')].filter(b=>b.disabled).length]")
-        ok('3/3' in head and '+52%' in head and dis == 4, f"{tag}: 머리글 「{head}」 · 잠긴 버튼 {dis}")
+        head, dis = pg.evaluate("()=>[document.getElementById('ptab-hyung').textContent+' '+document.getElementById('hyungHint').textContent,[...document.querySelectorAll('#hyungList button')].filter(b=>b.disabled).length]")
+        ok('3/3' in head and '+52%' in head and dis == 4, f"{tag}: 칸과 안내 「{head}」 · 잠긴 버튼 {dis}")
         ov = pg.evaluate("()=>document.documentElement.scrollWidth-innerWidth")
         ok(ov <= 0, f"{tag}: 준비 화면 가로 넘침 {ov}px")
-        pg.evaluate("()=>document.getElementById('panHyung').scrollIntoView()"); pg.wait_for_timeout(100)
         pg.screenshot(path=str(out / f'hyung_prep_{tag}.png'))
         pg.evaluate("()=>{prep.mode='tale';renderPrep();}"); pg.wait_for_timeout(100)
         ok(pg.evaluate("()=>document.getElementById('panHyung').hidden"), f"{tag}: 설화 출정에서 흉괘 숨김")

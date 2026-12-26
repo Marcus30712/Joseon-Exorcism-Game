@@ -71,8 +71,8 @@ clear(TRIAL_END,'rush');pickFns[0]();$('#codeIn2').value='test-ab12';$('#codeGo2
  meta.tale=JSON.parse(f0);prep.mode='normal';prep.tale=null;}
 // 5. 출정 준비: 무료인 동안만 어디까지인지 한 줄
 {selChar='seonbi';for(const [m,w] of [['normal',/제5막까지/],['rush',/다섯 번째까지/],['tale',/전우치전/]]){prep.mode=m;
-  fullLock();renderPrep();ok(/무료 플레이/.test($('#modeDesc').textContent)&&w.test($('#modeDesc').textContent),'출정 방식 안내('+m+') '+$('#modeDesc').textContent);
-  tryCode('testab12');renderPrep();ok($('#modeDesc').textContent===MODES[m].d,'완전판이면 안내 없음('+m+')');}
+  const c=()=>prepList('mode').find(x=>x.id==='mode-'+m);fullLock();renderPrep();ok(/무료 플레이/.test(c().note)&&w.test(c().note)&&$('#modeList').innerHTML.includes(c().note),'출정 방식 안내('+m+') '+c().note);
+  tryCode('testab12');renderPrep();ok(c().d===MODES[m].d&&c().note===''&&!/무료 플레이/.test($('#modeList').innerHTML),'완전판이면 안내 없음('+m+')');}
  prep.mode='normal';}
 // 6. 시작 화면
 fullLock();show('title');renderTitle();ok(!$('#codeBox').hidden&&$('#fullBox').hidden,'무료 칸');

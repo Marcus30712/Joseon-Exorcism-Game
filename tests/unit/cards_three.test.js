@@ -18,7 +18,7 @@ const tg=id=>prepCardToggle(id);tg('gilil');tg('yeokma');tg('hongsu');
 ok(prep.cards.join()==='gilil,yeokma,hongsu','세 장 고름 '+JSON.stringify(prep.cards));
 ok(!prepCardOk('baekhosal')&&prepCardOk('gilil'),'세 장이면 다른 패는 꺼짐, 고른 패는 눌림');
 tg('baekhosal');ok(prep.cards.length===3&&!prep.cards.includes('baekhosal'),'넷째 안 들어감');
-ok(/3\s*\/\s*3/.test(prepCardHead()),'제목에 3/3: '+prepCardHead());
+ok(prepBoard().find(x=>x.k==='pae').v==='3/3','칸에 3/3: '+prepBoard().find(x=>x.k==='pae').v);
 ok(!prepRandOk(),'세 장이면 뽑기 꺼짐');
 tg('yeokma');ok(prep.cards.join()==='gilil,hongsu','다시 누르면 꺼짐 '+JSON.stringify(prep.cards));
 prepCardRand();ok(prep.cards.length===3&&new Set(prep.cards).size===3&&prep.cards[0]==='gilil','뽑기는 안 고른 패 한 장을 더함 '+JSON.stringify(prep.cards));

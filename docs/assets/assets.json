@@ -1,6 +1,6 @@
 {
  "game": "joseon-exorcism",
- "version": "v23.9",
+ "version": "v23.10",
  "kinds": [
   {
    "kind": "char",
@@ -156,6 +156,11 @@
    "kind": "title",
    "name": "시작 화면",
    "count": 9
+  },
+  {
+   "kind": "prep",
+   "name": "출정 준비",
+   "count": 7
   }
  ],
  "assets": [
@@ -11107,6 +11112,76 @@
    "w": 16,
    "h": 16,
    "since": "v23.9"
+  },
+  {
+   "kind": "prep",
+   "id": "mode",
+   "name": "출정 방식: 영기(令旗)",
+   "used": "출정 준비",
+   "file": "img/prep/mode.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.10"
+  },
+  {
+   "kind": "prep",
+   "id": "tale",
+   "name": "설화: 두루마리",
+   "used": "출정 준비",
+   "file": "img/prep/tale.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.10"
+  },
+  {
+   "kind": "prep",
+   "id": "diff",
+   "name": "난이도: 도깨비 얼굴 기와",
+   "used": "출정 준비",
+   "file": "img/prep/diff.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.10"
+  },
+  {
+   "kind": "prep",
+   "id": "curse",
+   "name": "액운 단계: 액막이 방패연",
+   "used": "출정 준비",
+   "file": "img/prep/curse.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.10"
+  },
+  {
+   "kind": "prep",
+   "id": "ks",
+   "name": "정표: 노리개",
+   "used": "출정 준비",
+   "file": "img/prep/ks.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.10"
+  },
+  {
+   "kind": "prep",
+   "id": "pae",
+   "name": "점괘 패: 산통",
+   "used": "출정 준비",
+   "file": "img/prep/pae.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.10"
+  },
+  {
+   "kind": "prep",
+   "id": "hyung",
+   "name": "흉괘: 달을 등진 까마귀",
+   "used": "출정 준비",
+   "file": "img/prep/hyung.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.10"
   }
  ]
 }
