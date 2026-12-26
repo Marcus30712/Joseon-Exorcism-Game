@@ -35,7 +35,7 @@ function openPrep() {
   prep.cards = cardList(prep.cards).filter(id => unlocked('card:' + id));
   renderPrep();
   show('prep');
-  prepMore();
+  prepFit();
 }
 
 /* ── 칸 그림(16×16) ── 짙은 칸과, 고르면 바뀌는 한지 칸 어디서도 테두리가 보이게 한다. r(x, y, 너비, 높이, 색) */
@@ -247,7 +247,7 @@ function prepWho() {
   const tale = prep.mode === 'tale',
     cid = tale ? prep.tale && TALES[prep.tale].cid : selChar;
   if (!cid) return null;
-  const S = tale ? null : taleSkin(cid);
+  const S = taleSkin(cid);
   return {cid, A: S && S.A, skin: !tale && skinChoices(cid).length > 1, on: !!S};
 }
 const prepFace = (cid, A) => big(charSpr(skinLook(CHARS[cid].look, A)).n, 4);
@@ -267,6 +267,8 @@ const PREP_LIST = {
       note: freeNote(k).trim(),
       on: prep.mode === k,
       go() {
+        // 설화 출정에서 나오면 칸이 두 줄로 늘어 카드가 손가락 밑으로 내려온다. 빠르게 두 번 누른 둘째가 다른 카드를 고르지 않게(prepOpen과 같은 까닭)
+        if (tapOn && (prep.mode === 'tale') !== (k === 'tale')) turnAt = performance.now();
         prep.mode = meta.mode = k;
         saveMeta();
         if (k === 'tale') prepOpen('tale'); // 다음에 할 일이 설화 고르기라 바로 보인다
@@ -376,15 +378,15 @@ function prepHint(k) {
     if (!hyungOpen()) return _t('제10막을 한 번 깨면 흉괘를 얹을 수 있다.');
     const n = (prep.hyung || []).length,
       p = Math.round((Math.pow(HYUNG_COIN, n) - 1) * 100);
-    return (
-      _t('나쁜 일만 일어난다. 세 장까지, 한 장마다 엽전 +15%.') + (n ? `${sp}<b>${_t('지금 +{p}%', {p})}</b>` : '')
-    );
+    // 고르지 않았을 때도 +0%로 적는다: 글이 한 줄에서 두 줄로 늘면 아래의 카드가 손가락 밑에서 움직인다
+    return _t('나쁜 일만 일어난다. 세 장까지, 한 장마다 엽전 +15%.') + `${sp}<b>${_t('지금 +{p}%', {p})}</b>`;
   }
   return '';
 }
 
 /* ── 그리기 ── */
-/* 카드가 홀수 장이면 글이 가장 긴 하나가 두 칸을 차지한다(빈자리가 남지 않게). 너비 어림: 한글 1, 그 밖 0.6 */
+/* 카드가 홀수 장이면 글이 가장 긴 하나가 두 칸을 차지한다(빈자리가 남지 않게). 셋씩 놓이는 화면에서 하나가 남는 장수(일곱)면 한 줄을 다 쓴다(.w3).
+   너비 어림: 한글 1, 그 밖 0.6 */
 function prepWide(L) {
   const len = s => [...s].reduce((n, c) => n + (c > '\u1100' ? 1 : 0.6), 0);
   return L.length % 2 ? L.reduce((m, t, i) => (len(t) > len(L[m]) ? i : m), 0) : -1;
@@ -396,10 +398,11 @@ function prepCards(k) {
       c =>
         `<button id="${c.id}" class="${c.lit ? 'lit' : ''}" aria-pressed="${!!c.on}"${c.off ? ' disabled' : ''}><i>${c.n}</i><span>${c.d}</span><small>${c.note}</small></button>`
     ).join('');
-  const w = prepWide(L.map(c => c.d));
+  const w = prepWide(L.map(c => c.d)),
+    wide = L.length % 3 === 1 ? 'wide w3' : 'wide';
   return L.map(
     (c, i) =>
-      `<button id="${c.id}" class="${i === w ? 'wide' : ''}" aria-pressed="${!!c.on}"${c.off ? ' disabled' : ''}>${c.pic ? `<img src="${c.pic}" alt="">` : ''}<b>${c.n}</b>${c.d ? `<span>${c.d}</span>` : ''}${c.note ? `<em>${c.note}</em>` : ''}</button>`
+      `<button id="${c.id}" class="${i === w ? wide : ''}" aria-pressed="${!!c.on}"${c.off ? ' disabled' : ''}>${c.pic ? `<img src="${c.pic}" alt="">` : ''}<b>${c.n}</b>${c.d ? `<span>${c.d}</span>` : ''}${c.note ? `<em>${c.note}</em>` : ''}</button>`
   ).join('');
 }
 /* 칸이나 차림을 누름. 손가락 밑의 쪽이 바뀌므로, 빠르게 두 번 누른 둘째가 새로 나온 카드를 고르지 않게 10_ui.js의 ghostTap에 때를 알린다 */
@@ -409,6 +412,14 @@ function prepOpen(k) {
   prepTab = k;
   renderPrep();
   $('#prepPanes').scrollTop = 0;
+  prepMore();
+}
+/* 넓은 화면은 여덟 쪽을 겹쳐 가장 긴 쪽의 높이를 쓴다. 그 높이가 화면을 넘으면(.tight) 겹치지 않고 화면을 채운다: 짧은 쪽까지 빈 곳으로 밀리지 않게 */
+function prepFit() {
+  const p = $('#prepPanes'),
+    C = $('#prep').classList;
+  C.remove('tight');
+  C.toggle('tight', p.scrollHeight > p.clientHeight + 1);
   prepMore();
 }
 /* 고르는 곳에 아래로 더 있으면 흐림으로 알린다 */
@@ -432,8 +443,8 @@ function renderPrep() {
   $('#prepWho').innerHTML = !who
     ? ''
     : who.skin
-      ? `<button id="ptab-skin" class="who${who.on ? ' on' : ''}" aria-pressed="${prepTab === 'skin'}" aria-controls="panSkin"><small>${_t('차림')}</small><img src="${prepFace(who.cid, who.A)}" alt=""></button>`
-      : `<span class="who"><img src="${prepFace(who.cid, who.A)}" alt=""></span>`;
+      ? `<button id="ptab-skin" class="pwho${who.on ? ' on' : ''}" aria-pressed="${prepTab === 'skin'}" aria-controls="panSkin"><small>${_t('차림')}</small><img src="${prepFace(who.cid, who.A)}" alt=""></button>`
+      : `<span class="pwho"><img src="${prepFace(who.cid, who.A)}" alt=""></span>`;
   // 지금 열 수 없는 쪽도 그려 둔다: 넓은 화면은 여덟 쪽을 겹쳐 가장 긴 쪽의 높이를 쓰므로, 설화 출정으로 바꿔도 「출정」이 움직이지 않는다
   for (const k in PREP_PAN) {
     const pan = $('#' + PREP_PAN[k]);
@@ -448,7 +459,7 @@ function renderPrep() {
   $('#hyungNone').disabled = !prep.hyung.length;
   $('#goBtn').textContent = tale ? _t('설화 출정') : _t('출정');
   $('#goBtn').disabled = tale && !prep.tale;
-  prepMore();
+  prepFit();
 }
 $('#prepTabs').onclick = $('#prepWho').onclick = e => {
   const bt = e.target.closest('button');
@@ -462,8 +473,8 @@ $('#prepPanes').onclick = e => {
   renderPrep();
 };
 $('#prepPanes').addEventListener('scroll', prepMore, {passive: true});
-addEventListener('resize', prepMore);
-if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', prepMore); // 글꼴이 늦게 오면 글 높이가 바뀐다
+addEventListener('resize', prepFit);
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', prepFit); // 글꼴이 늦게 오면 글 높이가 바뀐다
 $('#paeNone').onclick = () => {
   prepCardClear();
   renderPrep();

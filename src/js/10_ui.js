@@ -669,7 +669,8 @@ const ARM_MS = 500; // 입력 보호: 고르기 창이 열린 뒤 0.5초 동안 
 const PICK_SCREENS = new Set(['levelup', 'adv', 'bless', 'petpick', 'pick', 'chest', 'scene']);
 let armUntil = 0;
 /* v23.9 빠르게 두 번 누르면 둘째 누름이 새로 열린 창의 같은 자리에 떨어진다(「수련 도장」을 두 번 누르니 수련을 사 버림).
-   누름 하나로 창이 바뀐 지 0.4초 안에 같은 자리에 온 누름은 버린다. 저절로 열린 창의 첫 누름은 버리지 않는다. 거는 곳은 아래의 #overlay click */
+   누름 하나로 창이 바뀐 지 0.4초 안에 같은 자리에 온 누름은 버린다. 저절로 열린 창의 첫 누름은 버리지 않는다. 거는 곳은 아래의 #overlay click
+   v23.10 판의 단추(소리 · 상태 · 정지)에도 건다: 「출정」이 화면 아래의 같은 자리에 와서, 두 번 누르면 막 시작한 판의 소리가 꺼지거나 멈췄다 */
 const GHOST_MS = 400;
 let tapOn = false, // 누름 하나를 처리하는 동안
   tapX = 0,
@@ -751,16 +752,17 @@ const armed = () => performance.now() >= armUntil;
     },
     true
   );
-  ov.addEventListener(
-    'click',
-    e => {
-      if (!e.isTrusted || !e.detail) return; // 글쇠나 코드로 누른 것은 자리가 없다
-      if (!ghostTap(e.clientX, e.clientY)) return tapHere(e.clientX, e.clientY);
-      e.stopPropagation();
-      e.preventDefault();
-    },
-    true
-  );
+  for (const box of [ov, $('#hudbtns')])
+    box.addEventListener(
+      'click',
+      e => {
+        if (!e.isTrusted || !e.detail) return; // 글쇠나 코드로 누른 것은 자리가 없다
+        if (!ghostTap(e.clientX, e.clientY)) return tapHere(e.clientX, e.clientY);
+        e.stopPropagation();
+        e.preventDefault();
+      },
+      true
+    );
 }
 let curOpts = [],
   banMode = false;

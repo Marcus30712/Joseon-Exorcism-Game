@@ -22,6 +22,36 @@
     }
   });
   ok(!ready.length, '없는 함수: ' + ready.join(' · '));
+  // 0-1. 이 화면의 모양 규칙은 이 화면에만: 규칙마다 이 화면에서만 쓰는 이름표가 하나는 들어 있다(도움말이 쓰던 「who」를 다시 써서 인물 소개가 찌그러졌던 일)
+  {
+    const fs = require('fs'),
+      shell = fs.readFileSync('src/shell.html', 'utf8'),
+      A = shell.indexOf('/* ── v23.10 출정 준비 한 장'),
+      css = shell.slice(A, shell.indexOf('</style>', A)).replace(/\/\*[\s\S]*?\*\//g, ''),
+      own = (shell.match(/<section class="screen" id="prep"[\s\S]*?<\/section>/) || [''])[0],
+      other = [shell.slice(shell.indexOf('</style>', A)).replace(own, '')].concat(
+        fs
+          .readdirSync('src/js')
+          .filter(f => f !== '10d_prep.js')
+          .map(f => fs.readFileSync('src/js/' + f, 'utf8'))
+      ),
+      used = new Set();
+    for (const t of other)
+      for (const m of t.matchAll(/class(?:Name)?\s*=\s*\\?["'`]([^"'`]*)|classList\.\w+\(([^)]*)/g))
+        for (const w of (m[1] || m[2] || '').match(/[\w-]+/g) || []) used.add(w);
+    const sels = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(x => x && !x.startsWith('@'));
+    let n = 0;
+    for (const x of sels.flatMap(x => x.split(',')).map(x => x.trim())) {
+      n++;
+      const mine =
+        /#(prep|overlay:has\(#prep)/.test(x) || (x.match(/\.[a-z][\w-]*/g) || []).some(c => !used.has(c.slice(1)));
+      ok(mine, '다른 창도 쓰는 이름표뿐인 모양 규칙: ' + x);
+    }
+    ok(
+      A > 0 && n > 100 && used.has('who') && used.has('btn'),
+      `모양 규칙을 읽음 ${n}줄 · 다른 창의 이름표 ${used.size}개`
+    );
+  }
   // 0. 틀: 머리 → 칸 → 고르는 곳 → 「출정」. 고르는 곳 여덟이 저마다 제 이름표를 가진다
   {
     const shell = require('fs').readFileSync('src/shell.html', 'utf8'),
@@ -188,7 +218,7 @@
         ok(prepHint('hyung').includes(`+${p}%`), `흉괘 ${h.length}장: ${prepHint('hyung')} · 셈 +${p}%`);
       }
       prepHyungClear();
-      ok(!prep.hyung.length && !/지금/.test(prepHint('hyung')), '흉괘 모두 빼기 ' + prepHint('hyung'));
+      ok(!prep.hyung.length && prepHint('hyung').includes('지금 +0%'), '흉괘 모두 빼기 ' + prepHint('hyung')); // 글의 길이가 그대로라 카드가 움직이지 않는다
       ok(by('curse', 'curse-0').note === '', '액운 0에는 더 받는 것이 없음');
     }
     // 5. 고른 그대로 출정한다
@@ -293,6 +323,14 @@
       meta.tale.skin.seonbi === 'jjok' && prepWho().on && prepWho().A === TALES.woochi.skin.A,
       '옷을 갈아입음 ' + JSON.stringify(prepWho())
     );
+    Object.assign(prep, {mode: 'tale', tale: 'woochi'});
+    ok(
+      prepWho().A === TALES.woochi.skin.A && !prepWho().skin,
+      '설화 출정의 머리 그림도 고른 옷 그대로(판에서 입는 것과 같게) ' + JSON.stringify(prepWho())
+    );
+    prep.tale = 'jiha';
+    ok(prepWho().cid === 'jangsu' && !prepWho().A, '다른 퇴마사의 설화면 그 퇴마사의 옷 ' + JSON.stringify(prepWho()));
+    prep.mode = 'normal';
     pick('skin', 'skin-none');
     ok(meta.tale.skin.seonbi === null && !prepWho().on, '기본으로 되돌림');
     selChar = 'uiwon';
@@ -385,8 +423,14 @@
       '카드의 이름 · 하는 일 · 작은 글'
     );
     ok(
-      (html('ksList').match(/class="wide"/g) || []).length === 1 && !/class="wide"/.test(html('skinList')),
+      (html('ksList').match(/class="wide/g) || []).length === 1 && !/class="wide/.test(html('skinList')),
       '홀수 장이면 두 칸짜리 하나'
+    );
+    ok(
+      /class="wide w3"/.test(html('ksList')) &&
+        /class="wide w3"/.test(html('hyungList')) &&
+        /class="wide"/.test(html('paeList')),
+      '셋씩 놓으면 하나가 남는 일곱 장은 넓은 카드가 한 줄을 다 쓴다'
     );
     ok(html('skinList').split('<img').length === 3, '옷은 그림으로');
     ok(
@@ -426,6 +470,20 @@
       ok(turnAt < 0, '같은 칸이면 알리지 않음');
       prepOpen('pae');
       ok(turnAt > -1e9 && performance.now() - turnAt < 1000, '누름으로 쪽이 바뀌면 알림 ' + turnAt);
+      for (const [from, to, want] of [
+        ['tale', 'rush', true],
+        ['tale', 'normal', true],
+        ['normal', 'rush', false],
+        ['rush', 'normal', false]
+      ]) {
+        prep.mode = from;
+        turnAt = -1e9;
+        prepList('mode')
+          .find(c => c.id === 'mode-' + to)
+          .go();
+        ok(prep.mode === to && turnAt > -1e9 === want, `${from} → ${to}: 칸의 줄 수가 바뀔 때만 알림 ` + turnAt);
+      }
+      prepOpen('pae');
       tapOn = false;
       turnAt = -1e9;
       p.classList = {toggle: (n, v) => seen.push(n + ':' + v)};
@@ -437,6 +495,16 @@
       p.scrollTop = 199;
       prepMore();
       ok(seen[seen.length - 1] === 'more:false', '끝까지 밀면 흐림이 없음 ' + seen);
+      // 넓은 화면: 겹쳐 둔 여덟 쪽 가운데 가장 긴 것이 화면보다 길 때만 겹치지 않는다
+      const box = $('#prep'),
+        list = box.classList,
+        cls = [];
+      box.classList = {remove: n => cls.push('-' + n), toggle: (n, v) => cls.push(n + ':' + v)};
+      prepFit();
+      p.scrollHeight = 301;
+      prepFit();
+      ok(cls.join() === '-tight,tight:true,-tight,tight:false', '겹친 높이가 화면을 넘을 때만 겹치지 않음 ' + cls);
+      box.classList = list;
       p.scrollHeight = keep.h;
       p.clientHeight = keep.c;
       p.classList = keep.l;
