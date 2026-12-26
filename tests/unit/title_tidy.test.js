@@ -230,10 +230,14 @@
     ok(n > 0, '화면 크기가 바뀌어도 재지 않음');
     fitTitle = f0;
   } else ok(false, 'fitTitle(): 재어서 한 장에 담는 함수가 없음');
-  // 7. 그림 단추 넷: 16×16을 벗어나지 않고 저마다 다르다
+  // 7. 그림 단추 넷과 도움말의 집: 16×16을 벗어나지 않고 저마다 다르다
   if (typeof MENU_ART === 'object') {
     const pic = {};
-    for (const k of ['hub', 'book', 'arch', 'dojo']) {
+    for (const k of ['hub', 'book', 'arch', 'dojo', 'home']) {
+      if (!MENU_ART[k]) {
+        ok(false, k + ': 그림이 없음');
+        continue;
+      }
       const px = Array(256).fill('');
       let out = 0;
       MENU_ART[k]((x, y, w, h, c) => {
@@ -247,7 +251,7 @@
         `${k}: 그림이 비었거나 밋밋함 ${px.filter(Boolean).length} · ${new Set(px).size}`
       );
     }
-    ok(new Set(Object.values(pic)).size === 4, '같은 그림이 있음');
+    ok(new Set(Object.values(pic)).size === 5, '같은 그림이 있음');
     renderTitle();
     for (const [id, n] of [
       ['#hubBtn', '본부'],
@@ -320,6 +324,33 @@
     fitTitle = f0;
     renderTitle();
   } else ok(false, '코드 단추에 동작이 없음');
+  // 7-3. 다른 글에서 설정의 자리를 말할 때는 탭 이름까지(설정이 네 탭으로 나뉘었으므로)
+  {
+    const mig = (title.match(/id="migNote"[^>]*>([^<]*)/) || [])[1] || '',
+      none = (title.match(/id="rescueNone"[^>]*>([^<]*)/) || [])[1] || '';
+    ok(/설정 → 「저장」의 「저장 지우기」/.test(mig), '업데이트 안내의 자리 ' + mig.slice(-40));
+    ok(/설정 → 「저장」의 「저장 코드」/.test(none), '저장 안내의 자리 ' + none.slice(-40));
+    let asked = '';
+    const c0 = global.confirm;
+    global.confirm = m => ((asked = m), false);
+    saveLoadFlow(saveCode());
+    global.confirm = c0;
+    ok(/설정 → 「저장」의 「불러오기 전으로」/.test(asked), '불러올 때 묻는 글의 자리 ' + asked);
+    helpTab = 'basic';
+    renderHelp();
+    const h = $('#helpBody').innerHTML;
+    ok(/설정 → 「저장」의 「저장 내보내기」/.test(h) && /「앱」의 「홈 화면에 추가」/.test(h), '도움말의 저장 줄');
+    ok((h.match(/설정 → 「화면」에서 <b>「시체와 핏자국」/g) || []).length === 2, '도움말의 시체와 핏자국 두 줄');
+    ok(/「저장」 탭의 「저장 내보내기」/.test(shell), '홈 화면에 추가하는 방법의 마지막 줄');
+    ok(!/처음부터 다시」|위의 「저장 내보내기」|설정의 「/.test(shell + h + asked), '옛 자리를 말하는 글이 남음');
+    // 도움말의 줄마다 그림이 있다(「저장과 홈 화면 앱」이 비어 있었음)
+    for (const [k] of HELP_TABS) {
+      helpTab = k;
+      renderHelp();
+      ok(!/<span class="ic"><\/span>/.test($('#helpBody').innerHTML), `도움말 「${k}」에 그림이 빈 줄`);
+    }
+    helpTab = 'basic';
+  }
   // 8. 쓰지 않게 된 옛 모양은 남기지 않는다
   ok(!/\.ch[.{ :[]/.test(shell) && !/\.chars\b/.test(shell), '옛 카드 모양 규칙(.ch · .chars)이 남음');
   if (fails.length) {
