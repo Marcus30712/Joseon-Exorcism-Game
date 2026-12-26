@@ -112,6 +112,9 @@ with sync_playwright() as p:
         g.evaluate("()=>{renderTitle();show('title')}"); ok(g.is_enabled('#startBtn') and '선비' in g.inner_text('#charCard'), f'{way}: 돌아왔을 때 고른 선비가 보이지 않음')
     g.click('#startBtn'); g.wait_for_timeout(120); ok(g.evaluate("modal==='prep'&&selChar==='seonbi'"), '출정 준비가 선비로 열리지 않음'); g.click('#prepBack'); g.wait_for_timeout(100)
     g.click('#codeOpen'); g.wait_for_timeout(100); ok(g.evaluate("document.activeElement.id") == 'codeIn' and g.is_visible('#codeGo'), '코드 칸을 폈는데 바로 적을 수 없음'); [fails.append(f'완전판 코드 칸을 편 채: 너무 붙은 단추 {x}') for x in g.evaluate(GAPS, '#title')]; c.close()
+    # 작은 화면에서 코드가 틀리면 그 알림이 화면 안에 보인다
+    c, g = page(br, 'ko-KR', 360, 640); g.evaluate("()=>{" + FIRST + "renderTitle();show('title')}"); g.click('#codeOpen'); g.fill('#codeIn', 'nope'); g.click('#codeGo'); g.wait_for_timeout(120)
+    r = g.evaluate("()=>{const q=document.getElementById('codeMsg').getBoundingClientRect();return [Math.round(q.top),Math.round(q.bottom),innerHeight,document.getElementById('codeMsg').textContent]}"); ok(r[3] and r[0] >= 0 and r[1] <= r[2], f'360×640: 코드가 틀렸다는 알림이 화면 밖 {r}'); c.close()
     c, g = page(br, 'ko-KR', 1280, 720); g.evaluate("()=>{" + FIRST + OPEN + "renderTitle();show('title')}"); g.focus('#ch-mudang'); g.keyboard.press('Enter'); g.wait_for_timeout(60); ok(g.evaluate("document.activeElement.id==='ch-mudang'&&selChar==='mudang'"), '글쇠로 고른 뒤 자리를 잃음 ' + g.evaluate('document.activeElement.id'));
     g.dblclick('#ch-gisaeng'); g.wait_for_timeout(120); ok(g.evaluate("modal==='prep'&&selChar==='gisaeng'"), '두 번 눌러도 출정 준비로 가지 않음'); g.evaluate("()=>{" + FIRST + "renderTitle();show('title')}"); g.dblclick('#ch-gisaeng'); g.wait_for_timeout(120); ok(g.evaluate("modal==='title'&&selChar==='seonbi'"), '잠긴 얼굴을 두 번 눌렀더니 ' + g.evaluate('modal')); c.close()
     # 다른 창의 종이 칸 뒤로 풍경(초롱 · 불 켜진 창)이 비쳐 글과 섞이지 않는다
@@ -138,7 +141,7 @@ with sync_playwright() as p:
                 ok(r['n'] == 1 and r['id'] == 'pane-' + t, f'{at} {t}: 탭 하나만 보여야 함 {r}')
                 for b in r['bad']: fails.append(f'{at} {t}: {b}')
                 if h >= 664: ok(r['more'] <= SLACK, f"{at} {t}: 한 장에 안 들어감 +{r['more']}")
-                far = max(far, r['scroll']); [fails.append(f'{at} {t}: 너무 붙은 단추 {x}') for x in g.evaluate(GAPS, '#settings')]; ok(r['back'], f'{at} {t}: 끝까지 내리면 「돌아가기」가 가려짐'); ok(not r['above'], f'{at} {t}: 붙은 머리 위로 내용이 비침'); ok(r['zap'] >= 200 or h < 500, f"{at} {t}: 「저장 지우기」가 「돌아가기」와 가까움 {r['zap']}")
+                far = max(far, r['scroll']); [fails.append(f'{at} {t}: 너무 붙은 단추 {x}') for x in g.evaluate(GAPS, '#settings')]; ok(r['back'], f'{at} {t}: 끝까지 내리면 「돌아가기」가 가려짐'); ok(not r['above'], f'{at} {t}: 붙은 머리 위로 내용이 비침'); ok(r['zap'] >= 200 or h < 500, f"{at} {t}: 「저장 지우기」가 「돌아가기」와 가까움 {r['zap']}"); ok((r['zap'] != 999) == (t == 'save'), f"{at} {t}: 「저장 지우기」는 저장 탭에만 보여야 함 {r['zap']}")
                 g.screenshot(path=str(out / f'set_{loc[:2]}_{w}x{h}_{t}.png'))
             if h < 500: ok(far > 150, f'{at}: 눕힌 화면에서 내려가 본 거리가 짧아 머리를 보지 못함 {far}')
             c.close()

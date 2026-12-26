@@ -126,6 +126,37 @@
       '난이도를 눌렀더니 보던 얼굴이 바뀜'
     );
     prep.diff = d0;
+    // 3-2. 둘째로 연 퇴마사를 고른 채 잠긴 얼굴을 봐도 고른 것은 그대로(첫 퇴마사로 돌아가지도 않음)
+    meta.unl = meta.unl.concat('char:' + ids[1]);
+    pickFace(ids[1]);
+    pickFace(ids[3]);
+    ok(selChar === ids[1], '잠긴 얼굴을 봤더니 고른 퇴마사가 ' + selChar);
+    // 얼굴 단추: 한 번만 만들고, 잠김과 눌림이 모습과 이름표에 나타난다. 두 번 누르면 열린 퇴마사만 출정 준비로
+    {
+      const b0 = {...FACES},
+        at = {};
+      for (const id of ids) FACES[id].setAttribute = (k, v) => ((at[id] = at[id] || {})[k] = v);
+      pickFace(ids[3]);
+      ok(ids.length === 7 && ids.every(id => FACES[id] && FACES[id] === b0[id]), '얼굴 단추를 누를 때마다 새로 만듦');
+      for (const id of ids) {
+        const open = id === ids[0] || id === ids[1];
+        ok(FACES[id].className === (open ? 'face' : 'face locked'), CHARS[id].name + '의 얼굴 ' + FACES[id].className);
+        ok(at[id]['aria-pressed'] === String(id === ids[3]), CHARS[id].name + '의 눌린 표시 ' + at[id]['aria-pressed']);
+        ok(
+          at[id]['aria-label'] === CHARS[id].name + (open ? '' : ' · 잠김'),
+          CHARS[id].name + '의 이름표 ' + at[id]['aria-label']
+        );
+        delete FACES[id].setAttribute;
+        FACES[id].setAttribute = () => {};
+      }
+      FACES[ids[3]].ondblclick();
+      ok(modal === 'title', '잠긴 얼굴을 두 번 눌렀더니 ' + modal);
+      FACES[ids[1]].onclick();
+      FACES[ids[1]].ondblclick();
+      ok(modal === 'prep' && selChar === ids[1], `열린 얼굴을 두 번 눌렀는데 ${modal} · ${selChar}`);
+      renderTitle();
+      show('title');
+    }
     // 4. 모두 연 사람
     meta.unl = meta.unl.concat(ids.map(id => 'char:' + id));
     for (const id of ids) {
@@ -212,6 +243,19 @@
     o.scrollTop = 30;
     fitTitle();
     ok(titleTop === 76 && titleEdge === 374, `윗줄의 아래 끝 ${titleTop} · 칸의 오른쪽 끝 ${titleEdge}`);
+    // 제목과 부제 가운데 더 긴 쪽의 끝(간체 화면은 영문 부제가 더 길다)
+    const cr0 = document.createRange;
+    document.createRange = () => ({
+      selectNodeContents(e) {
+        this.e = e;
+      },
+      getBoundingClientRect() {
+        return {right: this.e === $('#title .eyebrow') ? 301 : 250};
+      }
+    });
+    fitTitle();
+    ok(titleRight === 301, '제목의 오른쪽 끝 ' + titleRight);
+    document.createRange = cr0;
     o.scrollTop = 0;
     bt.getBoundingClientRect = r0;
     T.getBoundingClientRect = q0;
@@ -252,14 +296,20 @@
       );
     }
     ok(new Set(Object.values(pic)).size === 5, '같은 그림이 있음');
+    const mp0 = {...menuPics};
+    for (const k in MENU_ART) menuPics[k] = 'pic-' + k;
     renderTitle();
-    for (const [id, n] of [
-      ['#hubBtn', '본부'],
-      ['#codexBtn', '퇴마록'],
-      ['#archBtn', '기록관'],
-      ['#shopBtn', '수련 도장']
+    for (const [id, k, n] of [
+      ['#hubBtn', 'hub', '본부'],
+      ['#codexBtn', 'book', '퇴마록'],
+      ['#archBtn', 'arch', '기록관'],
+      ['#shopBtn', 'dojo', '수련 도장']
     ])
-      ok(/<img /.test($(id).innerHTML) && $(id).innerHTML.includes(`<span>${n}</span>`), id + ' ' + $(id).innerHTML);
+      ok(
+        $(id).innerHTML.includes(`src="pic-${k}"`) && $(id).innerHTML.includes(`<span>${n}</span>`),
+        id + ' ' + $(id).innerHTML
+      );
+    Object.assign(menuPics, mp0);
   } else ok(false, 'MENU_ART');
   // 7-2. 완전판 코드: 접힌 채 시작하고, 누르면 펴진다
   ok(

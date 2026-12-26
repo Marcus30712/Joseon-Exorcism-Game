@@ -481,10 +481,12 @@ html:lang(zh-CN) #title .eyebrow{font-size:13px;letter-spacing:.2em;text-indent:
 .sw[aria-checked="true"],.srow input[type=checkbox]:checked{background:var(--red)}
 .sw[aria-checked="true"]::after,.srow input[type=checkbox]:checked::after{left:23px}
 .rg{display:flex;align-items:center;gap:10px;flex:none}
-.rg input{-webkit-appearance:none;appearance:none;width:min(170px,40vw);height:28px;margin:0;border-radius:0;cursor:pointer;background:linear-gradient(90deg,var(--red) calc(var(--v,0)*1%),#c9ba95 0) center/100% 6px no-repeat}
-.rg input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border:2px solid #fffaf0;border-radius:50%;background:var(--red);box-shadow:0 1px 2px #00000080}
+/* 크기 막대. 아이폰은 손잡이 안을 눌러야만 움직이므로 잡는 자리(30점)를 보이는 동그라미(18점)보다 크게. 붉은 자리는 손잡이의 가운데까지 */
+.rg{--knob:radial-gradient(circle,var(--red) 6.6px,#fffaf0 7.4px 8.6px,#00000059 9.4px,#0000 10.6px)}
+.rg input{-webkit-appearance:none;appearance:none;width:min(180px,42vw);height:30px;margin:0 -6px;border-radius:0;cursor:pointer;background:linear-gradient(90deg,var(--red) calc(9px + (100% - 18px)*var(--v,0)/100),#c9ba95 0) center/calc(100% - 12px) 6px no-repeat}
+.rg input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border:0;background:var(--knob)}
 .rg input::-moz-range-track{background:none}
-.rg input::-moz-range-thumb{width:14px;height:14px;border:2px solid #fffaf0;border-radius:50%;background:var(--red);box-shadow:0 1px 2px #00000080}
+.rg input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:0;background:var(--knob)}
 .rg output{width:27px;text-align:right;font:12px var(--f-pix)}
 .sbtn{flex:none;min-height:32px;padding:4px 12px;border:1px solid #8a7a5e;background:#fbf5e6;color:var(--sumi);font:14px var(--f-disp)}
 .sbtn:hover{background:#fff}

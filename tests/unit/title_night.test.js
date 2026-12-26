@@ -68,6 +68,20 @@
         for (let t = 5; t < 40; t += 1.7) shot(t);
         ok(made.length === n1, `${w}×${h}: 두 번째 장면부터 그림판을 ${made.length - n1}개 더 만듦`);
         ok(a !== b, `${w}×${h}: 시간이 흘러도 그림이 그대로`);
+        for (const [n, P, least] of [
+          ['구름', NT.clouds, 4],
+          ['도깨비불', NT.wisps, 2]
+        ]) {
+          const at = s =>
+            JSON.parse(s)
+              .filter(o => o[0] === 'i' && P.some(m => m.no === o[1]))
+              .map(o => o[2] + ',' + o[3]);
+          ok(at(a).length >= least && at(b).length === at(a).length, `${w}×${h}: ${n} ${at(a).length}개`);
+          ok(
+            at(b).some((q, i) => q !== at(a)[i]),
+            `${w}×${h}: ${n}이(가) 멈춤`
+          );
+        }
         ok(ops.length < 140, `${w}×${h}: 한 장면에 그리는 것이 ${ops.length}번`);
         ok(c.globalAlpha === 1, `${w}×${h}: 옅기가 남음 ${c.globalAlpha}`);
         // 달을 숨기면 달과 달무리만 빠진다
@@ -177,6 +191,23 @@
       err = e;
     }
     ok(!err, '시작 화면을 그리다 오류 ' + (err && err.message));
+    // 풍경이 화면을 끝까지 덮고, 다른 앱에 오래 다녀와도 시계가 튀지 않는다
+    const p0 = performance.now;
+    let now = 5000,
+      last = null;
+    performance.now = () => now;
+    ctx.drawImage = (...a) => (last = a);
+    drawTitleBg();
+    const t0 = titleT;
+    now += 60000;
+    drawTitleBg();
+    ok(titleT - t0 > 0 && titleT - t0 <= 0.051, '1분 만에 돌아오니 풍경의 시계가 ' + (titleT - t0));
+    ok(
+      last && last.length === 9 && last[5] === 0 && last[6] === 0 && last[7] >= W * S * DPR && last[8] >= H * S * DPR,
+      `풍경이 화면을 다 덮지 못함 ${last && last.slice(1).join()} · ${W * S * DPR}×${H * S * DPR}`
+    );
+    delete ctx.drawImage;
+    performance.now = p0;
     show('title');
     G = G0;
   }

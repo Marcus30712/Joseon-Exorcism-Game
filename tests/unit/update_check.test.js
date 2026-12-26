@@ -134,7 +134,7 @@
   );
   await $('#updCheckBtn').onclick();
   ok(/확인하지 못/.test(note()) && $('#updCheckBtn').disabled === false, '직접 눌렀는데 까닭이 없음 ' + note());
-  globalThis.fetch = () => Promise.resolve({ok: false, status: 404});
+  globalThis.fetch = () => Promise.resolve({ok: false, status: 404, json: () => Promise.resolve({ver: GAME_VER})});
   await $('#updCheckBtn').onclick();
   ok(/확인하지 못/.test(note()), '파일이 없을 때 ' + note());
   serve(GAME_VER);
@@ -232,6 +232,14 @@
       !/받기/.test($('#updCheckBtn').textContent),
     `출정 중에 받으면 판이 사라진다 ${note()} · ${$('#updCheckBtn').textContent}`
   );
+  {
+    // 한 번 더 눌러도 판은 그대로
+    let n = 0;
+    location.reload = () => n++;
+    await $('#updCheckBtn').onclick();
+    await new Promise(r => setImmediate(r));
+    ok(n === 0 && !!G && localStorage.getItem(UPD_KEY) === null, `출정 중에 누르니 다시 엶 ${n}`);
+  }
   // 10. 켜 둔 채 오래 지나 시작 화면으로 돌아오면 다시 묻는다. 방금 물었으면 묻지 않는다
   goHome();
   asked = [];

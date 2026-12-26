@@ -80,6 +80,12 @@
   );
   ok(/class="danger"[\s\S]{0,200}id="resetBtn"/.test(html), '저장 지우기가 따로 떨어진 칸에 없음');
   ok(!/\.setlist\b|\.diagbox\b/.test(shell), '옛 설정 모양 규칙(.setlist · .diagbox)이 남음');
+  // 크기 막대의 손잡이: 아이폰은 손잡이 안을 눌러야만 움직인다 → 잡는 자리가 손가락만 해야 한다(보이는 동그라미는 작아도 됨)
+  for (const k of ['-webkit-slider-thumb', '-moz-range-thumb']) {
+    const q = (shell.match(new RegExp(`\\.rg input::${k}\\{([^}]*)\\}`)) || ['', ''])[1],
+      n = w => +(q.match(new RegExp(`(?:^|;)${w}:(\\d+)px`)) || [0, 0])[1];
+    ok(n('width') >= 28 && n('height') >= 28, `${k}: 잡는 자리가 ${n('width')}×${n('height')}`);
+  }
   // 3. 탭: 밖에서 열면 늘 「기본」, 언어를 바꾸면 보던 탭 그대로
   const T = typeof showSetTab === 'function' && typeof segPick === 'function';
   ok(T, 'showSetTab(탭) · segPick(고르기, 값)');
@@ -90,9 +96,26 @@
     show('title');
     openSettings('title');
     ok(modal === 'settings' && shown() === 'base', '처음엔 기본 (' + shown() + ')');
-    for (const k of ['view', 'save', 'app', 'base']) {
+    const sel = {};
+    for (const k of ['base', 'view', 'save', 'app'])
+      $('#tab-' + k).setAttribute = (a, v) => a === 'aria-selected' && (sel[k] = v);
+    for (const [k, n] of [
+      ['view', '화면'],
+      ['save', '저장'],
+      ['app', '앱'],
+      ['base', '기본']
+    ]) {
+      $('#overlay').scrollTop = 90;
       $('#tab-' + k).onclick();
       ok(shown() === k, k + ' 탭을 눌렀는데 ' + shown());
+      ok($('#overlay').scrollTop === 0, k + ' 탭을 눌렀는데 내려간 자리 그대로 ' + $('#overlay').scrollTop);
+      ok(
+        Object.keys(sel)
+          .filter(x => sel[x] === 'true')
+          .join() === k,
+        k + ' 탭의 고른 표시 ' + JSON.stringify(sel)
+      );
+      ok($('#tab-' + k).textContent === n, k + ' 탭의 이름 ' + $('#tab-' + k).textContent);
     }
     showSetTab('view');
     const l0 = LANG;
@@ -182,6 +205,65 @@
         at.on === 'true' && at.max === 'false' && at.off === 'false',
         '되돌아간 값에 눌린 표시가 없음 ' + JSON.stringify(at)
       );
+    }
+    // 4-2-2. 켬·끔 둘뿐이면 스위치, 아니면 나란한 단추. 글과 언어 표시는 <option>에서
+    {
+      const ce = document.createElement,
+        made = [];
+      document.createElement = t => {
+        const e = ce(t),
+          kids = [];
+        e.at = {};
+        e.setAttribute = (k, v) => (e.at[k] = v);
+        e.appendChild = x => kids.push(x);
+        e.children = kids;
+        made.push(e);
+        return e;
+      };
+      const pick = (vals, value) => ({
+        value,
+        options: vals.map(([v, n, lang]) => ({value: v, textContent: n, lang})),
+        closest: () => ({querySelector: () => ({firstChild: {textContent: ' 이름 '}})}),
+        after() {},
+        n: 0,
+        onchange() {
+          this.n++;
+        }
+      });
+      const sw = pick(
+          [
+            ['off', '끔'],
+            ['on', '켬']
+          ],
+          'off'
+        ),
+        say = () => sw.value + ' ' + sw._seg.at['aria-checked'];
+      segDraw(sw);
+      ok(
+        sw._seg.at.role === 'switch' && sw._seg.at['aria-label'] === '이름' && say() === 'off false',
+        '스위치 ' + say()
+      );
+      sw._seg.onclick();
+      ok(say() === 'on true' && sw.n === 1, '스위치를 눌러 켰는데 ' + say());
+      sw._seg.onclick();
+      ok(say() === 'off false' && sw.n === 2, '스위치를 다시 눌러 껐는데 ' + say());
+      const lg = pick(
+        [
+          ['ko', '한국어', 'ko'],
+          ['zh', '中文', 'zh-CN']
+        ],
+        'ko'
+      );
+      segDraw(lg);
+      const B = lg._seg.children;
+      ok(
+        B.length === 2 &&
+          B.map(x => x.textContent + x.lang + x.at['aria-pressed']).join() === '한국어kotrue,中文zh-CNfalse',
+        '나란한 단추 ' + B.map(x => x.textContent + x.lang + x.at['aria-pressed']).join()
+      );
+      B[1].onclick();
+      ok(lg.value === 'zh' && lg.n === 1 && B[1].at['aria-pressed'] === 'true', '나란한 단추를 눌렀는데 ' + lg.value);
+      document.createElement = ce;
     }
     // 4-3. 느려져서 꺼진 2배: 까닭이 적혀 있고, 2배를 다시 누르면 켜지면서 글도 바뀐다
     meta.set.ent = 2;
