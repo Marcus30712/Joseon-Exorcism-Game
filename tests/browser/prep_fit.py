@@ -31,6 +31,8 @@ MEAS = r"""()=>{const o=document.querySelector('#overlay'),P=document.querySelec
  const pane=q('#prep .ppane').filter(vis),fix=[...q('#prepTabs button'),...q('#ptab-skin'),document.querySelector('#prepBack'),document.querySelector('#goBtn')];
  for(const e of fix){const r=R(e),x=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(r.top<-.5||r.bottom>H+.5||r.left<-.5||r.right>W+.5||!(x&&e.contains(x)))bad.push('안 보임 '+name(e))}
  for(const e of q('#prep button').filter(vis))if(R(e).height<29.5)bad.push('낮은 단추 '+name(e)+' '+Math.round(R(e).height));
+ // 누르는 것 뒤로 풍경이 비치지 않는다(글과 섞인다. v23.9의 약속)
+ for(const e of q('#prep button').filter(vis)){const s=getComputedStyle(e),a=s.backgroundColor.match(/[\d.]+/g).map(Number)[3];if(s.backgroundImage==='none'&&a!==undefined&&a<1)bad.push('풍경이 비치는 단추 '+name(e)+' '+a)}
  // 글: 제 칸 안에 있고 잘리지 않는다
  for(const e of q('#prep button,#prep p').filter(vis))if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+3)bad.push('넘침 '+name(e)+` ${e.scrollWidth}/${e.clientWidth} ${e.scrollHeight}/${e.clientHeight}`);
  for(const e of q('#prep b,#prep small,#prep span,#prep em,#prep i,#prep u').filter(vis)){const b=e.closest('button');if(!b||getComputedStyle(b).fontSize==='0px')continue;const a=R(b);for(const r of lines(e))if(r.width>1&&(r.left<a.left+1||r.right>a.right-1||r.top<a.top-1.5||r.bottom>a.bottom+1.5)){bad.push('칸 밖 '+name(e)+` ${Math.round(r.right-a.right)} ${Math.round(r.bottom-a.bottom)}`);break}
@@ -168,7 +170,7 @@ def main():
         for w, h in ((390, 664), (844, 390), (1280, 720)):
             c, g = page(br, 'ko-KR', w, h); g.evaluate(SET, 'all'); a = g.evaluate(MEAS)['at']; g.evaluate("()=>{for(const e of document.querySelectorAll('#prepTitle,#prepTabs b'))e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*1.5+'px'}"); b = g.evaluate(MEAS)['at']
             d = [(x, y) for x, y in zip(a, b) if x[1::2] != y[1::2]]; ok(not d, f'{w}×{h}: 글자를 키우니 옆으로 밀림 {d[:2]}')
-            v = g.evaluate("()=>{const R=e=>e.getBoundingClientRect(),t=R(document.querySelector('#prepTitle')),o=[];if(t.right>R(document.querySelector('#ptab-skin')).left+1||t.left<R(document.querySelector('#prepBack')).right-1)o.push('제목');for(const e of document.querySelectorAll('#prepTabs b'))if(R(e).right>R(e.closest('button')).right+1)o.push(e.closest('button').id);return o.join()}"); ok(not v, f'{w}×{h}: 글자를 키우니 옆을 덮음 {v}'); c.close()
+            v = g.evaluate("()=>{const R=e=>e.getBoundingClientRect(),t=R(document.querySelector('#prepTitle')),o=[];for(const e of document.querySelectorAll('#prepTitle,#prepTabs b'))if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).textOverflow!=='ellipsis')o.push('줄임표 없이 넘침 '+(e.id||e.closest('button').id));if(t.right>R(document.querySelector('#ptab-skin')).left+1||t.left<R(document.querySelector('#prepBack')).right-1)o.push('제목');for(const e of document.querySelectorAll('#prepTabs b'))if(R(e).right>R(e.closest('button')).right+1)o.push(e.closest('button').id);return o.join()}"); ok(not v, f'{w}×{h}: 글자를 키우니 옆을 덮음 {v}'); c.close()
         # 밀리는 화면: 밀어 둔 자리, 「더 있음」 흐림, 화면을 돌림
         c, g = page(br, 'ko-KR', 375, 553); g.evaluate(SET, 'all'); g.evaluate(FREE); P = "()=>{const p=document.querySelector('#prepPanes');return [Math.round(p.scrollTop),Math.round(p.scrollHeight-p.clientHeight),p.classList.contains('more')]}"
         g.tap('#ptab-pae'); g.wait_for_timeout(80); t = g.evaluate(P); ok(t[0] == 0 and t[1] > 30 and t[2], f'375×553: 처음에는 맨 위이고 아래가 더 있음 {t}')
