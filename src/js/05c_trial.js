@@ -131,6 +131,7 @@ function renderCode() {
 function codeFold(shut) {
   $('#codePane').hidden = shut;
   $('#codeOpen').setAttribute('aria-expanded', String(!shut));
+  if (shut) $('#codeMsg').textContent = '';
 }
 /* 편 칸과 알림이 화면 아래로 숨지 않게 */
 function codeSeen() {

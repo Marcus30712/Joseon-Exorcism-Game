@@ -2041,7 +2041,7 @@ function perfWatch(raw) {
       entOff = true;
       pm.slow = 0;
       resize();
-      toast(_t('화면이 느려져 캐릭터·요괴 크기를 기본으로 돌렸다 (설정에서 변경)'));
+      toast(_t('느려져서 크기 2배를 껐다 (설정 → 「화면」)'));
       return;
     } // v17.1 먼저 2배 정밀을 끈다
     if (pm.slow >= 3) {
@@ -2049,7 +2049,7 @@ function perfWatch(raw) {
       applyPerf();
       resize();
       while (G.fx.length > CAP.p) G.fx.shift();
-      toast(_t('화면이 느려져 절약 모드로 바꿨다 (설정에서 변경)'));
+      toast(_t('느려져서 절약 모드를 켰다 (설정 → 「화면」)'));
     }
   }
 }

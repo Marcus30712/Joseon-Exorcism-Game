@@ -668,9 +668,21 @@ function applyOpt(o) {
 const ARM_MS = 500; // 입력 보호: 고르기 창이 열린 뒤 0.5초 동안 누름 무시(프로젝트 규칙 0.3~0.6초, v17.2에서 0.18초 → 0.5초로 되돌림)
 const PICK_SCREENS = new Set(['levelup', 'adv', 'bless', 'petpick', 'pick', 'chest', 'scene']);
 let armUntil = 0;
+/* v23.9 빠르게 두 번 누르면 둘째 누름이 새로 열린 창의 같은 자리에 떨어진다(「수련 도장」을 두 번 누르니 수련을 사 버림).
+   창이 바뀐 지 0.4초 안에 앞 누름과 같은 자리에 온 누름은 버린다. 거는 곳은 아래의 #overlay click */
+const GHOST_MS = 400;
+let shownAt = -1e9, // 창이 바뀐 때
+  tapX = -1e9, // 앞 누름의 자리
+  tapY = -1e9;
+const tapHere = (x, y) => {
+    tapX = x;
+    tapY = y;
+  },
+  ghostTap = (x, y) => performance.now() - shownAt < GHOST_MS && Math.hypot(x - tapX, y - tapY) < 30;
 function show(id) {
   for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id;
   $('#overlay').hidden = !id;
+  if (modal !== id) shownAt = performance.now();
   modal = id;
   {
     const hb = $('#hudbtns');
@@ -688,7 +700,11 @@ function show(id) {
   if (id === 'title') {
     fitTitle();
     updSoon();
-  } else titleView = UPD.say = null; // v23.9 다른 창에 다녀오면 고른 퇴마사의 카드로(잠긴 얼굴을 보던 것은 잊음)
+  } else {
+    titleView = UPD.say = null; // v23.9 다른 창에 다녀오면 고른 퇴마사의 카드로(잠긴 얼굴을 보던 것은 잊음)
+    if (UPD.st === 'lost') UPD.st = '';
+    if (!$('#codePane').hidden) codeFold(true);
+  }
 }
 const armed = () => performance.now() >= armUntil;
 /* v16.3 고르기 창 터치: 다른 손가락이 화면에 닿아 있으면(이동 중) 휴대폰 브라우저가 탭을 클릭으로 보내지 않는다.
@@ -729,6 +745,16 @@ const armed = () => performance.now() >= armUntil;
         e.stopPropagation();
         e.preventDefault();
       }
+    },
+    true
+  );
+  ov.addEventListener(
+    'click',
+    e => {
+      if (!e.isTrusted || !e.detail) return; // 글쇠나 코드로 누른 것은 자리가 없다
+      if (!ghostTap(e.clientX, e.clientY)) return tapHere(e.clientX, e.clientY);
+      e.stopPropagation();
+      e.preventDefault();
     },
     true
   );
@@ -2233,7 +2259,7 @@ function perfNote() {
   const n = $('#perfNote');
   if (n)
     n.textContent =
-      meta.set.perf === 'auto' ? (autoLow ? _t('느려져서 절약으로 도는 중') : _t('지금 고화질로 도는 중')) : '';
+      meta.set.perf === 'auto' ? (autoLow ? _t('느려져서 절약으로 도는 중') : _t('지금 고화질 · 느려지면 절약')) : '';
 }
 function bindSettings() {
   const s = meta.set,
@@ -3545,7 +3571,7 @@ $('#saveFileOut').onclick = () => {
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     n.textContent = _t('내보냈습니다: {name} · 다른 기기에서는 「저장 가져오기」로 이 파일을 고르세요', {name});
   } catch (e) {
-    n.textContent = _t('파일로 내보내지 못했습니다. 아래 「저장 코드로 옮기기」를 쓰세요');
+    n.textContent = _t('파일로 내보내지 못했습니다. 아래 「저장 코드」를 쓰세요');
   }
 };
 $('#saveFileIn').onclick = () => {

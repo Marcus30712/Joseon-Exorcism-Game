@@ -80,6 +80,10 @@
   );
   ok(/class="danger"[\s\S]{0,200}id="resetBtn"/.test(html), '저장 지우기가 따로 떨어진 칸에 없음');
   ok(!/\.setlist\b|\.diagbox\b/.test(shell), '옛 설정 모양 규칙(.setlist · .diagbox)이 남음');
+  ok(
+    /도트 크기<small>[^<]*넓게[^<]*<\/small>/.test(pane.view || ''),
+    '도트 크기를 줄이면 무엇이 달라지는지 적혀 있지 않음'
+  );
   // 크기 막대의 손잡이: 아이폰은 손잡이 안을 눌러야만 움직인다 → 잡는 자리가 손가락만 해야 한다(보이는 동그라미는 작아도 됨)
   for (const k of ['-webkit-slider-thumb', '-moz-range-thumb']) {
     const q = (shell.match(new RegExp(`\\.rg input::${k}\\{([^}]*)\\}`)) || ['', ''])[1],
@@ -283,7 +287,7 @@
     segPick($('#setPerf'), 'high');
     ok($('#perfNote').textContent === '', '고화질을 골랐는데 옆 글이 ' + $('#perfNote').textContent);
     segPick($('#setPerf'), 'auto');
-    ok(/고화질로 도는 중/.test($('#perfNote').textContent), '자동의 옆 글 ' + $('#perfNote').textContent);
+    ok(/고화질.*느려지면 절약/.test($('#perfNote').textContent), '자동의 옆 글 ' + $('#perfNote').textContent);
     autoLow = true;
     openSettings('pause');
     ok(/절약으로 도는 중/.test($('#perfNote').textContent), '절약으로 바뀐 자동의 옆 글 ' + $('#perfNote').textContent);

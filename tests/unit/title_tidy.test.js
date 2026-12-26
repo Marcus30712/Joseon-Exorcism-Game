@@ -353,6 +353,15 @@
       '한국어로 되돌렸는데 알림이 ' + $('#codeMsg').textContent
     );
     if (LANG !== l0) switchLang(l0);
+    // 편 채로 다른 창에 다녀오면 접혀 있다(시작 화면이 다시 한 장). 틀렸다는 알림도 지운다
+    $('#helpBtn').onclick();
+    renderTitle();
+    show('title');
+    ok(
+      $('#codePane').hidden === true && at['aria-expanded'] === 'false' && $('#codeMsg').textContent === '',
+      `다른 창에 다녀왔는데 코드 칸이 ${$('#codePane').hidden ? '접힘' : '펴짐'} · ${$('#codeMsg').textContent}`
+    );
+    bt.onclick();
     bt.onclick();
     ok($('#codePane').hidden === true && at['aria-expanded'] === 'false', '다시 누르면 접힘');
     const real = FULL_HASH;
@@ -393,6 +402,16 @@
     ok((h.match(/설정 → 「화면」에서 <b>「시체와 핏자국」/g) || []).length === 2, '도움말의 시체와 핏자국 두 줄');
     ok(/「저장」 탭의 「저장 내보내기」/.test(shell), '홈 화면에 추가하는 방법의 마지막 줄');
     ok(!/처음부터 다시」|위의 「저장 내보내기」|설정의 「/.test(shell + h + asked), '옛 자리를 말하는 글이 남음');
+    // 코드 속의 글도: 없어진 이름을 가리키거나 탭 이름을 빠뜨리지 않는다
+    const js = fs
+      .readdirSync('src/js')
+      .map(f => fs.readFileSync('src/js/' + f, 'utf8'))
+      .join('\n');
+    ok(!/「저장 코드로 옮기기」/.test(js), '파일로 못 내보낼 때의 글이 없는 이름을 가리킴');
+    ok(
+      !/\(설정에서/.test(js) && (js.match(/\(설정 → 「화면」\)/g) || []).length === 2,
+      '느려졌을 때의 알림 둘에 탭 이름이 없음'
+    );
     // 도움말의 줄마다 그림이 있다(「저장과 홈 화면 앱」이 비어 있었음)
     for (const [k] of HELP_TABS) {
       helpTab = k;

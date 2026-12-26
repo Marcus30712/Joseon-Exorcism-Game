@@ -88,6 +88,19 @@
     ok(asked.length === 0 && /이 주소에서는/.test(note()), '까닭을 말하지 않음 ' + note());
   }
   globalThis.location = {protocol: 'https:', pathname: '/Joseon-Exorcism-Game/', search: '?v=1', reload() {}};
+  const tick = () => new Promise(r => setImmediate(r));
+  // 4-0. 게임을 열면 한 번 묻고, 새 판이면 바로 알린다(가장 흔한 길)
+  fresh();
+  renderTitle();
+  show('title');
+  asked = [];
+  serve('v99.0');
+  for (const f of __ev.load || []) f();
+  await tick();
+  ok(
+    asked.length === 1 && bar.hidden === false && /v99\.0/.test(text()),
+    `게임을 열었는데 새 판을 묻지 않음 ${asked.length} ${text()}`
+  );
   // 4. 시작 화면의 알림
   fresh();
   show('title');
@@ -156,17 +169,99 @@
   globalThis.fetch = (u, o) => (got.push([String(u), o && o.cache]), Promise.resolve({ok: true}));
   await applyUpdate(() => reloaded++);
   ok(reloaded === 1, `다시 열기 ${reloaded}번`);
+  const files = got.filter(g => !/version\.json/.test(g[0]));
   ok(
-    got.length === 2 &&
-      got.every(g => g[1] === 'reload') &&
-      got.some(g => /index\.html$/.test(g[0])) &&
-      got.some(g => g[0] === '/Joseon-Exorcism-Game/?v=1'),
+    files.length === 2 &&
+      files.every(g => g[1] === 'reload') &&
+      files.some(g => /index\.html$/.test(g[0])) &&
+      files.some(g => g[0] === '/Joseon-Exorcism-Game/?v=1'),
     '새 파일 받기 ' + JSON.stringify(got)
   );
-  globalThis.fetch = () => Promise.reject(new Error('x'));
+  // 하나라도 받았으면 연다. 하나도 못 받았으면 열지 않고 그렇게 말한다(인터넷이 없는 채 다시 열면 게임 대신 빈 화면이 될 수 있다)
+  globalThis.fetch = u =>
+    /index\.html$|version\.json/.test(u) ? Promise.resolve({ok: true}) : Promise.reject(new Error('x'));
   reloaded = 0;
   await applyUpdate(() => reloaded++);
-  ok(reloaded === 1, '받기에 실패하면 멈춤');
+  ok(reloaded === 1, '하나를 받았는데 열지 않음');
+  for (const [why, f] of [
+    ['인터넷이 없음', () => Promise.reject(new Error('x'))],
+    ['서버가 고장', () => Promise.resolve({ok: false, status: 503})],
+    [
+      '인터넷이 없는데 오프라인 일꾼이 저장본으로 답함',
+      u => (/version\.json/.test(u) ? Promise.reject(new Error('x')) : Promise.resolve({ok: true}))
+    ]
+  ]) {
+    fresh();
+    show('title');
+    serve('v99.0');
+    await checkUpdate();
+    let n = 0;
+    location.reload = () => n++;
+    globalThis.fetch = f;
+    await $('#updBtn').onclick();
+    ok(n === 0, why + ': 받지 못했는데 다시 엶');
+    ok(
+      /받지 못했/.test(text()) && $('#updBtn').hidden === false && $('#updBtn').disabled === false,
+      `${why}: 받지 못했다는 말과 다시 누를 단추 ${text()}`
+    );
+    ok(localStorage.getItem(UPD_KEY) === null, why + ': 받지 못한 판을 적어 둠');
+    // 인터넷이 돌아와 다시 꺼내거나 다른 창에 다녀오면 새 판 알림으로 돌아온다
+    serve('v99.0');
+    await checkUpdate();
+    ok(/v99\.0/.test(text()), why + ': 인터넷이 돌아왔는데 여전히 ' + text());
+    UPD.st = 'lost';
+    $('#hubBtn').onclick();
+    renderTitle();
+    show('title');
+    ok(/v99\.0/.test(text()), why + ': 다른 창에 다녀왔는데 여전히 ' + text());
+    openSettings('title');
+    ok(/받기/.test($('#updCheckBtn').textContent), why + ': 설정에서도 다시 받을 수 있음');
+  }
+  // 오프라인 일꾼의 새 파일을 못 받아도 오류로 남지 않는다
+  {
+    const sw0 = navigator.serviceWorker;
+    let loose = 0;
+    const un = () => loose++;
+    process.on('unhandledRejection', un);
+    navigator.serviceWorker = {getRegistration: async () => ({update: () => Promise.reject(new Error('503'))})};
+    globalThis.fetch = () => Promise.resolve({ok: true});
+    await applyUpdate(() => {});
+    await tick();
+    await tick();
+    ok(loose === 0, 'sw.js를 못 받으면 오류가 남음');
+    process.off('unhandledRejection', un);
+    navigator.serviceWorker = sw0;
+  }
+  // 받는 사이 출정하면 다시 열지 않는다(하던 판이 사라진다). 돌아오면 다시 권한다
+  {
+    fresh();
+    G = null;
+    renderTitle();
+    show('title');
+    serve('v99.0');
+    await checkUpdate();
+    let n = 0;
+    const wait = [];
+    location.reload = () => n++;
+    globalThis.fetch = () => new Promise(r => wait.push(() => r({ok: true})));
+    const p = $('#updBtn').onclick();
+    await tick();
+    newGame('seonbi', null, 0, 'normal', 'normal', 3);
+    G.queue.length = 0;
+    show(null);
+    for (let i = 0; i < 6; i++) {
+      while (wait.length) wait.shift()();
+      await tick();
+    }
+    await p;
+    ok(n === 0 && !!G, '받는 사이 출정했는데 판을 끊고 다시 엶');
+    ok(localStorage.getItem(UPD_KEY) === null, '열지 않았는데 받은 판을 적어 둠');
+    goHome();
+    ok(
+      /v99\.0/.test(text()) && $('#updBtn').hidden === false && $('#updBtn').disabled === false,
+      '출정을 마치고 왔는데 다시 권하지 않음 ' + text()
+    );
+  }
   {
     // 단추를 누르면: 적어 두고, 두 번 눌리지 않게 하고, 다시 연다
     fresh();
@@ -210,9 +305,45 @@
   renderTitle();
   show('title');
   ok(bar.hidden === true, '받지 못한 새 판을 되풀이해 알림 ' + text());
-  UPD.quiet = 0; // 십 분이 지나면 다시
+  // 십 분이 지나면 다시 권한다. 홈 화면 앱처럼 다른 창에 가지 않고 그대로 두었다가 다시 꺼낸 때에도
+  fresh();
   renderTitle();
-  ok(bar.hidden === false && /v99\.0/.test(text()) && $('#updBtn').hidden === false, '시간이 지나도 다시 알리지 않음');
+  show('title');
+  localStorage.setItem(UPD_KEY, 'v99.0');
+  updWelcome();
+  await checkUpdate();
+  ok(/퍼지는 중/.test(text()), '퍼지는 중이라는 말 ' + text());
+  const d0 = Date.now;
+  Date.now = () => d0() + 11 * 60e3;
+  await checkUpdate();
+  ok(
+    bar.hidden === false && /v99\.0/.test(text()) && $('#updBtn').hidden === false,
+    '십 분이 지나 다시 꺼냈는데 여전히 ' + text()
+  );
+  Date.now = d0;
+  // 「바뀌었습니다」가 떠 있어도 그보다 새 판이 나오면 그것을 알린다
+  fresh();
+  renderTitle();
+  localStorage.setItem(UPD_KEY, GAME_VER);
+  updWelcome();
+  await checkUpdate();
+  ok(/v99\.0/.test(text()) && $('#updBtn').hidden === false, '바뀌었다는 말이 다음 판을 가림 ' + text());
+  // 스스로 묻던 답이 늦는 동안 직접 눌러도 확인하는 중이라고 하고, 답이 오면 말한다
+  {
+    fresh();
+    renderTitle();
+    show('title');
+    let come;
+    globalThis.fetch = () => new Promise(r => (come = r));
+    const a = checkUpdate();
+    openSettings('title');
+    const b2 = $('#updCheckBtn').onclick();
+    ok(/확인하는 중/.test(note()) && $('#updCheckBtn').disabled === true, '눌렀는데 아무 말이 없음 ' + note());
+    come({ok: true, json: () => Promise.resolve({ver: GAME_VER})});
+    await a;
+    await b2;
+    ok(/최신 판/.test(note()) && $('#updCheckBtn').disabled === false, '답이 왔는데 말이 없음 ' + note());
+  }
   // 9. 출정 중에는 묻지도 받지도 않는다
   fresh();
   newGame('seonbi', null, 0, 'normal', 'normal', 3);

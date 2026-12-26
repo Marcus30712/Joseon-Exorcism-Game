@@ -3,7 +3,7 @@
   python3 tests/browser/tidy.py [그림 둘 곳] [글꼴 도우미 realfont.py가 있는 곳]
   1) 시작 화면: 여러 크기 × 두 언어 × 여러 상황에서 「출정 준비」가 첫 화면 안, 알림이 없으면 한 장에 다 들어감, 넘침과 잘린 글 없음, 누르는 것 높이 30 이상 · 이웃과 6 이상,
      퇴마사를 바꿔도 카드 높이 그대로, 달이 제목과 단추를 가리지 않음, 풍경 위의 글이 또렷함(밝기 견줌 4.5 이상)
-  2) 잠긴 얼굴을 본 채로 다른 창에 갔다 와도 고른 퇴마사로, 두 번 누르면 출정 준비로, 글쇠로 고른 자리를 잃지 않음. 다른 창의 종이 칸 뒤로 풍경이 비치지 않음
+  2) 잠긴 얼굴을 본 채로 다른 창에 갔다 와도 고른 퇴마사로, 두 번 누르면 출정 준비로, 글쇠로 고른 자리를 잃지 않음. 빠르게 두 번 눌러도 새 창의 단추가 눌리지 않음. 다른 창의 종이 칸 뒤로 풍경이 비치지 않음
   3) 설정: 열여섯을 하나씩 눌러 값이 저장되고, 다시 켜도 눌린 모습이 그대로, 끝까지 내려도 「돌아가기」가 보임, 정지에서 열면 정지로
   4) 배경의 빠르기: 네 배 느린 휴대폰 흉내"""
 import sys, pathlib, io, time
@@ -117,6 +117,19 @@ with sync_playwright() as p:
     r = g.evaluate("()=>{const q=document.getElementById('codeMsg').getBoundingClientRect();return [Math.round(q.top),Math.round(q.bottom),innerHeight,document.getElementById('codeMsg').textContent]}"); ok(r[3] and r[0] >= 0 and r[1] <= r[2], f'360×640: 코드가 틀렸다는 알림이 화면 밖 {r}'); c.close()
     c, g = page(br, 'ko-KR', 1280, 720); g.evaluate("()=>{" + FIRST + OPEN + "renderTitle();show('title')}"); g.focus('#ch-mudang'); g.keyboard.press('Enter'); g.wait_for_timeout(60); ok(g.evaluate("document.activeElement.id==='ch-mudang'&&selChar==='mudang'"), '글쇠로 고른 뒤 자리를 잃음 ' + g.evaluate('document.activeElement.id'));
     g.dblclick('#ch-gisaeng'); g.wait_for_timeout(120); ok(g.evaluate("modal==='prep'&&selChar==='gisaeng'"), '두 번 눌러도 출정 준비로 가지 않음'); g.evaluate("()=>{" + FIRST + "renderTitle();show('title')}"); g.dblclick('#ch-gisaeng'); g.wait_for_timeout(120); ok(g.evaluate("modal==='title'&&selChar==='seonbi'"), '잠긴 얼굴을 두 번 눌렀더니 ' + g.evaluate('modal')); c.close()
+    # 빠르게 두 번 누르면 둘째 누름이 새로 열린 창의 같은 자리에 떨어진다: 엽전 · 막걸리 · 언어 · 난이도 · 설정의 탭이 바뀌지 않아야 한다
+    for loc, w, h, sel, js, see, want in (
+        ('ko-KR', 360, 640, '#shopBtn', 'meta.coins=500;meta.up={};', 'meta.coins', 500), ('ko-KR', 412, 732, '#shopBtn', 'meta.coins=500;meta.up={};', 'meta.coins', 500), ('ko-KR', 1280, 720, '#hubBtn', 'meta.hub.mak=3;meta.hub.aff={};', 'meta.hub.mak', 3),
+        ('zh-CN', 360, 640, '#setBack', "openSettings('title');", 'LANG', 'zh'), ('zh-CN', 412, 765, '#setBack', "openSettings('title');", 'LANG', 'zh'), ('ko-KR', 390, 664, '#startBtn', "prep.diff=meta.diff='easy';renderTitle();", 'prep.diff', 'easy'),
+        ('ko-KR', 390, 664, '#setBtn', '', 'setTab', 'base'), ('ko-KR', 390, 664, '#ch-mudang', OPEN + 'renderTitle();', 'modal', 'prep')):
+        c, g = page(br, loc, w, h); at = f'{loc[:2]} {w}×{h} {sel}'
+        for fx, fy in ((.5, .5), (.5, .85), (.7, .5), (.3, .6)):
+            g.evaluate("()=>{" + FIRST + "renderTitle();show('title');" + js + "}"); g.wait_for_timeout(450); q = g.locator(sel).bounding_box(); x, y = q['x'] + q['width'] * fx, q['y'] + q['height'] * fy
+            if w < 700: g.touchscreen.tap(x, y); g.wait_for_timeout(110); g.touchscreen.tap(x, y)
+            else: g.mouse.dblclick(x, y, delay=25)
+            g.wait_for_timeout(150); v = g.evaluate(see); ok(v == want, f'{at} 두 번 누르니 {see} {want} → {v} ({fx}, {fy})')
+            if loc == 'zh-CN': g.evaluate("()=>LANG==='zh'||switchLang('zh')")
+        c.close()
     # 다른 창의 종이 칸 뒤로 풍경(초롱 · 불 켜진 창)이 비쳐 글과 섞이지 않는다
     c, g = page(br, 'ko-KR', 390, 844)
     for n, js in (('본부', 'openHub()'), ('출정 준비', 'openPrep()'), ('퇴마록', "openCodex('title')"), ('기록관', "openArch('title')"), ('수련 도장', "renderShop();show('shop')"), ('도움말', "openHelp('title')"), ('설정', "openSettings('title')")):
