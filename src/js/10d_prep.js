@@ -211,7 +211,7 @@ function prepBoard() {
     return B.concat({
       k: 'tale',
       n: _t('설화'),
-      v: prep.tale ? TALES[prep.tale].n : _t('없음'),
+      v: prep.tale ? TALES[prep.tale].n : _t('없음|칸'),
       on: !!prep.tale,
       lock: !prep.tale
     });
@@ -318,7 +318,7 @@ const PREP_LIST = {
       return {
         id: 'ks-' + (id || 'none'),
         n: !id ? _t('없음|정표') : off ? '???' : KS[id].n,
-        d: !id ? _t('정표를 차지 않는다.') : off ? _t('아직 받지 못했다.') : KS[id].d,
+        d: !id ? _t('정표 없이 간다.') : off ? _t('아직 받지 못했다.') : KS[id].d,
         note: id && !off ? NPCS[KS[id].npc].n : '',
         on: meta.hub.ks === id,
         off,
@@ -353,6 +353,7 @@ const PREP_LIST = {
 const prepList = k => PREP_LIST[k]();
 /* 쪽 위의 안내 한 줄 */
 function prepHint(k) {
+  const sp = LANG === 'ko' ? ' ' : ''; // 간체는 문장 사이를 띄우지 않는다
   if (k === 'tale')
     return prep.tale
       ? _t('설화를 하나 고른다. 퇴마사와 시작 힘은 설화마다 정해져 있다.')
@@ -369,13 +370,15 @@ function prepHint(k) {
   if (k === 'pae')
     return (
       _t('세 장까지 고른다.') +
-      (Object.keys(CARDS).every(id => unlocked('card:' + id)) ? '' : ' ' + _t('과업을 이루면 패가 늘어난다.'))
+      (Object.keys(CARDS).every(id => unlocked('card:' + id)) ? '' : sp + _t('과업을 이루면 패가 늘어난다.'))
     );
   if (k === 'hyung') {
     if (!hyungOpen()) return _t('제10막을 한 번 깨면 흉괘를 얹을 수 있다.');
     const n = (prep.hyung || []).length,
       p = Math.round((Math.pow(HYUNG_COIN, n) - 1) * 100);
-    return _t('나쁜 일만 일어난다. 세 장까지, 한 장마다 엽전 +15%.') + (n ? ` <b>${_t('지금 +{p}%', {p})}</b>` : '');
+    return (
+      _t('나쁜 일만 일어난다. 세 장까지, 한 장마다 엽전 +15%.') + (n ? `${sp}<b>${_t('지금 +{p}%', {p})}</b>` : '')
+    );
   }
   return '';
 }
