@@ -685,8 +685,10 @@ function show(id) {
     clearTimeout(show._t);
     show._t = setTimeout(() => ov.classList.remove('arming'), ARM_MS);
   } else ov.classList.remove('arming');
-  if (id === 'title') fitTitle();
-  else titleView = null; // v23.9 잠긴 얼굴을 보다가 다른 창에 다녀오면 고른 퇴마사의 카드로
+  if (id === 'title') {
+    fitTitle();
+    updSoon();
+  } else titleView = UPD.say = null; // v23.9 다른 창에 다녀오면 고른 퇴마사의 카드로(잠긴 얼굴을 보던 것은 잊음)
 }
 const armed = () => performance.now() >= armUntil;
 /* v16.3 고르기 창 터치: 다른 손가락이 화면에 닿아 있으면(이동 중) 휴대폰 브라우저가 탭을 클릭으로 보내지 않는다.
@@ -1725,6 +1727,7 @@ function renderTitle() {
     .split('·')
     .map(x => `<span>${x.trim()}</span>`)
     .join('')}</span>`;
+  updDraw(); // 새 판 알림(10b_update.js)
   fitTitle();
 }
 function openPrep() {
@@ -2213,6 +2216,8 @@ function openSettings(from) {
   $('#setPerf').value = s.perf;
   $('#setFps').checked = s.fps;
   perfNote();
+  if (modal !== 'settings') UPD.st = UPD.st === 'get' ? 'get' : ''; // 앞서 확인한 대답은 지움
+  updDraw();
   setTabNames();
   segAll();
   showSetTab(setTab);

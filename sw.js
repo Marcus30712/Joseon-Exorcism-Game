@@ -8,6 +8,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'){
     e.respondWith(caches.open(CACHE).then(c=>c.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res;}).catch(()=>hit))));return;}
   if(u.origin!==location.origin)return;
+  if(u.pathname.endsWith('/version.json'))return; // v23.9 업데이트 확인: 판 번호는 늘 인터넷에 새로 물어본다(저장본으로 답하지 않음)
   if(u.pathname.includes('/docs/assets/'))return; // v20.8 에셋 도감은 오프라인 캐시에 넣지 않음(수백 장이 캐시를 불리지 않게)
   if(u.pathname.includes('/audio/')&&u.pathname.endsWith('.mp3')){ // v21.0 배경음: 저장본 먼저, 없고 인터넷도 없으면 404(게임 화면을 돌려주지 않음)
     e.respondWith(caches.open(BGM_CACHE).then(c=>c.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res;}).catch(()=>new Response('',{status:404})))));return;}
