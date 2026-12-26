@@ -172,6 +172,7 @@ function blStamp(im, x, y, small) {
     X = R(x + im.bx),
     Y = R(y + im.by),
     E = VFX_CH;
+  if (scClean(X, Y, im.width, im.height)) return; // v23.8 가사를 덮은 스님에게는 닿지 않게
   for (let iy = Math.floor(Y / E); iy <= Math.floor((Y + im.height - 1) / E); iy++)
     for (let ix = Math.floor(X / E); ix <= Math.floor((X + im.width - 1) / E); ix++) {
       const k = si + ':' + ix + ':' + iy,
@@ -336,7 +337,8 @@ function blDraw(cx, cy) {
   const put = (im, X, Y) => {
     const x = R(X + im.bx - cx),
       y = R(Y + im.by - cy);
-    if (x < W && y < H && x + im.width > 0 && y + im.height > 0) b.drawImage(im, x, y);
+    if (x >= W || y >= H || x + im.width <= 0 || y + im.height <= 0) return;
+    if (!scClean(R(X + im.bx), R(Y + im.by), im.width, im.height)) b.drawImage(im, x, y);
   };
   const room = BL_FRESH - G.fresh.length;
   let n = 0; // 밀려날 차례. 보스의 피는 밀려나지 않으므로 세지 않는다

@@ -174,7 +174,8 @@
       start(st);
       let miss = 0,
         both = 0,
-        soaked = 0;
+        soaked = 0,
+        holy = 0;
       for (const [tx, ty] of spots.slice(0, 260)) {
         const a = at(tx, ty);
         if (!!a.s === a.old) both++;
@@ -185,12 +186,13 @@
         }
         G.splat[tx + ':' + ty] = {n: 2, bl: TRB};
         const z = at(tx, ty);
-        if (z.q && z.q[0] !== a.q[0] && z.q[1] === a.q[1] && z.q[2] === a.q[2]) soaked++;
+        if (z.q && z.q[0] !== a.q[0] && z.q[1] === a.q[1] && z.q[2] === a.q[2]) a.s.pure ? holy++ : soaked++;
         delete G.splat[tx + ':' + ty];
         if (!a.s.hand) ok(!scHandAt(a.s, tx, ty), a.s.id + '에 손자국');
       }
       ok(!miss && !both, st + 1 + '막 어긋난 토막 ' + miss + ' · 겹쳐 그린 물건 ' + both);
-      ok(soaked > 60, st + 1 + '막 피가 묻은 토막 ' + soaked);
+      ok(soaked > (st === 4 ? 25 : 60), st + 1 + '막 피가 묻은 토막 ' + soaked);
+      ok(!holy, st + 1 + '막 스님의 무덤이나 탑에 묻은 피 ' + holy);
     }
     // 5. 끔이면 옛 그림 그대로. 절약 모드에는 토막이 남는다
     const n0 = spots.filter(([tx, ty]) => scRuinAt(0, tx, ty, obstAt(tx, ty))).length;

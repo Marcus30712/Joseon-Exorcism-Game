@@ -16,6 +16,7 @@
     LOW = false;
     meta.set.gore = 'on';
     meta.set.vfx = 'on';
+    VFXS.chunks.has = () => true; // 땅은 다 구워져 있다(9에서만 따로 본다)
   };
   if (typeof scLive !== 'function' || typeof scBirdImg !== 'function' || typeof scBeastImg !== 'function')
     fails.push('scLive·scBirdImg·scBeastImg가 없음');
@@ -302,6 +303,19 @@
       drawFallen(0, 0);
       scLive = l0;
       ok(n === 1, 'drawFallen이 scLive를 부르지 않음 ' + n);
+    }
+    // 9. 막이 시작한 바로 뒤, 아직 굽지 않은 땅 위에는 새와 짐승도 보이지 않는다(맨땅에 먼저 나타나지 않게)
+    {
+      start(2);
+      delete VFXS.chunks.has;
+      VFXS.chunks.clear();
+      const {q} = find(2, q => q.fed && q.s.crow.length),
+        see = () => mine(frame1(q.x + 40, q.y + 190, q), q).length;
+      ok(see() === 0, '땅보다 먼저 보임 ' + see());
+      for (let iy = -1; iy <= 1; iy++)
+        for (let ix = -1; ix <= 2; ix++) vfxChunk(2, Math.floor(q.x / VFX_CH) + ix, Math.floor(q.y / VFX_CH) + iy);
+      ok(see() >= 2, '땅을 구운 뒤에 보임 ' + see());
+      ok(!Object.keys(G.flown).length && !Object.keys(G.fled).length, '보이기 전에 달아남');
     }
     ok(!used, '게임 난수를 씀 ' + used);
     if (di) Object.defineProperty(ctxP, 'drawImage', di);

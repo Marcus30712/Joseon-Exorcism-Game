@@ -308,7 +308,9 @@ function vfxGrass(cx, cy, soft) {
     t = G.time,
     P = G.P,
     gust = Math.sin(t * 0.6) * 0.8,
-    dens = soft < 1 ? 0.1 : 0.2;
+    dens = soft < 1 ? 0.1 : 0.2,
+    si = vfxSi(),
+    sc = trGore();
   const tx0 = Math.floor(cx / T) - 1,
     ty0 = Math.floor(cy / T) - 1,
     tx1 = Math.floor((cx + W) / T) + 1,
@@ -320,6 +322,7 @@ function vfxGrass(cx, cy, soft) {
         n = 4 + (v % 3),
         bx = tx * T + hash(tx + 1, ty) * 12 + 2,
         by = ty * T + hash(tx, ty + 2) * 12 + 4;
+      if (sc && scOver(si, bx, by)) continue; // v23.8 장면의 지붕과 옹기 위에서는 돋지 않는다
       const dx = bx - P.x,
         dy = by - (P.y + 2),
         d = Math.hypot(dx, dy),

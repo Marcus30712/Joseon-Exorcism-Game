@@ -31,13 +31,24 @@
       let n = 0,
         over = 0,
         hit = 0,
-        twin = 0;
+        twin = 0,
+        echo = 0,
+        mirror = 0;
       const kinds = new Set(),
         L = [];
       for (let gy = -16; gy < 16; gy++)
         for (let gx = -16; gx < 16; gx++) {
           const q = scAt(si, gx, gy);
           L.push(q ? q.s.id + q.x + ',' + q.y : '');
+          /* 휴대폰 한 화면에는 눈금이 가로 둘 × 세로 네댓, PC에는 둘 × 하나쯤 보인다. 가까이에는 같은 장면이 없다 */
+          const near = [0, 1, 2]
+            .flatMap(dy => [scAt(si, gx, gy + dy), scAt(si, gx + 1, gy + dy)])
+            .filter(Boolean)
+            .map(z => z.s.id);
+          if (new Set(near).size < near.length) echo++;
+          /* 세 칸 위아래에는 같은 장면이 온다(여섯 가지뿐이라). 그때는 서로 거울이다 */
+          const far = scAt(si, gx, gy + 3);
+          if (q && far && (far.s !== q.s || far.flip === q.flip)) mirror++;
           if (!q) continue;
           n++;
           kinds.add(q.s.id);
@@ -62,6 +73,8 @@
       ok(!over, si + 1 + '막 칸을 넘은 장면 ' + over);
       ok(!hit, si + 1 + '막 물건과 겹친 장면 ' + hit);
       ok(!twin, si + 1 + '막 이웃한 같은 장면 ' + twin);
+      ok(!echo, si + 1 + '막 가로 둘 × 세로 셋 칸 안에 같은 장면이 둘 보이는 곳 ' + echo);
+      ok(!mirror, si + 1 + '막 세 칸 떨어진 같은 장면이 같은 쪽을 봄 ' + mirror);
       ok(kinds.size === 6, si + 1 + '막에 놓인 장면 ' + kinds.size + '가지');
       ok(scAt(si, 0, 0) === null, si + 1 + '막 첫 자리가 비지 않음');
       put.push(L);
@@ -211,6 +224,54 @@
     for (let i = 0; i < 30; i++) vfxGroundChunks(i * 90, i * 50);
     RNG = r0;
     ok(!used, '게임 난수를 씀 ' + used);
+    // 7. 풀은 장면의 그림 위에서 돋지 않는다(지붕과 옹기에 풀). 앞에서 돋는 것과 다른 곳은 예전 그대로
+    {
+      const tuft0 = vfxTuft,
+        draw0 = b.drawImage;
+      let v = 0,
+        at = [];
+      vfxTuft = (gp, k, ph) => ((v = k), tuft0(gp, k, ph));
+      const grass = (si, cx, cy) => {
+        at = [];
+        G.stage = si;
+        G.P.x = G.P.y = 1e6;
+        b.drawImage = (im, x, y) => at.push([x + 8 + (v % 3) + cx, y + 7 + cy]);
+        vfxGrass(cx, cy, 1);
+        b.drawImage = draw0;
+        return at.map(p => p.join());
+      };
+      start(0);
+      let on = 0,
+        gone = 0,
+        bad = 0,
+        lost = 0;
+      for (let si = 0; si < 15; si++) {
+        if (!STAGE_VFX[si].grass) continue;
+        for (let k = 0; k < 12; k++) {
+          const cx = -900 + k * 170,
+            cy = 400 + k * 90,
+            box = scIn(si, cx - 40, cy - 40, W + 80, H + 80);
+          meta.set.gore = 'off';
+          const all = grass(si, cx, cy);
+          meta.set.gore = 'on';
+          const now = new Set(grass(si, cx, cy));
+          on += now.size;
+          for (const p of all) {
+            const [x, y] = p.split(',').map(Number),
+              roof = box.some(q => x > q.x + 3 && x < q.x + q.s.w - 3 && y > q.y + 3 && y < q.y + q.s.h - 5),
+              far = !box.some(q => x > q.x - 3 && x < q.x + q.s.w + 3 && y > q.y - 3 && y < q.y + q.s.h - 1);
+            if (!now.has(p)) gone++;
+            if (roof && now.has(p)) bad++;
+            if (far && !now.has(p)) lost++;
+          }
+          if ([...now].some(p => !all.includes(p))) lost++;
+        }
+      }
+      vfxTuft = tuft0;
+      ok(!bad, '장면의 그림 위에 돋은 풀 ' + bad);
+      ok(!lost, '장면과 먼 곳의 풀이 달라짐 ' + lost);
+      ok(on > 500 && gone > 50, '재 본 풀 ' + on + ' · 사라진 풀 ' + gone);
+    }
   }
   console.log(fails.length ? 'FAIL ' + fails.length + ' | ' + fails.slice(0, 20).join(' | ') : 'PASS scene_place');
   if (fails.length) process.exitCode = 1;

@@ -7,7 +7,7 @@
    - 그림은 처음 쓸 때 만들되 한 프레임에 한 장까지(scReady · scWarm). 아직 만들지 않은 그림이 걸린 땅 조각은 다음 프레임에 굽는다 */
 const SC_CELL = 190, // 눈금
   SC_RATE = 0.765, // 장면을 두려는 눈금의 몫. 물건에 막혀 못 놓는 자리를 빼고 열에 일곱
-  SC_TRY = 8, // 물건을 피해 자리를 옮겨 보는 횟수
+  SC_TRY = 16, // 물건을 피해 자리를 옮겨 보는 횟수(큰 장면은 놓일 빈자리가 드물다)
   SC_EATEN = 0.6, // 뜯을 것이 있는 장면에 짐승이 와 있는 몫
   SC_BROKEN = 0.6, // 길을 막는 물건 가운데 무너진 토막으로 바뀌는 몫
   SC_HANDS = 0.4; // 토막의 벽에 손자국이 찍힌 몫
@@ -29,7 +29,7 @@ function scPut(si, gx, gy) {
     X = gx + si * 131, // 막마다 다른 자리
     Y = gy - si * 57;
   if (!L || (!gx && !gy) || hash(X * 5 + 11, Y * 9 - 3) > SC_RATE) return null;
-  const k = gx * 2 + gy * 3 + (hash(X * 3 + 1, Y * 7 + 2) < 0.5 ? 0 : 1), // 가로 이웃과 1~3, 세로 이웃과 2~4가 달라 늘 다른 장면
+  const k = gx + gy * 2, // 가로 둘 × 세로 셋 칸에 여섯 장면이 한 번씩만 온다. 같은 장면은 세 칸 위아래에
     s = L[((k % 6) + 6) % 6];
   for (let t = 0; t < SC_TRY; t++) {
     const x = gx * SC_CELL + 2 + Math.round(hash(X + 2 + t * 31, Y) * (SC_CELL - 4 - s.w)),
@@ -39,7 +39,7 @@ function scPut(si, gx, gy) {
         s,
         x,
         y,
-        flip: hash(X + 7, Y + 5) < 0.5,
+        flip: ((gy + (hash(X + 7, 5) < 0.5 ? 1 : 0)) & 1) === 1, // 세 칸 떨어진 같은 장면은 거울처럼
         fed: !!SC_FEED[s.id] && hash(X * 17 + 3, Y * 5 + 9) < SC_EATEN
       };
   }
@@ -71,6 +71,22 @@ function scIn(si, x, y, w, h) {
       if (q && q.x < x + w && q.x + q.s.w > x && q.y < y + h && q.y + q.s.h > y) out.push(q);
     }
   return out;
+}
+/* 피가 닿으면 안 되는 자리(가사를 덮은 스님과 쓰러진 석탑, 장면 표의 clean)에 이 네모가 걸치는가. 걸치는 피는 그리지도 새기지도 않는다(blStamp · blDraw) */
+const SC_CLEAN = SC_SCENE.map(L => L.some(s => s.clean));
+function scClean(x, y, w, h) {
+  const si = vfxSi();
+  if (!SC_CLEAN[si]) return false;
+  for (let gy = Math.floor(y / SC_CELL); gy <= Math.floor((y + h - 1) / SC_CELL); gy++)
+    for (let gx = Math.floor(x / SC_CELL); gx <= Math.floor((x + w - 1) / SC_CELL); gx++) {
+      const q = scAt(si, gx, gy),
+        c = q && q.s.clean;
+      if (!c) continue;
+      const X = q.x + (q.flip ? q.s.w - c[0] - c[2] : c[0]),
+        Y = q.y + c[1];
+      if (x < X + c[2] && x + w > X && y < Y + c[3] && y + h > Y) return true;
+    }
+  return false;
 }
 
 /* ---------- 그림 ---------- 이 막의 것만 가지고 있는다 */
@@ -135,6 +151,12 @@ function scBake(g, si, ox, oy) {
   for (const q of scIn(si, ox, oy, VFX_CH, VFX_CH)) g.drawImage(scImg(q.s, q.flip, q.fed), q.x - ox, q.y - oy);
 }
 
+/* 장면이 있는 자리인가. 풀(vfxGrass)이 묻는다: 지붕이나 옹기 위에서 풀이 돋지 않게. 맨 아래 몇 칸은 앞에서 돋는 풀이라 둔다 */
+function scOver(si, x, y) {
+  const q = scAt(si, Math.floor(x / SC_CELL), Math.floor(y / SC_CELL));
+  return !!q && x > q.x && x < q.x + q.s.w && y > q.y + 1 && y < q.y + q.s.h - 3;
+}
+
 /* ---------- 무너진 토막 ---------- */
 SC_RUIN.forEach(L => L.sort((a, c) => a.w - c.w)); // 너비 차례: 작은 물건에는 앞의 것만 선다
 /* 길을 막는 물건 o 대신 설 토막. 그림이 막는 너비보다 양쪽 5칸 넘게 넓은 것은 쓰지 않는다. 없으면 null(옛 그림) */
@@ -167,6 +189,7 @@ function scRuinImg(s, flip, hand, sp) {
   const key = s.id + (flip ? '<' : '') + (hand ? 'h' : '') + (sp ? sp.n + sp.bl : '');
   let c = SC_RIMG.get(key);
   if (c) return c;
+  if (SC_RIMG.size > 240) SC_RIMG.clear();
   if (sp) c = blSoak(scRuinImg(s, flip, hand, null), sp.n, s.id.length + s.w, 0.25, false, sp.bl);
   else if (flip || hand) {
     const a = scRuinImg(s, false, false, null);
@@ -200,7 +223,11 @@ function scRuinDraw(s, tx, ty, o) {
     y = R(o.y);
   b.fillStyle = 'rgba(0,0,0,0.35)';
   b.fillRect(x + 2, y + 2, s.w - 4, 3);
-  b.drawImage(scRuinImg(s, hash(tx, ty + 7) < 0.5, scHandAt(s, tx, ty), blSplat(tx + ':' + ty)), x, y - s.h + 5);
+  b.drawImage(
+    scRuinImg(s, hash(tx, ty + 7) < 0.5, scHandAt(s, tx, ty), s.pure ? null : blSplat(tx + ':' + ty)),
+    x,
+    y - s.h + 5
+  );
 }
 
 /* ---------- 살아 있는 것 ---------- */
@@ -452,7 +479,7 @@ const scBirdImg = (f, sea, flip) =>
     scRowsImg((sea ? 'g' : 'c') + f + (flip ? '<' : ''), SC_BIRD[f], sea ? SC_GULL : SC_CROW, flip),
   scBeastImg = (k, pose, flip) => scRowsImg(k + pose + (flip ? '<' : ''), SC_BEAST[k][pose], SC_BEAST[k].pal, flip);
 /* 화면에 걸친 눈금의 새와 짐승. 눈금이나 막이 바뀔 때만 다시 찾는다 */
-const SC_NEAR = {key: '', birds: [], beasts: []};
+const SC_NEAR = {key: '', si: 0, birds: [], beasts: []};
 function scNear(cx, cy) {
   const N = SC_NEAR,
     M = 30,
@@ -464,6 +491,7 @@ function scNear(cx, cy) {
     key = [si, x0, x1, y0, y1].join(':');
   if (N.key === key) return N;
   N.key = key;
+  N.si = si;
   N.birds = [];
   N.beasts = [];
   for (let gy = y0; gy <= y1; gy++)
@@ -500,9 +528,11 @@ function scLive(cx, cy) {
   if (LOW || !trGore()) return;
   const P = G.P,
     T = G.time,
-    N = scNear(cx, cy);
+    N = scNear(cx, cy),
+    bare = c => !VFXS.chunks.has(N.si + ':' + Math.floor(c.x / VFX_CH) + ':' + Math.floor(c.y / VFX_CH)); // 아직 굽지 않은 땅: 장면보다 먼저 나타나지 않게
   scFlies(cx, cy);
   for (const c of N.beasts) {
+    if (bare(c)) continue;
     const d = Math.hypot(P.x - c.x, P.y - c.y);
     if (d < SC_AWAY && !G.fled[c.id]) G.fled[c.id] = {t: T, dx: c.x < P.x ? -1 : 1, dy: c.y < P.y ? -1 : 1};
     const f = G.fled[c.id],
@@ -526,6 +556,7 @@ function scLive(cx, cy) {
     b.globalAlpha = 1;
   }
   for (const c of N.birds) {
+    if (bare(c)) continue;
     let t0 = G.flown[c.key];
     if (t0 === undefined && Math.hypot(P.x - c.x, P.y - c.y) < SC_FLEE) t0 = G.flown[c.key] = T;
     const t = T - t0,

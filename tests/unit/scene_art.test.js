@@ -146,11 +146,55 @@
         n + ' 새가 그림 밖에 앉음'
       );
       if (!i) ok(s.crow.length, n + ' 큰 장면에 새가 없음');
+      if (['tower5', 'gull8'].includes(s.id)) ok(s.crow.length >= 3, n + ' 새 떼인데 ' + s.crow.length + '마리');
+      /* 짐승의 몸과 거적에는 앉아도, 드러난 사람 위에는 앉지 않는다 */
+      for (const [k, a] of call)
+        if (k === 'man') {
+          const B = SC_POSE[a[0]],
+            w = Math.max(...B.map(r => r.length));
+          for (const [x, y] of s.crow)
+            ok(
+              x + 5 <= a[1] || x - 5 >= a[1] + w || y + 5 <= a[2] || y >= a[2] + B.length,
+              n + ' 쓰러진 사람 위에 앉은 새 ' + [x, y]
+            );
+        }
     }
     PX.prototype.d = d0;
     RNG = r0;
     for (const k of PART) TrG.prototype[k] = keep[k];
     ok(!used, '그리며 쓴 난수 ' + used);
+    /* 더 어둡게 굳히라고 적은 장면은 게임이 쓰는 그림도 그만큼 어둡다 */
+    {
+      const bright = f => {
+          const mk = document.createElement;
+          let D = null;
+          document.createElement = () => ({
+            getContext: () => ({
+              createImageData: (w, h) => ({data: new Uint8ClampedArray(w * h * 4)}),
+              putImageData: im => (D = im.data)
+            })
+          });
+          f();
+          document.createElement = mk;
+          let L = 0,
+            m = 0;
+          for (let j = 0; j < D.length; j += 4) if (D[j + 3] > 200) (L += lum(D[j], D[j + 1], D[j + 2])), m++;
+          return L / m;
+        },
+        dims = all.filter(q => q.s.dim);
+      ok(dims.length >= 8, '더 어둡게 굳히는 장면 ' + dims.length);
+      for (const {s, n} of dims) {
+        SC_IMG.clear();
+        const now = bright(() => scImg(s, false, false)),
+          was = bright(() => {
+            const g = new TrG(s.w, s.h);
+            s.f(g);
+            g.canvas();
+          });
+        ok(now < was * 0.96, n + ' 더 어둡게 굳지 않음 ' + now.toFixed(1) + ' / ' + was.toFixed(1));
+      }
+      SC_IMG.clear();
+    }
     /* 뜯는 짐승 */
     for (const id in SC_FEED) {
       const F = SC_FEED[id],

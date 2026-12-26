@@ -156,7 +156,7 @@ SC_SCENE.push(
       id: 'guard10',
       w: 56,
       h: 30,
-      crow: [[8, 6]],
+      crow: [[26, 24]],
       f: g =>
         g
           .blood(18, 16, 13, 5, 3, 9)
@@ -568,7 +568,7 @@ SC_SCENE.push(
       h: 72,
       crow: [
         [30, 10],
-        [92, 50]
+        [112, 34]
       ],
       f: g =>
         g
@@ -744,7 +744,7 @@ SC_SCENE.push(
     }
   ]
 );
-SC_SCENE[8].forEach(s => (s.dim = 0.72)); // 저승길은 땅이 가장 어두워, 그 위의 탄이 묻히지 않게 그림도 더 어둡게 굳힌다(dim이 없으면 0.86)
+SC_SCENE[8].forEach(s => (s.dim = 0.66)); // 저승길은 땅이 가장 어두워, 그 위의 탄이 묻히지 않게 그림도 더 어둡게 굳힌다(dim이 없으면 0.86)
 Object.assign(SC_FEED, {
   fox9: {k: 'fox', at: [[50, 28, 0]], gash: []},
   horse10: {

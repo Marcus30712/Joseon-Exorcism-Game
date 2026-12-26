@@ -1,5 +1,6 @@
 """막마다의 장면(v23.8, Playwright): 땅에 놓인 장면과 토막, 새와 짐승이 보이기만 하고 싸움을 가리지 않는지, 휴대폰이 멈칫하지 않는지
 사용: python3 tests/browser/scenes.py [게임.html] [그림 폴더]
+0. 그림의 점: 뒤집힌 장면은 거울처럼 같다 · 짐승이 온 장면은 뜯긴 자리만 다르다 · 토막에 튄 피와 손자국은 토막 안에만 묻고(스님의 무덤과 탑에는 튀지 않음) · 싸우다 흘린 피는 장면 위에 스민다
 1. 열다섯 막 × 여섯 장면 × PC·휴대폰: 장면이 가운데 오게 서서, 장면만 뺀 같은 순간과 견준다
    - 페이지 오류 0 · 장면이 정말 그려짐(장면 네모의 12% 이상이 달라짐)
    - 장면 위에 놓은 요괴 탄이 둘레보다 밝은 정도가 장면이 없을 때의 80% 이상, 경고 원의 붉은 테 85% 이상, 혼구슬 80% 이상. 토막 위의 탄도 80% 이상
@@ -40,6 +41,16 @@ DRAW = """(o)=>{const P=G.P;window.__bare(o.bare);G.warns.length=G.ebul.length=G
 # 달라진 자리의 몫(장면 네모 안 · 화면 전체)과 경고처럼 붉어진 자리
 DIFF = """(o)=>{const A=window.__on,B=window.__off,c=document.getElementById('game'),k=c.width/W,w=c.width;let ch=0,all=0,red=0,n=0;const D=(q,i)=>Math.hypot(q[i]-255,q[i+1]-58,q[i+2]-42),[bx,by,bw,bh]=o.box||[0,0,0,0];
  for(let i=0;i<A.length;i+=3){const p=i/3*4,x=(p%w)/k+RCX,y=Math.floor(p/w)/k+RCY,d=Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2])>14,inn=x>=bx&&x<bx+bw&&y>=by&&y<by+bh;if(inn){n++;if(d)ch++;}if(d)all++;if(D(A,i)<100&&D(B,i)>=100)red++;}return [n?ch/n:0,all/(A.length/3),red/(A.length/3)];}"""
+# 0. 점으로 보는 그림. 돌려주는 것은 어긋난 것의 이름
+PIX = """()=>{const px=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data,bad=[],diff=(a,b,i)=>Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]),Math.abs(a[i+3]-b[i+3]))>3;
+ for(const L of SC_SCENE)for(const s of L){const a=px(scImg(s,false,false)),f=px(scImg(s,true,false));let d=0,e=0;for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++){const i=(y*s.w+x)*4,j=(y*s.w+s.w-1-x)*4;if(diff(a,[f[j],f[j+1],f[j+2],f[j+3]].reduce((o,v,k)=>(o[i+k]=v,o),{}),i))d++;if(diff(a,f,i))e++;}if(d)bad.push(s.id+' 뒤집힌 그림이 거울이 아님 '+d);if(e<s.w)bad.push(s.id+' 뒤집혀도 같은 그림');
+  const F=SC_FEED[s.id];if(F){const w=px(scImg(s,false,true));let n=0,out=0;for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++)if(diff(a,w,(y*s.w+x)*4)){n++;if(!F.gash.some(([X,Y,A,Z])=>Math.abs(x-X)<=A*2.4+2&&y-Y>=-Z-4&&y-Y<=Z+A*1.5+2))out++;}if(F.gash.length?n<12||out:n)bad.push(s.id+' 뜯긴 자리 '+n+' · 밖 '+out);}}
+ for(const L of SC_RUIN)for(const s of L){const a=px(scRuinImg(s,false,false,null)),see=(b,lo,nm)=>{let n=0,out=0;for(let i=0;i<a.length;i+=4)if(diff(a,b,i)){n++;if(a[i+3]<40)out++;}if(n<lo||out)bad.push(s.id+' '+nm+' '+n+' · 토막 밖 '+out);};see(px(scRuinImg(s,false,false,{n:3,bl:TRB})),20,'튄 피');if(s.hand)see(px(scRuinImg(s,false,true,null)),12,'손자국');}
+ /* 싸우다 흘린 피는 장면 위에 스민다: 조각을 다시 구워도 */
+ let n=0;for(const st of [0,3,9]){G.stage=st;trReset();let q=null;for(let r=2;r<30&&!q;r++)for(let y=-r;y<=r&&!q;y++)for(let x=-r;x<=r&&!q;x++){const a=scAt(st,x,y);if(a&&a.s===SC_SCENE[st][0])q=a;}const X=Math.floor((q.x+q.s.w/2)/VFX_CH)*VFX_CH+64,Y=Math.floor((q.y+q.s.h/2)/VFX_CH)*VFX_CH+64,ix=Math.floor(X/VFX_CH),iy=Math.floor(Y/VFX_CH),d=px(scImg(q.s,q.flip,q.fed));
+  let at=null;for(let y=6;y<q.s.h-6&&!at;y++)for(let x=6;x<q.s.w-6&&!at;x++){const wx=q.x+x,wy=q.y+y;if(d[(y*q.s.w+x)*4+3]>200&&wx>ix*VFX_CH+16&&wx<(ix+1)*VFX_CH-16&&wy>iy*VFX_CH+10&&wy<(iy+1)*VFX_CH-10)at=[wx,wy];}
+  const read=()=>[...vfxChunk(st,ix,iy).getContext('2d').getImageData(at[0]-ix*VFX_CH,at[1]-iy*VFX_CH,1,1).data];VFXS.chunkSi=st;VFXS.chunks.clear();const was=read();blStamp(blPool(1,0,2,TRB),at[0],at[1]);VFXS.chunks.clear();const now=read();if(!(now[0]>now[1]*2.2&&diff(was,now,0)))bad.push(st+1+'막 피가 장면 밑에 깔림 '+was+' → '+now);n++;trReset();}
+ const holy=['budo','pagoda'].every(id=>SC_RUIN[4].find(s=>s.id===id).pure);if(!holy)bad.push('스님의 무덤과 탑');return [bad,n];}"""
 KILL = """(o)=>{const P=G.P;let s=7;Math.random=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};P.x=o.x;P.y=o.y;const K=[...curStg().early,...curStg().late];
  for(let k=0;k<300;k++){const i=(k*7)%300,a=i*2.399,d=34+Math.sqrt(i/300)*130;const e=spawnEnemy(K[i%K.length],P.x+Math.cos(a)*d*o.ax,P.y+Math.sin(a)*d*o.ay);e.elite=false;e.vx=Math.cos(i);kill(e);if(k%30===29)window.__run(20,o.x,o.y);}
  G.gems.length=G.items.length=G.ebul.length=0;window.__run(26,o.x,o.y);G.fx.length=G.warns.length=G.ezones.length=0;P.iframe=P.hitT=0;return G.fallen.length;}"""
@@ -56,6 +67,9 @@ with sync_playwright() as p:
     br = p.chromium.launch()
     for view in ('pc', 'phone'):
         ctx, pg, errs = page(br, view)
+        if view == 'pc':
+            pg.evaluate(START, {'st': 0}); bad, n = pg.evaluate(PIX); fails += bad
+            if n != 3: fails.append(f'피가 스민 자리를 재지 못함 {n}')
         for st in range(15):
             pg.evaluate(START, {'st': st}); pg.evaluate("()=>window.__run(20,900,900)")
             for i in range(6):

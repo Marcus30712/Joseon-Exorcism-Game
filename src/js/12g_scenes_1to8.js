@@ -289,7 +289,7 @@ const SC_SCENE = [
       h: 62,
       crow: [
         [20, 8],
-        [96, 44]
+        [112, 47]
       ],
       f: g => {
         g.blot(60, 22, 54, 15, '#16242e', 2, '#101c26')
@@ -321,7 +321,7 @@ const SC_SCENE = [
     },
     /* 그물에 걸린 어부 */
     scCrawl('crawl4', {c: '#5a6a6c', t: '#5a5a50'}, g =>
-      g.net(34, 1, 20, 10).fish(56, 20).fish(64, 23, '#8a7e5e', true)
+      g.net(19, 8, 20, 12).fish(48, 3).fish(56, 20).fish(64, 23, '#8a7e5e', true)
     ),
     /* 물가의 황소 */
     {id: 'ox4', w: 66, h: 34, crow: [[30, 4]], f: g => g.blot(34, 20, 28, 10, '#16242e', 3).ox(8, 4, '#7a5432', false)},
@@ -389,6 +389,7 @@ const SC_SCENE = [
       id: 'temple',
       w: 126,
       h: 68,
+      clean: [30, 42, 34, 16], // 가사를 덮은 스님의 자리: 싸우다 흘린 피도 닿지 않는다(scClean)
       crow: [
         [14, 8],
         [60, 9]
@@ -434,6 +435,8 @@ const SC_SCENE = [
       id: 'tower5',
       w: 88,
       h: 48,
+      dim: 0.78, // 밝은 돌이라 더 어둡게: 요괴 탄이 묻히지 않게
+      clean: [2, 4, 84, 41], // 탑에도 싸우다 흘린 피가 닿지 않는다
       crow: [
         [16, 9],
         [46, 13],
@@ -707,6 +710,7 @@ const SC_SCENE = [
       id: 'wreck',
       w: 128,
       h: 70,
+      dim: 0.79,
       crow: [
         [18, 20],
         [70, 50],
@@ -802,7 +806,11 @@ const SC_SCENE = [
       id: 'gull8',
       w: 56,
       h: 30,
-      crow: [[25, 7]],
+      crow: [
+        [25, 7],
+        [11, 19],
+        [47, 17]
+      ],
       f: g => {
         for (let i = 0; i < 16; i++)
           g.u.r(
@@ -1168,6 +1176,7 @@ const SC_RUIN = [
       id: 'budo',
       w: 24,
       h: 27,
+      pure: true, // 스님의 무덤과 탑에는 피가 튀지 않는다
       f: g =>
         g
           .r(4, 22, 16, 3, '#5a5662')
@@ -1197,6 +1206,7 @@ const SC_RUIN = [
       id: 'pagoda',
       w: 26,
       h: 31,
+      pure: true,
       f: g => {
         for (const [x, y, w] of [
           [3, 22, 20],
