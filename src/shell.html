@@ -563,53 +563,19 @@ html:lang(zh-CN) #title .eyebrow{font-size:13px;letter-spacing:.2em;text-indent:
   </section>
 
   <section class="screen" id="prep" hidden>
-    <div class="eyebrow">BEFORE THE NIGHT</div>
-    <h2 id="prepTitle">출정 준비</h2>
-    <div class="panel">
-      <h3>출정 방식</h3>
-      <p id="modeDesc"></p>
-      <div class="chips" id="modeChips"></div>
+    <div class="setbar prbar"><button class="tlink back" id="prepBack">돌아가기</button><h2 id="prepTitle">출정 준비</h2><div id="prepWho"></div></div>
+    <div class="ptabs" id="prepTabs" role="tablist"></div>
+    <div class="ppanes" id="prepPanes">
+      <div class="ppane" id="panMode" role="tabpanel" aria-labelledby="ptab-mode"><div class="pcs one" id="modeList"></div></div>
+      <div class="ppane" id="panTale" role="tabpanel" aria-labelledby="ptab-tale" hidden><p id="taleHint"></p><div class="pcs one" id="taleList"></div></div>
+      <div class="ppane" id="panSkin" role="tabpanel" aria-labelledby="ptab-skin" hidden><p id="skinHint"></p><div class="pcs" id="skinList"></div></div>
+      <div class="ppane" id="panDiff" role="tabpanel" aria-labelledby="ptab-diff"><div class="pcs one" id="diffList"></div></div>
+      <div class="ppane" id="panCurse" role="tabpanel" aria-labelledby="ptab-curse"><p id="curseHint"></p><div class="steps" id="curseList"></div></div>
+      <div class="ppane" id="panKs" role="tabpanel" aria-labelledby="ptab-ks"><p id="ksHint"></p><div class="pcs" id="ksList"></div></div>
+      <div class="ppane" id="panPae" role="tabpanel" aria-labelledby="ptab-pae"><div class="phead"><p id="paeHint"></p><button id="paeNone">모두 빼기</button><button id="paeRand">아무 패나 뽑기</button></div><div class="pcs" id="paeList"></div></div>
+      <div class="ppane" id="panHyung" role="tabpanel" aria-labelledby="ptab-hyung"><div class="phead"><p id="hyungHint"></p><button id="hyungNone">모두 빼기</button></div><div class="pcs" id="hyungList"></div></div>
     </div>
-    <div class="panel" id="panTale" hidden>
-      <h3>설화</h3>
-      <p id="taleHint"></p>
-      <div class="pae" id="taleList"></div>
-    </div>
-    <div class="panel" id="panSkin" hidden>
-      <h3>차림</h3>
-      <p id="skinDesc"></p>
-      <div class="chips" id="skinChips"></div>
-    </div>
-    <div class="panel" id="panDiff">
-      <h3>난이도</h3>
-      <p id="diffDesc"></p>
-      <div class="chips" id="diffChips"></div>
-    </div>
-    <div class="panel" id="panCurse">
-      <h3>액운 단계</h3>
-      <p id="curseDesc"></p>
-      <div class="chips" id="curseChips"></div>
-    </div>
-    <div class="panel" id="panKs">
-      <h3>정표</h3>
-      <p id="ksDesc"></p>
-      <div class="chips" id="ksChips"></div>
-    </div>
-    <div class="panel" id="panPae">
-      <h3 id="paeHead">점괘 패</h3>
-      <p>무당이 산통을 흔들어 패를 세 장까지 뽑습니다. 패는 이번 출정의 규칙을 바꿉니다. 과업을 이루면 패가 늘어납니다.</p>
-      <div class="pae" id="paeList"></div>
-      <div class="row"><button class="btn ghost small" id="paeRand">아무 패나 뽑기</button></div>
-    </div>
-    <div class="panel" id="panHyung">
-      <h3 id="hyungHead">흉괘</h3>
-      <p id="hyungDesc">나쁜 일만 일어나는 흉한 점괘입니다. 세 장까지 더 얹을 수 있고, 한 장마다 엽전을 15% 더 얻습니다.</p>
-      <div class="pae" id="hyungList"></div>
-    </div>
-    <div class="row">
-      <button class="btn" id="goBtn">출정</button>
-      <button class="btn ghost" id="prepBack">돌아가기</button>
-    </div>
+    <div class="pgo"><button class="btn go" id="goBtn">출정</button></div>
   </section>
 
   <section class="screen" id="levelup" hidden>

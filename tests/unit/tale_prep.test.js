@@ -9,7 +9,7 @@ ok(by('bari').state==='done'&&/03:41/.test(by('bari').sub),'완주: 가장 빠�
 meta.tale.frag.jiha=3;ok(taleCards().find(c=>c.id==='jiha').state==='open','조각 3개면 열림');
 // 열린 설화가 하나도 없을 때
 meta.tale.frag={woochi:0,jiha:0,bari:0};meta.tale.done={};selChar='seonbi';prep.mode='tale';prep.tale=null;renderPrep();
-ok(/흔적/.test($('#taleHint').textContent),'열린 설화가 없으면 흔적 안내 (지금 '+$('#taleHint').textContent+')');
+ok(/흔적/.test($('#taleHint').innerHTML),'열린 설화가 없으면 흔적 안내 (지금 '+$('#taleHint').innerHTML+')');
 ok($('#goBtn').disabled===true,'고를 설화가 없으면 출정 버튼 잠김');
 begin();ok(!G||G.mode!=='tale','잠긴 상태에서는 출정하지 않음');
 // 열린 설화 고르고 출정

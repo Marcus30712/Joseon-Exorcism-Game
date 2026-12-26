@@ -1,0 +1,345 @@
+// v23.10 출정 준비 한 장: 칸에 지금 고른 것이 적히고, 칸마다 고를 것의 설명이 다 나오고, 고른 것은 예전과 똑같이 출정에 넘어간다.
+// 화면 크기마다 한 장인지와 실제로 누르는 것은 tests/browser/prep_fit.py(크롬) · prep_wk.py(사파리 엔진)
+{
+  const fails = [];
+  const ok = (c, m) => {
+    if (!c) fails.push(m);
+  };
+  const ready = [
+    'prepBoard',
+    'prepKeys',
+    'prepWho',
+    'prepOpen',
+    'prepList',
+    'prepHint',
+    'prepWide',
+    'prepHyungClear'
+  ].filter(n => {
+    try {
+      return typeof eval(n) !== 'function';
+    } catch (e) {
+      return true;
+    }
+  });
+  ok(!ready.length, '없는 함수: ' + ready.join(' · '));
+  // 0. 틀: 머리 → 칸 → 고르는 곳 → 「출정」. 고르는 곳 여덟이 저마다 제 이름표를 가진다
+  {
+    const shell = require('fs').readFileSync('src/shell.html', 'utf8'),
+      s = (shell.match(/<section class="screen" id="prep"[\s\S]*?<\/section>/) || [''])[0],
+      at = id => s.indexOf(`id="${id}"`),
+      ORDER = ['prepBack', 'prepTitle', 'prepWho', 'prepTabs', 'prepPanes', 'goBtn'];
+    for (const id of ORDER) ok(at(id) > 0, '틀에 없음: ' + id);
+    for (let i = 1; i < ORDER.length; i++)
+      ok(at(ORDER[i - 1]) < at(ORDER[i]), `차례: ${ORDER[i - 1]} 다음에 ${ORDER[i]}`);
+    for (const id of [
+      'panMode',
+      'panTale',
+      'panSkin',
+      'panDiff',
+      'panCurse',
+      'panKs',
+      'panPae',
+      'panHyung',
+      'paeNone',
+      'paeRand',
+      'hyungNone'
+    ])
+      ok(at(id) > at('prepPanes') && at(id) < at('goBtn'), '고르는 곳에 없음: ' + id);
+  }
+  if (!ready.length) {
+    const vals = () =>
+        prepBoard()
+          .map(x => x.v + (x.on ? '*' : '') + (x.lock ? '#' : ''))
+          .join('|'),
+      by = (k, id) => prepList(k).find(c => c.id === id) || {},
+      pick = (k, id) => by(k, id).go && by(k, id).go(),
+      reset = () => {
+        selChar = 'seonbi';
+        meta.unl = meta.unl.filter(k => !k.startsWith('card:'));
+        meta.curseMax = 0;
+        meta.stats.clears = 0;
+        meta.hub.ks = null;
+        for (const id in NPCS) meta.hub.aff[id] = 0;
+        meta.tale.frag = {woochi: 0, jiha: 0, bari: 0};
+        meta.tale.done = {};
+        meta.tale.skin = {};
+        Object.assign(prep, {cards: [], hyung: [], curse: 0, diff: 'normal', mode: 'normal', tale: null});
+        prepTab = 'mode';
+      },
+      full = () => {
+        meta.curseMax = 10;
+        meta.stats.clears = 1;
+        for (const id in NPCS) meta.hub.aff[id] = 3;
+        for (const id in CARDS) if (!unlocked('card:' + id)) meta.unl.push('card:' + id);
+        for (const id of TALE_IDS) {
+          meta.tale.frag[id] = 3;
+          meta.tale.done[id] = {best: 300, n: 1};
+        }
+      };
+    // 1. 처음 하는 사람: 못 여는 둘은 「잠김」, 바꾼 것이 없으니 금빛도 없다
+    reset();
+    openPrep();
+    ok(modal === 'prep' && prepTab === 'mode', '처음에는 「출정 방식」 ' + modal + ' ' + prepTab);
+    ok(
+      prepBoard()
+        .map(x => x.k + ':' + x.n)
+        .join() === 'mode:출정 방식,diff:난이도,curse:액운 단계,ks:정표,pae:점괘 패,hyung:흉괘',
+      '칸의 차례와 이름 ' + prepBoard().map(x => x.k + ':' + x.n)
+    );
+    ok(vals() === '출정|보통|잠김#|없음|0/3|잠김#', '처음의 값 ' + vals());
+    ok(
+      prepList('curse').length === 11 && prepList('curse').every((c, i) => c.off === i > 0),
+      '처음에는 액운 0만 고를 수 있음'
+    );
+    ok(by('curse', 'curse-3').d === CURSES[3], '아직 못 여는 단계도 읽을 수 있음 ' + by('curse', 'curse-3').d);
+    ok(/제10막을 완주하면/.test(prepHint('curse')), '액운을 여는 법 ' + prepHint('curse'));
+    ok(/막걸리/.test(prepHint('ks')), '정표를 받는 법 ' + prepHint('ks'));
+    ok(/제10막을 한 번 깨면/.test(prepHint('hyung')), '흉괘를 여는 법 ' + prepHint('hyung'));
+    ok(/과업을 이루면/.test(prepHint('pae')), '패를 늘리는 법 ' + prepHint('pae'));
+    ok(prepList('pae').length === 11 && prepList('pae').every(c => c.off && c.n === '???'), '잠긴 패는 이름을 숨김');
+    ok(prepList('hyung').length === 7 && prepList('hyung').every(c => c.off && c.n === '???'), '닫힌 흉괘');
+    ok(
+      prepList('ks').length === 7 &&
+        by('ks', 'ks-none').on &&
+        !by('ks', 'ks-none').off &&
+        prepList('ks').filter(c => c.off && c.n === '???').length === 6,
+      '못 받은 정표'
+    );
+    // 2. 고르기 전에 다 읽힌다: 세 가지 방식 · 세 난이도 · 정표 여섯의 설명
+    ok(
+      prepList('mode')
+        .map(c => c.d)
+        .join() ===
+        Object.keys(MODES)
+          .map(k => MODES[k].d)
+          .join(),
+      '방식 셋의 설명'
+    );
+    ok(
+      prepList('diff')
+        .map(c => c.id + c.d)
+        .join() === ['easy', 'normal', 'hard'].map(k => 'diff-' + k + DIFFS[k].d).join(),
+      '난이도 셋의 설명'
+    );
+    full();
+    openPrep();
+    ok(vals() === '출정|보통|0|없음|0/3|0/3', '다 연 뒤의 값 ' + vals());
+    for (const id in KS) {
+      const c = by('ks', 'ks-' + id);
+      ok(
+        c.n === KS[id].n && c.d === KS[id].d && c.note === NPCS[KS[id].npc].n,
+        '정표의 이름 · 하는 일 · 준 사람 ' + JSON.stringify(c)
+      );
+    }
+    ok(!/과업을 이루면/.test(prepHint('pae')), '패를 다 열었으면 늘리는 법은 빼기 ' + prepHint('pae'));
+    // 3. 눌러서 고르기: 값이 바뀌고 그 칸만 금빛
+    pick('mode', 'mode-rush');
+    pick('diff', 'diff-hard');
+    pick('curse', 'curse-4');
+    pick('ks', 'ks-buchae');
+    for (const id of ['gilil', 'cheoneul']) pick('pae', 'pae-' + id);
+    pick('hyung', 'hyung-yangin');
+    ok(vals() === '퇴마 원정*|어려움*|4*|도술 부채*|2/3*|1/3*', '고른 뒤의 값 ' + vals());
+    ok(
+      meta.mode === 'rush' && meta.diff === 'hard' && meta.hub.ks === 'buchae',
+      '저장되는 것 ' + [meta.mode, meta.diff, meta.hub.ks]
+    );
+    const list = k => prepBoard().find(x => x.k === k).list;
+    ok(
+      list('pae') === '길일 · 천을귀인' && list('hyung') === '양인살',
+      '고른 것의 이름 ' + list('pae') + ' / ' + list('hyung')
+    );
+    ok(
+      prepList('curse')
+        .map(c => (c.on ? 'O' : c.lit ? 'l' : '.'))
+        .join('') === '.lllO......',
+      '고른 단계까지 밝음 ' +
+        prepList('curse')
+          .map(c => (c.on ? 'O' : c.lit ? 'l' : '.'))
+          .join('')
+    );
+    for (const k of ['mode', 'diff', 'ks']) ok(prepList(k).filter(c => c.on).length === 1, k + ': 고른 것은 하나');
+    pick('pae', 'pae-dohwa');
+    ok(
+      prepList('pae').filter(c => c.off).length === 8 && !by('pae', 'pae-gilil').off,
+      '셋을 고르면 나머지는 못 고르고, 고른 것은 뺄 수 있음'
+    );
+    pick('pae', 'pae-dohwa');
+    ok(list('pae') === '길일 · 천을귀인', '다시 누르면 빠짐 ' + list('pae'));
+    // 4. 적힌 엽전이 실제 셈과 같다
+    {
+      const earned = (h, c) => {
+          newGame('seonbi', h, c, 'normal', 'normal', 5);
+          G.coins = 1000;
+          return runEarned(false);
+        },
+        base = earned(null, 0);
+      for (const c of [1, 4, 10]) {
+        const p = Math.round((earned(null, c) / base - 1) * 100);
+        ok(
+          by('curse', 'curse-' + c).note === `+${p}%`,
+          `액운 ${c}: 적힌 것 ${by('curse', 'curse-' + c).note} · 셈 +${p}%`
+        );
+      }
+      G = null;
+      for (const h of [['yangin'], ['yangin', 'gosin'], ['yangin', 'gosin', 'gongmang']]) {
+        prep.hyung = h.slice();
+        const p = Math.round((Math.pow(HYUNG_COIN, h.length) - 1) * 100);
+        ok(prepHint('hyung').includes(`+${p}%`), `흉괘 ${h.length}장: ${prepHint('hyung')} · 셈 +${p}%`);
+      }
+      prepHyungClear();
+      ok(!prep.hyung.length && !/지금/.test(prepHint('hyung')), '흉괘 모두 빼기 ' + prepHint('hyung'));
+      ok(by('curse', 'curse-0').note === '', '액운 0에는 더 받는 것이 없음');
+    }
+    // 5. 고른 그대로 출정한다
+    prep.hyung = ['yangin'];
+    begin();
+    ok(
+      G &&
+        G.mode === 'rush' &&
+        G.diff === 'hard' &&
+        G.curse === 4 &&
+        G.cards.join() === 'gilil,cheoneul' &&
+        G.hyung.join() === 'yangin' &&
+        G.ks === 'buchae',
+      '출정에 넘어간 것 ' + JSON.stringify(G && [G.mode, G.diff, G.curse, G.cards, G.hyung, G.ks])
+    );
+    G = null;
+    // 6. 칸을 누르면 그 쪽이 열리고, 마지막에 본 칸이 다시 열린다. 없는 칸이면 첫 칸
+    openPrep();
+    prepOpen('pae');
+    ok(prepTab === 'pae', '칸을 누름 ' + prepTab);
+    openPrep();
+    ok(prepTab === 'pae', '다시 열어도 마지막에 본 칸 ' + prepTab);
+    ok(
+      $('#panPae').className === 'ppane' && $('#panMode').className === 'ppane off',
+      '보이는 쪽은 하나 ' + $('#panPae').className + ' / ' + $('#panMode').className
+    );
+    prepOpen('없는 칸');
+    ok(prepTab === 'pae', '없는 칸은 무시 ' + prepTab);
+    prepTab = '없는 칸';
+    openPrep();
+    ok(prepTab === 'mode', '없는 칸이 남아 있으면 첫 칸 ' + prepTab);
+    // 7. 설화 출정: 칸이 둘로, 고르면 바로 설화 목록으로. 되돌리면 여섯
+    reset();
+    full();
+    openPrep();
+    pick('mode', 'mode-tale');
+    renderPrep();
+    ok(
+      prepTab === 'tale' && vals() === '설화 출정*|전우치전*' && prepBoard()[1].n === '설화',
+      '설화 출정을 고름 ' + prepTab + ' ' + vals()
+    );
+    ok(
+      ['Diff', 'Curse', 'Ks', 'Pae', 'Hyung', 'Skin'].every(k => $('#pan' + k).hidden) &&
+        !$('#panTale').hidden &&
+        !$('#panMode').hidden,
+      '설화 출정에서 숨는 쪽'
+    );
+    ok(prepWho().cid === 'seonbi' && !prepWho().skin, '머리 그림은 설화의 퇴마사 ' + JSON.stringify(prepWho()));
+    pick('tale', 'tale-jiha');
+    ok(
+      prepWho().cid === 'jangsu' && vals() === '설화 출정*|지하국대적*',
+      '다른 설화를 고름 ' + JSON.stringify(prepWho()) + ' ' + vals()
+    );
+    prepOpen('mode');
+    pick('mode', 'mode-normal');
+    renderPrep();
+    ok(prepTab === 'mode' && prepBoard().length === 6 && !$('#panKs').hidden, '되돌리면 여섯 칸 ' + prepTab);
+    prepTab = 'tale';
+    openPrep();
+    ok(prepTab === 'mode', '설화 칸을 보다 되돌아왔으면 첫 칸 ' + prepTab);
+    // 열린 설화가 없을 때
+    reset();
+    prep.mode = 'tale';
+    openPrep();
+    ok(
+      vals() === '설화 출정*|없음#' && prepWho() === null && $('#goBtn').disabled === true,
+      '열린 설화가 없음 ' + vals() + ' ' + JSON.stringify(prepWho())
+    );
+    ok(
+      /금빛 흔적/.test(prepHint('tale')) && prepList('tale').length === 3 && prepList('tale').every(c => c.off),
+      '설화를 여는 법 ' + prepHint('tale')
+    );
+    // 8. 차림: 옷이 둘 이상인 퇴마사만, 머리의 그림이 단추가 된다
+    reset();
+    openPrep();
+    ok(
+      !prepKeys().includes('skin') && prepWho().cid === 'seonbi' && !prepWho().skin && $('#panSkin').hidden,
+      '옷이 하나면 그림만'
+    );
+    prepOpen('skin');
+    ok(prepTab === 'mode', '옷이 하나면 열리지 않음 ' + prepTab);
+    meta.tale.frag.woochi = 3;
+    meta.tale.done.woochi = {best: 300, n: 1};
+    openPrep();
+    prepOpen('skin');
+    ok(
+      prepTab === 'skin' && prepWho().skin && !prepWho().on && !$('#panSkin').hidden,
+      '옷이 둘이면 열림 ' + prepTab + JSON.stringify(prepWho())
+    );
+    ok(
+      prepList('skin')
+        .map(c => c.id + (c.on ? '*' : ''))
+        .join() === 'skin-none*,skin-jjok',
+      '옷 두 벌 ' + prepList('skin').map(c => c.id)
+    );
+    ok(
+      prepList('skin').every(c => c.pic),
+      '옷마다 그림'
+    );
+    pick('skin', 'skin-jjok');
+    ok(
+      meta.tale.skin.seonbi === 'jjok' && prepWho().on && prepWho().A === TALES.woochi.skin.A,
+      '옷을 갈아입음 ' + JSON.stringify(prepWho())
+    );
+    pick('skin', 'skin-none');
+    ok(meta.tale.skin.seonbi === null && !prepWho().on, '기본으로 되돌림');
+    selChar = 'uiwon';
+    openPrep();
+    ok(prepTab === 'mode' && prepWho().cid === 'uiwon', '다른 퇴마사로 오면 첫 칸 ' + prepTab);
+    // 9. 옛 저장에 남은 값은 그대로 출정하지 않는다
+    reset();
+    meta.curseMax = 4;
+    meta.unl.push('card:gilil');
+    Object.assign(prep, {curse: 9, cards: ['samjae', 'gilil'], hyung: ['없는것']});
+    meta.hub.ks = 'gukja';
+    openPrep();
+    ok(
+      prep.curse === 4 && prep.cards.join() === 'gilil' && !prep.hyung.length && meta.hub.ks === null,
+      '바로잡음 ' + JSON.stringify([prep.curse, prep.cards, prep.hyung, meta.hub.ks])
+    );
+    // 10. 무료 플레이는 방식마다 어디까지인지 한 줄
+    fullLock();
+    ok(
+      prepList('mode')
+        .map(c => /무료 플레이/.test(c.note) && !/^ /.test(c.note))
+        .join() === 'true,true,true',
+      '무료 안내 ' + JSON.stringify(prepList('mode').map(c => c.note))
+    );
+    FULL_LOADED = FULL_HASH;
+    ok(
+      prepList('mode').every(c => c.note === ''),
+      '완전판이면 안내 없음'
+    );
+    // 11. 홀수 장이면 글이 가장 긴 카드가 두 칸(빈자리가 남지 않게), 짝수면 없음
+    ok(
+      prepWide(['가', '가나다', '가나']) === 1 &&
+        prepWide(['가', '가나']) === -1 &&
+        prepWide(['가나', '가나', '가']) === 0 &&
+        prepWide(['aaaa', '가나다', 'b']) === 1,
+      '두 칸짜리 카드 ' +
+        [
+          prepWide(['가', '가나다', '가나']),
+          prepWide(['가', '가나']),
+          prepWide(['가나', '가나', '가']),
+          prepWide(['aaaa', '가나다', 'b'])
+        ]
+    );
+    reset();
+  }
+  if (fails.length) {
+    console.log(`FAIL prep_board (${fails.length})\n  ` + fails.join('\n  '));
+    process.exitCode = 1;
+  } else console.log('PASS prep_board');
+}
