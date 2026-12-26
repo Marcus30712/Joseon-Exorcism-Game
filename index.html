@@ -31870,20 +31870,23 @@ const ARM_MS = 500; // 입력 보호: 고르기 창이 열린 뒤 0.5초 동안 
 const PICK_SCREENS = new Set(['levelup', 'adv', 'bless', 'petpick', 'pick', 'chest', 'scene']);
 let armUntil = 0;
 /* v23.9 빠르게 두 번 누르면 둘째 누름이 새로 열린 창의 같은 자리에 떨어진다(「수련 도장」을 두 번 누르니 수련을 사 버림).
-   창이 바뀐 지 0.4초 안에 앞 누름과 같은 자리에 온 누름은 버린다. 거는 곳은 아래의 #overlay click */
+   누름 하나로 창이 바뀐 지 0.4초 안에 같은 자리에 온 누름은 버린다. 저절로 열린 창의 첫 누름은 버리지 않는다. 거는 곳은 아래의 #overlay click */
 const GHOST_MS = 400;
-let shownAt = -1e9, // 창이 바뀐 때
-  tapX = -1e9, // 앞 누름의 자리
-  tapY = -1e9;
+let tapOn = false, // 누름 하나를 처리하는 동안
+  tapX = 0,
+  tapY = 0,
+  turnAt = -1e9; // 그 누름으로 창이 바뀐 때
 const tapHere = (x, y) => {
     tapX = x;
     tapY = y;
+    tapOn = true;
+    setTimeout(() => (tapOn = false), 0);
   },
-  ghostTap = (x, y) => performance.now() - shownAt < GHOST_MS && Math.hypot(x - tapX, y - tapY) < 30;
+  ghostTap = (x, y) => performance.now() - turnAt < GHOST_MS && Math.hypot(x - tapX, y - tapY) < 30;
 function show(id) {
   for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id;
   $('#overlay').hidden = !id;
-  if (modal !== id) shownAt = performance.now();
+  if (tapOn && modal !== id) turnAt = performance.now();
   modal = id;
   {
     const hb = $('#hudbtns');
