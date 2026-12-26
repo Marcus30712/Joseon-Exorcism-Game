@@ -29,6 +29,7 @@ with sync_playwright() as p:
     pg.goto(url); pg.wait_for_function('()=>navigator.serviceWorker.controller', timeout=20000); pg.wait_for_timeout(400)
     cur = pg.evaluate('GAME_VER'); bar = lambda: pg.inner_text('#updText') if pg.is_visible('#updBar') else ''
     def back(): pg.evaluate("()=>{document.dispatchEvent(new Event('visibilitychange'))}"); pg.wait_for_timeout(500)   # 앱을 다시 꺼냄
+    def app(): pg.tap('#setBtn'); pg.wait_for_timeout(450); pg.tap('#tab-app')   # 「앱」 탭이 「설정」 단추와 같은 자리라, 곧바로 누르면 두 번 누른 것으로 보고 버린다
     def opened(): pg.wait_for_function('()=>typeof modal!=="undefined"&&document.readyState==="complete"'); pg.wait_for_timeout(700)
     ok(bar() == '', '같은 판인데 알림 ' + bar()); back(); ok(bar() == '', '다시 꺼냈더니 알림 ' + bar())
     # 1) 새 판이 올라옴 → 앱을 다시 꺼냄 → 알림 → 받기 → 새 판, 저장은 그대로
@@ -40,7 +41,7 @@ with sync_playwright() as p:
     pg.screenshot(path=str(out / '2-바뀐 뒤.png')); pg.tap('#hubBtn'); pg.wait_for_timeout(200); pg.tap('#hubGo'); pg.wait_for_timeout(200); ok(bar() == '', '다른 창에 다녀와도 남음 ' + bar())
     # 2) 설정에서 확인
     note = lambda: pg.inner_text('#updNote')
-    pg.tap('#setBtn'); pg.tap('#tab-app'); ok('v99.0' == pg.inner_text('#updVer') and '알려' in note(), '설정의 글 ' + note()); pg.tap('#updCheckBtn'); pg.wait_for_timeout(500); ok('최신 판' in note(), '최신 판 ' + note()); pg.screenshot(path=str(out / '3-설정.png'))
+    app(); ok('v99.0' == pg.inner_text('#updVer') and '알려' in note(), '설정의 글 ' + note()); pg.tap('#updCheckBtn'); pg.wait_for_timeout(500); ok('최신 판' in note(), '최신 판 ' + note()); pg.screenshot(path=str(out / '3-설정.png'))
     # 3) 판 번호만 먼저 퍼짐: 받아도 옛 판이 열린다 → 그렇게 말하고, 되풀이해 권하지 않는다
     put('v99.1', page=False); pg.tap('#updCheckBtn'); pg.wait_for_timeout(500); ok('v99.1' in note() and '받기' in pg.inner_text('#updCheckBtn'), '설정에서 찾은 새 판 ' + note())
     with pg.expect_navigation(): pg.tap('#updCheckBtn')
@@ -58,7 +59,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{openPause();openSettings('pause');showSetTab('app');}"); pg.tap('#updCheckBtn'); pg.wait_for_timeout(500); ok('출정을 마치고' in note() and '받기' not in pg.inner_text('#updCheckBtn'), '출정 중의 설정 ' + note()); pg.screenshot(path=str(out / '5-출정 중.png')); ok(pg.evaluate('!!G'), '판이 사라짐')
     # 5) 인터넷이 끊김: 조용하고, 게임은 저장본으로 열린다. 판 번호는 저장본에 없다
     pg.evaluate('()=>goHome()'); has = pg.evaluate("async()=>{const o=[];for(const k of await caches.keys())for(const r of await (await caches.open(k)).keys())o.push(r.url);return o}"); ok(has and not any('version.json' in u for u in has), f'판 번호가 저장본에 들어감 {[u for u in has if "version" in u][:2]}')
-    cx.set_offline(True); pg.evaluate('()=>{UPD.ver=null;renderTitle()}'); back(); ok(bar() == '', '인터넷이 없는데 알림 ' + bar()); pg.tap('#setBtn'); pg.tap('#tab-app'); pg.tap('#updCheckBtn'); pg.wait_for_timeout(500); ok('확인하지 못했습니다' in note(), '인터넷이 없을 때 ' + note())
+    cx.set_offline(True); pg.evaluate('()=>{UPD.ver=null;renderTitle()}'); back(); ok(bar() == '', '인터넷이 없는데 알림 ' + bar()); app(); pg.tap('#updCheckBtn'); pg.wait_for_timeout(500); ok('확인하지 못했습니다' in note(), '인터넷이 없을 때 ' + note())
     pg.tap('#setBack'); pg.wait_for_timeout(500); pg.evaluate("()=>{UPD.ver='v99.2';renderTitle();window.same=1}"); pg.tap('#updBtn'); pg.wait_for_timeout(900); ok(pg.evaluate('window.same===1') and '받지 못했습니다' in bar() and pg.is_enabled('#updBtn'), '인터넷이 없는데 받기를 누름 ' + bar()); pg.screenshot(path=str(out / '6-받지 못함.png'))
     pg.reload(); opened(); ok(pg.evaluate('GAME_VER') in ('v99.1', 'v99.2') and pg.is_visible('#startBtn'), '인터넷 없이 다시 열기'); b.close()
 srv.shutdown(); shutil.rmtree(site, ignore_errors=True)
