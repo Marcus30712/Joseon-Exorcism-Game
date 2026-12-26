@@ -1887,24 +1887,6 @@ function render() {
     ctx.restore();
   }
 }
-let titleT = 0;
-function drawTitleBg() {
-  titleT += 0.016;
-  b.fillStyle = '#15121a';
-  b.fillRect(0, 0, W, H);
-  for (let i = 0; i < 40; i++) {
-    const x = (hash(i, 1) * W + titleT * 6 * (0.3 + hash(i, 2))) % W,
-      y = hash(i, 3) * H + Math.sin(titleT + i) * 4;
-    b.fillStyle = i % 3 ? 'rgba(143,211,255,0.5)' : 'rgba(224,176,72,0.5)';
-    b.fillRect(R(x), R(y), 1, 1);
-  }
-  b.fillStyle = '#0d0b10';
-  b.beginPath();
-  b.moveTo(0, H);
-  for (let x = 0; x <= W; x += 8) b.lineTo(x, H * 0.72 + Math.sin(x * 0.03) * 10 + Math.sin(x * 0.011) * 14);
-  b.lineTo(W, H);
-  b.fill();
-}
 function blit() {
   if (!buf.width || !buf.height || !cvs.width || !cvs.height) return;
   ctx.imageSmoothingEnabled = false;
