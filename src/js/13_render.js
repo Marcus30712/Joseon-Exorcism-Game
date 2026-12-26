@@ -76,7 +76,8 @@ function drawGround(cx, cy) {
 }
 function drawObstacles(cx, cy) {
   const st = curStg(),
-    k = st.ob;
+    k = st.ob,
+    si = vfxSi();
   const tx0 = Math.floor(cx / OT) - 1,
     ty0 = Math.floor(cy / OT) - 1,
     tx1 = Math.floor((cx + W) / OT) + 1,
@@ -85,6 +86,11 @@ function drawObstacles(cx, cy) {
     for (let tx = tx0; tx <= tx1; tx++) {
       const o = obstAt(tx, ty);
       if (!o) continue;
+      const ru = scRuinAt(si, tx, ty, o); // v23.8 무너진 토막
+      if (ru) {
+        scRuinDraw(ru, tx, ty, o);
+        continue;
+      }
       drawOb(k, R(o.x), R(o.y), o.r);
       const sp = blSplat(tx + ':' + ty); // v23.4 튄 피
       if (sp) blObDots(k, R(o.x), R(o.y), o.r, sp.n, tx * 7 + ty, sp.bl);

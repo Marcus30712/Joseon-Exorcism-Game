@@ -1,5 +1,5 @@
 /* 에셋 도감 v20.8 · 그릴 목록과 그리는 법 (게임 페이지 위에 얹어 실행 — 게임 코드는 건드리지 않음)
-   assetList()      → [{kind, id, name, readme, scale, draw}]  draw.t: 'spr'(도트) | 'url'(게임이 이미 그린 그림 주소: 아이콘·휘장) | 'seal'(도장 글자, 도움말 hseal과 같은 그림) | 'ground'(막 바닥)
+   assetList()      → [{kind, id, name, readme, scale, draw}]  draw.t: 'spr'(도트) | 'url'(게임이 이미 그린 그림 주소: 아이콘·휘장) | 'seal'(도장 글자, 도움말 hseal과 같은 그림) | 'ground'(막 바닥) | 'scene'(장면과 토막)
    assetCanvas(a, refined) → 캔버스('url'만 null — assetURL로) · refined: 그림 다듬기 켬(variants의 ref), 끔(raw)
    쓰는 게임 함수·표: charSpr·variants(raw/ref)·ESPR·PSPR·GNPC·SKY·ICS·ICON·taskBadge·shieldSpr·PROP·CHARS·EN·WD·PD·TASKS·BLESS·CALL·DUO·duoG·SEALS·TEMPER·VARIANTS·PATHS·GIFTS·DKB·KS·NPCS·ULT·ANOM·GRADES·STAGES */
 const ASSET_KINDS = [
@@ -31,8 +31,32 @@ const ASSET_KINDS = [
   ['ult', '궁극 오의', 'u', 1],
   ['anom', '이상한 것', 'anom', 1],
   ['grade', '요괴 등급', 'grade', 1],
-  ['ground', '막 바닥', null, 2]
+  ['ground', '막 바닥', null, 2],
+  ['scene', '막마다의 장면', null, 2], // v23.8
+  ['ruin', '무너진 토막', null, 3]
 ];
+/* v23.8 장면과 토막의 이름. 게임 화면에는 나오지 않아 표(SC_SCENE · SC_RUIN)에는 주석으로만 있다 */
+const SCENE_NAMES = {
+  stall: '주저앉은 가게', crawl1: '기어간 포졸', ox1: '소달구지와 누렁소', mat1: '거적과 초롱', soup1: '엎어진 국밥솥', coop1: '닭장과 떠돌이 개', bamboo: '돌아오지 못한 길손', crawl2: '약초꾼',
+  roe2: '뜯긴 노루', cut2: '베다 만 대나무', hut2: '불 꺼진 움막', snare2: '꿩과 덫', palanquin: '뒤집힌 가마', crawl3: '보부상', pony3: '조랑말', gone3: '범에게 물려 간 자리',
+  cabin3: '무너진 산막과 나무꾼', stag3: '사슴', ferry: '구멍 난 나룻배', crawl4: '그물에 걸린 어부', ox4: '물가의 황소', fish4: '쏟아진 생선 궤짝', maru4: '나루 주막 평상', heron4: '물새',
+  temple: '내려앉은 법당', crawl5: '물동이 지던 사람', bone5: '길손의 뼈와 갓', roof5: '무너진 기와', tower5: '쓰러진 석탑과 까마귀 떼', roe5: '노루', plague: '거적이 늘어선 마당',
+  crawl6: '약사발 놓친 사람', pig6: '돼지', pit6: '파다 만 구덩이', burnt6: '불탄 초가와 굴뚝', jige6: '거적 실은 지게', snowhut: '눈에 깔린 귀틀집', crawl7: '사냥꾼', stag7: '뿔 사슴',
+  sled7: '짐 썰매와 장작', frozen7: '얼어붙은 길손', buried7: '눈에 묻힌 산막', wreck: '파도에 올라온 돛배', crawl8: '미역 따던 사람', whale8: '고래 뼈', gull8: '바닷새', rack8: '무너진 덕장',
+  beacon8: '봉수대와 봉수꾼', bier: '주저앉은 상여', grave9: '파헤쳐진 봉분', bone9: '해골과 지전', shoes9: '흩어진 짚신과 베옷', official9: '쓰러진 문인석', fox9: '무덤을 파는 여우',
+  royal: '엎어진 어가', crawl10: '소반 나르던 이', guard10: '호위 군사와 환도', horse10: '검은 말', rail10: '부서진 월대 난간', flags10: '찢긴 의장 깃발', relay: '파발이 끊긴 역',
+  crawl11: '보따리 진 사람', pony11: '파발마', mat11: '거적 두 장', cart11: '부서진 수레', tavern11: '길가 주막', pavilion: '불탄 정자', crawl12: '나루 군사', ox12: '소',
+  boat12: '깨진 나룻배', stakes12: '뽑힌 목책', net12: '그물과 물고기', ginseng: '털린 인삼 곳간', crawl13: '갓 쓴 장사꾼', dog13: '개', hens13: '닭', wall13: '무너진 기와 담',
+  scale13: '깨진 저울과 장부', rampart: '터진 성벽', crawl14: '깃발 든 군사', horse14: '군마', mat14: '거적 두 장', shield14: '부서진 방패와 화살', camp14: '꺼진 화톳불과 솥',
+  icepost: '얼음에 갇힌 파수막', crawl15: '파수꾼', stag15: '사슴', ice15: '얼음 속에 갇힌 사람', sled15: '짐 썰매', beacon15: '꺼진 봉수대', awning: '부러진 장대와 찢긴 차일',
+  jars: '깨진 장독', mudfence: '무너진 흙담', stubs: '부러진 대나무', cairn: '서낭당 돌무더기와 오색천', culms: '베어 묶은 대나무 단', clawstump: '발톱 자국이 난 그루터기',
+  deadtree: '벼락 맞은 나무', hutpost: '주저앉은 산막 기둥', mooring: '배를 매던 말뚝', pots: '물동이와 생선', prow: '뱃머리', lampstub: '석등 밑동', budo: '금 간 부도',
+  pagoda: '무너진 돌탑', chimney: '불탄 집의 굴뚝', well6: '뚜껑이 벗겨진 우물', mudwall: '부적이 붙은 흙벽', snowstump: '눈을 인 그루터기', brokenpine: '부러진 소나무',
+  woodpile: '눈 덮인 장작더미', anchor: '나무 닻', rack: '생선 말리던 덕', hullribs: '부서진 배의 늑골', statue9: '목이 기운 문인석', brokenstele: '부러진 비석', post9: '넘어진 망주석',
+  censer: '다리 부러진 향로', rankstone: '품계석과 깨진 드므', railing: '월대 난간', jangseung: '갈라진 장승', strawstack: '헤쳐진 볏짚가리', cartbed: '부서진 달구지', oars: '꽂아 둔 노',
+  prow12: '부서진 뱃머리', stakes: '목책 토막', millstone: '깨진 맷돌', gatepost: '대문 기둥과 문짝', tilewall: '기와 담', spears14: '엇갈려 세운 창', shields: '깨진 방패',
+  merlon: '성가퀴', icecrack: '솟은 얼음', icelog: '얼음에 박힌 통나무', beacon: '꺼진 봉수대'
+};
 const ASSET_KIND = Object.fromEntries(ASSET_KINDS.map(([k, n, p, s]) => [k, {n, p, s}]));
 function assetList() {
   const L = [],
@@ -99,6 +123,8 @@ function assetList() {
   for (const a of ANOM) add('anom', a.id, a.n, seal(a.g, '#3a1a4a'));
   for (const g of GRADES) add('grade', g.k, g.n + '급', seal(g.n, g.col));
   STAGES.forEach((S, i) => add('ground', i + 1, `제${i + 1}막 ${S.name || S.n || ''}`.trim(), {t: 'ground', st: i}, {used: `제${i + 1}막`}));
+  for (const [kind, T] of [['scene', SC_SCENE], ['ruin', SC_RUIN]])
+    T.forEach((L, si) => L.forEach((s, i) => add(kind, s.id, SCENE_NAMES[s.id], {t: 'scene', ruin: kind === 'ruin', si, i}, {used: `제${si + 1}막`, since: 'v23.8'})));
   return L;
 }
 /* 다듬기 끔(raw)·켬(ref)을 설정과 상관없이 직접 고름 */
@@ -130,6 +156,20 @@ function assetCanvas(a, refined) {
     c.width = c.height = VFX_CH * 2;
     const x = c.getContext('2d');
     for (let iy = 0; iy < 2; iy++) for (let ix = 0; ix < 2; ix++) x.drawImage(vfxChunk(d.st, ix, iy), ix * VFX_CH, iy * VFX_CH);
+    return c;
+  }
+  if (d.t === 'scene') {
+    // 그 막의 땅 색 위에 얹는다(숯처럼 어두운 것이 도감의 검은 바탕에 묻히지 않게)
+    const s = (d.ruin ? SC_RUIN : SC_SCENE)[d.si][d.i],
+      g = new TrG(s.w, s.h),
+      c = document.createElement('canvas');
+    c.width = s.w;
+    c.height = s.h;
+    const x = c.getContext('2d');
+    s.f(g);
+    x.fillStyle = STAGES[d.si].gr[1];
+    x.fillRect(0, 0, s.w, s.h);
+    x.drawImage(g.canvas(s.dim), 0, 0);
     return c;
   }
   const s = assetSpr(d);

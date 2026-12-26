@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.7",
+ "version": "v23.8",
  "kinds": [
   {
    "kind": "char",
@@ -142,6 +142,16 @@ window.ASSETS = {
    "kind": "ground",
    "name": "막 바닥",
    "count": 15
+  },
+  {
+   "kind": "scene",
+   "name": "막마다의 장면",
+   "count": 90
+  },
+  {
+   "kind": "ruin",
+   "name": "무너진 토막",
+   "count": 45
   }
  ],
  "assets": [
@@ -9653,6 +9663,1356 @@ window.ASSETS = {
    "file": "img/ground/15.png",
    "w": 256,
    "h": 256
+  },
+  {
+   "kind": "scene",
+   "id": "stall",
+   "name": "주저앉은 가게",
+   "used": "제1막",
+   "file": "img/scene/stall.png",
+   "w": 125,
+   "h": 66,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl1",
+   "name": "기어간 포졸",
+   "used": "제1막",
+   "file": "img/scene/crawl1.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "ox1",
+   "name": "소달구지와 누렁소",
+   "used": "제1막",
+   "file": "img/scene/ox1.png",
+   "w": 77,
+   "h": 40,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "mat1",
+   "name": "거적과 초롱",
+   "used": "제1막",
+   "file": "img/scene/mat1.png",
+   "w": 50,
+   "h": 26,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "soup1",
+   "name": "엎어진 국밥솥",
+   "used": "제1막",
+   "file": "img/scene/soup1.png",
+   "w": 76,
+   "h": 44,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "coop1",
+   "name": "닭장과 떠돌이 개",
+   "used": "제1막",
+   "file": "img/scene/coop1.png",
+   "w": 78,
+   "h": 42,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "bamboo",
+   "name": "돌아오지 못한 길손",
+   "used": "제2막",
+   "file": "img/scene/bamboo.png",
+   "w": 108,
+   "h": 62,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl2",
+   "name": "약초꾼",
+   "used": "제2막",
+   "file": "img/scene/crawl2.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "roe2",
+   "name": "뜯긴 노루",
+   "used": "제2막",
+   "file": "img/scene/roe2.png",
+   "w": 48,
+   "h": 26,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "cut2",
+   "name": "베다 만 대나무",
+   "used": "제2막",
+   "file": "img/scene/cut2.png",
+   "w": 58,
+   "h": 29,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "hut2",
+   "name": "불 꺼진 움막",
+   "used": "제2막",
+   "file": "img/scene/hut2.png",
+   "w": 86,
+   "h": 54,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "snare2",
+   "name": "꿩과 덫",
+   "used": "제2막",
+   "file": "img/scene/snare2.png",
+   "w": 58,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "palanquin",
+   "name": "뒤집힌 가마",
+   "used": "제3막",
+   "file": "img/scene/palanquin.png",
+   "w": 124,
+   "h": 66,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl3",
+   "name": "보부상",
+   "used": "제3막",
+   "file": "img/scene/crawl3.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "pony3",
+   "name": "조랑말",
+   "used": "제3막",
+   "file": "img/scene/pony3.png",
+   "w": 66,
+   "h": 34,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "gone3",
+   "name": "범에게 물려 간 자리",
+   "used": "제3막",
+   "file": "img/scene/gone3.png",
+   "w": 60,
+   "h": 28,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "cabin3",
+   "name": "무너진 산막과 나무꾼",
+   "used": "제3막",
+   "file": "img/scene/cabin3.png",
+   "w": 104,
+   "h": 58,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "stag3",
+   "name": "사슴",
+   "used": "제3막",
+   "file": "img/scene/stag3.png",
+   "w": 64,
+   "h": 36,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "ferry",
+   "name": "구멍 난 나룻배",
+   "used": "제4막",
+   "file": "img/scene/ferry.png",
+   "w": 127,
+   "h": 62,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl4",
+   "name": "그물에 걸린 어부",
+   "used": "제4막",
+   "file": "img/scene/crawl4.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "ox4",
+   "name": "물가의 황소",
+   "used": "제4막",
+   "file": "img/scene/ox4.png",
+   "w": 66,
+   "h": 34,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "fish4",
+   "name": "쏟아진 생선 궤짝",
+   "used": "제4막",
+   "file": "img/scene/fish4.png",
+   "w": 52,
+   "h": 24,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "maru4",
+   "name": "나루 주막 평상",
+   "used": "제4막",
+   "file": "img/scene/maru4.png",
+   "w": 96,
+   "h": 54,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "heron4",
+   "name": "물새",
+   "used": "제4막",
+   "file": "img/scene/heron4.png",
+   "w": 56,
+   "h": 32,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "temple",
+   "name": "내려앉은 법당",
+   "used": "제5막",
+   "file": "img/scene/temple.png",
+   "w": 126,
+   "h": 68,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl5",
+   "name": "물동이 지던 사람",
+   "used": "제5막",
+   "file": "img/scene/crawl5.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "bone5",
+   "name": "길손의 뼈와 갓",
+   "used": "제5막",
+   "file": "img/scene/bone5.png",
+   "w": 50,
+   "h": 28,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "roof5",
+   "name": "무너진 기와",
+   "used": "제5막",
+   "file": "img/scene/roof5.png",
+   "w": 63,
+   "h": 36,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "tower5",
+   "name": "쓰러진 석탑과 까마귀 떼",
+   "used": "제5막",
+   "file": "img/scene/tower5.png",
+   "w": 88,
+   "h": 48,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "roe5",
+   "name": "노루",
+   "used": "제5막",
+   "file": "img/scene/roe5.png",
+   "w": 58,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "plague",
+   "name": "거적이 늘어선 마당",
+   "used": "제6막",
+   "file": "img/scene/plague.png",
+   "w": 126,
+   "h": 72,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl6",
+   "name": "약사발 놓친 사람",
+   "used": "제6막",
+   "file": "img/scene/crawl6.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "pig6",
+   "name": "돼지",
+   "used": "제6막",
+   "file": "img/scene/pig6.png",
+   "w": 37,
+   "h": 23,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "pit6",
+   "name": "파다 만 구덩이",
+   "used": "제6막",
+   "file": "img/scene/pit6.png",
+   "w": 62,
+   "h": 36,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "burnt6",
+   "name": "불탄 초가와 굴뚝",
+   "used": "제6막",
+   "file": "img/scene/burnt6.png",
+   "w": 106,
+   "h": 60,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "jige6",
+   "name": "거적 실은 지게",
+   "used": "제6막",
+   "file": "img/scene/jige6.png",
+   "w": 68,
+   "h": 38,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "snowhut",
+   "name": "눈에 깔린 귀틀집",
+   "used": "제7막",
+   "file": "img/scene/snowhut.png",
+   "w": 122,
+   "h": 66,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl7",
+   "name": "사냥꾼",
+   "used": "제7막",
+   "file": "img/scene/crawl7.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "stag7",
+   "name": "뿔 사슴",
+   "used": "제7막",
+   "file": "img/scene/stag7.png",
+   "w": 54,
+   "h": 34,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "sled7",
+   "name": "짐 썰매와 장작",
+   "used": "제7막",
+   "file": "img/scene/sled7.png",
+   "w": 62,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "frozen7",
+   "name": "얼어붙은 길손",
+   "used": "제7막",
+   "file": "img/scene/frozen7.png",
+   "w": 62,
+   "h": 42,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "buried7",
+   "name": "눈에 묻힌 산막",
+   "used": "제7막",
+   "file": "img/scene/buried7.png",
+   "w": 106,
+   "h": 54,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "wreck",
+   "name": "파도에 올라온 돛배",
+   "used": "제8막",
+   "file": "img/scene/wreck.png",
+   "w": 128,
+   "h": 70,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl8",
+   "name": "미역 따던 사람",
+   "used": "제8막",
+   "file": "img/scene/crawl8.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "whale8",
+   "name": "고래 뼈",
+   "used": "제8막",
+   "file": "img/scene/whale8.png",
+   "w": 92,
+   "h": 46,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "gull8",
+   "name": "바닷새",
+   "used": "제8막",
+   "file": "img/scene/gull8.png",
+   "w": 56,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "rack8",
+   "name": "무너진 덕장",
+   "used": "제8막",
+   "file": "img/scene/rack8.png",
+   "w": 92,
+   "h": 48,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "beacon8",
+   "name": "봉수대와 봉수꾼",
+   "used": "제8막",
+   "file": "img/scene/beacon8.png",
+   "w": 104,
+   "h": 56,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "bier",
+   "name": "주저앉은 상여",
+   "used": "제9막",
+   "file": "img/scene/bier.png",
+   "w": 127,
+   "h": 71,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "grave9",
+   "name": "파헤쳐진 봉분",
+   "used": "제9막",
+   "file": "img/scene/grave9.png",
+   "w": 66,
+   "h": 36,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "bone9",
+   "name": "해골과 지전",
+   "used": "제9막",
+   "file": "img/scene/bone9.png",
+   "w": 47,
+   "h": 26,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "shoes9",
+   "name": "흩어진 짚신과 베옷",
+   "used": "제9막",
+   "file": "img/scene/shoes9.png",
+   "w": 46,
+   "h": 20,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "official9",
+   "name": "쓰러진 문인석",
+   "used": "제9막",
+   "file": "img/scene/official9.png",
+   "w": 94,
+   "h": 51,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "fox9",
+   "name": "무덤을 파는 여우",
+   "used": "제9막",
+   "file": "img/scene/fox9.png",
+   "w": 80,
+   "h": 46,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "royal",
+   "name": "엎어진 어가",
+   "used": "제10막",
+   "file": "img/scene/royal.png",
+   "w": 130,
+   "h": 72,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl10",
+   "name": "소반 나르던 이",
+   "used": "제10막",
+   "file": "img/scene/crawl10.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "guard10",
+   "name": "호위 군사와 환도",
+   "used": "제10막",
+   "file": "img/scene/guard10.png",
+   "w": 56,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "horse10",
+   "name": "검은 말",
+   "used": "제10막",
+   "file": "img/scene/horse10.png",
+   "w": 66,
+   "h": 34,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "rail10",
+   "name": "부서진 월대 난간",
+   "used": "제10막",
+   "file": "img/scene/rail10.png",
+   "w": 100,
+   "h": 50,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "flags10",
+   "name": "찢긴 의장 깃발",
+   "used": "제10막",
+   "file": "img/scene/flags10.png",
+   "w": 92,
+   "h": 48,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "relay",
+   "name": "파발이 끊긴 역",
+   "used": "제11막",
+   "file": "img/scene/relay.png",
+   "w": 130,
+   "h": 69,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl11",
+   "name": "보따리 진 사람",
+   "used": "제11막",
+   "file": "img/scene/crawl11.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "pony11",
+   "name": "파발마",
+   "used": "제11막",
+   "file": "img/scene/pony11.png",
+   "w": 66,
+   "h": 36,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "mat11",
+   "name": "거적 두 장",
+   "used": "제11막",
+   "file": "img/scene/mat11.png",
+   "w": 67,
+   "h": 21,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "cart11",
+   "name": "부서진 수레",
+   "used": "제11막",
+   "file": "img/scene/cart11.png",
+   "w": 96,
+   "h": 50,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "tavern11",
+   "name": "길가 주막",
+   "used": "제11막",
+   "file": "img/scene/tavern11.png",
+   "w": 112,
+   "h": 60,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "pavilion",
+   "name": "불탄 정자",
+   "used": "제12막",
+   "file": "img/scene/pavilion.png",
+   "w": 130,
+   "h": 69,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl12",
+   "name": "나루 군사",
+   "used": "제12막",
+   "file": "img/scene/crawl12.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "ox12",
+   "name": "소",
+   "used": "제12막",
+   "file": "img/scene/ox12.png",
+   "w": 66,
+   "h": 34,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "boat12",
+   "name": "깨진 나룻배",
+   "used": "제12막",
+   "file": "img/scene/boat12.png",
+   "w": 74,
+   "h": 32,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "stakes12",
+   "name": "뽑힌 목책",
+   "used": "제12막",
+   "file": "img/scene/stakes12.png",
+   "w": 100,
+   "h": 50,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "net12",
+   "name": "그물과 물고기",
+   "used": "제12막",
+   "file": "img/scene/net12.png",
+   "w": 66,
+   "h": 36,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "ginseng",
+   "name": "털린 인삼 곳간",
+   "used": "제13막",
+   "file": "img/scene/ginseng.png",
+   "w": 126,
+   "h": 70,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl13",
+   "name": "갓 쓴 장사꾼",
+   "used": "제13막",
+   "file": "img/scene/crawl13.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "dog13",
+   "name": "개",
+   "used": "제13막",
+   "file": "img/scene/dog13.png",
+   "w": 33,
+   "h": 20,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "hens13",
+   "name": "닭",
+   "used": "제13막",
+   "file": "img/scene/hens13.png",
+   "w": 44,
+   "h": 23,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "wall13",
+   "name": "무너진 기와 담",
+   "used": "제13막",
+   "file": "img/scene/wall13.png",
+   "w": 108,
+   "h": 52,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "scale13",
+   "name": "깨진 저울과 장부",
+   "used": "제13막",
+   "file": "img/scene/scale13.png",
+   "w": 68,
+   "h": 38,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "rampart",
+   "name": "터진 성벽",
+   "used": "제14막",
+   "file": "img/scene/rampart.png",
+   "w": 130,
+   "h": 72,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl14",
+   "name": "깃발 든 군사",
+   "used": "제14막",
+   "file": "img/scene/crawl14.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "horse14",
+   "name": "군마",
+   "used": "제14막",
+   "file": "img/scene/horse14.png",
+   "w": 68,
+   "h": 34,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "mat14",
+   "name": "거적 두 장",
+   "used": "제14막",
+   "file": "img/scene/mat14.png",
+   "w": 69,
+   "h": 22,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "shield14",
+   "name": "부서진 방패와 화살",
+   "used": "제14막",
+   "file": "img/scene/shield14.png",
+   "w": 94,
+   "h": 50,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "camp14",
+   "name": "꺼진 화톳불과 솥",
+   "used": "제14막",
+   "file": "img/scene/camp14.png",
+   "w": 82,
+   "h": 46,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "icepost",
+   "name": "얼음에 갇힌 파수막",
+   "used": "제15막",
+   "file": "img/scene/icepost.png",
+   "w": 130,
+   "h": 74,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "crawl15",
+   "name": "파수꾼",
+   "used": "제15막",
+   "file": "img/scene/crawl15.png",
+   "w": 78,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "stag15",
+   "name": "사슴",
+   "used": "제15막",
+   "file": "img/scene/stag15.png",
+   "w": 54,
+   "h": 34,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "ice15",
+   "name": "얼음 속에 갇힌 사람",
+   "used": "제15막",
+   "file": "img/scene/ice15.png",
+   "w": 60,
+   "h": 36,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "sled15",
+   "name": "짐 썰매",
+   "used": "제15막",
+   "file": "img/scene/sled15.png",
+   "w": 88,
+   "h": 48,
+   "since": "v23.8"
+  },
+  {
+   "kind": "scene",
+   "id": "beacon15",
+   "name": "꺼진 봉수대",
+   "used": "제15막",
+   "file": "img/scene/beacon15.png",
+   "w": 98,
+   "h": 56,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "awning",
+   "name": "부러진 장대와 찢긴 차일",
+   "used": "제1막",
+   "file": "img/ruin/awning.png",
+   "w": 21,
+   "h": 28,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "jars",
+   "name": "깨진 장독",
+   "used": "제1막",
+   "file": "img/ruin/jars.png",
+   "w": 26,
+   "h": 22,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "mudfence",
+   "name": "무너진 흙담",
+   "used": "제1막",
+   "file": "img/ruin/mudfence.png",
+   "w": 30,
+   "h": 25,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "stubs",
+   "name": "부러진 대나무",
+   "used": "제2막",
+   "file": "img/ruin/stubs.png",
+   "w": 22,
+   "h": 26,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "cairn",
+   "name": "서낭당 돌무더기와 오색천",
+   "used": "제2막",
+   "file": "img/ruin/cairn.png",
+   "w": 28,
+   "h": 24,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "culms",
+   "name": "베어 묶은 대나무 단",
+   "used": "제2막",
+   "file": "img/ruin/culms.png",
+   "w": 30,
+   "h": 21,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "clawstump",
+   "name": "발톱 자국이 난 그루터기",
+   "used": "제3막",
+   "file": "img/ruin/clawstump.png",
+   "w": 21,
+   "h": 22,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "deadtree",
+   "name": "벼락 맞은 나무",
+   "used": "제3막",
+   "file": "img/ruin/deadtree.png",
+   "w": 24,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "hutpost",
+   "name": "주저앉은 산막 기둥",
+   "used": "제3막",
+   "file": "img/ruin/hutpost.png",
+   "w": 32,
+   "h": 27,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "mooring",
+   "name": "배를 매던 말뚝",
+   "used": "제4막",
+   "file": "img/ruin/mooring.png",
+   "w": 20,
+   "h": 25,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "pots",
+   "name": "물동이와 생선",
+   "used": "제4막",
+   "file": "img/ruin/pots.png",
+   "w": 28,
+   "h": 21,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "prow",
+   "name": "뱃머리",
+   "used": "제4막",
+   "file": "img/ruin/prow.png",
+   "w": 30,
+   "h": 25,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "lampstub",
+   "name": "석등 밑동",
+   "used": "제5막",
+   "file": "img/ruin/lampstub.png",
+   "w": 19,
+   "h": 21,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "budo",
+   "name": "금 간 부도",
+   "used": "제5막",
+   "file": "img/ruin/budo.png",
+   "w": 24,
+   "h": 27,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "pagoda",
+   "name": "무너진 돌탑",
+   "used": "제5막",
+   "file": "img/ruin/pagoda.png",
+   "w": 26,
+   "h": 31,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "chimney",
+   "name": "불탄 집의 굴뚝",
+   "used": "제6막",
+   "file": "img/ruin/chimney.png",
+   "w": 22,
+   "h": 28,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "well6",
+   "name": "뚜껑이 벗겨진 우물",
+   "used": "제6막",
+   "file": "img/ruin/well6.png",
+   "w": 28,
+   "h": 22,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "mudwall",
+   "name": "부적이 붙은 흙벽",
+   "used": "제6막",
+   "file": "img/ruin/mudwall.png",
+   "w": 32,
+   "h": 25,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "snowstump",
+   "name": "눈을 인 그루터기",
+   "used": "제7막",
+   "file": "img/ruin/snowstump.png",
+   "w": 21,
+   "h": 21,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "brokenpine",
+   "name": "부러진 소나무",
+   "used": "제7막",
+   "file": "img/ruin/brokenpine.png",
+   "w": 28,
+   "h": 26,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "woodpile",
+   "name": "눈 덮인 장작더미",
+   "used": "제7막",
+   "file": "img/ruin/woodpile.png",
+   "w": 29,
+   "h": 21,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "anchor",
+   "name": "나무 닻",
+   "used": "제8막",
+   "file": "img/ruin/anchor.png",
+   "w": 22,
+   "h": 28,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "rack",
+   "name": "생선 말리던 덕",
+   "used": "제8막",
+   "file": "img/ruin/rack.png",
+   "w": 30,
+   "h": 27,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "hullribs",
+   "name": "부서진 배의 늑골",
+   "used": "제8막",
+   "file": "img/ruin/hullribs.png",
+   "w": 31,
+   "h": 28,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "statue9",
+   "name": "목이 기운 문인석",
+   "used": "제9막",
+   "file": "img/ruin/statue9.png",
+   "w": 20,
+   "h": 32,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "brokenstele",
+   "name": "부러진 비석",
+   "used": "제9막",
+   "file": "img/ruin/brokenstele.png",
+   "w": 25,
+   "h": 27,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "post9",
+   "name": "넘어진 망주석",
+   "used": "제9막",
+   "file": "img/ruin/post9.png",
+   "w": 32,
+   "h": 22,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "censer",
+   "name": "다리 부러진 향로",
+   "used": "제10막",
+   "file": "img/ruin/censer.png",
+   "w": 22,
+   "h": 24,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "rankstone",
+   "name": "품계석과 깨진 드므",
+   "used": "제10막",
+   "file": "img/ruin/rankstone.png",
+   "w": 27,
+   "h": 21,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "railing",
+   "name": "월대 난간",
+   "used": "제10막",
+   "file": "img/ruin/railing.png",
+   "w": 32,
+   "h": 22,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "jangseung",
+   "name": "갈라진 장승",
+   "used": "제11막",
+   "file": "img/ruin/jangseung.png",
+   "w": 20,
+   "h": 29,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "strawstack",
+   "name": "헤쳐진 볏짚가리",
+   "used": "제11막",
+   "file": "img/ruin/strawstack.png",
+   "w": 28,
+   "h": 25,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "cartbed",
+   "name": "부서진 달구지",
+   "used": "제11막",
+   "file": "img/ruin/cartbed.png",
+   "w": 31,
+   "h": 24,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "oars",
+   "name": "꽂아 둔 노",
+   "used": "제12막",
+   "file": "img/ruin/oars.png",
+   "w": 21,
+   "h": 29,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "prow12",
+   "name": "부서진 뱃머리",
+   "used": "제12막",
+   "file": "img/ruin/prow12.png",
+   "w": 30,
+   "h": 25,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "stakes",
+   "name": "목책 토막",
+   "used": "제12막",
+   "file": "img/ruin/stakes.png",
+   "w": 32,
+   "h": 26,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "millstone",
+   "name": "깨진 맷돌",
+   "used": "제13막",
+   "file": "img/ruin/millstone.png",
+   "w": 22,
+   "h": 19,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "gatepost",
+   "name": "대문 기둥과 문짝",
+   "used": "제13막",
+   "file": "img/ruin/gatepost.png",
+   "w": 28,
+   "h": 29,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "tilewall",
+   "name": "기와 담",
+   "used": "제13막",
+   "file": "img/ruin/tilewall.png",
+   "w": 32,
+   "h": 26,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "spears14",
+   "name": "엇갈려 세운 창",
+   "used": "제14막",
+   "file": "img/ruin/spears14.png",
+   "w": 22,
+   "h": 29,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "shields",
+   "name": "깨진 방패",
+   "used": "제14막",
+   "file": "img/ruin/shields.png",
+   "w": 27,
+   "h": 27,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "merlon",
+   "name": "성가퀴",
+   "used": "제14막",
+   "file": "img/ruin/merlon.png",
+   "w": 31,
+   "h": 25,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "icecrack",
+   "name": "솟은 얼음",
+   "used": "제15막",
+   "file": "img/ruin/icecrack.png",
+   "w": 22,
+   "h": 30,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "icelog",
+   "name": "얼음에 박힌 통나무",
+   "used": "제15막",
+   "file": "img/ruin/icelog.png",
+   "w": 30,
+   "h": 23,
+   "since": "v23.8"
+  },
+  {
+   "kind": "ruin",
+   "id": "beacon",
+   "name": "꺼진 봉수대",
+   "used": "제15막",
+   "file": "img/ruin/beacon.png",
+   "w": 32,
+   "h": 27,
+   "since": "v23.8"
   }
  ]
 };

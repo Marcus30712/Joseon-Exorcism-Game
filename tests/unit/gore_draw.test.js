@@ -158,14 +158,14 @@
     }
   }
 
-  // 5. 나무와 바위에 튄 피: 막마다의 물건
+  // 5. 나무와 바위에 튄 피: 막마다의 물건(v23.8 무너진 토막으로 바뀐 것은 scene_ruins가 본다)
   for (const st of [0, 1, 2, 3, 4, 6, 8, 9, 13, 14]) {
     start(st);
     let p = null;
     for (let ty = 3; ty < 90 && !p; ty++)
       for (let tx = 3; tx < 90 && !p; tx++) {
         const o = obstAt(tx, ty);
-        if (o) p = {o, k: tx + ':' + ty};
+        if (o && !scRuinAt(vfxSi(), tx, ty, o)) p = {o, k: tx + ':' + ty};
       }
     G.P.x = p.o.x + 60;
     G.P.y = p.o.y + 20;

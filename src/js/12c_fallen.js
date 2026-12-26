@@ -22,6 +22,8 @@ const trState = () => ({
   due: [], // 땅에 새길 차례를 기다리는 자국
   blood: new Map(), // 땅 조각마다 새긴 자국
   splat: {}, // 나무와 바위에 튄 피
+  flown: {}, // v23.8 날아간 새
+  fled: {}, // v23.8 달아난 짐승
   gory: 0, // 옷에 피가 튄 횟수
   wet: 0, // 남은 젖은 발자국
   wetC: TRB,
@@ -706,4 +708,5 @@ function drawFallen(cx, cy) {
   }
   b.globalAlpha = 1;
   blEmbers(cx, cy);
+  scLive(cx, cy); // v23.8 새와 짐승, 파리
 }
