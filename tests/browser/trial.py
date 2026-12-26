@@ -37,7 +37,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{fullLock();" + RUN % 'normal' + "openTavern();}"); pg.wait_for_timeout(700)
     pg.tap("#pick1"); pg.wait_for_timeout(900); ok("다섯 막을 끝까지" in pg.locator("#overTitle").inner_text(), "결과 제목 " + pg.locator("#overTitle").inner_text()); wide(pg, "결과"); shot(pg, "7-마침")
     # 4. 설화: 이미 연 『지하국대적』·『바리공주』도 잠김
-    pg.evaluate("()=>{goHome();meta.tale.frag={woochi:3,jiha:1,bari:3};selChar='seonbi';prep.mode='tale';openPrep();}"); pg.wait_for_timeout(300)
+    pg.evaluate("()=>{goHome();meta.tale.frag={woochi:3,jiha:1,bari:3};selChar='seonbi';prep.mode='tale';openPrep();prepOpen('tale');}"); pg.wait_for_timeout(300)
     ok(pg.evaluate("()=>[...document.querySelectorAll('#taleList button')].map(b=>b.disabled).join()") == "false,true,true", "전우치전만 고를 수 있음"); wide(pg, "설화"); shot(pg, "8-설화")
     # 5. PC · 좁은 휴대폰 · 눕힌 휴대폰 · 간체
     for n, w, h, ph, loc in (("9-PC", 1280, 720, False, 'ko-KR'), ("10-좁은", 320, 568, True, 'ko-KR'), ("11-눕힌", 844, 390, True, 'ko-KR'), ("12-간체", 390, 760, True, 'zh-CN')):

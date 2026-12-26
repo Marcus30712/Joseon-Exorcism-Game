@@ -338,6 +338,60 @@
     );
     reset();
   }
+  // 12. 칸 그림 일곱: 16×16을 벗어나지 않고, 저마다 다르고, 어두운 칸(안 고름)과 한지 칸(고름) 어디에 놓여도 테두리가 보인다
+  if (typeof PREP_ART === 'object') {
+    const pic = {},
+      lum = c => {
+        const f = i => {
+          const v = parseInt(c.slice(i, i + 2), 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * f(1) + 0.7152 * f(3) + 0.0722 * f(5);
+      },
+      gap = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    for (const k of ['mode', 'tale', 'diff', 'curse', 'ks', 'pae', 'hyung']) {
+      if (!PREP_ART[k]) {
+        ok(false, k + ': 그림이 없음');
+        continue;
+      }
+      const px = Array(256).fill('');
+      let out = 0;
+      PREP_ART[k]((x, y, w, h, c) => {
+        for (let j = y; j < y + h; j++)
+          for (let i = x; i < x + w; i++) i < 0 || j < 0 || i > 15 || j > 15 ? out++ : (px[j * 16 + i] = c);
+      });
+      pic[k] = px.join();
+      ok(out === 0, `${k}: 칸 밖에 ${out}점`);
+      ok(
+        px.filter(Boolean).length > 80 && new Set(px).size >= 8,
+        `${k}: 그림이 비었거나 밋밋함 ${px.filter(Boolean).length} · ${new Set(px).size}`
+      );
+      const at = (i, j) => (i < 0 || j < 0 || i > 15 || j > 15 ? '' : px[j * 16 + i]),
+        edge = px.filter(
+          (c, n) =>
+            c &&
+            [
+              [1, 0],
+              [-1, 0],
+              [0, 1],
+              [0, -1]
+            ].some(([a, b]) => !at((n % 16) + a, ((n / 16) | 0) + b))
+        );
+      for (const [n, bg] of [
+        ['어두운 칸', '#14101c'],
+        ['한지 칸', '#ece2c8']
+      ]) {
+        const see = edge.filter(c => gap(lum(c), lum(bg)) >= 1.35).length / edge.length;
+        ok(see >= 0.7, `${k}: ${n}에서 테두리가 ${Math.round(see * 100)}%만 보임`);
+      }
+    }
+    ok(new Set(Object.values(pic)).size === 7, '같은 그림이 있음');
+    const p0 = {...prepPics};
+    for (const k in PREP_ART) prepPics[k] = 'pic-' + k;
+    renderPrep();
+    for (const x of prepBoard()) ok($('#prepTabs').innerHTML.includes(`src="pic-${x.k}"`), '칸에 그림이 없음: ' + x.k);
+    Object.assign(prepPics, p0);
+  } else ok(false, 'PREP_ART: 칸 그림이 없음');
   if (fails.length) {
     console.log(`FAIL prep_board (${fails.length})\n  ` + fails.join('\n  '));
     process.exitCode = 1;
