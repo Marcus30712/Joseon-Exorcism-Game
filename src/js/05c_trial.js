@@ -121,20 +121,39 @@ function openCode(next) {
   $('#codeBack').onclick = () => openTrialEnd(next);
   show('code');
 }
-/* 시작 화면의 칸 */
+/* 시작 화면의 한 줄(v23.9 접어 두었다가 누르면 코드 칸이 펴진다) */
 function renderCode() {
   const f = fullOn();
   $('#codeBox').hidden = f;
   $('#fullBox').hidden = !f;
+  $('#codeMsg').textContent = !f && $('#codeMsg').textContent ? CODE_BAD() : ''; // 틀렸다는 알림이 뜬 채 언어를 바꾸면 그 언어로
 }
+function codeFold(shut) {
+  $('#codePane').hidden = shut;
+  $('#codeOpen').setAttribute('aria-expanded', String(!shut));
+  if (shut) $('#codeMsg').textContent = '';
+}
+/* 편 칸과 알림이 화면 아래로 숨지 않게 */
+function codeSeen() {
+  const p = $('#codePane');
+  if (p.scrollIntoView) p.scrollIntoView({block: 'nearest'});
+}
+$('#codeOpen').onclick = () => {
+  codeFold(!$('#codePane').hidden);
+  if ($('#codePane').hidden) return;
+  if ($('#codeIn').focus) $('#codeIn').focus();
+  codeSeen();
+};
 $('#codeGo').onclick = () => {
   const good = tryCode($('#codeIn').value);
   $('#codeMsg').textContent = good ? '' : CODE_BAD();
   if (good) {
     $('#codeIn').value = '';
+    codeFold(true);
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  }
+  } else codeSeen();
   renderCode();
+  fitTitle();
 };
 for (const [i, b] of [
   ['#codeIn', '#codeGo'],

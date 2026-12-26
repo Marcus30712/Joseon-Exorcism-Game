@@ -22,12 +22,12 @@ with sync_playwright() as p:
             pg.evaluate("()=>{" + js + "G.P.hp=G.P.maxHp=1e7;for(let i=0;i<60&&modal;i++){if(modal==='scene')sceneNext();else show(null);}for(let i=0;i<120;i++)frame(100000+i*16);}")
             tag = f'{vname} {mode}'
             pg.evaluate("()=>{if(modal)show(null);openPause();openSettings('pause');}")
-            pg.select_option('#setLang', 'zh'); pg.wait_for_timeout(150); pg.click('#setBack'); pg.wait_for_timeout(150)
+            pg.click('#setLang + .seg button[value="zh"]'); pg.wait_for_timeout(150); pg.click('#setBack'); pg.wait_for_timeout(150)
             t = pg.evaluate(GRAB); h = [l for l in t.split('\n') if HAN.search(l)]
             if not t.strip(): fails.append(f'{tag}: 일시정지 화면이 비어 있음')
             if h: fails.append(f'{tag} 간체로 바꾼 뒤 한글: ' + ' / '.join(x[:40] for x in h[:4]))
             pg.evaluate("()=>{show(null);for(let i=0;i<3;i++)frame(200000+i*16);openPause();openSettings('pause');}")
-            pg.select_option('#setLang', 'ko'); pg.wait_for_timeout(150); pg.click('#setBack'); pg.wait_for_timeout(150)
+            pg.click('#setLang + .seg button[value="ko"]'); pg.wait_for_timeout(150); pg.click('#setBack'); pg.wait_for_timeout(150)
             t = pg.evaluate(GRAB); z = [w for w in ZHW if w in t]
             if z: fails.append(f'{tag} 한국어로 되돌린 뒤 간체 낱말: ' + ', '.join(z))
             if errs: fails.append(f'{tag} 페이지 오류: {errs[:2]}')

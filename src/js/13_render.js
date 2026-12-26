@@ -1119,11 +1119,7 @@ function render() {
     b.setTransform(hk, 0, 0, hk, 0, 0);
   } // v17.1 2배 정밀이면 게임 좌표를 2배로 그린다
   b.imageSmoothingEnabled = false;
-  if (!G) {
-    drawTitleBg();
-    blit();
-    return;
-  }
+  if (!G) return drawTitleBg(); // v23.9 배경은 화면에 바로(12j_title_night.js)
   bossWarm(); // v23.2 이 막 보스의 그림을 한 장면에 한 장씩 미리
   const P = G.P;
   let cx = R(P.x - W / 2),
@@ -1887,24 +1883,6 @@ function render() {
     ctx.restore();
   }
 }
-let titleT = 0;
-function drawTitleBg() {
-  titleT += 0.016;
-  b.fillStyle = '#15121a';
-  b.fillRect(0, 0, W, H);
-  for (let i = 0; i < 40; i++) {
-    const x = (hash(i, 1) * W + titleT * 6 * (0.3 + hash(i, 2))) % W,
-      y = hash(i, 3) * H + Math.sin(titleT + i) * 4;
-    b.fillStyle = i % 3 ? 'rgba(143,211,255,0.5)' : 'rgba(224,176,72,0.5)';
-    b.fillRect(R(x), R(y), 1, 1);
-  }
-  b.fillStyle = '#0d0b10';
-  b.beginPath();
-  b.moveTo(0, H);
-  for (let x = 0; x <= W; x += 8) b.lineTo(x, H * 0.72 + Math.sin(x * 0.03) * 10 + Math.sin(x * 0.011) * 14);
-  b.lineTo(W, H);
-  b.fill();
-}
 function blit() {
   if (!buf.width || !buf.height || !cvs.width || !cvs.height) return;
   ctx.imageSmoothingEnabled = false;
@@ -2063,7 +2041,7 @@ function perfWatch(raw) {
       entOff = true;
       pm.slow = 0;
       resize();
-      toast(_t('화면이 느려져 캐릭터·요괴 크기를 기본으로 돌렸다 (설정에서 변경)'));
+      toast(_t('느려져서 크기 2배를 껐다 (설정 → 「화면」)'));
       return;
     } // v17.1 먼저 2배 정밀을 끈다
     if (pm.slow >= 3) {
@@ -2071,7 +2049,7 @@ function perfWatch(raw) {
       applyPerf();
       resize();
       while (G.fx.length > CAP.p) G.fx.shift();
-      toast(_t('화면이 느려져 절약 모드로 바꿨다 (설정에서 변경)'));
+      toast(_t('느려져서 절약 모드를 켰다 (설정 → 「화면」)'));
     }
   }
 }

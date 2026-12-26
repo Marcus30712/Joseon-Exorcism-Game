@@ -18,15 +18,13 @@
     normSet();
     ok(meta.set.gore === v, `고른 값(${v})은 그대로`);
   }
-  // 2. 설정 창의 칸: 「분위기 효과」 바로 아래, 세 가지
+  // 2. 설정 창의 칸: 「화면」 탭의 「효과」 묶음에 「분위기 효과」와 나란히(v23.9), 세 가지
   const sh = fs.readFileSync('src/shell.html', 'utf8'),
-    i = sh.indexOf('id="setVfx"'),
-    j = sh.indexOf('id="setGore"'),
-    k = sh.indexOf('id="setRefine"');
-  ok(i > 0 && j > i && k > j, '설정 칸이 「분위기 효과」 아래에 없음');
+    grp = ((sh.match(/id="pane-view"[\s\S]*?id="pane-save"/) || [''])[0].match(/<h3>효과<\/h3>[\s\S]*?<h3>/) || [''])[0];
+  ok(grp.includes('id="setGore"') && grp.includes('id="setVfx"'), '설정 칸이 「화면」 탭의 「효과」 묶음에 없음');
   ok(
-    /<label>시체와 핏자국\s*<select id="setGore"><option value="off">끔<\/option><option value="on">보통<\/option><option value="max">진하게<\/option><\/select>/.test(
-      sh
+    /<span class="nm">시체와 핏자국<\/span><select id="setGore"><option value="off">끔<\/option><option value="on">보통<\/option><option value="max">진하게<\/option><\/select>/.test(
+      grp
     ),
     '설정 칸의 글과 값'
   );

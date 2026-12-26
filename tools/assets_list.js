@@ -1,5 +1,5 @@
 /* 에셋 도감 v20.8 · 그릴 목록과 그리는 법 (게임 페이지 위에 얹어 실행 — 게임 코드는 건드리지 않음)
-   assetList()      → [{kind, id, name, readme, scale, draw}]  draw.t: 'spr'(도트) | 'url'(게임이 이미 그린 그림 주소: 아이콘·휘장) | 'seal'(도장 글자, 도움말 hseal과 같은 그림) | 'ground'(막 바닥) | 'scene'(장면과 토막)
+   assetList()      → [{kind, id, name, readme, scale, draw}]  draw.t: 'spr'(도트) | 'url'(게임이 이미 그린 그림 주소: 아이콘·휘장) | 'seal'(도장 글자, 도움말 hseal과 같은 그림) | 'ground'(막 바닥) | 'scene'(장면과 토막) | 'title'(시작 화면의 풍경과 단추 그림)
    assetCanvas(a, refined) → 캔버스('url'만 null — assetURL로) · refined: 그림 다듬기 켬(variants의 ref), 끔(raw)
    쓰는 게임 함수·표: charSpr·variants(raw/ref)·ESPR·PSPR·GNPC·SKY·ICS·ICON·taskBadge·shieldSpr·PROP·CHARS·EN·WD·PD·TASKS·BLESS·CALL·DUO·duoG·SEALS·TEMPER·VARIANTS·PATHS·GIFTS·DKB·KS·NPCS·ULT·ANOM·GRADES·STAGES */
 const ASSET_KINDS = [
@@ -33,8 +33,14 @@ const ASSET_KINDS = [
   ['grade', '요괴 등급', 'grade', 1],
   ['ground', '막 바닥', null, 2],
   ['scene', '막마다의 장면', null, 2], // v23.8
-  ['ruin', '무너진 토막', null, 3]
+  ['ruin', '무너진 토막', null, 3],
+  ['title', '시작 화면', null, 1] // v23.9
 ];
+/* v23.9 시작 화면의 그림. 단추 그림의 이름표는 MENU_ART의 열쇠 */
+const TITLE_NAMES = {
+  night: '한양의 밤(휴대폰)', wide: '한양의 밤(넓은 화면)', moon: '보름달과 방아 찧는 토끼', lamp: '청사초롱',
+  hub: '본부: 초롱을 건 대문', book: '퇴마록: 실로 꿰맨 옛 책', arch: '기록관: 책가도의 서가', dojo: '수련 도장: 활 과녁', home: '도움말의 기와집'
+};
 /* v23.8 장면과 토막의 이름. 게임 화면에는 나오지 않아 표(SC_SCENE · SC_RUIN)에는 주석으로만 있다 */
 const SCENE_NAMES = {
   stall: '주저앉은 가게', crawl1: '기어간 포졸', ox1: '소달구지와 누렁소', mat1: '거적과 초롱', soup1: '엎어진 국밥솥', coop1: '닭장과 떠돌이 개', bamboo: '돌아오지 못한 길손', crawl2: '약초꾼',
@@ -125,6 +131,7 @@ function assetList() {
   STAGES.forEach((S, i) => add('ground', i + 1, `제${i + 1}막 ${S.name || S.n || ''}`.trim(), {t: 'ground', st: i}, {used: `제${i + 1}막`}));
   for (const [kind, T] of [['scene', SC_SCENE], ['ruin', SC_RUIN]])
     T.forEach((L, si) => L.forEach((s, i) => add(kind, s.id, SCENE_NAMES[s.id], {t: 'scene', ruin: kind === 'ruin', si, i}, {used: `제${si + 1}막`, since: 'v23.8'})));
+  for (const k of ['night', 'wide', 'moon', 'lamp', ...Object.keys(MENU_ART)]) add('title', k, TITLE_NAMES[k], {t: 'title', k}, {used: '시작 화면', since: 'v23.9'});
   return L;
 }
 /* 다듬기 끔(raw)·켬(ref)을 설정과 상관없이 직접 고름 */
@@ -171,6 +178,15 @@ function assetCanvas(a, refined) {
     x.fillRect(0, 0, s.w, s.h);
     x.drawImage(g.canvas(s.dim), 0, 0);
     return c;
+  }
+  if (d.t === 'title') {
+    if (MENU_ART[d.k]) return ntPix(16, 16, MENU_ART[d.k]);
+    const [W, H] = d.k === 'wide' ? [427, 240] : [195, 332],
+      c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    ntDraw(c.getContext('2d'), W, H, 3, {moon: ntMoon(W, H, 0, 0, 0), a: 1});
+    return d.k === 'moon' ? ntMoonPic(20) : d.k === 'lamp' ? NT.lamp : c;
   }
   const s = assetSpr(d);
   if (!s) return null;

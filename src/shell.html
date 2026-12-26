@@ -27,7 +27,6 @@
 }
 [hidden]{display:none!important}
 html:lang(zh-CN){--f-disp:"Noto Serif SC","Song Myung","Noto Serif CJK SC",serif;--f-body:"Noto Sans SC","Gowun Dodum","PingFang SC","Microsoft YaHei",sans-serif}
-.langsw{display:flex;gap:6px;justify-content:center;margin:0 0 6px}.langsw .btn{min-width:72px}.langsw .btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 *,*::before,*::after{box-sizing:border-box}
 img{max-width:100%}
 html,body{margin:0;height:100%;overflow:hidden;font-size:14px;background:var(--ink);color:var(--hanji);font-family:var(--f-body);-webkit-user-select:none;user-select:none;touch-action:none}
@@ -98,6 +97,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @keyframes tst{0%{opacity:0;transform:translateY(8px) scale(1.06)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 
 #overlay{position:fixed;inset:0;background:rgba(10,8,14,.74);overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding-block:max(24px,env(safe-area-inset-top,0px));padding-inline:16px}
+#overlay:has(#title:not([hidden])){background:linear-gradient(rgba(10,8,14,.12),rgba(10,8,14,.34) 55%,rgba(10,8,14,.5))} /* v23.9 뒤의 한양의 밤(12j_title_night.js)이 비쳐 보이게 */
 .screen{width:100%;max-width:920px;margin-block:auto;display:flex;flex-direction:column;gap:18px;padding-block:12px}
 .screen h1,.screen h2{font-family:var(--f-disp);font-weight:400;text-wrap:balance;margin:0;text-align:center}
 .screen h1{font-size:clamp(44px,10vw,84px);letter-spacing:.06em;color:var(--hanji);line-height:1}
@@ -105,30 +105,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .screen h2{font-size:clamp(26px,5vw,38px)}
 .eyebrow{font:11px var(--f-pix);letter-spacing:.2em;color:var(--gold);text-align:center;text-transform:uppercase}
 .lede{color:var(--dim);text-align:center;margin:0;font-size:15px;line-height:1.5}
-.chars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-@media (max-width:1100px){.chars{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:620px){.chars{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ch{position:relative;text-align:left;background:var(--hanji);color:var(--sumi);border:0;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 #00000055;transition:transform .12s;min-width:0}
-.ch:hover{transform:translateY(-2px)}
-.ch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--red),4px 4px 0 #00000055}
-.ch.locked{background:#3a3238;color:var(--dim);cursor:not-allowed}
-.ch.locked img{filter:brightness(0) opacity(.5)}
-.ch img{width:84px;height:auto;image-rendering:pixelated;align-self:center;margin-right:16px}
 .seal{display:inline-grid;place-items:center;background:var(--red);color:var(--hanji);font-family:var(--f-disp);border-radius:3px;flex:none}
-.ch .seal{position:absolute;right:10px;top:10px;width:30px;height:30px;font-size:20px}
-.ch b{font:24px var(--f-disp);font-weight:400}
-.ch .trait{font-size:12px;color:#7a2a1e;font-weight:700}
-.ch.locked .trait{color:var(--gold)}
-.ch p{margin:0;font-size:13px;line-height:1.45;color:#4a3f38}
-.ch.locked p{color:var(--dim)}
-.ch .path{font-size:11px;color:#2f6b5a;border-top:1px dashed #b9a98a;padding-top:6px;line-height:1.55}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn{background:var(--red);border:0;color:var(--hanji);padding:12px 26px;font:20px var(--f-disp);box-shadow:3px 3px 0 #00000066;min-width:150px}
 .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--hanji)}
 .btn.small{min-width:0;padding:8px 16px;font-size:16px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .hint{font-size:12px;color:var(--dim);text-align:center;margin:0;line-height:1.6}
-.hint.gorenote{margin-top:-8px;color:#d6a596;font-size:13px}
+.hint.gorenote{color:#d6a596;font-size:13px}
 .hint kbd,.cards kbd,.tools kbd{font:10px var(--f-pix);border:1px solid var(--line);padding:1px 4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
 .card{position:relative;background:var(--hanji);color:var(--sumi);border:0;text-align:left;padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:4px 4px 0 #00000055;min-width:0}
@@ -276,11 +260,6 @@ button.adv:hover{background:#fff6e2}
 .dgrid .mon div.forms{min-height:104px;padding:6px}
 .dgrid .mon .forms img{zoom:1}
 .credit{font-size:12px;color:var(--dim);text-align:center;margin:0}
-.setlist{display:flex;flex-direction:column;gap:10px}
-.setlist label{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--hanji);color:var(--sumi);padding:12px 14px;font-size:15px}
-.setlist input[type=range]{width:min(220px,50vw);accent-color:var(--red)}
-.setlist input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
-.setlist select{font:14px var(--f-body);padding:4px 8px}
 .help{display:flex;flex-direction:column;gap:12px}
 .hcard{background:var(--hanji);color:var(--sumi);padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 4px 0 #00000055;min-width:0}
 .hcard h3{font:22px var(--f-disp);font-weight:400;margin:0;display:flex;gap:8px;align-items:center}
@@ -289,7 +268,6 @@ button.adv:hover{background:#fff6e2}
 .hcard ul,.hcard ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:3px}
 .hcard b{font-weight:700}
 .hcard small{color:#6b5f52}
-.diagbox{display:flex;flex-direction:column;gap:6px;margin-top:6px}.diagbox .hint.ok{color:#9fd8a8}.homesteps{text-align:left;margin:0;padding-left:1.4em;line-height:1.6}details.diagbox{display:block}details.diagbox>*{margin-top:6px}details.diagbox summary{cursor:pointer}.diagbox textarea{width:100%;box-sizing:border-box;min-height:64px;resize:vertical;font:11px/1.4 ui-monospace,monospace;background:#1a1418;color:var(--hanji);border:1px solid #4a3a40;padding:6px;-webkit-user-select:text;user-select:text}
 .hrow{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;border-top:1px dashed #c9b998;padding-top:8px}
 .hrow.wide{grid-template-columns:84px 1fr}.hrow.wide .ic{width:84px;height:60px;padding:0;background:#2a2620}.hrow.wide .ic img{width:84px;height:60px}
 .hcard .hrow:first-of-type{border-top:0;padding-top:0}
@@ -301,11 +279,9 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .looks img{width:62px;image-rendering:pixelated;background:#2a2228;padding:3px}
 .looks figcaption{font-size:10px;color:#6b5f52;max-width:56px;text-align:center;line-height:1.2}
 .tag{display:inline-block;font:10px var(--f-pix);padding:1px 5px;background:var(--sumi);color:var(--hanji);vertical-align:middle}
-#diffChips button,#titleDiffChips button{font:15px var(--f-disp);min-width:76px}
-.titlediff{display:flex;flex-direction:column;gap:6px;align-items:center}
+#diffChips button{font:15px var(--f-disp);min-width:76px}
 .codebox{display:flex;flex-direction:column;gap:6px;align-items:center;width:100%;max-width:330px;margin:0 auto}
 .codebox[hidden]{display:none}
-.codebox>span{font:13px var(--f-disp);color:var(--gold)}
 .codebox .cf{display:flex;gap:8px;width:100%}
 .codebox .hint{margin:0;text-align:center}
 .codebox .bad{color:#ff9a8a;min-height:1.3em}
@@ -313,7 +289,6 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .codein{flex:1;min-width:0;height:44px;box-sizing:border-box;background:#17121a;border:1px solid #4a3a30;border-radius:0;color:#efe6d2;font-size:16px;font-family:inherit;padding:0 12px;text-align:center;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
 .codein:focus{outline:2px solid var(--gold);outline-offset:1px}
 .codebox .btn.small{height:44px}
-.titlediff span{font:13px var(--f-disp);color:var(--gold)}
 .slot.pet{border-color:#d8862a}
 .sthead{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0}
 .sthead .pic{width:84px;flex:none;display:grid;place-items:center;background:#2a2228;padding:6px 0}
@@ -362,7 +337,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .rec h4{margin:0;font:16px var(--f-disp);font-weight:400;color:#7a2a1e}
 .rec strong{font:24px var(--f-pix);color:var(--sumi)}
 .rec p{margin:0;font-size:12px;line-height:1.45;color:#3a302a}
-.rec.none{opacity:.6}
+.rec.none{background:#948e82}.rec.none h4{color:#471813}.rec.none p{color:#27201f}
 .when{color:#6b5f52 !important;font-size:11px !important}
 .mini{display:flex;flex-wrap:wrap;gap:3px}
 .mini .m{position:relative;width:22px;height:22px;background:#2a2228;display:grid;place-items:center}
@@ -383,7 +358,150 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .upg2{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .upg2 button{min-width:0 !important;padding:4px 8px !important;font:11px var(--f-pix) !important;background:#d9ccb0 !important;color:var(--sumi) !important}
 .upg2 button[aria-pressed="true"]{background:var(--red) !important;color:var(--hanji) !important}
-@media (prefers-reduced-motion:reduce){.achv{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}.ch{transition:none}}
+@media (prefers-reduced-motion:reduce){.achv{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}}
+/* ── v23.9 시작 화면 한 장 (움직임은 10c_tidy.js · 뒤의 한양의 밤은 12j_title_night.js) ── */
+#title{max-width:560px;gap:13px;padding-block:0}
+#overlay:has(#title:not([hidden])){padding-block:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px))}
+.ttop{display:flex;justify-content:space-between;align-items:stretch;gap:8px}
+.tlinks{display:flex;gap:6px;margin-left:auto}
+.tlink{height:34px;padding:0 13px;border:1px solid #4a4258;background:#14101cd0;color:var(--hanji);font:15px var(--f-disp)}
+.seg,.langsw{display:inline-flex;border:1px solid #4a4258;background:#14101cd0}
+.seg button,.langsw .btn{min-width:44px;height:32px;padding:0 11px;border:0;background:transparent;color:var(--dim);font:13px/1.1 var(--f-body);letter-spacing:0}
+.seg button[aria-pressed="true"]{background:var(--red);color:#fff}
+.langsw .btn[aria-pressed="true"]{background:#3a3040;color:var(--gold)}
+#title h1{font-size:44px;letter-spacing:.05em;white-space:nowrap;text-shadow:0 2px 0 #000,0 0 22px #00000088}
+#title .eyebrow{margin-top:-2px;font:15px var(--f-disp);letter-spacing:.62em;text-indent:.62em;white-space:nowrap;text-shadow:0 1px 0 #000,0 0 8px #000}
+.l-zh,html:lang(zh-CN) .l-ko{display:none}
+html:lang(zh-CN) .l-zh{display:inline}
+html:lang(zh-CN) #title .eyebrow{font-size:13px;letter-spacing:.2em;text-indent:.2em}
+#title .lede,#title .hint,.titlediff>span{text-shadow:0 1px 0 #000,0 0 8px #000}
+#title .lede,#title .hint,.charcard p{word-break:keep-all;overflow-wrap:anywhere}
+#title .lede,#title .diffdesc{text-wrap:balance}
+.updbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 6px 5px 10px;border:1px solid var(--gold);background:#1c1420e0;font-size:13px}
+.updbar .btn{flex:none;min-width:0;min-height:32px;padding:4px 12px;font-size:14.5px;box-shadow:none}
+/* 퇴마사 고르기: 얼굴 일곱과, 보고 있는 퇴마사의 한지 카드(두 겹 테 · 왼쪽 아래 낙관) */
+.faces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.face{position:relative;height:72px;border:0;padding:0;display:grid;place-items:center;overflow:hidden;background:#dccfb2;box-shadow:2px 2px 0 #00000055}
+.face:hover{background:#e8dcc0}
+.face img{height:50px;width:auto;max-width:none;image-rendering:pixelated}
+.face.locked{background:#3a3238}
+.face.locked:hover{background:#463d44}
+.face.locked img{filter:brightness(0) opacity(.5)}
+.face.locked::after{content:"";position:absolute;right:5px;bottom:5px;width:10px;height:8px;background:var(--gold);box-shadow:0 -4px 0 -1px #3a3238,0 -4px 0 1px var(--gold)}
+.face[aria-pressed="true"]{background:#f3ead3;box-shadow:0 0 0 3px var(--red)}
+.face.locked[aria-pressed="true"]{background:#5a5058}
+.charcard,.setbox{position:relative;color:var(--sumi);background:linear-gradient(180deg,#f3ead3,#e6dabd);box-shadow:0 0 0 1px #2a2218,4px 4px 0 #00000066}
+.charcard::after,.setbox::after{content:"";position:absolute;inset:5px;border:1px solid #8a744a66;outline:1px solid #8a744a2e;outline-offset:2px;pointer-events:none}
+.charcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 10px;align-items:center;padding:11px 13px 11px 9px}
+.charcard img{width:80px;height:auto;image-rendering:pixelated;justify-self:center}
+.charcard.locked img{filter:brightness(0) opacity(.45)}
+.charcard .seal{position:absolute;left:12px;bottom:11px;z-index:1;width:19px;height:19px;font-size:12.5px;line-height:19px}
+.charcard.locked .seal{opacity:.55}
+.ccs{display:grid;min-width:0}
+.ccs .cc{grid-area:1/1;align-self:center;min-width:0;visibility:hidden}
+.ccs .cc.on{visibility:visible}
+.charcard h3{margin:0;font:24px/1.1 var(--f-disp);display:flex;gap:3px 9px;align-items:baseline;flex-wrap:wrap}
+.charcard h3 i{font:700 12px/1.3 var(--f-body);color:#7a2a1e}
+.charcard p{margin:5px 0 0;font-size:13px;line-height:1.45;color:#4a3f38}
+.charcard .path{margin-top:6px;padding-top:5px;border-top:1px dashed #b9a98a;font-size:11.5px;line-height:1.55;color:#2f6b5a}
+.charcard .way{display:block}
+@media (max-width:379px){.charcard .way{display:inline-block;margin-right:9px}.charcard .way span{display:none}} /* 좁은 화면: 갈래 둘을 끝 이름만 한 줄에 */
+.titlediff{display:flex;align-items:center;gap:10px}
+.titlediff>span{font:14px var(--f-disp);color:var(--gold);white-space:nowrap}
+.titlediff .seg{flex:1}
+.titlediff .seg button{flex:1;min-width:0;height:36px;font:15px var(--f-disp)}
+#title .diffdesc{margin-top:-6px}
+.btn.go{width:100%;min-width:0;height:54px;padding:0;font-size:24px}
+.tmenu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{height:66px;padding:0 3px;border:1px solid #4a4258;background:#14101cd0;color:var(--hanji);font:14px/1.05 var(--f-disp);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.tlink:hover,.tile:hover{border-color:#7a6e8c;background:#1e182ad8}
+.tile img{width:28px;height:28px;image-rendering:pixelated}
+.oneline{border:1px solid #4a4258;background:#14101cd0;font-size:13px;color:var(--dim)}
+.oneline .ol{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:38px;padding:0 12px}
+.oneline em{font-style:normal;color:var(--gold)}
+.lnk{border:0;background:none;color:var(--hanji);font:13px var(--f-body);height:38px;padding:0 0 0 10px}
+.lnk::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 8px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.lnk[aria-expanded="true"]::after{margin-bottom:-1px;transform:rotate(225deg)}
+.oneline .codebox{max-width:none;padding:6px 12px 12px}
+.tfoot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 8px;background:#0f0c14a0}
+.tfoot .coinline{min-width:0;overflow:hidden;font:12px/1.5 var(--f-body);color:#b8ac9a;text-align:left}
+.tfoot .ver{white-space:nowrap;opacity:1}
+.dots{display:flex;flex-wrap:wrap;margin-left:-14px} /* 「·」마다 통째로 다음 줄로. 줄 머리의 가운뎃점은 밖으로 밀려 보이지 않는다 */
+.dots>span{white-space:nowrap}
+.dots>span::before{content:"·";display:inline-block;width:14px;text-align:center}
+/* 한 장에 담기: 넉넉한 화면은 소개 글과 난이도 설명까지. 넘치면 fitTitle(10c_tidy.js)이 재어서 f1 → f2 → f3을 차례로 붙인다 */
+@media (min-width:480px){#title h1{font-size:54px}}
+#title.f1 .diffdesc,#title.f2 .lede{display:none}
+#title.f2{gap:10px}
+#title.f2 h1{font-size:44px}
+#title.f2 .face{height:66px}
+#title.f3{gap:8px}
+#title.f3 h1{font-size:42px}
+#title.f3 .tlink{height:32px}
+#title.f3 .updbar{padding-block:3px;font-size:12px}
+#title.f3 .face{height:58px}
+#title.f3 .face img{height:46px}
+#title.f3 .charcard{padding-block:8px}
+#title.f3 .titlediff .seg button{height:34px}
+#title.f3 .btn.go{height:48px}
+#title.f3 .tile{height:57px;gap:3px}
+#title.f3 .oneline .ol{min-height:34px}
+#title.f3 .oneline .lnk{height:34px}
+#title.f3 .tfoot{padding-block:2px}
+#title.f3 .tfoot .coinline{line-height:1.4}
+/* ── v23.9 설정 네 묶음 (움직임은 10c_tidy.js) ── */
+#settings{max-width:560px;gap:10px;padding-block:0;margin-block:0 auto}
+#overlay:has(#settings:not([hidden])){padding-block:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px))}
+/* 내려도 따라오는 머리. 붙는 자리는 덮개의 안쪽 여백(아이폰 상태 막대만큼) 아래라, 그 위로 비치는 내용은 ::before로 가린다 */
+.sethead{position:sticky;top:0;z-index:3;display:flex;flex-direction:column;gap:8px;padding:0 0 2px;background:#0f0c14;box-shadow:-5px 0 #0f0c14,5px 0 #0f0c14}
+.sethead::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:90px;background:#0f0c14;box-shadow:inherit}
+.setbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:40px}
+.setbar h2{font-size:24px}
+.tlink.back{justify-self:start}
+.tlink.back::before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 2px 1px;border:solid var(--hanji);border-width:1.5px 0 0 1.5px;transform:rotate(-45deg)}
+.settabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--red)}
+.settabs button{height:40px;padding:0;border:0;background:#1c1724;color:var(--dim);font:16px var(--f-disp)}
+.settabs button:hover{color:var(--hanji)}
+.settabs button[aria-selected="true"]{background:var(--red);color:#fff}
+.setpane{display:flex;flex-direction:column;gap:10px}
+.setbox{padding:7px 14px 10px}
+.setbox h3{margin:10px 0 2px;font:14px var(--f-disp);color:#8a2a1c}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:3px 0;border-top:1px solid #cfc09c;font-size:15px}
+.setbox h3+.srow,.setbox h3+details>.srow,#a2hsBox>.srow:first-child{border-top:0}
+.srow .nm{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.srow small{display:block;font-size:11.5px;line-height:1.4;color:#6f6353}
+.srow small:empty{display:none}
+.srow small.ok{color:#2f6b5a}
+.srow .seg{flex:none;border-color:#a99872;background:#fbf5e6}
+.srow .seg button{height:30px;min-width:40px;padding:0 10px;color:#5a4f44}
+.srow .seg button[aria-pressed="true"]{color:#fff}
+.sw,.srow input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:46px;height:26px;margin:0;padding:0;border:0;border-radius:0;background:#a89a7c;cursor:pointer}
+.sw::after,.srow input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:#fffaf0}
+.sw::before{content:"";position:absolute;inset:-9px -8px}
+.sw[aria-checked="true"],.srow input[type=checkbox]:checked{background:var(--red)}
+.sw[aria-checked="true"]::after,.srow input[type=checkbox]:checked::after{left:23px}
+.rg{display:flex;align-items:center;gap:10px;flex:none}
+/* 크기 막대. 아이폰은 손잡이 안을 눌러야만 움직이므로 잡는 자리(30점)를 보이는 동그라미(18점)보다 크게. 붉은 자리는 손잡이의 가운데까지 */
+.rg{--knob:radial-gradient(circle,var(--red) 6.6px,#fffaf0 7.4px 8.6px,#00000059 9.4px,#0000 10.6px)}
+.rg input{-webkit-appearance:none;appearance:none;width:min(180px,42vw);height:30px;margin:0 -6px;border-radius:0;cursor:pointer;background:linear-gradient(90deg,var(--red) calc(9px + (100% - 18px)*var(--v,0)/100),#c9ba95 0) center/calc(100% - 12px) 6px no-repeat}
+.rg input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border:0;background:var(--knob)}
+.rg input::-moz-range-track{background:none}
+.rg input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:0;background:var(--knob)}
+.rg output{width:27px;text-align:right;font:12px var(--f-pix)}
+.sbtn{flex:none;min-height:32px;padding:4px 12px;border:1px solid #8a7a5e;background:#fbf5e6;color:var(--sumi);font:14px var(--f-disp)}
+.sbtn:hover{background:#fff}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.srow.btns{justify-content:flex-start;flex-wrap:wrap;border-top:0;padding-top:8px}
+.setbox .hint{text-align:left;color:#6f6353;word-break:keep-all;overflow-wrap:anywhere}
+.setbox .homesteps{margin:2px 0 8px;padding-left:1.4em}
+.setbox textarea{display:block;width:100%;min-height:64px;margin-top:8px;padding:6px;resize:vertical;border:1px solid #8a7a5e;background:#1a1418;color:var(--hanji);font:11px/1.4 ui-monospace,monospace;-webkit-user-select:text;user-select:text}
+.savecode summary{cursor:pointer;list-style:none}
+.savecode summary::-webkit-details-marker{display:none}
+.sbtn.more{display:grid;place-items:center;width:36px;padding:0}
+.sbtn.more::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid var(--sumi);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.savecode[open] .sbtn.more::after{margin-top:3px;transform:rotate(225deg)}
+.danger{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 14px;border:1px solid #7a2a1e;background:#1c1018e0;color:#d8a89c;font-size:13px}
+.danger button{flex:none;min-height:34px;padding:4px 12px;border:1px solid #c8402c;background:transparent;color:#ff9a86;font:14px var(--f-disp)}
 </style>
 
 <canvas id="game" aria-label="게임 화면"></canvas>
@@ -409,33 +527,39 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 
 <div id="overlay">
   <section class="screen" id="title">
-    <div class="langsw" id="langSw" role="group" aria-label="Language" hidden></div>
-    <div class="eyebrow">Joseon Night Survivors</div>
-    <h1>조선<em>퇴마</em>록</h1>
-    <p class="lede">해가 지면 요괴가 몰려온다. 한양 저잣거리에서 근정전까지 열 개의 막을 버텨라.</p>
-    <p class="hint gorenote" id="goreNote" hidden>잔인한 그림이 있습니다. 설정에서 끌 수 있습니다.</p>
-    <p class="hint mig" id="migNote" hidden>업데이트 안내: 이제 퇴마사는 퇴마록 과업을 이뤄야 열립니다. 예전 저장에서 저절로 열렸던 퇴마사는 다시 잠그고, 이미 이룬 과업으로 열린 퇴마사는 그대로 두었습니다. 완전히 새로 하려면 설정 → 「처음부터 다시」.</p>
-    <p class="hint mig" id="rescueBak" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없어, 마지막으로 제대로 저장된 진행으로 이어 갑니다.</p>
-    <p class="hint mig" id="rescueNone" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없고 백업도 없어 처음부터 시작합니다. 저장 코드를 복사해 둔 것이 있다면 설정 → 「저장 코드」에서 불러오세요.</p>
-    <div class="chars" id="chars"></div>
-    <div class="titlediff"><span>난이도</span><div class="chips" id="titleDiffChips"></div><p class="hint" id="titleDiffDesc"></p></div>
-    <div class="codebox" id="codeBox"><span>무료 플레이 · 제1막~제5막</span>
-      <div class="cf"><input class="codein" id="codeIn" type="text" placeholder="완전판 코드" aria-label="완전판 코드" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn small" id="codeGo">확인</button></div>
-      <p class="hint bad" id="codeMsg" role="status"></p><p class="hint">코드를 넣으면 제6막부터 압록강까지 모두 열립니다.</p></div>
-    <div class="codebox" id="fullBox" hidden><span>완전판</span><p class="hint">코드가 확인되었습니다. 제15막 압록강까지 이어집니다.</p></div>
-    <div class="row">
-      <button class="btn" id="startBtn" disabled>출정 준비</button>
-      <button class="btn ghost" id="helpBtn">도움말 · 팁</button>
-      <button class="btn ghost" id="hubBtn">퇴마사 본부</button>
-      <button class="btn ghost" id="codexBtn">퇴마록</button>
-      <button class="btn ghost" id="archBtn">기록관</button>
-      <button class="btn ghost" id="shopBtn">수련 도장</button>
-      <button class="btn ghost" id="setBtn">설정</button>
-      <button class="btn ghost" id="labBtn" hidden>조합 시험장</button>
+    <div class="ttop">
+      <div class="langsw" id="langSw" role="group" aria-label="Language" hidden></div>
+      <div class="tlinks"><button class="tlink" id="helpBtn">도움말</button><button class="tlink" id="setBtn">설정</button></div>
     </div>
-    <p class="coinline" id="titleCoins"></p>
-    <p class="ver" id="verTag"><!--빌드가 GAME_VER로 채움--></p>
-    <p class="hint">이동 <kbd>WASD</kbd> <kbd>방향키</kbd> · 모바일은 화면을 끌어서 이동 · 공격은 자동 · 일시정지 <kbd>ESC</kbd> · 상태창 <kbd>C</kbd><br>레벨 10·20·30·40·50에 전직합니다. 성황당에 머물러 기도하면 신령이 축복을 내립니다.<br>막 사이 주막에서 엽전을 쓰고, 보스의 붉은 예고 장판을 피하세요. 위급할 때는 도사 전우치가 돕습니다.<br>처음에는 선비만 출정할 수 있습니다. 퇴마록 과업을 이루면 다른 퇴마사가 열립니다.</p>
+    <h1>조선<em>퇴마</em>록</h1>
+    <div class="eyebrow"><span class="l-ko">朝鮮退魔錄</span><span class="l-zh">Joseon Night Survivors</span></div>
+    <div class="updbar" id="updBar" hidden><span id="updText"></span><button class="btn" id="updBtn">지금 받기</button></div>
+    <p class="lede">해가 지면 요괴가 몰려온다.<br>한양 저잣거리에서 압록강까지, 열다섯 막을 버텨라.</p>
+    <p class="hint gorenote" id="goreNote" hidden>잔인한 그림이 있습니다. 설정에서 끌 수 있습니다.</p>
+    <p class="hint mig" id="migNote" hidden>업데이트 안내: 이제 퇴마사는 퇴마록 과업을 이뤄야 열립니다. 예전 저장에서 저절로 열렸던 퇴마사는 다시 잠그고, 이미 이룬 과업으로 열린 퇴마사는 그대로 두었습니다. 완전히 새로 하려면 설정 → 「저장」의 「저장 지우기」.</p>
+    <p class="hint mig" id="rescueBak" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없어, 마지막으로 제대로 저장된 진행으로 이어 갑니다.</p>
+    <p class="hint mig" id="rescueNone" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없고 백업도 없어 처음부터 시작합니다. 저장 코드를 복사해 둔 것이 있다면 설정 → 「저장」의 「저장 코드」에서 불러오세요.</p>
+    <div class="faces" id="chars" role="group" aria-label="퇴마사 고르기"></div>
+    <div class="charcard" id="charCard" aria-live="polite"></div>
+    <div class="titlediff"><span>난이도</span><div class="seg" id="titleDiffChips" role="group" aria-label="난이도"></div></div>
+    <p class="hint diffdesc" id="titleDiffDesc"></p>
+    <button class="btn go" id="startBtn" disabled>출정 준비</button>
+    <div class="tmenu" id="titleMenu">
+      <button class="tile" id="hubBtn"></button>
+      <button class="tile" id="codexBtn"></button>
+      <button class="tile" id="archBtn"></button>
+      <button class="tile" id="shopBtn"></button>
+      <button class="tile" id="labBtn" hidden><span>조합 시험장</span></button>
+    </div>
+    <div class="oneline" id="codeBox">
+      <div class="ol"><span>무료 플레이 · 제1막~제5막</span><button class="lnk" id="codeOpen" aria-expanded="false" aria-controls="codePane">완전판 코드 넣기</button></div>
+      <div class="codebox" id="codePane" hidden>
+        <div class="cf"><input class="codein" id="codeIn" type="text" placeholder="완전판 코드" aria-label="완전판 코드" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn small" id="codeGo">확인</button></div>
+        <p class="hint bad" id="codeMsg" role="status"></p><p class="hint">코드를 넣으면 제6막부터 압록강까지 모두 열립니다.</p>
+      </div>
+    </div>
+    <div class="oneline" id="fullBox" hidden><div class="ol"><span>완전판 · 제1막~제15막</span><em>코드가 확인되었습니다</em></div></div>
+    <div class="tfoot"><p class="coinline" id="titleCoins"></p><p class="ver" id="verTag"><!--빌드가 GAME_VER로 채움--></p></div>
   </section>
 
   <section class="screen" id="prep" hidden>
@@ -663,63 +787,69 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
   </section>
 
   <section class="screen" id="settings" hidden>
-    <div class="eyebrow">SETTINGS</div>
-    <h2>설정</h2>
-    <div class="setlist">
-      <label id="setLangRow" hidden>언어 · Language <select id="setLang"></select></label>
-      <label>효과음 크기 <input type="range" id="setVol" min="0" max="100" step="5"></label>
-      <label>배경음 크기 <input type="range" id="setBgm" min="0" max="100" step="5"></label>
-      <label>화면 흔들림 <input type="checkbox" id="setShake"></label>
-      <label>피해 숫자 표시 <input type="checkbox" id="setNums"></label>
-      <label>견습 말풍선 <input type="checkbox" id="setApTalk"></label>
-      <label>화면 번쩍임 <input type="checkbox" id="setFlash"></label>
-      <label>내 기술 효과 진하기
-        <select id="setFxA"><option value="1">진하게</option><option value="0.7">보통 (70%)</option><option value="0.4">흐리게 (40%) · 요괴 탄이 잘 보임</option></select>
-      </label>
-      <label>도트 크기
-        <select id="setScale"><option value="big">크게 (가까이 보기)</option><option value="mid">보통</option><option value="small">작게 (넓게 보기)</option></select>
-      </label>
-      <label>분위기 효과
-        <select id="setVfx"><option value="on">켬</option><option value="soft">약하게</option><option value="off">끔</option></select>
-      </label>
-      <label>시체와 핏자국
-        <select id="setGore"><option value="off">끔</option><option value="on">보통</option><option value="max">진하게</option></select>
-      </label>
-      <label>그림 다듬기
-        <select id="setRefine"><option value="on">켬</option><option value="off">끔</option></select>
-      </label>
-      <label>캐릭터·요괴 크기
-        <select id="setEnt"><option value="1">기본</option><option value="2">2배</option></select>
-      </label>
-      <p class="hint" id="setEntNote">보이는 넓이는 그대로 두고 그림만 키웁니다. 맞는 범위는 바뀌지 않습니다. 성능 모드가 자동이면 느려질 때 저절로 기본으로 돌아갑니다.</p>
-      <label>터치 조이스틱 표시 <input type="checkbox" id="setJoy"></label>
-      <label>성능 모드
-        <select id="setPerf"><option value="auto">자동 (느려지면 절약으로)</option><option value="high">고화질</option><option value="low">절약 (휴대폰·저사양)</option></select>
-      </label>
-      <label>초당 프레임 표시 <input type="checkbox" id="setFps"></label>
+    <div class="sethead">
+      <div class="setbar"><button class="tlink back" id="setBack">돌아가기</button><h2>설정</h2><span></span></div>
+      <div class="settabs" id="setTabs" role="tablist">
+        <button role="tab" id="tab-base" aria-controls="pane-base" aria-selected="true"></button>
+        <button role="tab" id="tab-view" aria-controls="pane-view" aria-selected="false"></button>
+        <button role="tab" id="tab-save" aria-controls="pane-save" aria-selected="false"></button>
+        <button role="tab" id="tab-app" aria-controls="pane-app" aria-selected="false"></button>
+      </div>
     </div>
-    <p class="hint" id="perfNote"></p>
-    <div class="diagbox" id="saveBox"><p class="hint"><b>저장</b></p>
-      <p class="hint">진행은 이 브라우저에만 저장됩니다. 휴대폰을 바꾸거나 기록이 지워질까 걱정되면 파일로 내보내 두세요.</p>
-      <div class="row"><button class="btn ghost small" id="saveFileOut">저장 내보내기</button><button class="btn ghost small" id="saveFileIn">저장 가져오기</button></div>
+    <div class="setpane" id="pane-base" role="tabpanel" aria-labelledby="tab-base"><div class="setbox">
+      <h3>소리</h3>
+      <label class="srow"><span class="nm">효과음 크기</span><span class="rg"><input type="range" id="setVol" min="0" max="100" step="5"><output id="setVolN"></output></span></label>
+      <label class="srow"><span class="nm">배경음 크기</span><span class="rg"><input type="range" id="setBgm" min="0" max="100" step="5"><output id="setBgmN"></output></span></label>
+      <h3>놀이</h3>
+      <div class="srow" id="setLangRow" hidden><span class="nm">언어 · Language</span><select id="setLang"></select></div>
+      <label class="srow"><span class="nm">피해 숫자 표시</span><input type="checkbox" id="setNums"></label>
+      <label class="srow"><span class="nm">견습 말풍선</span><input type="checkbox" id="setApTalk"></label>
+      <label class="srow"><span class="nm">터치 조이스틱 표시</span><input type="checkbox" id="setJoy"></label>
+    </div></div>
+    <div class="setpane" id="pane-view" role="tabpanel" aria-labelledby="tab-view" hidden><div class="setbox">
+      <h3>크기</h3>
+      <div class="srow"><span class="nm">도트 크기<small>작을수록 넓게 보임</small></span><select id="setScale"><option value="small">작게</option><option value="mid">보통</option><option value="big">크게</option></select></div>
+      <div class="srow"><span class="nm">캐릭터·요괴 크기<small id="setEntNote"></small></span><select id="setEnt"><option value="1">기본</option><option value="2">2배</option></select></div>
+      <h3>효과</h3>
+      <div class="srow"><span class="nm">시체와 핏자국</span><select id="setGore"><option value="off">끔</option><option value="on">보통</option><option value="max">진하게</option></select></div>
+      <div class="srow"><span class="nm">분위기 효과</span><select id="setVfx"><option value="off">끔</option><option value="soft">약하게</option><option value="on">켬</option></select></div>
+      <div class="srow"><span class="nm">내 기술 효과<small>흐리게: 요괴 탄이 잘 보임</small></span><select id="setFxA"><option value="0.4">흐리게</option><option value="0.7">보통</option><option value="1">진하게</option></select></div>
+      <label class="srow"><span class="nm">화면 흔들림</span><input type="checkbox" id="setShake"></label>
+      <label class="srow"><span class="nm">화면 번쩍임</span><input type="checkbox" id="setFlash"></label>
+      <h3>성능</h3>
+      <div class="srow"><span class="nm">성능 모드<small id="perfNote"></small></span><select id="setPerf"><option value="low">절약</option><option value="auto">자동</option><option value="high">고화질</option></select></div>
+      <div class="srow"><span class="nm">그림 다듬기</span><select id="setRefine"><option value="off">끔</option><option value="on">켬</option></select></div>
+      <label class="srow"><span class="nm">초당 프레임 표시</span><input type="checkbox" id="setFps"></label>
+    </div></div>
+    <div class="setpane" id="pane-save" role="tabpanel" aria-labelledby="tab-save" hidden><div class="setbox" id="saveBox">
+      <h3>파일로 옮기기</h3>
+      <div class="srow"><span class="nm">저장 내보내기<small>휴대폰을 바꾸거나 기록이 지워질까 걱정되면 받아 두세요</small></span><button class="sbtn" id="saveFileOut">내보내기</button></div>
+      <div class="srow"><span class="nm">저장 가져오기<small id="saveFileN"></small></span><button class="sbtn" id="saveFileIn">가져오기</button></div>
       <input type="file" id="saveFilePick" accept=".txt,text/plain" hidden>
-      <p class="hint" id="saveFileN"></p>
-      <p class="hint" id="offlineN"></p></div>
-    <div class="diagbox" id="a2hsBox"><p class="hint"><b>홈 화면에 추가</b></p>
-      <p class="hint" id="a2hsN"></p>
-      <div class="row"><button class="btn ghost small" id="a2hsBtn" hidden>홈 화면에 추가 방법</button></div>
-      <ol class="hint homesteps" id="a2hsSteps" hidden><li>사파리 아래(아이패드는 위)의 공유 단추(네모에 위 화살표)를 누릅니다.</li><li>목록을 내려 「홈 화면에 추가」를 고릅니다.</li><li>오른쪽 위 「추가」를 누르면 홈 화면에 조선퇴마록 아이콘이 생깁니다.</li><li>앞으로는 그 아이콘으로 여세요. 사파리와 홈 화면 앱은 저장이 따로라, 옮길 때는 위의 「저장 내보내기」를 쓰세요.</li></ol></div>
-    <div class="diagbox"><p class="hint"><b>오류 기록</b> · <span id="diagN">기록 없음</span></p>
-      <p class="hint">게임이 멈추거나 오류가 나면 이 기기에만 적어 둡니다(바깥으로 보내지 않음). 문제가 있었다면 복사해서 알려 주세요.</p>
-      <textarea id="diagText" readonly rows="4" aria-label="오류 기록"></textarea>
-      <div class="row"><button class="btn ghost small" id="diagCopy">복사</button><button class="btn ghost small" id="diagClear">지우기</button></div></div>
-    <details class="diagbox savecode"><summary class="hint">저장 코드로 옮기기 (파일을 못 쓸 때)</summary><p class="hint"><b>저장 코드</b> · <span id="saveCodeN"></span></p>
-      <p class="hint">진행(엽전·과업·해금·설정)을 글자 한 줄로 옮깁니다. 복사해 두면 브라우저 저장이 지워져도, 다른 기기에서도 붙여넣어 이어 할 수 있습니다.</p>
-      <textarea id="saveCodeText" rows="3" aria-label="저장 코드" placeholder="저장 코드를 여기에 붙여넣기"></textarea>
-      <div class="row"><button class="btn ghost small" id="saveCodeCopy">복사</button><button class="btn ghost small" id="saveCodeLoad">불러오기</button><button class="btn ghost small" id="saveCodeUndo" hidden>불러오기 전으로</button></div></details>
-    <p class="hint">설정은 이 브라우저에 저장됩니다.</p>
-    <div class="row"><button class="btn ghost small" id="resetBtn">처음부터 다시 (저장 지우기)</button></div>
-    <div class="row"><button class="btn ghost" id="setBack">돌아가기</button></div>
+      <h3>글자로 옮기기</h3>
+      <details class="savecode"><summary class="srow"><span class="nm">저장 코드<small>파일을 못 쓸 때 글자 한 줄로 옮깁니다</small></span><span class="sbtn more"></span></summary>
+        <p class="hint" id="saveCodeN"></p>
+        <textarea id="saveCodeText" rows="3" aria-label="저장 코드" placeholder="저장 코드를 여기에 붙여넣기"></textarea>
+        <div class="srow btns"><button class="sbtn" id="saveCodeCopy">복사</button><button class="sbtn" id="saveCodeLoad">불러오기</button><button class="sbtn" id="saveCodeUndo" hidden>불러오기 전으로</button></div></details>
+    </div>
+      <p class="hint">진행과 설정은 이 브라우저에만 저장됩니다.</p>
+      <div class="danger"><span>모든 진행을 지우고 처음부터 다시</span><button id="resetBtn">저장 지우기</button></div>
+    </div>
+    <div class="setpane" id="pane-app" role="tabpanel" aria-labelledby="tab-app" hidden><div class="setbox">
+      <h3>업데이트</h3>
+      <div class="srow"><span class="nm">지금 판 <span id="updVer"></span><small id="updNote"></small></span><button class="sbtn" id="updCheckBtn">업데이트 확인</button></div>
+      <h3>홈 화면에 추가</h3>
+      <div id="a2hsBox">
+        <div class="srow"><span class="nm"><small id="a2hsN"></small><small id="offlineN"></small></span><button class="sbtn" id="a2hsBtn" hidden>방법 보기</button></div>
+        <ol class="hint homesteps" id="a2hsSteps" hidden><li>사파리 아래(아이패드는 위)의 공유 단추(네모에 위 화살표)를 누릅니다.</li><li>목록을 내려 「홈 화면에 추가」를 고릅니다.</li><li>오른쪽 위 「추가」를 누르면 홈 화면에 조선퇴마록 아이콘이 생깁니다.</li><li>앞으로는 그 아이콘으로 여세요. 사파리와 홈 화면 앱은 저장이 따로라, 옮길 때는 「저장」 탭의 「저장 내보내기」를 쓰세요.</li></ol>
+      </div>
+      <h3>오류 기록</h3>
+      <div class="srow"><span class="nm"><span id="diagN">기록 없음</span><small>멈추거나 오류가 나면 이 기기에만 적어 둡니다. 바깥으로 보내지 않습니다</small></span></div>
+      <div id="diagMore" hidden>
+        <textarea id="diagText" readonly rows="4" aria-label="오류 기록"></textarea>
+        <div class="srow btns"><button class="sbtn" id="diagCopy">복사</button><button class="sbtn" id="diagClear">지우기</button></div>
+      </div>
+    </div></div>
   </section>
 </div>
 

@@ -210,6 +210,7 @@ function bindLangSw() {
       const o = document.createElement('option');
       o.value = l;
       o.textContent = n;
+      o.lang = l === 'zh' ? 'zh-CN' : 'ko'; // v23.9 나란한 단추가 물려받음
       sel.appendChild(o);
     }
     sel.onchange = e => switchLang(e.target.value);

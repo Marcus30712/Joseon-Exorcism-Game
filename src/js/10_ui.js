@@ -668,9 +668,24 @@ function applyOpt(o) {
 const ARM_MS = 500; // 입력 보호: 고르기 창이 열린 뒤 0.5초 동안 누름 무시(프로젝트 규칙 0.3~0.6초, v17.2에서 0.18초 → 0.5초로 되돌림)
 const PICK_SCREENS = new Set(['levelup', 'adv', 'bless', 'petpick', 'pick', 'chest', 'scene']);
 let armUntil = 0;
+/* v23.9 빠르게 두 번 누르면 둘째 누름이 새로 열린 창의 같은 자리에 떨어진다(「수련 도장」을 두 번 누르니 수련을 사 버림).
+   누름 하나로 창이 바뀐 지 0.4초 안에 같은 자리에 온 누름은 버린다. 저절로 열린 창의 첫 누름은 버리지 않는다. 거는 곳은 아래의 #overlay click */
+const GHOST_MS = 400;
+let tapOn = false, // 누름 하나를 처리하는 동안
+  tapX = 0,
+  tapY = 0,
+  turnAt = -1e9; // 그 누름으로 창이 바뀐 때
+const tapHere = (x, y) => {
+    tapX = x;
+    tapY = y;
+    tapOn = true;
+    setTimeout(() => (tapOn = false), 0);
+  },
+  ghostTap = (x, y) => performance.now() - turnAt < GHOST_MS && Math.hypot(x - tapX, y - tapY) < 30;
 function show(id) {
   for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id;
   $('#overlay').hidden = !id;
+  if (tapOn && modal !== id) turnAt = performance.now();
   modal = id;
   {
     const hb = $('#hudbtns');
@@ -685,6 +700,14 @@ function show(id) {
     clearTimeout(show._t);
     show._t = setTimeout(() => ov.classList.remove('arming'), ARM_MS);
   } else ov.classList.remove('arming');
+  if (id === 'title') {
+    fitTitle();
+    updSoon();
+  } else {
+    titleView = UPD.say = null; // v23.9 다른 창에 다녀오면 고른 퇴마사의 카드로(잠긴 얼굴을 보던 것은 잊음)
+    if (UPD.st === 'lost') UPD.st = '';
+    if (!$('#codePane').hidden) codeFold(true);
+  }
 }
 const armed = () => performance.now() >= armUntil;
 /* v16.3 고르기 창 터치: 다른 손가락이 화면에 닿아 있으면(이동 중) 휴대폰 브라우저가 탭을 클릭으로 보내지 않는다.
@@ -725,6 +748,16 @@ const armed = () => performance.now() >= armUntil;
         e.stopPropagation();
         e.preventDefault();
       }
+    },
+    true
+  );
+  ov.addEventListener(
+    'click',
+    e => {
+      if (!e.isTrusted || !e.detail) return; // 글쇠나 코드로 누른 것은 자리가 없다
+      if (!ghostTap(e.clientX, e.clientY)) return tapHere(e.clientX, e.clientY);
+      e.stopPropagation();
+      e.preventDefault();
     },
     true
   );
@@ -1698,38 +1731,11 @@ function renderTitle() {
     if (rn) rn.hidden = saveRescue !== 'none';
     $('#goreNote').hidden = meta.set.gore === 'off' || meta.set.vfx === 'off'; // v23.4 피와 시체를 끈 사람에게는 맞지 않는 안내
   }
-  const box = $('#chars');
-  box.innerHTML = '';
-  for (const id in CHARS) {
-    const C = CHARS[id],
-      ok = unlocked('char:' + id);
-    const bt = document.createElement('button');
-    bt.className = 'ch' + (ok ? '' : ' locked');
-    bt.id = 'ch-' + id;
-    bt.setAttribute('aria-pressed', selChar === id);
-    bt.innerHTML = `<span class="seal">${C.seal}</span><img src="${big(charSpr(C.look).n, 6)}" alt=""><b>${C.name}</b><span class="trait">${ok ? C.trait : _t('잠김')}</span><p>${ok ? C.desc : charLock(id)}</p>${ok ? `<div class="path">${C.branches.map(br => br.tiers.map(t => t.name).join(' → ')).join('<br>')}</div>` : ''}`;
-    bt.onclick = () => {
-      if (!ok) return;
-      selChar = id;
-      renderTitle();
-    };
-    bt.ondblclick = () => {
-      if (ok) {
-        selChar = id;
-        openPrep();
-      }
-    };
-    box.appendChild(bt);
-  }
   if (selChar && !unlocked('char:' + selChar)) selChar = null;
-  if (!selChar) {
-    selChar = Object.keys(CHARS).find(id => unlocked('char:' + id)) || null;
-    if (selChar) {
-      renderTitle();
-      return;
-    }
-  }
-  $('#startBtn').disabled = !selChar;
+  if (!selChar) selChar = Object.keys(CHARS).find(id => unlocked('char:' + id)) || null;
+  drawFaces(); // v23.9 얼굴 일곱을 한 줄로, 보고 있는 퇴마사는 카드 한 장으로(10c_tidy.js)
+  $('#startBtn').disabled = !drawCard();
+  titleMenu();
   renderCode();
   diffChips($('#titleDiffChips'), $('#titleDiffDesc'), renderTitle);
   const bst = meta.best
@@ -1739,12 +1745,19 @@ function renderTitle() {
         kills: meta.best.kills
       })
     : '';
-  $('#titleCoins').textContent = _t('보유 엽전 {coins}닢 · 과업 {length}/{length2}{bst}', {
+  const line = _t('보유 엽전 {coins}닢 · 과업 {length}/{length2}{bst}', {
     coins: meta.coins,
     length: meta.done.length,
     length2: TASKS.length,
     bst: bst
   });
+  // 좁은 화면에서 줄이 넘어가면 「·」로 나뉜 덩어리째로(가운뎃점은 모양 규칙 .dots가 찍는다)
+  $('#titleCoins').innerHTML = `<span class="dots">${line
+    .split('·')
+    .map(x => `<span>${x.trim()}</span>`)
+    .join('')}</span>`;
+  updDraw(); // 새 판 알림(10b_update.js)
+  fitTitle();
 }
 function openPrep() {
   if (!selChar) return;
@@ -2201,6 +2214,7 @@ function renderShop() {
 }
 function openSettings(from) {
   prevScreen = from;
+  if (modal !== 'settings') setTab = 'base'; // v23.9 밖에서 열면 늘 「기본」, 언어를 바꿔 다시 그릴 때는 보던 탭
   diagRender();
   saveUndoShow();
   homeUI();
@@ -2211,6 +2225,8 @@ function openSettings(from) {
   }
   $('#setVol').value = s.vol;
   $('#setBgm').value = s.bgm;
+  barMark('#setVol', s.vol);
+  barMark('#setBgm', s.bgm);
   $('#setShake').checked = s.shake;
   $('#setNums').checked = s.nums;
   $('#setApTalk').checked = s.apTalk;
@@ -2224,26 +2240,29 @@ function openSettings(from) {
     if (r) r.value = s.refine;
   }
   $('#setEnt').value = String(entOff ? 1 : s.ent);
-  $('#setEntNote').textContent = entOff
-    ? _t('화면이 느려져 지금은 기본 크기로 그리고 있습니다. 2배를 다시 고르면 돌아갑니다.')
-    : _t(
-        '보이는 넓이는 그대로 두고 그림만 키웁니다. 맞는 범위는 바뀌지 않습니다. 성능 모드가 자동이면 느려질 때 저절로 기본으로 돌아갑니다.'
-      );
+  entNote();
   $('#setJoy').checked = s.joy;
   $('#setPerf').value = s.perf;
   $('#setFps').checked = s.fps;
   perfNote();
+  if (modal !== 'settings') UPD.st = UPD.st === 'get' ? 'get' : ''; // 앞서 확인한 대답은 지움
+  updDraw();
+  setTabNames();
+  segAll();
+  showSetTab(setTab);
   show('settings');
+  $('#overlay').scrollTop = 0; // 정지 화면을 내린 채 열어도 맨 위부터
+}
+function entNote() {
+  $('#setEntNote').textContent = entOff
+    ? _t('화면이 느려져 기본 크기로 돌렸습니다. 2배를 누르면 다시 켭니다')
+    : _t('보이는 넓이와 맞는 범위는 그대로');
 }
 function perfNote() {
   const n = $('#perfNote');
   if (n)
     n.textContent =
-      meta.set.perf === 'auto'
-        ? autoLow
-          ? _t('자동: 지금은 절약 모드로 돌아가는 중입니다.')
-          : _t('자동: 지금은 고화질로 돌아가는 중입니다. 3초 넘게 느려지면 절약으로 바뀝니다.')
-        : '';
+      meta.set.perf === 'auto' ? (autoLow ? _t('느려져서 절약으로 도는 중') : _t('지금 고화질 · 느려지면 절약')) : '';
 }
 function bindSettings() {
   const s = meta.set,
@@ -2257,6 +2276,7 @@ function bindSettings() {
   };
   $('#setVol').oninput = e => {
     s.vol = +e.target.value;
+    barMark('#setVol', s.vol);
     save();
   };
   $('#setVol').onchange = () => {
@@ -2265,6 +2285,7 @@ function bindSettings() {
   };
   $('#setBgm').oninput = e => {
     s.bgm = +e.target.value; // v21.0 배경음 크기(0이면 끔 · 받지도 않음)
+    barMark('#setBgm', s.bgm);
     save();
   };
   $('#setShake').onchange = e => {
@@ -2298,6 +2319,7 @@ function bindSettings() {
     const v = +e.target.value;
     s.ent = v === 2 ? 2 : 1;
     entOff = false;
+    entNote();
     save();
     resize();
   };
@@ -2487,6 +2509,7 @@ function helpImgs() {
   H.ban = hseal('封', '#5a2a50');
   H.btns = hseal('停', '#3a3a48');
   H.status = hseal('狀', '#2f4a7a');
+  H.home = hpix(ntPix(16, 16, MENU_ART.home)); // v23.9 비어 있던 「저장과 홈 화면 앱」 줄
   H.book = hseal('錄', '#7a2018');
   H.hub = hseal('府', '#2f6b5a');
   H.fallen = hpix(lvArt('dokkaebi', false, true).canvas(0.9), 34, false); // v23.4 피 웅덩이의 몽당빗자루
@@ -2628,9 +2651,9 @@ function renderHelp() {
           ) +
           r(I.santong, _t('레벨업 화면: 숫자 키로 고르기, <b>R</b> 산통 흔들기, <b>X</b> 물리기, <b>B</b> 봉인.')) +
           r(
-            null,
+            I.home,
             _t(
-              '<b>저장과 홈 화면 앱</b>: 진행은 이 브라우저에만 남는다. 휴대폰을 바꿀 때는 설정 → 「저장 내보내기」로 파일을 받아 새 기기에서 「저장 가져오기」. 설정의 「홈 화면에 추가」에서 기기에 맞는 방법을 볼 수 있다(아이폰은 사파리에서). 홈 화면 앱은 인터넷 없이도 열린다.'
+              '<b>저장과 홈 화면 앱</b>: 진행은 이 브라우저에만 남는다. 휴대폰을 바꿀 때는 설정 → 「저장」의 「저장 내보내기」로 파일을 받아 새 기기에서 「저장 가져오기」. 설정 → 「앱」의 「홈 화면에 추가」에서 기기에 맞는 방법을 볼 수 있다(아이폰은 사파리에서). 홈 화면 앱은 인터넷 없이도 열린다.'
             )
           )
       );
@@ -2674,13 +2697,13 @@ function renderHelp() {
         r(
           meta.set.gore === 'off' ? I.fallenOff : I.fallen,
           _t(
-            '쓰러진 요괴는 <b>몸이나 물건</b>을 남기고 피를 흘린다. 보이기만 하는 그림이라 밟아도 아무 일이 없다. 보고 싶지 않으면 설정에서 <b>「시체와 핏자국」</b>을 끈다.'
+            '쓰러진 요괴는 <b>몸이나 물건</b>을 남기고 피를 흘린다. 보이기만 하는 그림이라 밟아도 아무 일이 없다. 보고 싶지 않으면 설정 → 「화면」에서 <b>「시체와 핏자국」</b>을 끈다.'
           )
         ) +
         r(
           I.scene,
           _t(
-            '길가의 무너진 집과 쓰러진 사람, 까마귀와 들개는 <b>그 막에서 있었던 일</b>을 보여 주는 그림이다. 밟고 지나갈 수 있고, 때릴 수도 맞을 수도 없다. 설정에서 <b>「시체와 핏자국」</b>을 끄면 사라진다. 다만 <b>홀로 선 무너진 담과 기둥</b>은 나무나 바위처럼 길을 막고, 끄면 그 자리에 나무와 바위로 보인다.'
+            '길가의 무너진 집과 쓰러진 사람, 까마귀와 들개는 <b>그 막에서 있었던 일</b>을 보여 주는 그림이다. 밟고 지나갈 수 있고, 때릴 수도 맞을 수도 없다. 설정 → 「화면」에서 <b>「시체와 핏자국」</b>을 끄면 사라진다. 다만 <b>홀로 선 무너진 담과 기둥</b>은 나무나 바위처럼 길을 막고, 끄면 그 자리에 나무와 바위로 보인다.'
           )
         )
     );
@@ -3519,7 +3542,7 @@ function saveLoadFlow(code) {
   if (
     !confirm(
       _t(
-        '이 코드의 진행(엽전 {coins}닢)으로 바꾸고 다시 시작합니다. 지금 진행은 설정의 「불러오기 전으로」로 되돌릴 수 있습니다. 바꿀까요?',
+        '이 코드의 진행(엽전 {coins}닢)으로 바꾸고 다시 시작합니다. 지금 진행은 설정 → 「저장」의 「불러오기 전으로」로 되돌릴 수 있습니다. 바꿀까요?',
         {
           coins: Math.floor(+s.coins || 0)
         }
@@ -3551,7 +3574,7 @@ $('#saveFileOut').onclick = () => {
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     n.textContent = _t('내보냈습니다: {name} · 다른 기기에서는 「저장 가져오기」로 이 파일을 고르세요', {name});
   } catch (e) {
-    n.textContent = _t('파일로 내보내지 못했습니다. 아래 「저장 코드로 옮기기」를 쓰세요');
+    n.textContent = _t('파일로 내보내지 못했습니다. 아래 「저장 코드」를 쓰세요');
   }
 };
 $('#saveFileIn').onclick = () => {
@@ -3610,7 +3633,7 @@ function homeUIDraw() {
       : st === 'wait'
         ? _t('오프라인 준비 중… (한 번 연 뒤 잠시 기다리면 됩니다)')
         : _t('이 주소에서는 오프라인을 쓸 수 없습니다 (플레이 사이트 주소로 열면 됩니다)');
-  o.className = 'hint' + (st === 'ready' ? ' ok' : '');
+  o.className = st === 'ready' ? 'ok' : '';
   const k = homeKind({
       ua: navigator.userAgent || '',
       standalone: !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone),
@@ -3629,7 +3652,7 @@ function homeUIDraw() {
   $('#a2hsN').textContent = T[k];
   const b = $('#a2hsBtn');
   b.hidden = k === 'app' || k === 'manual' || k === 'ios-other';
-  b.textContent = k === 'prompt' ? _t('홈 화면에 추가') : _t('홈 화면에 추가 방법');
+  b.textContent = k === 'prompt' ? _t('추가하기') : _t('방법 보기');
   b.dataset.k = k;
   if (k !== 'ios-safari') $('#a2hsSteps').hidden = true;
 }

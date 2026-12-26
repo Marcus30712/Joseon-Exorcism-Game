@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.8",
+ "version": "v23.9",
  "kinds": [
   {
    "kind": "char",
@@ -152,6 +152,11 @@ window.ASSETS = {
    "kind": "ruin",
    "name": "무너진 토막",
    "count": 45
+  },
+  {
+   "kind": "title",
+   "name": "시작 화면",
+   "count": 9
   }
  ],
  "assets": [
@@ -11013,6 +11018,96 @@ window.ASSETS = {
    "w": 32,
    "h": 27,
    "since": "v23.8"
+  },
+  {
+   "kind": "title",
+   "id": "night",
+   "name": "한양의 밤(휴대폰)",
+   "used": "시작 화면",
+   "file": "img/title/night.png",
+   "w": 195,
+   "h": 332,
+   "since": "v23.9"
+  },
+  {
+   "kind": "title",
+   "id": "wide",
+   "name": "한양의 밤(넓은 화면)",
+   "used": "시작 화면",
+   "file": "img/title/wide.png",
+   "w": 427,
+   "h": 240,
+   "since": "v23.9"
+  },
+  {
+   "kind": "title",
+   "id": "moon",
+   "name": "보름달과 방아 찧는 토끼",
+   "used": "시작 화면",
+   "file": "img/title/moon.png",
+   "w": 43,
+   "h": 43,
+   "since": "v23.9"
+  },
+  {
+   "kind": "title",
+   "id": "lamp",
+   "name": "청사초롱",
+   "used": "시작 화면",
+   "file": "img/title/lamp.png",
+   "w": 13,
+   "h": 20,
+   "since": "v23.9"
+  },
+  {
+   "kind": "title",
+   "id": "hub",
+   "name": "본부: 초롱을 건 대문",
+   "used": "시작 화면",
+   "file": "img/title/hub.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.9"
+  },
+  {
+   "kind": "title",
+   "id": "book",
+   "name": "퇴마록: 실로 꿰맨 옛 책",
+   "used": "시작 화면",
+   "file": "img/title/book.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.9"
+  },
+  {
+   "kind": "title",
+   "id": "home",
+   "name": "도움말의 기와집",
+   "used": "시작 화면",
+   "file": "img/title/home.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.9"
+  },
+  {
+   "kind": "title",
+   "id": "arch",
+   "name": "기록관: 책가도의 서가",
+   "used": "시작 화면",
+   "file": "img/title/arch.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.9"
+  },
+  {
+   "kind": "title",
+   "id": "dojo",
+   "name": "수련 도장: 활 과녁",
+   "used": "시작 화면",
+   "file": "img/title/dojo.png",
+   "w": 16,
+   "h": 16,
+   "since": "v23.9"
   }
  ]
 };

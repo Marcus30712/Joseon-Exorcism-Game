@@ -185,8 +185,8 @@ KEY_RE = {}
 
 def since_id(a):
     """처음 보인 판을 찾을 열쇠: 전직 차림·막 바닥·방패 단계는 표 열쇠가 아니라 찾지 않음(빌려 쓰지 않음).
-    장면과 토막(v23.8)은 이름표가 다른 표의 열쇠와 겹치는 것이 있어(ginseng·jangseung …) 목록이 적어 준 판을 쓴다"""
-    if a['kind'] in ('ground', 'shield', 'scene', 'ruin') or (a['kind'] == 'char' and '_' in a['id']):
+    장면과 토막(v23.8), 시작 화면(v23.9)은 이름표가 다른 표의 열쇠와 겹치는 것이 있어(ginseng·jangseung …) 목록이 적어 준 판을 쓴다"""
+    if a['kind'] in ('ground', 'shield', 'scene', 'ruin', 'title') or (a['kind'] == 'char' and '_' in a['id']):
         return None
     return a['id']
 

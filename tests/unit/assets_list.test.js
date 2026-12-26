@@ -13,7 +13,8 @@ const want={char:tiers,enemy:Object.keys(EN).length,form:forms,npc:Object.keys(N
  temper:Object.keys(TEMPER).length,variant:Object.keys(VARIANTS).length,bless:Object.keys(BLESS).length,call:Object.keys(CALL).length,
  duo:Object.keys(DUO).length,path:Object.keys(PATHS).length,gift:Object.keys(GIFTS).length,dkb:Object.keys(DKB).length,ks:Object.keys(KS).length,
  ult:Object.keys(ULT).length,anom:ANOM.length,grade:GRADES.length,ground:STAGES.length,shield:6,prop:Object.keys(PROP).length,
- scene:SC_SCENE.flat().length,ruin:SC_RUIN.flat().length}; // v23.8 막마다의 장면 90 · 무너진 토막 45
+ scene:SC_SCENE.flat().length,ruin:SC_RUIN.flat().length, // v23.8 막마다의 장면 90 · 무너진 토막 45
+ title:4+Object.keys(MENU_ART).length}; // v23.9 시작 화면: 한양의 밤 둘 · 달 · 초롱과 그림 단추의 도트
 for(const k in want)ok(cnt(k)===want[k],`종류 ${k}: ${cnt(k)}장 = 표 ${want[k]}`);
 ok(cnt('weapon')===Object.keys(WD).filter(id=>WD[id].type!=='c').length,'무기: 직업 기술이 아닌 무기 전부 '+cnt('weapon'));
 const keys=L.map(a=>a.kind+':'+a.id),dup=keys.filter((k,i)=>keys.indexOf(k)!==i);ok(dup.length===0,'종류+id 겹침 없음 '+dup.slice(0,5));
@@ -24,7 +25,7 @@ for(const k of ['scene','ruin']){const N=L.filter(a=>a.kind===k).map(a=>a.name),
 let bad=[];for(const a of L){const d=a.draw;
  if(d.t==='seal'){const c=assetCanvas(a,false);if(!d.g||!d.bg||!c||c.width!==32)bad.push(a.kind+':'+a.id+' 도장');}
  else if(d.t==='url'){if(!assetURL(a))bad.push(a.kind+':'+a.id+' 주소');}
- else if(d.t==='spr'||d.t==='ground'||d.t==='scene'){for(const r of a.refine?[false,true]:[false]){const c=assetCanvas(a,r);if(!c||!(c.width>0&&c.height>0))bad.push(a.kind+':'+a.id+(r?' 다듬기':''));}}}
+ else if(d.t==='spr'||d.t==='ground'||d.t==='scene'||d.t==='title'){for(const r of a.refine?[false,true]:[false]){const c=assetCanvas(a,r);if(!c||!(c.width>0&&c.height>0))bad.push(a.kind+':'+a.id+(r?' 다듬기':''));}}}
 ok(bad.length===0,'그릴 수 없는 것 '+bad.length+': '+bad.slice(0,8).join(', '));
 ok(L.length>400,'전체 '+L.length+'장(400 넘음)');
 }

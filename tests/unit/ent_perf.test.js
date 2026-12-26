@@ -9,7 +9,7 @@ ok(hdOn(),'처음엔 2배 정밀 켜짐');
 slow(4);
 ok(entOff===true&&!hdOn()&&LOW===false,'느려지면 먼저 크기를 끔, 절약 모드는 아직 아님 (entOff '+entOff+', LOW '+LOW+')');
 ok(meta.set.ent===2,'저장된 선택은 그대로');ok(buf.width===W,'그리기 판도 기본 크기로');
-ok(toasts.some(m=>/캐릭터·요괴 크기를 기본으로/.test(m)),'알림 ('+toasts.join(' / ')+')');
+ok(toasts.some(m=>/크기 2배를 껐다/.test(m)),'알림 ('+toasts.join(' / ')+')');
 slow(4);ok(LOW===true,'그래도 느리면 절약 모드');
 // 꺼진 뒤 설정을 열면: 고르기는 「기본」으로 보이고, 까닭이 적혀 있어 「2배」를 다시 고를 수 있다
 {autoLow=false;applyPerf();meta.set.ent=2;entOff=true;resize();openSettings('pause');
