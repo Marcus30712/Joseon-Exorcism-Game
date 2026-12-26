@@ -3,7 +3,7 @@
   python3 tests/browser/tidy.py [그림 둘 곳] [글꼴 도우미 realfont.py가 있는 곳]
   1) 시작 화면: 여러 크기 × 두 언어 × 여러 상황에서 「출정 준비」가 첫 화면 안, 알림이 없으면 한 장에 다 들어감, 넘침과 잘린 글 없음, 누르는 것 높이 30 이상 · 이웃과 6 이상,
      퇴마사를 바꿔도 카드 높이 그대로, 달이 제목과 단추를 가리지 않음, 풍경 위의 글이 또렷함(밝기 견줌 4.5 이상)
-  2) 잠긴 얼굴을 본 채로 다른 창에 갔다 와도 고른 퇴마사로, 두 번 누르면 출정 준비로, 글쇠로 고른 자리를 잃지 않음
+  2) 잠긴 얼굴을 본 채로 다른 창에 갔다 와도 고른 퇴마사로, 두 번 누르면 출정 준비로, 글쇠로 고른 자리를 잃지 않음. 다른 창의 종이 칸 뒤로 풍경이 비치지 않음
   3) 설정: 열여섯을 하나씩 눌러 값이 저장되고, 다시 켜도 눌린 모습이 그대로, 끝까지 내려도 「돌아가기」가 보임, 정지에서 열면 정지로
   4) 배경의 빠르기: 네 배 느린 휴대폰 흉내"""
 import sys, pathlib, io, time
@@ -36,6 +36,8 @@ GAPS = """root=>{const v=e=>{if(!e.offsetParent||(e.checkVisibility&&!e.checkVis
  const T=[...document.querySelectorAll(root+' button,'+root+' input:not([type=file]),'+root+' textarea,'+root+' summary')].filter(v),grp=e=>e.closest('.seg,.langsw,.settabs,.faces')||e,nm=e=>e.id||(e.textContent||'').trim().slice(0,10)||e.className;
  for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j];if(grp(a)===grp(b)||a.contains(b)||b.contains(a))continue;const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),dx=Math.max(p.left,q.left)-Math.min(p.right,q.right),dy=Math.max(p.top,q.top)-Math.min(p.bottom,q.bottom);
   if(a.closest('.sethead')||b.closest('.sethead')){if(!(a.closest('.sethead')&&b.closest('.sethead')))continue}if(dx<5.9&&dy<5.9)o.push(nm(a)+' · '+nm(b)+' '+Math.round(Math.max(dx,dy)*10)/10)}return o}"""
+SEEP = """()=>{const bg=e=>{const m=getComputedStyle(e).backgroundColor.match(/[\\d.]+/g).map(Number);return m.length>3?m[3]:1},o=new Set();
+ for(const e of document.querySelectorAll('#overlay *')){const r=e.getBoundingClientRect();if(r.width<20||r.height<10||!bg(e)||(bg(e)===1&&+getComputedStyle(e).opacity===1))continue;let p=e.parentElement;while(p.id!=='overlay'&&!(bg(p)===1&&+getComputedStyle(p).opacity===1))p=p.parentElement;if(p.id==='overlay')o.add((e.id||e.className)+' '+e.textContent.trim().slice(0,12))}return [...o]}"""
 SEE = """()=>{const v=e=>{if(!e.offsetParent)return false;const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'};
  const T=document.getElementById('title'),o=document.getElementById('overlay'),E=[...T.querySelectorAll('*')].filter(v),bad=[];
  for(const e of E){const r=e.getBoundingClientRect();if((r.right>innerWidth+.5||r.left<-.5)&&!e.closest('.dots'))bad.push('화면 밖 '+(e.id||e.className||e.tagName));}
@@ -112,6 +114,12 @@ with sync_playwright() as p:
     g.click('#codeOpen'); g.wait_for_timeout(100); ok(g.evaluate("document.activeElement.id") == 'codeIn' and g.is_visible('#codeGo'), '코드 칸을 폈는데 바로 적을 수 없음'); [fails.append(f'완전판 코드 칸을 편 채: 너무 붙은 단추 {x}') for x in g.evaluate(GAPS, '#title')]; c.close()
     c, g = page(br, 'ko-KR', 1280, 720); g.evaluate("()=>{" + FIRST + OPEN + "renderTitle();show('title')}"); g.focus('#ch-mudang'); g.keyboard.press('Enter'); g.wait_for_timeout(60); ok(g.evaluate("document.activeElement.id==='ch-mudang'&&selChar==='mudang'"), '글쇠로 고른 뒤 자리를 잃음 ' + g.evaluate('document.activeElement.id'));
     g.dblclick('#ch-gisaeng'); g.wait_for_timeout(120); ok(g.evaluate("modal==='prep'&&selChar==='gisaeng'"), '두 번 눌러도 출정 준비로 가지 않음'); g.evaluate("()=>{" + FIRST + "renderTitle();show('title')}"); g.dblclick('#ch-gisaeng'); g.wait_for_timeout(120); ok(g.evaluate("modal==='title'&&selChar==='seonbi'"), '잠긴 얼굴을 두 번 눌렀더니 ' + g.evaluate('modal')); c.close()
+    # 다른 창의 종이 칸 뒤로 풍경(초롱 · 불 켜진 창)이 비쳐 글과 섞이지 않는다
+    c, g = page(br, 'ko-KR', 390, 844)
+    for n, js in (('본부', 'openHub()'), ('출정 준비', 'openPrep()'), ('퇴마록', "openCodex('title')"), ('기록관', "openArch('title')"), ('수련 도장', "renderShop();show('shop')"), ('도움말', "openHelp('title')"), ('설정', "openSettings('title')")):
+        g.evaluate("()=>{" + FIRST + "renderTitle();" + js + "}"); g.wait_for_timeout(60)
+        for x in g.evaluate(SEEP): fails.append(f'{n}: 풍경이 비치는 칸 {x}')
+    c.close()
     # 3) 설정. 가로로 눕힌 휴대폰(844×390)에서는 길게 내려가므로 붙은 머리를 여기서 본다
     for loc in ('ko-KR', 'zh-CN'):
         for w, h in tuple(s[:2] for s in ASKED) + ((844, 390), (320, 568)):
