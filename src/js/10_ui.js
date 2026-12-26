@@ -1856,9 +1856,9 @@ function renderCodex() {
                   m = meta.seen[id];
                 const p = `<p style="margin:0;min-width:0"><b>${m ? e.n : '???'}</b><span>${cat[e.c]}${m ? _t(' · 퇴치 {k}', {k: m.k}) : ''}</span><span>${m ? e.d : _t('아직 만나지 못했다.')}</span>${m && e.src ? `<span class="src">${_t('출처: {s}', {s: e.src})}</span>` : ''}${m && ELITE_RAGE[id] ? `<span class="rage">${_t('성나면: {d}', {d: ELITE_RAGE[id].d})}</span>` : ''}</p>`;
                 if (m && bigBoss(id)) return `<div class="big"><div class="forms">${bossForms(id)}</div>${p}</div>`; // v23.2 · v23.5 모습마다 하나
-                if (m && newElite(id))
-                  return `<div class="mon"><div class="forms">${lazyPic(id, 0, 2)}</div>${p}</div>`; // v23.5
-                return `<div class="${m ? '' : 'unk'}">${bigBoss(id) || newElite(id) ? lazyPic(id, 0) : `<img src="${big(ESPR[id].n, 3)}" alt="">`}${p}</div>`;
+                if (m)
+                  return `<div class="mon${newMob(id) ? ' sm' : ''}"><div class="forms">${lazyPic(id, 0, 2)}</div>${p}</div>`; // v23.5 엘리트 · v23.11 졸개
+                return `<div class="unk">${lazyPic(id, 0)}${p}</div>`;
               })
               .join('')}</div>`
         ).join('')
@@ -1879,7 +1879,7 @@ function fillForms() {
     f = im && im.dataset.form;
   if (!f) return;
   const [id, n] = f.split(',');
-  im.src = big((newElite(id) ? elitePic(id, 0) : bossPic(id, +n, 0)).n, +im.dataset.k || 1);
+  im.src = big((newElite(id) || newMob(id) ? ESPR[id] : bossPic(id, +n, 0)).n, +im.dataset.k || 1);
   im.removeAttribute('data-form');
   requestAnimationFrame(fillForms);
 }

@@ -39,6 +39,15 @@ class BPX extends SPX {
     this.g.r(Math.round(X), Math.round(Y), u(w), u(h), c);
     return this;
   }
+  // 글자 그림(v23.11): 글자 하나가 점 하나, 줄은 빈칸이나 줄바꿈으로 나눈다. 색표 P에 없는 글자('.')는 비운다
+  rows(x, y, s, P) {
+    s.trim()
+      .split(/\s+/)
+      .forEach((r, j) => {
+        for (let i = 0; i < r.length; i++) if (P[r[i]]) this.d(x + i, y + j, P[r[i]]);
+      });
+    return this;
+  }
 }
 /* 보스 그림 한 장: fn(붓, 장면 0·1)은 테두리 색을 돌려준다. size = 도형째 더 줄이는 배율 */
 const bigArt =

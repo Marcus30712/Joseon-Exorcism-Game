@@ -4,7 +4,7 @@
    살과 뼈까지만 그린다. 속(장기)은 그리지 않는다 */
 const TN_TEAR = {geodaeha: 'shell'}; // 껍데기
 for (const id of [
-  ...['dungap', 'honjwi', 'jeoyeo', 'baekyeou', 'sikingyeon', 'samjokgu', 'cheongu', 'sammokgu'], // 쥐·여우·개
+  ...['honjwi', 'jeoyeo', 'baekyeou', 'sikingyeon', 'samjokgu', 'cheongu', 'sammokgu'], // 쥐·여우·개
   ...['heukho', 'jangsan', 'jaeng', 'che', 'geumdwaeji', 'baekdusan', 'seogeo', 'buje'], // 범·돼지·괴수·소·사슴
   ...['haejungjo', 'mamyeongjo', 'geuseunsae', 'geumhyeol', 'tanju', 'munyo', 'hara'], // 새·물고기
   ...['myeongsa', 'biyu', 'gangcheol', 'imugi'] // 뱀·강철이·이무기
@@ -14,6 +14,7 @@ for (const id of ['hwangchung', 'sikinchung', 'golsaeng', 'sadu', 'heumwon']) TN
 const TN_WHOLE = new Set([
   ...['inmyeonjo', 'gojo', 'mabok', 'jegeon', 'hwasa', 'bi'], // 사람 얼굴이 달림
   ...['ieoin', 'baekduyacha', 'geumgang', 'jomagu', 'daein', 'samdugumi'], // 사람처럼 섬
+  'dungap', // v23.11 새 그림이 갓과 두루마기를 걸치고 사람처럼 선다
   ...['gildal', 'heukryong', 'keunmegi', 'yeongeo', 'gomnaru'],
   ...['jangu', 'onghwa', 'hyo', 'juyeom'], // 원숭이
   ...['chokeum', 'go'], // 신
@@ -47,8 +48,8 @@ function tnSpan(c, x) {
   return [Math.round(h * 0.34), Math.round(h * 0.68)];
 }
 const tnPad = gap => [Math.ceil(gap / 2) + 5, 6]; // 벌어진 만큼 넓힌 여백 [가로, 세로]
-/* [틈에 고인 것, 토막 위로 드러난 뼈]. w·h 몸 그림의 크기, cut 자른 자리, span 그 자리의 위아래 */
-function tnInside({kind, big, w, h, bl, sd, cut, span, gap}) {
+/* [틈에 고인 것, 토막 위로 드러난 뼈]. w·h 몸 그림의 크기, cut 자른 자리, span 그 자리의 위아래, hr 머리가 오른쪽 */
+function tnInside({kind, big, w, h, bl, sd, cut, span, gap, hr}) {
   const [PX, PY] = tnPad(gap),
     C = blHue(bl),
     g = new TrG(w + PX * 2, h + PY * 2),
@@ -63,12 +64,14 @@ function tnInside({kind, big, w, h, bl, sd, cut, span, gap}) {
     const Y = Math.round(my);
     g.blot(mx, my + 1, gap + 1, 2, C.m, sd, C.d).dots(mx, my + 1, 4, 8, C.m, sd);
     if (kind !== 'flesh') return [g, top];
-    top.v.r(xl, Y - 1, 2, 1, TN_BONE[0]); // 목뼈
-    if (w > 24)
+    top.v.r(hr ? xr - 2 : xl, Y - 1, 2, 1, TN_BONE[0]); // 목뼈: 머리 쪽 토막에서
+    if (w > 24) {
+      const q = hr ? xl - 6 : xr + 2;
       top.v
-        .r(xr + 2, Y, 4, 1, C.f)
-        .d(xr + 2, Y, TN_BONE[0])
-        .d(xr + 4, Y, TN_BONE[0]); // 벌어진 옆구리
+        .r(q, Y, 4, 1, C.f)
+        .d(q + (hr ? 1 : 0), Y, TN_BONE[0])
+        .d(q + (hr ? 3 : 2), Y, TN_BONE[0]); // 벌어진 옆구리
+    }
     return [g, top];
   }
   g.blot(mx, my + hh * 0.55, gap * 1.4, hh * 0.85, C.m, sd, C.d).dots(mx, my + hh * 0.6, 24, gap * 3.2, C.m, sd);
@@ -119,13 +122,14 @@ function tnInside({kind, big, w, h, bl, sd, cut, span, gap}) {
   }
   return [g, top];
 }
-/* base 몸 밑에 남은 것(깃털) · body 쓰러진 몸 · len 몸의 길이. 둘로 갈라 벌리고, 잘린 자리의 안쪽 몇 칸만 칠한다 */
-function tnImg(base, body, len, kind, big, bl, sd) {
+/* base 몸 밑에 남은 것(깃털) · body 쓰러진 몸 · len 몸의 길이 · hr 머리가 오른쪽(작은 몸은 머리 쪽을 가른다). 둘로 갈라 벌리고, 잘린 자리의 안쪽 몇 칸만 칠한다 */
+function tnImg(base, body, len, kind, big, bl, sd, hr = false) {
   const w = body.width,
     h = body.height,
     gap = tnGap(big, len),
     [PX, PY] = tnPad(gap),
-    cut = Math.round((w - len) / 2) + tnCut(len, big, sd),
+    c0 = tnCut(len, big, sd),
+    cut = Math.round((w - len) / 2) + (hr && !big ? len - c0 : c0),
     span = tnSpan(body, cut),
     C = blHue(bl),
     jag = y => cut + (big ? Math.round(Math.sin(y * 0.45 + sd) * 2 + (hash(y, sd) - 0.5)) : Math.round(hash(y, sd))); // 물결치는 잘린 금
@@ -147,7 +151,7 @@ function tnImg(base, body, len, kind, big, bl, sd) {
         }
       }
     });
-  const [g, top] = tnInside({kind, big, w, h, bl, sd, cut, span, gap}),
+  const [g, top] = tnInside({kind, big, w, h, bl, sd, cut, span, gap, hr}),
     half = Math.round(gap / 2),
     dy = big ? 2 : 1; // 두 토막이 살짝 어긋난다
   return vfxCanvas(w + PX * 2, h + PY * 2, x => {

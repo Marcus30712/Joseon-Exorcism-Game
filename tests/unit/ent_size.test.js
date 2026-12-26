@@ -27,11 +27,12 @@ const wOf=(calls,imgs)=>{const c=calls.find(a=>imgs.includes(a[0])&&a.length>=5)
 const heroImgs=()=>{const F=heroFrames(playerLook());return [F.stand,...F.walk,F.breathe,F.leanF,F.leanB].flatMap(s=>[s.n,s.f,s.h,s.hf]);};
 // 플레이어 — v23.0 새 그림이 두 배쯤 커서 「2배」를 골라도 1.5배까지(보스와 같은 규칙)
 for(const k of [1,2]){const hk=k===2?1.5:1,c=frameAt(k,()=>{});const w=wOf(c,heroImgs());ok(Math.abs(w-(ps().w+2*(ps().pad||0))*hk)<1e-6,`플레이어 그림 폭 ×${hk} (크기 설정 ${k}, 지금 ${w} / 기본 ${ps().w})`);}
-// 일반 요괴·보스·이무기
+// 일반 요괴·보스·이무기. v23.11 졸개의 새 그림도 예전의 1.6배쯤 커서 「2배」에서 1.5배까지(퇴마사와 같은 규칙) — 2배로 두면 졸개가 퇴마사보다 커진다
 const nid=Object.keys(EN).find(id=>EN[id].c==='n'&&ESPR[id]);
 const eImgs=id=>{const s=ESPR[id];return [s.n,s.f,s.h,s.hf];};
 for(const k of [1,2]){const c=frameAt(k,()=>{spawnEnemy(nid,G.P.x+30,G.P.y);});const e=G.enemies[0];const w=wOf(c,eImgs(e.spr||nid));
- ok(Math.abs(w-(ESPR[e.spr||nid].w+2*(ESPR[e.spr||nid].pad||0))*e.sc*k)<1e-6,`요괴 그림 폭 ×${k} (지금 ${w})`);}
+ ok(Math.abs(w-(ESPR[e.spr||nid].w+2*(ESPR[e.spr||nid].pad||0))*e.sc*(k===2?1.5:1))<1e-6,`요괴 그림 폭 ×${k===2?1.5:1} (크기 설정 ${k}, 지금 ${w})`);}
+for(const k of [1,2]){setEnt(k);const hero=ps().hgt*heroK(),big=Object.keys(MOB_ART).filter(id=>ESPR[id].hgt*entK({kind:id,spr:id})>=hero);ok(!big.length,`크기 설정 ${k}에서도 졸개는 퇴마사보다 작다 (${big})`);}
 const bid='jwclone';/* 설화의 전우치 분신: 옛 그림으로 남은 하나 */for(const k of [1,2]){const c=frameAt(k,()=>{G.stage=10;G.st=STAGE_T+1;G.midDone=true;spawnBoss(bid,false);G.boss.x=G.P.x+40;G.boss.y=G.P.y;});const e=G.boss;const w=wOf(c,eImgs(e.spr||e.kind));
  ok(Math.abs(w-(ESPR[e.spr||e.kind].w+2*(ESPR[e.spr||e.kind].pad||0))*e.sc*(k===2?1.5:1))<1e-6,`보스는 2배를 골라도 1.5배 (k ${k}, 지금 ${w})`);}
 // v23.2 새 그림의 보스(제1~15막)는 그림이 이미 커서 언제나 1배
@@ -50,8 +51,8 @@ for(const k of [1,2]){const c=frameAt(k,()=>{G.st=STAGE_T+1;G.midDone=true;spawn
  for(let i=0;i<3;i++){e.x=G.P.x+G.P.r+e.r+1;e.y=G.P.y;update(1/60);}ok(G.P.hp===hp,'그림이 겹쳐 보여도 판정 거리 밖이면 맞지 않음');}
 // 표적 표식은 커진 그림 위
 {const fr=[];const fr0=b.fillRect;b.fillRect=function(...a){fr.push(a);};frameAt(2,()=>{spawnEnemy(nid,G.P.x+30,G.P.y);G.enemies[0].mark=G.time+5;});
- const e=G.enemies[0],s=ESPR[e.spr||nid];const top=e.y-s.hgt*e.sc*2;const marks=fr.filter(a=>a[2]===2&&a[3]===4);
- const want=R(e.y-s.hgt*e.sc*2-8);ok(marks.some(a=>a[1]===want),'표적 표식이 2배 그림 위 (그림 꼭대기 '+top.toFixed(1)+', 표식 '+marks.map(a=>a[1]).join(',')+')');b.fillRect=fr0;}
+ const e=G.enemies[0],s=ESPR[e.spr||nid];const top=e.y-s.hgt*e.sc*1.5;const marks=fr.filter(a=>a[2]===2&&a[3]===4);
+ const want=R(e.y-s.hgt*e.sc*1.5-8);ok(marks.some(a=>a[1]===want),'표적 표식이 커진 그림 위 (그림 꼭대기 '+top.toFixed(1)+', 표식 '+marks.map(a=>a[1]).join(',')+')');b.fillRect=fr0;}
 b.drawImage=di0;setEnt(1);
 Math.random=__mr;
 console.log(fails.length?'FAIL | '+fails.join(' | '):'PASS ent_size');if(fails.length)process.exitCode=1;

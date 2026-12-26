@@ -19,6 +19,7 @@
     const WHOLE = [
       ...['inmyeonjo', 'gojo', 'mabok', 'jegeon', 'hwasa', 'bi'], // 사람 얼굴: 인면조·고조·마복·제건·화사·비
       ...[
+        'dungap', // v23.11 갓과 두루마기를 걸친 새 그림
         'ieoin',
         'baekduyacha',
         'geumgang',
@@ -30,7 +31,7 @@
         'keunmegi',
         'yeongeo',
         'gomnaru'
-      ], // 사람처럼 섬: 갯도깨비·야차 둘·조마구·대인·삼두구미·길달·흑룡·큰 메기·영어·곰나루 암곰
+      ], // 사람처럼 섬: 둔갑한 쥐·갯도깨비·야차 둘·조마구·대인·삼두구미·길달·흑룡·큰 메기·영어·곰나루 암곰
       ...['jangu', 'onghwa', 'hyo', 'juyeom'], // 원숭이
       ...['chokeum', 'go'], // 산해경의 신
       ...['sangryu', 'gunggi'] // 강철이와 이무기 말고는 막 보스도 온전하다

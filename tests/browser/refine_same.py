@@ -1,8 +1,10 @@
 """그림 다듬기 회귀 시험(v18.6, Playwright)
 사용: python3 tests/browser/refine_same.py [옛.html] [새.html]   (옛 판을 안 주면 git의 v18.5 122dcfe)
-1) 그림 다듬기 「끔」이면 화면이 옛 판과 한 점도 다르지 않다(10막 같은 장면, PC·휴대폰). v23.0부터 퇴마사는 새 그림이라 그 둘레(발에서 좌우 39·위 40·아래 20칸: 몸·든 물건·발밑 빛)만 두 화면 모두 가리고 견준다. v23.4부터 남는 시체와 핏자국은 끄고 견준다
+1) 그림 다듬기 「끔」이면 화면이 옛 판과 한 점도 다르지 않다(10막 같은 장면, PC·휴대폰). v23.0부터 퇴마사는 새 그림이라 그 둘레(발에서 좌우 39·위 40·아래 20칸: 몸·든 물건·발밑 빛)만 두 화면 모두 가리고 견준다. v23.4부터 남는 시체와 핏자국은 끄고 견준다.
+   v23.11부터 졸개는 새 그림이고, 피해 숫자는 그 머리께에서 솟고, 요괴 탄에는 테가 있어, 그 셋을 뺀 화면(땅·물건·옹기·효과·글)을 견준다. 졸개의 「끔」은 4)가 본다
 2) 「켬」이면 퇴마사·요괴를 그리는 자리의 아래 가운데(발 자리)가 「끔」과 같고, 그림 둘레가 정확히 1칸×배율 넓다
-3) 화면 오류 0. 켬·끔 캡처를 tests/browser/out/refine/ 에 남긴다(10막 × PC·휴대폰)"""
+3) 화면 오류 0. 켬·끔 캡처를 tests/browser/out/refine/ 에 남긴다(10막 × PC·휴대폰)
+4) 새 졸개 서른여덟의 모든 장면이 「끔」이면 찍은 도트 그대로, 「켬」이면 다듬은 그림이다(v23.11)"""
 import sys, pathlib, subprocess, tempfile
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageChops, ImageDraw
@@ -18,11 +20,13 @@ OUT = ROOT / 'tests' / 'browser' / 'out' / 'refine'; OUT.mkdir(parents=True, exi
 HIDE = "()=>{document.querySelectorAll('#toast,#task,.taskpop,#taskPops,#ach').forEach(e=>e.style.visibility='hidden');}"   # 과업 달성 알림은 CSS 애니메이션 시각에 따라 흔들려 숨김
 # 퇴마사·요괴 그림을 그리는 drawImage 호출을 모아 (원래 크기, 그린 자리)를 돌려준다
 FEET = """(o)=>{meta.set.refine=o.r;const seen=new Map(),add=s=>{if(s&&s.raw){for(const k of ['n','f','h','hf']){seen.set(s.raw[k],s);seen.set(s.ref[k],s);}}};
- add(charSpr(playerLook()));for(const id in ESPR)add(ESPR[id]);const out=[];const dI=b.drawImage;
+ add(charSpr(playerLook()));for(const id in ESPR)add(ESPR[id]);for(const id in MOB_ART)ESPR2[id].forEach(add);const out=[];const dI=b.drawImage;
  b.drawImage=function(img,...a){const s=seen.get(img);if(s&&a.length===4)out.push([Math.round((a[0]+a[2]/2)*4)/4,Math.round((a[1]+a[3])*4)/4,a[2],a[3],s.w,s.hgt,s.ref.n===img||s.ref.f===img||s.ref.h===img||s.ref.hf===img]);return dI.call(this,img,...a);};
  try{render();}finally{b.drawImage=dI;}return out;}"""
 # v20.3.1: 새 판(v20.1~)도 옛 판과 같은 난수 차례가 되게 — ① 주소 ?seed= 로 판을 시작할 때 씨앗을 뽑지 않게(옛 판은 무시)
 # ② 게임은 불러올 때의 Math.random을 「원래 것」으로 기억하고 그때만 씨앗 난수를 쓰므로, 불러온 뒤 감싸 시험 난수를 따르게
+# v23.11: 졸개와 요괴 탄과 피해 숫자를 치우고 한 번 더 그린다(옹기는 요괴 목록에 들어 있어 남긴다)
+BARE = "()=>{const L=G.enemies.filter(e=>e.prop);G.enemies.length=0;G.enemies.push(...L);G.ebul.length=0;G.fx=G.fx.filter(f=>f.t!=='num');render();}"
 SAME_RNG = "()=>{const f=Math.random;Math.random=()=>f();}"
 fails = []; errs = []
 # 판 시작(의뢰 고르기 등)도 같은 난수가 되게 처음부터 씨앗을 고정(HUD 글이 판마다 달라 비교가 흔들리지 않게)
@@ -40,6 +44,8 @@ def shots(path, refine):
             for st in range(10):
                 pg.evaluate(f"()=>{{meta.set.refine='{refine}';meta.set.gore='off';}}"); pg.evaluate(SCENE, {'st': st, 'v': 'on', 'n': 40, 'warm': 40}); pg.evaluate(HIDE)
                 f = OUT / f'{pathlib.Path(path).stem}_{refine}_{vname}_{st+1:02d}.png'; pg.screenshot(path=str(f)); res[(vname, st)] = f
+                if refine == 'off':
+                    pg.evaluate(BARE); g = f.with_name(f.stem + '_bare.png'); pg.screenshot(path=str(g)); res[(vname, st)] = g
                 box[(vname, st)] = pg.evaluate("()=>{const k=S*DPR,x=G.P.x-RCX,y=G.P.y-RCY;return [(x-39)*k,(y-40)*k,(x+39)*k,(y+20)*k].map(Math.round);}")
             ctx.close()
         br.close()
@@ -69,6 +75,9 @@ with sync_playwright() as p:
     # 실제 브라우저에서 다듬기가 돌았는지: v18.6.1부터 검은 요괴도 밝은 테두리를 받으므로 거의 모든 그림에 테두리 칸이 있어야 함(1칸 골목·갇힌 틈만 닿은 경우 두 장까지 허용)
     if chk['ring0'] < chk['n'] - chk['lined'] - 2 or chk['flipBad'] or chk['err']: fails.append(f'다듬기 확인: 그림 {chk["n"]}장(거의 검은 그림 {chk["dark"]}) 중 테두리 있는 그림 {chk["ring0"]}(가장자리가 이미 짙은 그림 {chk["lined"]}) · 뒤집힌 그림이 다른 것 {chk["flipBad"]} · 오류 {chk["err"]}')
     print(f'다듬은 그림 {chk["n"]}장 · 테두리 있음 {chk["ring0"]} · 거의 검은 그림 {chk["dark"]} · 오류 {len(chk["err"])}')
+    mob = pg.evaluate("""()=>{const bad=[];let n=0;for(const r of ['off','on']){meta.set.refine=r;for(const id in MOB_ART)ESPR2[id].forEach((s,f)=>{n++;
+     if(!s.raw||['n','f','h','hf'].some(k=>(s[k]===s.raw[k])!==(r==='off')))bad.push(r+' '+id+' '+f);});}return [n,bad];}""")
+    if mob[0] != 244 or mob[1]: fails.append(f'새 졸개의 그림 {mob[0]}(122장 × 끔·켬), 도트 그대로가 아니거나 다듬지 않음: {mob[1][:6]}')
     for st in (0, 4, 8):
         pg.evaluate(SCENE, {'st': st, 'v': 'on', 'n': 40, 'warm': 40})
         off = pg.evaluate(FEET, {'r': 'off'}); on = pg.evaluate(FEET, {'r': 'on'})
