@@ -75,13 +75,15 @@ def main():
         if safe: c.new_cdp_session(g).send('Emulation.setSafeAreaInsetsOverride', {'insets': dict(zip(('top', 'right', 'bottom', 'left'), safe))}); g.wait_for_timeout(60)
         return c, g
     def look(g, at, inner, shot=None):
-        n = 0
+        n = 0; stay = {}
         for st in ('new', 'all', 'rush', 'tale'):
             g.evaluate(SET, st); first = None
             for k in panes(st):
                 g.evaluate(OPEN, k); g.wait_for_timeout(20); r = g.evaluate(MEAS); first = first or r['at']; n += 1
                 fails.extend(judge(f'{at} {st}/{k}', r, first, inner))
+                if st != 'new': stay[st] = [x for x in r['at'] if x[0] in ('prepBack', 'goBtn')]
                 if shot and st in ('new', 'all', 'tale'): g.screenshot(path=str(out / f'{shot}_{st}_{k}.png'))
+        ok(stay['all'] == stay['rush'] == stay['tale'], f"{at}: 출정 방식을 바꾸니 「출정」이나 「돌아가기」가 움직임 {stay['all']} → {stay['tale']}")  # 설화 출정에서 칸이 둘로 줄어도
         return n
     with sync_playwright() as p:
         br = p.chromium.launch(); n = 0; low = 99

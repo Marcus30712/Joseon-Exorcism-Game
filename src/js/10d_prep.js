@@ -432,13 +432,13 @@ function renderPrep() {
   $('#prepWho').innerHTML = !who
     ? ''
     : who.skin
-      ? `<button id="ptab-skin" class="who${who.on ? ' on' : ''}" aria-selected="${prepTab === 'skin'}" aria-controls="panSkin"><small>${_t('차림')}</small><img src="${prepFace(who.cid, who.A)}" alt=""></button>`
+      ? `<button id="ptab-skin" class="who${who.on ? ' on' : ''}" aria-pressed="${prepTab === 'skin'}" aria-controls="panSkin"><small>${_t('차림')}</small><img src="${prepFace(who.cid, who.A)}" alt=""></button>`
       : `<span class="who"><img src="${prepFace(who.cid, who.A)}" alt=""></span>`;
+  // 지금 열 수 없는 쪽도 그려 둔다: 넓은 화면은 여덟 쪽을 겹쳐 가장 긴 쪽의 높이를 쓰므로, 설화 출정으로 바꿔도 「출정」이 움직이지 않는다
   for (const k in PREP_PAN) {
     const pan = $('#' + PREP_PAN[k]);
     pan.hidden = !keys.includes(k);
     pan.className = k === prepTab ? 'ppane' : 'ppane off';
-    if (pan.hidden) continue;
     $(`#${k}List`).innerHTML = prepCards(k);
     if (k !== 'mode' && k !== 'diff') $(`#${k}Hint`).innerHTML = prepHint(k);
   }

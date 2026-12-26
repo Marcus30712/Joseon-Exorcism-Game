@@ -336,6 +336,112 @@
           prepWide(['aaaa', '가나다', 'b'])
         ]
     );
+    // 11-2. 그린 것: 칸과 카드의 모습, 그리고 누르면 그 카드의 일이 일어나고 다시 그린다
+    reset();
+    full();
+    meta.curseMax = 5;
+    Object.assign(prep, {curse: 3, cards: ['gilil'], hyung: ['gosin']});
+    meta.hub.ks = 'gukja';
+    openPrep();
+    const html = id => $('#' + id).innerHTML,
+      tagOf = (id, k) => (html(id).match(new RegExp(`<button id="${k}"[^>]*>`)) || [''])[0],
+      hit = (id, k) => $('#' + id).onclick({target: {closest: () => (k ? {id: k} : null)}});
+    hit('prepTabs', 'ptab-curse');
+    ok(
+      prepTab === 'curse' &&
+        /aria-selected="true"/.test(tagOf('prepTabs', 'ptab-curse')) &&
+        (html('prepTabs').match(/aria-selected="true"/g) || []).length === 1,
+      '누른 칸 하나만 보는 칸 ' + tagOf('prepTabs', 'ptab-curse')
+    );
+    ok(
+      /class="ptab on"/.test(tagOf('prepTabs', 'ptab-ks')) && /class="ptab"/.test(tagOf('prepTabs', 'ptab-diff')),
+      '금빛은 바꾼 칸만 ' + tagOf('prepTabs', 'ptab-diff')
+    );
+    ok(
+      html('prepTabs').includes('<i>1/3</i><u>길일</u>') && html('prepTabs').includes('<b>놋 국자</b>'),
+      '칸의 글 ' + html('prepTabs').slice(0, 900)
+    );
+    hit('prepPanes', 'curse-4');
+    ok(
+      prep.curse === 4 &&
+        /aria-pressed="true"/.test(tagOf('curseList', 'curse-4')) &&
+        (html('curseList').match(/class="lit"/g) || []).length === 3,
+      '줄을 누르면 거기까지 ' + prep.curse
+    );
+    ok(html('curseList').includes(`<span>${CURSES[4]}</span><small>+60%</small>`), '줄의 글');
+    ok(
+      / disabled/.test(tagOf('curseList', 'curse-6')) && !/ disabled/.test(tagOf('curseList', 'curse-5')),
+      '안 열린 줄은 눌리지 않음'
+    );
+    hit('prepPanes', 'curse-9');
+    hit('prepPanes', null);
+    ok(prep.curse === 4, '안 열린 줄이나 빈 곳을 눌러도 그대로 ' + prep.curse);
+    hit('prepTabs', 'ptab-ks');
+    hit('prepPanes', 'curse-1');
+    ok(prep.curse === 4, '보이지 않는 쪽의 것은 눌리지 않음 ' + prep.curse);
+    ok(
+      html('ksList').includes(`<b>${KS.gukja.n}</b><span>${KS.gukja.d}</span><em>${NPCS[KS.gukja.npc].n}</em>`) &&
+        /aria-pressed="true"/.test(tagOf('ksList', 'ks-gukja')),
+      '카드의 이름 · 하는 일 · 작은 글'
+    );
+    ok(
+      (html('ksList').match(/class="wide"/g) || []).length === 1 && !/class="wide"/.test(html('skinList')),
+      '홀수 장이면 두 칸짜리 하나'
+    );
+    ok(html('skinList').split('<img').length === 3, '옷은 그림으로');
+    ok(
+      !$('#paeNone').disabled && !$('#paeRand').disabled && !$('#hyungNone').disabled && !$('#hyungNone').hidden,
+      '빼기와 뽑기가 켜짐'
+    );
+    $('#paeRand').onclick();
+    ok(prep.cards.length === 2 && html('prepTabs').includes('<i>2/3</i>'), '아무 패나 뽑기 ' + prep.cards);
+    $('#paeRand').onclick();
+    ok($('#paeRand').disabled === true, '셋이면 뽑기가 꺼짐');
+    $('#paeNone').onclick();
+    ok(
+      !prep.cards.length && $('#paeNone').disabled === true && html('prepTabs').includes('0/3'),
+      '점괘 패 모두 빼기 ' + prep.cards
+    );
+    $('#hyungNone').onclick();
+    ok(!prep.hyung.length && $('#hyungNone').disabled === true, '흉괘 모두 빼기 ' + prep.hyung);
+    meta.stats.clears = 0;
+    openPrep();
+    ok($('#hyungNone').hidden === true, '닫힌 흉괘에는 모두 빼기가 없음');
+    ok($('#prepTabs').className === 'ptabs', '여섯 칸은 한 줄에 셋');
+    prep.mode = 'tale';
+    openPrep();
+    ok($('#prepTabs').className === 'ptabs two', '두 칸은 한 줄에 둘');
+    prep.mode = 'normal';
+    // 11-3. 칸을 누르면 손가락 밑이 바뀐다: 두 번 누름 막기에 알리고, 맨 위부터 보이고, 더 있으면 흐림
+    {
+      const p = $('#prepPanes'),
+        keep = {h: p.scrollHeight, c: p.clientHeight, l: p.classList},
+        seen = [];
+      openPrep();
+      turnAt = -1e9;
+      prepOpen('diff');
+      ok(turnAt < 0, '누름이 아니면 알리지 않음');
+      tapOn = true;
+      prepOpen('diff');
+      ok(turnAt < 0, '같은 칸이면 알리지 않음');
+      prepOpen('pae');
+      ok(turnAt > -1e9 && performance.now() - turnAt < 1000, '누름으로 쪽이 바뀌면 알림 ' + turnAt);
+      tapOn = false;
+      turnAt = -1e9;
+      p.classList = {toggle: (n, v) => seen.push(n + ':' + v)};
+      p.scrollHeight = 500;
+      p.clientHeight = 300;
+      p.scrollTop = 80;
+      prepOpen('ks');
+      ok(p.scrollTop === 0 && seen[seen.length - 1] === 'more:true', '맨 위부터, 더 있음 ' + p.scrollTop + seen);
+      p.scrollTop = 199;
+      prepMore();
+      ok(seen[seen.length - 1] === 'more:false', '끝까지 밀면 흐림이 없음 ' + seen);
+      p.scrollHeight = keep.h;
+      p.clientHeight = keep.c;
+      p.classList = keep.l;
+      p.scrollTop = 0;
+    }
     reset();
   }
   // 12. 칸 그림 일곱: 16×16을 벗어나지 않고, 저마다 다르고, 어두운 칸(안 고름)과 한지 칸(고름) 어디에 놓여도 테두리가 보인다

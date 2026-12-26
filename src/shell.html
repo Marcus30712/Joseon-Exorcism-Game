@@ -503,7 +503,7 @@ html:lang(zh-CN) #title .eyebrow{font-size:13px;letter-spacing:.2em;text-indent:
 button.who{padding:0 5px 0 9px;border:1px solid #4a4258;background:#14101cd0;color:var(--hanji)}
 .who small{font:14px var(--f-disp);white-space:nowrap}
 .who.on small{color:var(--gold)}
-.who[aria-selected="true"] small{color:#8a2a1c}
+.who[aria-pressed="true"] small{color:#8a2a1c}
 /* 칸: 그림 · 이름 · 지금 고른 것. 바꾼 것은 금빛, 보고 있는 칸은 한지에 붉은 테 */
 .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .ptabs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -517,7 +517,7 @@ button.who{padding:0 5px 0 9px;border:1px solid #4a4258;background:#14101cd0;col
 .ptab.on b{color:var(--gold)}
 .ptab.lock b{color:#857b6c}
 .ptab.lock img{filter:grayscale(1) brightness(.62)}
-.ptab[aria-selected="true"],.who[aria-selected="true"]{background:linear-gradient(180deg,#f3ead3,#e6dabd);border-color:transparent;box-shadow:0 0 0 3px var(--red);color:var(--sumi)}
+.ptab[aria-selected="true"],.who[aria-pressed="true"]{background:linear-gradient(180deg,#f3ead3,#e6dabd);border-color:transparent;box-shadow:0 0 0 3px var(--red);color:var(--sumi)}
 .ptab[aria-selected="true"] small{color:#6b5d4e}
 .ptab[aria-selected="true"] b{color:#8a2a1c}
 .ptab.lock[aria-selected="true"] b{color:#6b5d4e}
@@ -604,6 +604,7 @@ button.who{padding:0 5px 0 9px;border:1px solid #4a4258;background:#14101cd0;col
 .steps button{min-height:44px;padding-inline:10px 14px;font-size:14.5px}
 .steps small{font-size:13px}
 }
+@media (min-width:720px) and (min-height:521px){#prep .ppane[hidden]{display:flex!important;visibility:hidden}.ptabs.two{min-height:347px}} /* 설화 출정으로 바꿔도 「출정」이 제자리에: 못 여는 쪽도, 없어진 칸 넷도 자리는 차지한다(칸 52 × 6 + 틈 7 × 5) */
 @media (min-width:720px) and (max-width:999px) and (min-height:521px){.pcs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.steps button{min-height:38px}} /* 태블릿 */
 /* 눕힌 휴대폰: 머리도 왼쪽으로. 화면이 낮아 늘 꽉 채운다 */
 @media (min-width:560px) and (max-height:520px){
