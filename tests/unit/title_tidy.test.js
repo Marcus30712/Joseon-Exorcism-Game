@@ -257,6 +257,69 @@
     ])
       ok(/<img /.test($(id).innerHTML) && $(id).innerHTML.includes(`<span>${n}</span>`), id + ' ' + $(id).innerHTML);
   } else ok(false, 'MENU_ART');
+  // 7-2. 완전판 코드: 접힌 채 시작하고, 누르면 펴진다
+  ok(
+    /id="codePane"[^>]*hidden/.test(title) && /id="codeOpen"[^>]*aria-expanded="false"/.test(title),
+    '코드 칸이 접혀 있지 않음'
+  );
+  ok(/제1막~제5막/.test(title) && /완전판 · 제1막~제15막/.test(title), '어디까지 할 수 있는지');
+  if ($('#codeOpen').onclick) {
+    const bt = $('#codeOpen'),
+      at = {},
+      set0 = bt.setAttribute,
+      f0 = fitTitle;
+    let fit = 0,
+      focus = 0;
+    bt.setAttribute = (k, v) => (at[k] = v);
+    $('#codeIn').focus = () => focus++;
+    fitTitle = () => fit++;
+    fullLock();
+    show('title');
+    renderTitle();
+    ok($('#codeBox').hidden === false && $('#fullBox').hidden === true, '무료 플레이 줄');
+    $('#codePane').hidden = true;
+    bt.onclick();
+    ok(
+      $('#codePane').hidden === false && at['aria-expanded'] === 'true' && focus === 1,
+      `누르면 펴지고 바로 적을 수 있음 ${$('#codePane').hidden} ${at['aria-expanded']} ${focus}`
+    );
+    $('#codeIn').value = 'nope';
+    $('#codeGo').onclick();
+    ok($('#codePane').hidden === false && $('#codeMsg').textContent === CODE_BAD(), '틀리면 편 채로 알림');
+    // 알림이 뜬 채 언어를 바꿔도 그 언어로
+    const l0 = LANG;
+    switchLang('zh');
+    ok(
+      $('#codeMsg').textContent === CODE_BAD() && !/[가-힣]/.test($('#codeMsg').textContent),
+      '간체로 바꿨는데 알림이 ' + $('#codeMsg').textContent
+    );
+    switchLang('ko');
+    ok(
+      $('#codeMsg').textContent === CODE_BAD() && /[가-힣]/.test($('#codeMsg').textContent),
+      '한국어로 되돌렸는데 알림이 ' + $('#codeMsg').textContent
+    );
+    if (LANG !== l0) switchLang(l0);
+    bt.onclick();
+    ok($('#codePane').hidden === true && at['aria-expanded'] === 'false', '다시 누르면 접힘');
+    const real = FULL_HASH;
+    FULL_HASH = codeHash('TEST-ab12');
+    bt.onclick();
+    fit = 0;
+    $('#codeIn').value = 'test ab12';
+    $('#codeGo').onclick();
+    ok(
+      $('#codeBox').hidden === true && $('#fullBox').hidden === false && $('#codeMsg').textContent === '',
+      '맞으면 완전판 줄'
+    );
+    ok($('#codePane').hidden === true && at['aria-expanded'] === 'false', '맞은 뒤에도 칸이 펴져 있음');
+    ok(fit > 0, '줄이 바뀌었는데 한 장에 다시 맞추지 않음');
+    FULL_HASH = real;
+    localStorage.setItem(FULL_KEY, FULL_HASH);
+    FULL_LOADED = undefined;
+    bt.setAttribute = set0;
+    fitTitle = f0;
+    renderTitle();
+  } else ok(false, '코드 단추에 동작이 없음');
   // 8. 쓰지 않게 된 옛 모양은 남기지 않는다
   ok(!/\.ch[.{ :[]/.test(shell) && !/\.chars\b/.test(shell), '옛 카드 모양 규칙(.ch · .chars)이 남음');
   if (fails.length) {
