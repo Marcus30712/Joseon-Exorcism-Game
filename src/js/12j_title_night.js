@@ -341,9 +341,10 @@ function ntDraw(c, W, H, t, o) {
       c.fillRect(Math.round(x), Math.round(y), w, h);
     };
   c.drawImage(NT.back, 0, 0);
+  // 색을 글로 새로 적으면 장면마다 다시 풀어 읽는다 → 색은 그대로 두고 옅기만 바꾼다
   for (let i = 0; i < 14; i++) {
-    const a = 0.28 + 0.52 * Math.abs(Math.sin(t * 0.9 + i * 2.1));
-    box(hash(i, 91) * W, hash(i, 93) * hz * 0.5, 1, 1, `rgba(230,226,255,${a.toFixed(3)})`);
+    c.globalAlpha = 0.28 + 0.52 * Math.abs(Math.sin(t * 0.9 + i * 2.1));
+    box(hash(i, 91) * W, hash(i, 93) * hz * 0.5, 1, 1, '#e6e2ff');
   }
   if (o.a > 0) {
     c.globalAlpha = o.a;
@@ -354,21 +355,18 @@ function ntDraw(c, W, H, t, o) {
   // prettier-ignore
   for (const [p, dy, v, k] of [[0.34, -0.95, 3.2, 1], [1.02, 0.35, 2.1, 0], [0.52, 1.5, 1.5, 2], [1.12, 2.6, 2.6, 3]]) put(NT.clouds[k], ((p * W + t * v) % (W + 124)) - 124, my + mr * dy);
   c.globalAlpha = 1;
-  c.drawImage(NT.town, 0, 0);
+  const top = hz - (wide ? 108 : 64); // 마을은 이 줄부터 아래에만 있다(소나무 꼭대기)
+  c.drawImage(NT.town, 0, top, W, H - top, 0, top, W, H - top);
   // 초가의 굴뚝 연기
   const sx = wide ? W * 0.075 + 9 : W * 0.12 + 8,
     sy = hz - (wide ? 24 : 22);
   for (let i = 0; i < 9; i++) {
     const u = (t * 0.16 + i / 9) % 1,
       w = 2 + u * 5;
-    box(
-      sx + Math.sin(u * 5 + t * 0.5) * 4 * u + u * 8,
-      sy - u * 40,
-      Math.round(w),
-      Math.round(w * 0.7),
-      `rgba(120,112,150,${(0.26 * (1 - u)).toFixed(3)})`
-    );
+    c.globalAlpha = 0.26 * (1 - u);
+    box(sx + Math.sin(u * 5 + t * 0.5) * 4 * u + u * 8, sy - u * 40, Math.round(w), Math.round(w * 0.7), '#787096');
   }
+  c.globalAlpha = 1;
   // 청사초롱: 흔들리는 불빛
   // prettier-ignore
   const lamps = wide ? [[W * 0.225, hz - 34], [W * 0.775, hz - 34]] : [[15, hz - 33]];
@@ -392,7 +390,8 @@ function ntDraw(c, W, H, t, o) {
   c.globalAlpha = 1;
 }
 
-/* ── 화면에 ── 도트 크기 설정과 상관없이 짧은 변이 200칸 안팎이 되게 한 칸의 크기를 고른다(작은 휴대폰에서 풍경이 깨알 같지 않게) */
+/* ── 화면에 ── 도트 크기 설정과 상관없이 짧은 변이 200칸 안팎이 되게 한 칸의 크기를 고른다(작은 휴대폰에서 풍경이 깨알 같지 않게).
+   작은 그림판에 그린 뒤 화면에 한 번만 키워 옮긴다: 게임의 그림판(buf)을 거치면 고화질 휴대폰에서 넓이가 열여섯 배가 된다 */
 const ntScale = (W, H) => Math.max(1, Math.round(Math.min(W, H) / 210));
 let titleT = 0, // 배경의 시계(초)
   titleAt = 0,
@@ -403,14 +402,21 @@ function drawTitleBg() {
   const now = performance.now();
   titleT += clamp((now - titleAt) / 1000, 0, 0.05); // 화면이 빠른 기기에서도 같은 빠르기로, 다른 앱에 다녀와도 튀지 않게
   titleAt = now;
-  const q = ntScale(W, H),
-    w = Math.ceil(W / q),
-    h = Math.ceil(H / q),
-    k = 1 / (S * q),
-    m = ntMoon(w, h, titleTop * k, titleRight * k, titleEdge * k),
+  const q = ntScale(W, H) * S, // 배경 한 칸 = 화면 몇 점
+    w = Math.ceil((W * S) / q),
+    h = Math.ceil((H * S) / q),
+    m = ntMoon(w, h, titleTop / q, titleRight / q, titleEdge / q),
     o = $('#overlay');
-  b.save();
-  b.scale(q, q);
-  ntDraw(b, w, h, titleT, {moon: m, a: ntMoonShow(modal, m.side, o.scrollTop || 0, o.clientHeight || 0)});
-  b.restore();
+  if (!NT.view) NT.view = document.createElement('canvas');
+  if (NT.view.width !== w || NT.view.height !== h) {
+    NT.view.width = w;
+    NT.view.height = h;
+  }
+  ntDraw(NT.view.getContext('2d'), w, h, titleT, {
+    moon: m,
+    a: ntMoonShow(modal, m.side, o.scrollTop || 0, o.clientHeight || 0)
+  });
+  ctx.imageSmoothingEnabled = false;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(NT.view, 0, 0, w, h, 0, 0, w * q * DPR, h * q * DPR);
 }

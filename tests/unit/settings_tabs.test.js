@@ -206,20 +206,20 @@
     openSettings('pause');
     ok(/절약으로 도는 중/.test($('#perfNote').textContent), '절약으로 바뀐 자동의 옆 글 ' + $('#perfNote').textContent);
     autoLow = false;
-    // 5. 크기 숫자가 막대를 따라간다
+    // 5. 크기 숫자와 막대의 붉은 자리(--v)가 값을 따라간다
+    const fill = {},
+      now = k => `${$(k + 'N').textContent} · 막대 ${fill[k]}`;
+    for (const k of ['#setVol', '#setBgm']) $(k).style.setProperty = (p, v) => p === '--v' && (fill[k] = String(v));
     $('#setVol').oninput({target: {value: '35'}});
-    ok(
-      meta.set.vol === 35 && String($('#setVolN').textContent) === '35',
-      '효과음 크기 숫자 ' + $('#setVolN').textContent
-    );
+    ok(meta.set.vol === 35 && now('#setVol') === '35 · 막대 35', '효과음 크기 ' + now('#setVol'));
     $('#setBgm').oninput({target: {value: '20'}});
-    ok(
-      meta.set.bgm === 20 && String($('#setBgmN').textContent) === '20',
-      '배경음 크기 숫자 ' + $('#setBgmN').textContent
-    );
+    ok(meta.set.bgm === 20 && now('#setBgm') === '20 · 막대 20', '배경음 크기 ' + now('#setBgm'));
     meta.set.vol = 80;
     openSettings('pause');
-    ok(String($('#setVolN').textContent) === '80', '열 때의 효과음 크기 숫자 ' + $('#setVolN').textContent);
+    ok(
+      now('#setVol') === '80 · 막대 80' && now('#setBgm') === '20 · 막대 20',
+      `열 때의 크기 ${now('#setVol')} · ${now('#setBgm')}`
+    );
     // 6. 오류 기록은 있을 때만 글상자가 보인다
     diagClear();
     openSettings('pause');

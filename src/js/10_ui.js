@@ -2195,9 +2195,9 @@ function openSettings(from) {
     if (L) L.value = LANG;
   }
   $('#setVol').value = s.vol;
-  $('#setVolN').textContent = s.vol;
   $('#setBgm').value = s.bgm;
-  $('#setBgmN').textContent = s.bgm;
+  barMark('#setVol', s.vol);
+  barMark('#setBgm', s.bgm);
   $('#setShake').checked = s.shake;
   $('#setNums').checked = s.nums;
   $('#setApTalk').checked = s.apTalk;
@@ -2247,7 +2247,7 @@ function bindSettings() {
   };
   $('#setVol').oninput = e => {
     s.vol = +e.target.value;
-    $('#setVolN').textContent = s.vol;
+    barMark('#setVol', s.vol);
     save();
   };
   $('#setVol').onchange = () => {
@@ -2256,7 +2256,7 @@ function bindSettings() {
   };
   $('#setBgm').oninput = e => {
     s.bgm = +e.target.value; // v21.0 배경음 크기(0이면 끔 · 받지도 않음)
-    $('#setBgmN').textContent = s.bgm;
+    barMark('#setBgm', s.bgm);
     save();
   };
   $('#setShake').onchange = e => {

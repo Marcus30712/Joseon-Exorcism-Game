@@ -1119,11 +1119,7 @@ function render() {
     b.setTransform(hk, 0, 0, hk, 0, 0);
   } // v17.1 2배 정밀이면 게임 좌표를 2배로 그린다
   b.imageSmoothingEnabled = false;
-  if (!G) {
-    drawTitleBg();
-    blit();
-    return;
-  }
+  if (!G) return drawTitleBg(); // v23.9 배경은 화면에 바로(12j_title_night.js)
   bossWarm(); // v23.2 이 막 보스의 그림을 한 장면에 한 장씩 미리
   const P = G.P;
   let cx = R(P.x - W / 2),

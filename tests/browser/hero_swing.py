@@ -3,7 +3,7 @@
 1) 동작 열 가지 × 오른쪽·왼쪽 × PC(1280×720)·휴대폰(390×844): 모션이 나올 때 화면이 도트 30칸 넘게 달라지고, 다섯 순간이 서로 다름
 2) 절약 모드에서도 팔과 물건이 보임 · 크기 「2배」에서도 그려짐
 3) 실제로 싸우는 10초 동안(직업 일곱) 화면 오류 0, 모션이 나옴
-4) 커진 그림이 든 창(고르기·전직 두 갈래·6차·상태·도움말)이 폭 360px에서 가로로 넘치지 않고, 고르기 카드의 도장이 퇴마사가 든 물건을 가리지 않음
+4) 커진 그림이 든 창(고르기·전직 두 갈래·6차·상태·도움말)이 폭 360px에서 가로로 넘치지 않고, 고르기 카드의 낙관(v23.9 왼쪽 아래)이 퇴마사를 거의 가리지 않음
 다섯 순간씩 찍은 모음 그림을 tests/browser/out/hero_swing/ 에 남긴다"""
 import sys, pathlib, base64
 from playwright.sync_api import sync_playwright
@@ -30,7 +30,11 @@ RUN = "newGame('%s','gilil',0,'normal','normal');G.queue.length=0;show(null);"
 WINS = {'고르기': "()=>{G=null;show('title');}", '전직 두 갈래': "()=>{show(null);" + RUN % 'sangin' + "G.P.lvl=10;openAdv();}",
         '전직 6차': "()=>{show(null);" + RUN % 'jangsu' + "Object.assign(G.P,{branch:0,tier:5,lvl:60});openAdv();}",
         '상태': "()=>{show(null);" + RUN % 'mudang' + "Object.assign(G.P,{branch:1,tier:3,lvl:35});openStatus();}", '도움말': "()=>{show(null);openHelp('title');helpTab='class';renderHelp();}"}
-SEAL = "()=>[...document.querySelectorAll('.ch')].filter(c=>c.querySelector('img').getBoundingClientRect().right>c.querySelector('.seal').getBoundingClientRect().left+1).length"
+SEAL = """async()=>{const o=[],u0=meta.unl;meta.unl=Object.keys(CHARS).map(c=>'char:'+c);
+ for(const id in CHARS){pickFace(id);const im=document.querySelector('#charCard img'),s=document.querySelector('#charCard .seal');await im.decode();const p=im.getBoundingClientRect(),q=s.getBoundingClientRect(),k=im.naturalWidth/p.width,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,c.width,c.height).data;let all=0,hid=0;for(let j=0;j<c.height;j++)for(let i=0;i<c.width;i++){if(d[(j*c.width+i)*4+3]<128)continue;all++;const X=p.left+i/k,Y=p.top+j/k;if(X>=q.left&&X<q.right&&Y>=q.top&&Y<q.bottom)hid++;}
+  const t=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(t!==s||s.textContent!==CHARS[id].seal||hid/all>.04)o.push(CHARS[id].name+' '+(hid/all*100).toFixed(1)+'%'+(t===s?'':' 덮임'));}
+ meta.unl=u0;return o;}"""
 fails = []; errs = []
 with sync_playwright() as p:
     br = p.chromium.launch()
@@ -59,7 +63,7 @@ with sync_playwright() as p:
     for name, js in WINS.items():
         pg.evaluate(js); pg.wait_for_timeout(150); o = pg.evaluate(OVER)
         if o: fails.append(f'폭 360 {name}: 넘침 {o}')
-        if name == '고르기' and pg.evaluate(SEAL): fails.append(f'폭 360 고르기: 도장이 그림을 가린 카드 {pg.evaluate(SEAL)}장')
+        if name == '고르기' and (k := pg.evaluate(SEAL)): fails.append(f'폭 360 고르기: 낙관이 그림을 가린 카드 {k}')
     ctx.close(); br.close()
 if errs: fails.append('화면 오류 ' + '; '.join(errs[:3]))
 if fails: print(f'FAIL hero_swing ({len(fails)})\n  ' + '\n  '.join(fails[:20])); sys.exit(1)

@@ -122,20 +122,22 @@ with sync_playwright() as p:
                 if m < 60 or (dx and mx * dx <= 0) or (dy and my * dy <= 0) or abs(mx) > 40 or abs(my) > 40: fails.append(f'({dx},{dy})에서 쓰러진 피의 점 {m}개, 가운데가 쓰러진 자리에서 ({mx},{my})')
         else:
             # 설정 창에서 직접 고르기: 끔 → 사라짐, 진하게 → 물어보고 아니라고 하면 되돌아감, 그렇다고 하면 켜짐
-            pg.evaluate("()=>{meta.set.gore='on';G=null;openSettings('title');}"); pg.wait_for_timeout(200)
+            pg.evaluate("()=>{meta.set.gore='on';G=null;openSettings('title');}"); pg.wait_for_timeout(200); pg.click('#tab-view')
+            pick = lambda v: pg.click(f'#setGore + .seg button[value="{v}"]')   # v23.9 나란한 단추
+            lit = lambda: pg.evaluate("()=>[...document.querySelectorAll('#setGore + .seg button')].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.value).join()")
             asked = []; yes = [False]
             pg.on('dialog', lambda d: (asked.append(d.message), d.accept() if yes[0] else d.dismiss()))
             see = lambda: pg.evaluate("()=>[meta.set.gore,document.getElementById('setGore').value,(JSON.parse(localStorage.getItem(SAVE_KEY))||{set:{}}).set.gore,VFXS.chunkSi]")
-            pg.select_option('#setGore', 'off'); got = see()
+            pick('off'); got = see()
             if got != ['off', 'off', 'off', -1] or asked: fails.append(f'설정 창에서 끄기: {got} {asked}')
-            pg.select_option('#setGore', 'max'); got = see()
-            if got[:3] != ['off', 'off', 'off'] or len(asked) != 1: fails.append(f'「진하게」를 물었을 때 아니라고 함: {got} {asked}')
-            yes[0] = True; pg.select_option('#setGore', 'max'); got = see()
-            if got != ['max', 'max', 'max', -1] or len(asked) != 2: fails.append(f'「진하게」를 켬: {got} {asked}')
+            pick('max'); got = see()
+            if got[:3] != ['off', 'off', 'off'] or len(asked) != 1 or lit() != 'off': fails.append(f'「진하게」를 물었을 때 아니라고 함: {got} {asked}')
+            yes[0] = True; pick('max'); got = see()
+            if got != ['max', 'max', 'max', -1] or len(asked) != 2 or lit() != 'max': fails.append(f'「진하게」를 켬: {got} {asked}')
             box = "()=>{const r=document.getElementById('goreNote').getBoundingClientRect();return [r.width,r.height,r.left,r.right,r.top];}"
             pg.click('#setBack'); pg.wait_for_timeout(200); w, h, l, r, t = pg.evaluate(box)
             if not (w > 100 and 0 < h < 30 and l >= 0 and r <= 390 and t < 844): fails.append(f'시작 화면의 안내가 한 줄로 보이지 않음: 너비 {w:.0f} 높이 {h:.0f} 위 {t:.0f}')
-            pg.evaluate("()=>openSettings('title')"); pg.select_option('#setGore', 'off'); pg.click('#setBack'); pg.wait_for_timeout(200)
+            pg.evaluate("()=>openSettings('title')"); pg.click('#tab-view'); pick('off'); pg.click('#setBack'); pg.wait_for_timeout(200)
             if pg.evaluate(box)[1] != 0: fails.append('끈 뒤에도 시작 화면에 안내가 남음')
             pic = "g=>{meta.set.gore=g;helpTab='basic';openHelp('title');return [...document.querySelectorAll('#help .hrow')].find(x=>/시체와 핏자국/.test(x.textContent)).querySelector('img').src;}"
             if pg.evaluate(pic, 'on') == pg.evaluate(pic, 'off'): fails.append('끈 사람의 도움말에도 피 웅덩이 그림')

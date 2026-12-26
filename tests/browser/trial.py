@@ -17,11 +17,12 @@ with sync_playwright() as p:
     CODE = "()=>document.querySelector('#startBtn').scrollIntoView({block:'end'})"
     pg = page(390, 760, True)
     # 1. 시작 화면
-    ok(pg.evaluate("()=>!fullOn()"), "처음 열면 무료 플레이"); pg.locator("#codeIn").scroll_into_view_if_needed(); ok(pg.locator("#codeBox").is_visible() and not pg.locator("#fullBox").is_visible(), "시작 화면에 코드 칸")
-    y = [pg.locator(s).bounding_box()["y"] for s in ("#titleDiffChips", "#codeIn", "#startBtn")]; ok(y == sorted(y), "난이도 → 코드 → 출정 준비 순서 " + str(y))
+    ok(pg.evaluate("()=>!fullOn()"), "처음 열면 무료 플레이"); ok(pg.locator("#codeBox").is_visible() and not pg.locator("#fullBox").is_visible() and not pg.locator("#codeIn").is_visible(), "시작 화면에 접힌 코드 줄")
+    y = [pg.locator(s).bounding_box()["y"] for s in ("#titleDiffChips", "#startBtn", "#codeOpen")]; ok(y == sorted(y) and y[2] < 730, "난이도 → 출정 준비 → 코드 줄 순서, 첫 화면 안 " + str(y))
     wide(pg, "시작"); pg.evaluate(CODE); shot(pg, "1-시작")
-    pg.tap("#codeIn"); pg.keyboard.type("wrong 1c"); ok(pg.input_value("#codeIn") == "wrong 1c", "입력란에 빈칸·숫자·c가 그대로 들어감 " + pg.input_value("#codeIn"))
+    pg.tap("#codeOpen"); pg.wait_for_timeout(100); ok(pg.locator("#codeIn").is_visible(), "누르면 코드 칸이 펴짐"); wide(pg, "편 코드 칸"); pg.tap("#codeIn"); pg.keyboard.type("wrong 1c"); ok(pg.input_value("#codeIn") == "wrong 1c", "입력란에 빈칸·숫자·c가 그대로 들어감 " + pg.input_value("#codeIn"))
     pg.tap("#codeGo"); ok("맞지 않습니다" in pg.locator("#codeMsg").inner_text(), "틀린 코드 안내"); shot(pg, "2-틀림")
+    b2 = pg.locator("#codeMsg").bounding_box(); ok(b2 and b2["y"] + b2["height"] <= 760, f"틀렸다는 안내가 화면 밖 {b2}")
     # 2. 5막을 막 끝낸 판
     pg.evaluate("()=>{" + RUN % 'normal' + "openTavern();}"); pg.wait_for_timeout(700); wide(pg, "무료 끝"); shot(pg, "3-무료 끝")
     pg.tap("#pick0"); pg.wait_for_timeout(200); ok(pg.locator("#code").is_visible(), "코드 창"); wide(pg, "코드 창")

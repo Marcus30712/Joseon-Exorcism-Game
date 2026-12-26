@@ -24,8 +24,8 @@
       fillRect(x, y, w, h) {
         ops.push(['r', x, y, w, h, String(this.fillStyle), this.globalAlpha]);
       },
-      drawImage(im, x, y) {
-        ops.push(['i', im.no, x, y, this.globalAlpha]);
+      drawImage(im, ...at) {
+        ops.push(['i', im.no, ...at, this.globalAlpha]);
       },
       createRadialGradient: () => ({addColorStop() {}}),
       createPattern: im => 'pat' + im.no
@@ -77,6 +77,18 @@
           JSON.parse(b).length - ops.length === 2,
           `${w}×${h}: 달을 숨겼는데 빠진 것이 ${JSON.parse(b).length - ops.length}개`
         );
+        // 마을 그림은 아래쪽만 잘라 옮긴다(빠르게). 잘라 낸 윗줄 위에 그린 것이 없어야 지붕이나 솔잎이 잘리지 않는다
+        const cut = ops.find(o => o[0] === 'i' && o.length === 11),
+          town = cut && made[cut[1]];
+        ok(
+          cut && cut[3] === cut[7] && cut[3] + cut[5] === h && cut[4] === w && cut[8] === w && cut[9] === cut[5],
+          `${w}×${h}: 마을을 옮기는 자리 ${cut}`
+        );
+        if (town)
+          ok(
+            Math.min(...town.ops.map(o => o[2])) >= cut[3],
+            `${w}×${h}: 마을 그림의 위가 잘림 ${Math.min(...town.ops.map(o => o[2]))} < ${cut[3]}`
+          );
         // 화면 밖에 그리지 않은 바닥: 맨 아래까지 덮는다
         const big = made.slice(n0, n1).filter(m => m.width === w && m.height === h);
         ok(big.length >= 2, `${w}×${h}: 화면만 한 그림판 ${big.length}`);

@@ -21,13 +21,13 @@ with sync_playwright() as p:
         ctx.grant_permissions(['clipboard-read', 'clipboard-write'])
         ctx.route('**/fonts.g*/**', lambda r: r.abort()); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto('file://' + str(game)); pg.wait_for_timeout(500)
-        pg.evaluate("()=>{openSettings('title');}"); pg.wait_for_timeout(200)
+        pg.evaluate("()=>{openSettings('title');}"); pg.wait_for_timeout(200); pg.click('#tab-app')
         st = pg.evaluate("()=>({n:$('#diagN').textContent,cp:$('#diagCopy').disabled,cl:$('#diagClear').disabled,tx:$('#diagText').value})")
-        ok(st['n'] == '기록 없음' and st['cp'] and st['cl'] and st['tx'] == '', f"{tag}: 처음 상태 {st}")
+        ok(st['n'] == '기록 없음' and st['cp'] and st['cl'] and st['tx'] == '' and pg.is_visible('#diagN') and not pg.is_visible('#diagText'), f"{tag}: 처음 상태 {st}")
         pg.evaluate("()=>{show('title');newGame('seonbi','gilil',0,'normal');G.queue.length=0;show(null);window.__r=render;render=function(){throw new Error('화면 시험 오류');};}")
         pg.wait_for_timeout(800)
         pg.evaluate("()=>{render=window.__r;endGame(false);}"); pg.wait_for_timeout(900)
-        pg.evaluate("()=>{openSettings('title');}"); pg.wait_for_timeout(200)
+        pg.evaluate("()=>{openSettings('title');}"); pg.wait_for_timeout(200); pg.click('#tab-app'); ok(pg.is_visible('#diagText'), f'{tag}: 기록이 있는데 글상자가 안 보임')
         st = pg.evaluate("()=>({n:$('#diagN').textContent,tx:$('#diagText').value,cp:$('#diagCopy').disabled,ver:GAME_VER})")
         ok(st['n'] == '기록 1건' and '화면 시험 오류' in st['tx'] and st['ver'] in st['tx'] and '기기:' in st['tx'] and not st['cp'], f"{tag}: 오류 1건 기록 {st['n']} / {st['tx'][:120]}")
         pg.locator('#diagText').scroll_into_view_if_needed(); pg.screenshot(path=str(out / f'settings_{tag}.png'))
@@ -49,7 +49,7 @@ with sync_playwright() as p:
         for btn, box, note, good in (('#diagCopy', '#diagText', '#diagN', '복사했습니다'), ('#saveCodeCopy', '#saveCodeText', '#saveCodeN', '복사했습니다. 메모 앱 같은 곳에 붙여 두세요')):
             ctx = br.new_context(locale='ko-KR', viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, permissions=['clipboard-read', 'clipboard-write']); ctx.route('**/fonts.g*/**', lambda r: r.abort()); errs = []
             pg = ctx.new_page(); pg.add_init_script(init); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto('file://' + str(game)); pg.wait_for_timeout(500); tag = f'{btn} {name}'
-            pg.evaluate("()=>{diagNote('시험','복사 시험용 기록');openSettings('title');document.querySelectorAll('#settings details').forEach(d=>d.open=true)}"); pg.wait_for_timeout(150); pg.locator(btn).click(); pg.wait_for_timeout(250)
+            pg.evaluate("()=>{diagNote('시험','복사 시험용 기록');openSettings('title');document.querySelectorAll('#settings details').forEach(d=>d.open=true)}"); pg.click('#tab-app' if btn == '#diagCopy' else '#tab-save'); pg.wait_for_timeout(150); pg.locator(btn).click(); pg.wait_for_timeout(250)
             r = pg.evaluate("([b,n])=>{const a=$(b);return {note:$(n).textContent,text:a.value,sel:document.activeElement===a?a.value.slice(a.selectionStart,a.selectionEnd):''}}", [box, note])
             ok(r['note'] == (good if done else HINT), f"{tag}: 안내 「{r['note']}」"); ok(r['sel'] == r['text'] and len(r['text']) > 40, f"{tag}: 글상자가 골라져 있지 않음 ({len(r['sel'])} / {len(r['text'])})"); ok(not errs, f'{tag}: 오류 {errs}')
             if done:

@@ -23,7 +23,7 @@ with sync_playwright() as p:
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('dialog', lambda d: d.accept())
         pg.goto('file://' + str(game)); pg.wait_for_timeout(500)
-        pg.evaluate("()=>{meta.coins=777;saveMeta();openSettings('title');}"); pg.wait_for_timeout(300)
+        pg.evaluate("()=>{meta.coins=777;saveMeta();openSettings('title');}"); pg.wait_for_timeout(300); pg.click('#tab-save')
         with pg.expect_download() as dl:
             pg.click('#saveFileOut')
         d = dl.value; path = os.path.join(tmp, f'{tag}.txt'); d.save_as(path)
@@ -34,8 +34,8 @@ with sync_playwright() as p:
         # 넘침
         ov = pg.evaluate("()=>{const s=document.querySelector('#settings');return [s.scrollWidth,s.clientWidth,document.documentElement.scrollWidth,innerWidth]}")
         ok(ov[0] <= ov[1] + 1 and ov[2] <= ov[3] + 1, f'{tag}: 설정 화면 옆 넘침 {ov}')
-        # 홈 화면 안내
-        homeN = pg.inner_text('#a2hsN'); off = pg.inner_text('#offlineN')
+        # 홈 화면 안내(「앱」 탭)
+        pg.click('#tab-app'); homeN = pg.inner_text('#a2hsN'); off = pg.inner_text('#offlineN')
         ok(off.strip() != '', f'{tag}: 오프라인 표시가 비어 있음')
         if mob:
             ok('사파리' in homeN and pg.is_visible('#a2hsBtn'), f'{tag}: 아이폰 사파리 안내·단추 ({homeN})')
@@ -45,7 +45,7 @@ with sync_playwright() as p:
         else:
             ok(pg.is_hidden('#a2hsBtn') and '메뉴' in homeN, f'{tag}: 설치 창이 없는 PC는 메뉴 안내 ({homeN})')
         # 엉뚱한 파일
-        bad = os.path.join(tmp, 'bad.txt'); open(bad, 'w', encoding='utf-8').write('그냥 메모')
+        pg.click('#tab-save'); bad = os.path.join(tmp, 'bad.txt'); open(bad, 'w', encoding='utf-8').write('그냥 메모')
         pg.set_input_files('#saveFilePick', bad); pg.wait_for_timeout(300)
         ok('저장 파일이 아닙니다' in pg.inner_text('#saveFileN') and pg.evaluate('()=>meta.coins') == 777, f'{tag}: 엉뚱한 파일은 안내만 ({pg.inner_text("#saveFileN")})')
         # 엽전을 바꾼 뒤 가져오기 → 777로 돌아옴
@@ -54,8 +54,9 @@ with sync_playwright() as p:
             pg.set_input_files('#saveFilePick', path)
         pg.wait_for_timeout(500)
         ok(pg.evaluate('()=>meta.coins') == 777, f'{tag}: 가져오면 내보낼 때 엽전 777 ({pg.evaluate("()=>meta.coins")})')
-        pg.evaluate("()=>openSettings('title')"); pg.wait_for_timeout(200)
-        ok(pg.is_visible('#saveCodeUndo'), f'{tag}: 가져온 뒤 「불러오기 전으로」가 보임')
+        pg.evaluate("()=>openSettings('title')"); pg.wait_for_timeout(200); pg.click('#tab-save')
+        ok(pg.is_visible('#saveCodeUndo'), f'{tag}: 가져온 뒤 「저장」 탭을 열면 바로 「불러오기 전으로」가 보임')
+        pg.click('#saveCodeUndo'); pg.wait_for_timeout(700); ok(pg.evaluate('()=>meta.coins') == 5, f'{tag}: 「불러오기 전으로」를 누르면 엽전 5 ({pg.evaluate("()=>meta.coins")})')
         ok(pg.evaluate("()=>{const b=document.querySelector('#over #homeBtn');return !!b&&!b.hidden&&/본부/.test(b.textContent)}"), f'{tag}: 끝난 화면의 「본부로」 단추가 그대로')
         ok(not errs, f'{tag}: 화면 오류 {errs}')
         ctx.close()

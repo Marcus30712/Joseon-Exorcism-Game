@@ -154,6 +154,11 @@ function setTabNames() {
   $('#tab-save').textContent = _t('저장|탭');
   $('#tab-app').textContent = _t('앱|탭');
 }
+/* 크기 막대: 옆의 숫자와 막대의 붉은 자리. 브라우저가 그리는 막대는 기기마다 달라 한지 위에서 빈 자리가 안 보이기도 해서 직접 그린다 */
+function barMark(id, v) {
+  $(id + 'N').textContent = v;
+  $(id).style.setProperty('--v', v);
+}
 /* 나란한 단추를 누름 = <select>에서 그 값을 고름. 아니라고 하면(「진하게」) <select>가 되돌린 값을 다시 읽는다 */
 function segPick(sel, v) {
   if (sel.value === v) return;
