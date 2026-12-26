@@ -738,6 +738,8 @@ function diagRender(msg) {
     cl = $('#diagClear');
   if (cp) cp.disabled = !n;
   if (cl) cl.disabled = !n;
+  const mo = $('#diagMore');
+  if (mo) mo.hidden = !n; // v23.9 글상자와 단추는 기록이 있을 때만
 }
 /* v23.4.1 글 복사(오류 기록·저장 코드가 함께 씀): 클립보드로 → 막혔거나 없으면 글상자를 골라 예전 방식으로 한 번 더 → 그래도 안 되면 골라 둔 채 bad(길게 눌러 복사하라는 안내).
    다른 앱 안에서 연 창이나 http 주소에서는 클립보드가 없거나 막혀 있을 수 있다 */

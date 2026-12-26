@@ -128,3 +128,68 @@ function titleMenu() {
   ])
     $(id).innerHTML = `<img src="${menuArt(k)}" alt=""><span>${n}</span>`;
 }
+
+/* ── 설정 ── 설정을 더할 때는 shell.html의 맞는 묶음에 .srow 한 줄로. 켬/끔은 체크 칸, 고르기는 <select>로 두면 아래가 모습을 입힌다 */
+const SET_TABS = ['base', 'view', 'save', 'app'];
+let setTab = 'base';
+function showSetTab(k) {
+  setTab = k;
+  for (const id of SET_TABS) {
+    $('#pane-' + id).hidden = id !== k;
+    $('#tab-' + id).setAttribute('aria-selected', String(id === k));
+  }
+  if (modal === 'settings') $('#overlay').scrollTop = 0;
+}
+for (const id of SET_TABS) $('#tab-' + id).onclick = () => showSetTab(id);
+function setTabNames() {
+  $('#tab-base').textContent = _t('기본|탭');
+  $('#tab-view').textContent = _t('화면|탭');
+  $('#tab-save').textContent = _t('저장|탭');
+  $('#tab-app').textContent = _t('앱|탭');
+}
+/* 나란한 단추를 누름 = <select>에서 그 값을 고름. 아니라고 하면(「진하게」) <select>가 되돌린 값을 다시 읽는다 */
+function segPick(sel, v) {
+  if (sel.value === v) return;
+  sel.value = v;
+  sel.onchange({target: sel});
+  segMark(sel);
+}
+function segMark(sel) {
+  const s = sel._seg;
+  if (!s) return;
+  if (s.dataset.sw) s.setAttribute('aria-checked', String(sel.value === 'on'));
+  else for (const b of s.children) b.setAttribute('aria-pressed', String(b.value === sel.value));
+}
+/* 켬·끔 둘뿐이면 스위치 하나, 아니면 나란한 단추. 글은 <option>에서 읽으므로 언어를 바꾸면 다시 그린다 */
+function segDraw(sel) {
+  const name = sel.closest('.srow').querySelector('.nm').firstChild.textContent.trim(),
+    O = [...sel.options],
+    sw = O.length === 2 && O.every(o => o.value === 'on' || o.value === 'off');
+  if (sel._seg) sel._seg.remove();
+  const s = (sel._seg = document.createElement(sw ? 'button' : 'div'));
+  s.className = sw ? 'sw' : 'seg';
+  s.setAttribute('aria-label', name);
+  if (sw) {
+    s.type = 'button';
+    s.dataset.sw = '1';
+    s.setAttribute('role', 'switch');
+    s.onclick = () => segPick(sel, sel.value === 'on' ? 'off' : 'on');
+  } else {
+    s.setAttribute('role', 'group');
+    for (const o of O) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.value = o.value;
+      b.textContent = o.textContent;
+      if (o.lang) b.lang = o.lang;
+      b.onclick = () => segPick(sel, o.value);
+      s.appendChild(b);
+    }
+  }
+  sel.hidden = true;
+  sel.after(s);
+  segMark(sel);
+}
+function segAll() {
+  for (const sel of document.querySelectorAll('#settings select')) segDraw(sel);
+}

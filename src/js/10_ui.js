@@ -2182,6 +2182,7 @@ function renderShop() {
 }
 function openSettings(from) {
   prevScreen = from;
+  if (modal !== 'settings') setTab = 'base'; // v23.9 밖에서 열면 늘 「기본」, 언어를 바꿔 다시 그릴 때는 보던 탭
   diagRender();
   saveUndoShow();
   homeUI();
@@ -2191,7 +2192,9 @@ function openSettings(from) {
     if (L) L.value = LANG;
   }
   $('#setVol').value = s.vol;
+  $('#setVolN').textContent = s.vol;
   $('#setBgm').value = s.bgm;
+  $('#setBgmN').textContent = s.bgm;
   $('#setShake').checked = s.shake;
   $('#setNums').checked = s.nums;
   $('#setApTalk').checked = s.apTalk;
@@ -2205,26 +2208,27 @@ function openSettings(from) {
     if (r) r.value = s.refine;
   }
   $('#setEnt').value = String(entOff ? 1 : s.ent);
-  $('#setEntNote').textContent = entOff
-    ? _t('화면이 느려져 지금은 기본 크기로 그리고 있습니다. 2배를 다시 고르면 돌아갑니다.')
-    : _t(
-        '보이는 넓이는 그대로 두고 그림만 키웁니다. 맞는 범위는 바뀌지 않습니다. 성능 모드가 자동이면 느려질 때 저절로 기본으로 돌아갑니다.'
-      );
+  entNote();
   $('#setJoy').checked = s.joy;
   $('#setPerf').value = s.perf;
   $('#setFps').checked = s.fps;
   perfNote();
+  setTabNames();
+  segAll();
+  showSetTab(setTab);
   show('settings');
+  $('#overlay').scrollTop = 0; // 정지 화면을 내린 채 열어도 맨 위부터
+}
+function entNote() {
+  $('#setEntNote').textContent = entOff
+    ? _t('화면이 느려져 기본 크기로 돌렸습니다. 2배를 누르면 다시 켭니다')
+    : _t('보이는 넓이와 맞는 범위는 그대로');
 }
 function perfNote() {
   const n = $('#perfNote');
   if (n)
     n.textContent =
-      meta.set.perf === 'auto'
-        ? autoLow
-          ? _t('자동: 지금은 절약 모드로 돌아가는 중입니다.')
-          : _t('자동: 지금은 고화질로 돌아가는 중입니다. 3초 넘게 느려지면 절약으로 바뀝니다.')
-        : '';
+      meta.set.perf === 'auto' ? (autoLow ? _t('느려져서 절약으로 도는 중') : _t('지금 고화질로 도는 중')) : '';
 }
 function bindSettings() {
   const s = meta.set,
@@ -2238,6 +2242,7 @@ function bindSettings() {
   };
   $('#setVol').oninput = e => {
     s.vol = +e.target.value;
+    $('#setVolN').textContent = s.vol;
     save();
   };
   $('#setVol').onchange = () => {
@@ -2246,6 +2251,7 @@ function bindSettings() {
   };
   $('#setBgm').oninput = e => {
     s.bgm = +e.target.value; // v21.0 배경음 크기(0이면 끔 · 받지도 않음)
+    $('#setBgmN').textContent = s.bgm;
     save();
   };
   $('#setShake').onchange = e => {
@@ -2279,6 +2285,7 @@ function bindSettings() {
     const v = +e.target.value;
     s.ent = v === 2 ? 2 : 1;
     entOff = false;
+    entNote();
     save();
     resize();
   };
@@ -3591,7 +3598,7 @@ function homeUIDraw() {
       : st === 'wait'
         ? _t('오프라인 준비 중… (한 번 연 뒤 잠시 기다리면 됩니다)')
         : _t('이 주소에서는 오프라인을 쓸 수 없습니다 (플레이 사이트 주소로 열면 됩니다)');
-  o.className = 'hint' + (st === 'ready' ? ' ok' : '');
+  o.className = st === 'ready' ? 'ok' : '';
   const k = homeKind({
       ua: navigator.userAgent || '',
       standalone: !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone),
@@ -3610,7 +3617,7 @@ function homeUIDraw() {
   $('#a2hsN').textContent = T[k];
   const b = $('#a2hsBtn');
   b.hidden = k === 'app' || k === 'manual' || k === 'ios-other';
-  b.textContent = k === 'prompt' ? _t('홈 화면에 추가') : _t('홈 화면에 추가 방법');
+  b.textContent = k === 'prompt' ? _t('추가하기') : _t('방법 보기');
   b.dataset.k = k;
   if (k !== 'ios-safari') $('#a2hsSteps').hidden = true;
 }
