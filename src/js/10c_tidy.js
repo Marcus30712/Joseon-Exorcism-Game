@@ -1,0 +1,130 @@
+/* ======================= v23.9 시작 화면 한 장 · 설정 네 묶음 =======================
+   설계: docs/superpowers/specs/2026-12-26-title-settings-design.md (짜임은 어둠 퇴마록 v0.57에서)
+   시작 화면: 얼굴 일곱(#chars) + 보고 있는 퇴마사 카드 한 장(#charCard) + 그림 단추 넷(#titleMenu). 뒤의 풍경은 12j_title_night.js
+   설정: 탭 넷(#setTabs → #pane-*). 값은 지금까지처럼 <select>와 체크 칸이 들고, 나란한 단추는 그 위에 입힌 모습이다 */
+
+/* ── 시작 화면 ── */
+let titleView = null; // 카드에 보이는 퇴마사(잠긴 것도 됨). null이면 고른 퇴마사. 다른 창에 가면 show()가 비운다
+const FACES = {}; // 이름표 → 얼굴 단추. 누를 때마다 새로 만들면 그림이 깜빡이고 글쇠로 옮겨 온 자리를 잃는다
+function titleFaces() {
+  const v = titleView || selChar;
+  return Object.keys(CHARS).map(id => ({id, open: unlocked('char:' + id), sel: id === v}));
+}
+/* 얼굴을 누름: 열린 퇴마사면 고르고, 잠긴 퇴마사면 여는 방법만 보인다(고른 퇴마사는 그대로) */
+function pickFace(id) {
+  titleView = id;
+  if (unlocked('char:' + id)) selChar = id;
+  renderTitle();
+}
+function drawFaces() {
+  for (const {id, open, sel} of titleFaces()) {
+    let bt = FACES[id];
+    if (!bt) {
+      bt = FACES[id] = document.createElement('button');
+      bt.id = 'ch-' + id;
+      bt.pic = document.createElement('img');
+      bt.pic.alt = '';
+      bt.appendChild(bt.pic);
+      bt.onclick = () => pickFace(id);
+      bt.ondblclick = () => {
+        if (unlocked('char:' + id)) openPrep();
+      };
+      $('#chars').appendChild(bt);
+    }
+    const src = big(charSpr(CHARS[id].look).n, 6);
+    if (bt.shown !== src) bt.pic.src = bt.shown = src; // 차림이나 「그림 다듬기」를 바꾸면
+    bt.className = 'face' + (open ? '' : ' locked');
+    bt.setAttribute('aria-pressed', String(sel));
+    bt.setAttribute('aria-label', CHARS[id].name + (open ? '' : ' · ' + _t('잠김')));
+  }
+}
+/* 카드의 글. 일곱 사람 것을 한 자리에 겹쳐 두고 하나만 보인다 → 카드 높이가 늘 같아 아래가 출렁이지 않는다 */
+function charCard(on) {
+  return Object.keys(CHARS)
+    .map(id => {
+      const C = CHARS[id],
+        open = unlocked('char:' + id),
+        // 갈래마다 처음과 끝만(좁은 화면은 끝만): 전직 길 전부는 도움말 「직업과 전직」에 있다
+        ways = C.branches.map(
+          b => `<span class="way"><span>${b.tiers[0].name} → … </span>→ ${b.tiers[b.tiers.length - 1].name}</span>`
+        );
+      return (
+        `<div class="cc${id === on ? ' on' : ''}"><h3>${C.name}<i>${open ? C.trait : _t('잠김')}</i></h3>` +
+        `<p>${open ? C.desc : charLock(id)}</p>${open ? `<div class="path">${ways.join('')}</div>` : ''}</div>`
+      );
+    })
+    .join('');
+}
+function drawCard() {
+  const v = titleView || selChar,
+    box = $('#charCard');
+  if (!v) return false;
+  const open = unlocked('char:' + v),
+    html = `<span class="seal">${CHARS[v].seal}</span><img src="${big(charSpr(CHARS[v].look).n, 6)}" alt=""><div class="ccs">${charCard(v)}</div>`;
+  box.className = 'charcard' + (open ? '' : ' locked');
+  if (box.drawn !== html) box.innerHTML = box.drawn = html;
+  return open;
+}
+/* 시작 화면을 한 장에 담는다: 넘칠 때만 한 단계씩 줄인다. f1 난이도 설명을 뺌 → f2 소개 글도 뺌 → f3 간격과 단추를 촘촘히(shell.html의 v23.9 묶음).
+   화면 높이로 어림하지 않고 실제로 잰다: 안전 여백 · 글꼴 · 언어 · 알림에 따라 필요한 높이가 저마다 다르다. 펴 둔 코드 칸은 세지 않는다.
+   끝나면 배경의 달이 비켜설 자리(titleTop · titleRight · titleEdge)도 적어 둔다 */
+function fitTitle() {
+  const T = $('#title'),
+    o = $('#overlay'),
+    pane = $('#codePane');
+  if (T.hidden || o.hidden) return;
+  for (let k = 0; k <= 3; k++) {
+    for (let i = 1; i <= 3; i++) T.classList.toggle('f' + i, i <= k);
+    if (o.scrollHeight - (pane.hidden ? 0 : pane.offsetHeight) <= o.clientHeight) break;
+  }
+  titleTop = $('#setBtn').getBoundingClientRect().bottom + (o.scrollTop || 0);
+  titleEdge = T.getBoundingClientRect().right;
+  if (document.createRange) {
+    const q = document.createRange(),
+      end = el => {
+        q.selectNodeContents(el);
+        return q.getBoundingClientRect().right;
+      };
+    titleRight = Math.max(end($('#title h1')), end($('#title .eyebrow'))); // 간체 화면은 부제가 제목보다 길다
+  }
+}
+addEventListener('resize', () => fitTitle());
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => fitTitle()); // 글꼴이 늦게 오면 글 높이가 바뀐다
+
+/* 그림 단추의 도트(16×16). r(x, y, 가로, 세로, 색) */
+// prettier-ignore
+const MENU_ART = {
+  /* 본부: 초롱을 건 솟을대문 */
+  hub(r) {
+    for (const q of [[0, 4, 16, 2, '#3f4454'], [1, 2, 14, 2, '#565c70'], [3, 1, 10, 1, '#6d748a'], [0, 3, 1, 1, '#6d748a'], [15, 3, 1, 1, '#6d748a'], [0, 6, 16, 1, '#22252f']]) r(...q);
+    for (let i = 1; i < 15; i += 2) { r(i, 5, 1, 1, '#2b2f3c'); r(i, 3, 1, 1, '#474d60'); }
+    for (const q of [[2, 7, 12, 8, '#5a2a1e'], [2, 7, 2, 8, '#8a3c2a'], [12, 7, 2, 8, '#8a3c2a'], [4, 7, 8, 1, '#2f6b5a'], [4, 8, 4, 7, '#7a4a2a'], [8, 8, 4, 7, '#6a3e22'], [8, 8, 1, 7, '#2a1812'], [7, 11, 1, 1, '#e0b048'], [9, 11, 1, 1, '#e0b048'], [5, 9, 2, 1, '#94603a'], [5, 13, 2, 1, '#94603a'], [10, 9, 1, 1, '#84522e'], [10, 13, 1, 1, '#84522e'], [1, 15, 14, 1, '#8a8494'], [13, 8, 1, 1, '#c9a24a'], [12, 9, 3, 2, '#d8482e'], [12, 11, 3, 2, '#3a66a8'], [13, 10, 1, 2, '#ffe09a']]) r(...q);
+  },
+  /* 퇴마록: 실로 꿰맨 옛 책 */
+  book(r) {
+    for (const q of [[3, 2, 11, 13, '#14202e'], [3, 1, 10, 13, '#2f5274'], [3, 1, 10, 1, '#4a7498'], [3, 1, 1, 13, '#1f3a54'], [13, 2, 1, 12, '#e8dcc0'], [4, 14, 10, 1, '#d6c6a2'], [8, 3, 3, 8, '#efe6d2'], [9, 4, 1, 1, '#2a1c18'], [9, 6, 1, 1, '#2a1c18'], [9, 8, 1, 1, '#2a1c18'], [8, 4, 1, 1, '#9a3a2c'], [10, 9, 1, 1, '#c8402c']]) r(...q);
+    for (const y of [3, 6, 9, 12]) r(3, y, 3, 1, '#e8dcc0');
+    r(5, 3, 1, 10, '#c9bfa2');
+  },
+  /* 기록관: 책가도의 서가 */
+  arch(r) {
+    for (const q of [[1, 1, 14, 14, '#5a2f1c'], [2, 2, 12, 12, '#1c1210'], [1, 1, 14, 1, '#8a5230'], [1, 7, 14, 1, '#8a5230'], [9, 2, 1, 5, '#7a4628'], [6, 8, 1, 6, '#7a4628'], [1, 14, 14, 1, '#7a4628'],
+      [2, 5, 6, 2, '#2f5274'], [3, 3, 5, 2, '#9c3a30'], [2, 6, 6, 1, '#efe6d2'], [3, 4, 1, 1, '#efe6d2'], [11, 3, 2, 1, '#6fa6a0'], [10, 4, 4, 3, '#4f8a84'], [11, 2, 2, 1, '#c8402c'], [11, 5, 1, 1, '#9ad0c8'],
+      [2, 9, 1, 5, '#e8dcc0'], [3, 10, 1, 4, '#d6c6a2'], [4, 9, 1, 5, '#e8dcc0'], [2, 11, 3, 1, '#c8402c'], [7, 12, 7, 2, '#3f7a5a'], [8, 10, 6, 2, '#c9a24a'], [7, 13, 7, 1, '#efe6d2'], [9, 8, 3, 2, '#8a5a8a'], [12, 11, 1, 1, '#8a6a24']]) r(...q);
+  },
+  /* 수련 도장: 화살이 꽂힌 과녁 */
+  dojo(r) {
+    for (const q of [[2, 14, 3, 2, '#5a341c'], [11, 14, 3, 2, '#5a341c'], [1, 2, 14, 12, '#7a4a28'], [2, 3, 12, 10, '#efe6d2'], [2, 3, 12, 1, '#fff6e0'], [5, 5, 6, 6, '#23201f'], [6, 4, 4, 8, '#23201f'], [6, 6, 4, 4, '#c8402c'], [7, 5, 2, 6, '#c8402c'], [7, 7, 2, 2, '#ffd98a'], [12, 1, 1, 1, '#efe6d2'], [11, 2, 1, 1, '#c8c0b0'], [10, 3, 1, 1, '#8a5a2b'], [9, 4, 1, 1, '#8a5a2b'], [8, 5, 1, 1, '#8a5a2b'], [8, 6, 1, 1, '#b8b0a0'], [1, 1, 2, 2, '#5a341c'], [13, 1, 2, 2, '#5a341c']]) r(...q);
+  }
+};
+const menuPics = {};
+const menuArt = k => menuPics[k] || (menuPics[k] = ntPix(16, 16, MENU_ART[k]).toDataURL());
+function titleMenu() {
+  for (const [id, k, n] of [
+    ['#hubBtn', 'hub', _t('본부')],
+    ['#codexBtn', 'book', _t('퇴마록')],
+    ['#archBtn', 'arch', _t('기록관')],
+    ['#shopBtn', 'dojo', _t('수련 도장')]
+  ])
+    $(id).innerHTML = `<img src="${menuArt(k)}" alt=""><span>${n}</span>`;
+}

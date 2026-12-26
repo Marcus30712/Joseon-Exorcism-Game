@@ -685,6 +685,8 @@ function show(id) {
     clearTimeout(show._t);
     show._t = setTimeout(() => ov.classList.remove('arming'), ARM_MS);
   } else ov.classList.remove('arming');
+  if (id === 'title') fitTitle();
+  else titleView = null; // v23.9 잠긴 얼굴을 보다가 다른 창에 다녀오면 고른 퇴마사의 카드로
 }
 const armed = () => performance.now() >= armUntil;
 /* v16.3 고르기 창 터치: 다른 손가락이 화면에 닿아 있으면(이동 중) 휴대폰 브라우저가 탭을 클릭으로 보내지 않는다.
@@ -1698,38 +1700,11 @@ function renderTitle() {
     if (rn) rn.hidden = saveRescue !== 'none';
     $('#goreNote').hidden = meta.set.gore === 'off' || meta.set.vfx === 'off'; // v23.4 피와 시체를 끈 사람에게는 맞지 않는 안내
   }
-  const box = $('#chars');
-  box.innerHTML = '';
-  for (const id in CHARS) {
-    const C = CHARS[id],
-      ok = unlocked('char:' + id);
-    const bt = document.createElement('button');
-    bt.className = 'ch' + (ok ? '' : ' locked');
-    bt.id = 'ch-' + id;
-    bt.setAttribute('aria-pressed', selChar === id);
-    bt.innerHTML = `<span class="seal">${C.seal}</span><img src="${big(charSpr(C.look).n, 6)}" alt=""><b>${C.name}</b><span class="trait">${ok ? C.trait : _t('잠김')}</span><p>${ok ? C.desc : charLock(id)}</p>${ok ? `<div class="path">${C.branches.map(br => br.tiers.map(t => t.name).join(' → ')).join('<br>')}</div>` : ''}`;
-    bt.onclick = () => {
-      if (!ok) return;
-      selChar = id;
-      renderTitle();
-    };
-    bt.ondblclick = () => {
-      if (ok) {
-        selChar = id;
-        openPrep();
-      }
-    };
-    box.appendChild(bt);
-  }
   if (selChar && !unlocked('char:' + selChar)) selChar = null;
-  if (!selChar) {
-    selChar = Object.keys(CHARS).find(id => unlocked('char:' + id)) || null;
-    if (selChar) {
-      renderTitle();
-      return;
-    }
-  }
-  $('#startBtn').disabled = !selChar;
+  if (!selChar) selChar = Object.keys(CHARS).find(id => unlocked('char:' + id)) || null;
+  drawFaces(); // v23.9 얼굴 일곱을 한 줄로, 보고 있는 퇴마사는 카드 한 장으로(10c_tidy.js)
+  $('#startBtn').disabled = !drawCard();
+  titleMenu();
   renderCode();
   diffChips($('#titleDiffChips'), $('#titleDiffDesc'), renderTitle);
   const bst = meta.best
@@ -1739,12 +1714,18 @@ function renderTitle() {
         kills: meta.best.kills
       })
     : '';
-  $('#titleCoins').textContent = _t('보유 엽전 {coins}닢 · 과업 {length}/{length2}{bst}', {
+  const line = _t('보유 엽전 {coins}닢 · 과업 {length}/{length2}{bst}', {
     coins: meta.coins,
     length: meta.done.length,
     length2: TASKS.length,
     bst: bst
   });
+  // 좁은 화면에서 줄이 넘어가면 「·」로 나뉜 덩어리째로(가운뎃점은 모양 규칙 .dots가 찍는다)
+  $('#titleCoins').innerHTML = `<span class="dots">${line
+    .split('·')
+    .map(x => `<span>${x.trim()}</span>`)
+    .join('')}</span>`;
+  fitTitle();
 }
 function openPrep() {
   if (!selChar) return;

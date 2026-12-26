@@ -1,0 +1,266 @@
+// v23.9 시작 화면을 한 장에: 차례, 얼굴 일곱과 카드 한 장, 잠긴 퇴마사, 재어서 줄이기, 그림 단추
+{
+  const fails = [];
+  const ok = (c, m) => {
+    if (!c) fails.push(m);
+  };
+  const fs = require('fs');
+  const shell = fs.readFileSync('src/shell.html', 'utf8'),
+    title = (shell.match(/<section class="screen" id="title">[\s\S]*?<\/section>/) || [''])[0],
+    at = id => title.indexOf(`id="${id}"`),
+    has = n => {
+      try {
+        return typeof eval(n) === 'function';
+      } catch (e) {
+        return false;
+      }
+    };
+  // 1. 위에서 아래로: 윗줄 → 새 판 알림 → 안내 → 얼굴 → 카드 → 난이도 → 출정 준비 → 그림 단추 → 완전판 줄 → 엽전·판 번호
+  const ORDER = [
+    'langSw',
+    'helpBtn',
+    'setBtn',
+    'updBar',
+    'goreNote',
+    'migNote',
+    'rescueBak',
+    'rescueNone',
+    'chars',
+    'charCard',
+    'titleDiffChips',
+    'titleDiffDesc',
+    'startBtn',
+    'hubBtn',
+    'codexBtn',
+    'archBtn',
+    'shopBtn',
+    'labBtn',
+    'codeBox',
+    'fullBox',
+    'titleCoins',
+    'verTag'
+  ];
+  for (const id of ORDER) ok(at(id) > 0, '없음: ' + id);
+  for (let i = 1; i < ORDER.length; i++)
+    ok(at(ORDER[i - 1]) < at(ORDER[i]), `차례: ${ORDER[i - 1]} 다음에 ${ORDER[i]}`);
+  ok(/id="updBar"[^>]*hidden/.test(title), '새 판 알림은 숨긴 채 시작');
+  ok(!/WASD/.test(title), '맨 아래 긴 설명이 남음');
+  ok(/압록강까지, 열다섯 막/.test(title) && !/열 개의 막/.test(title), '소개 글에 2부가 없음');
+  ok(/朝鮮退魔錄/.test(title) && /Joseon Night Survivors/i.test(title), '한자 부제와, 간체 화면의 영문 부제');
+  // 뺀 설명은 도움말 첫 장에 있다
+  {
+    helpTab = 'basic';
+    renderHelp();
+    const h = $('#helpBody').innerHTML;
+    for (const w of ['WASD', '방향키', '10·20·30·40·50', '성황당', '주막', '전우치', '붉은', '과업'])
+      ok(h.includes(w), '도움말 첫 장에 없음: ' + w);
+  }
+  // 2. 얼굴 일곱
+  const ids = Object.keys(CHARS),
+    ready = has('titleFaces') && has('pickFace');
+  ok(ready, 'titleFaces() · pickFace(이름표)');
+  if (ready) {
+    const unl0 = meta.unl.slice();
+    meta.unl = meta.unl.filter(k => !k.startsWith('char:')).concat('char:seonbi');
+    selChar = null;
+    G = null;
+    renderTitle();
+    show('title');
+    const F = titleFaces(),
+      card = () => {
+        // 일곱 사람의 글이 겹쳐 있고 .on 하나만 보인다
+        const cc = $('#charCard')
+            .innerHTML.split(/<div class="cc(?=[ "])/)
+            .slice(1),
+          on = cc.filter(x => x.startsWith(' on"'));
+        ok(cc.length === 7 && on.length === 1, `카드의 글은 일곱을 겹쳐 두고 하나만 보임 (${cc.length}·${on.length})`);
+        return on[0] || '';
+      },
+      seal = () => ($('#charCard').innerHTML.match(/class="seal[^"]*">([^<]*)</) || [])[1];
+    ok(ids.length === 7 && F.map(f => f.id).join() === ids.join(), '얼굴 일곱');
+    ok(F.filter(f => f.open).length === 1 && F[0].open && F[0].sel, '처음에는 선비만 열려 있고 골라져 있음');
+    ok(
+      card().includes(CHARS.seonbi.name) && card().includes(CHARS.seonbi.trait) && card().includes(CHARS.seonbi.desc),
+      '카드에 이름·특성·설명'
+    );
+    for (const b of CHARS.seonbi.branches)
+      ok(
+        card().includes(b.tiers[0].name) && card().includes(b.tiers[b.tiers.length - 1].name),
+        '카드에 갈래의 처음과 끝: ' + b.tiers[0].name
+      );
+    ok(!card().includes(CHARS.seonbi.branches[0].tiers[2].name), '갈래의 가운데 이름은 줄임');
+    ok(seal() === CHARS.seonbi.seal, '카드에 인장 ' + seal());
+    ok($('#startBtn').disabled === false, '출정 준비를 누를 수 있음');
+    // 3. 잠긴 얼굴: 여는 방법이 나오고 출정 준비가 흐려진다. 고른 퇴마사는 그대로
+    for (const id of ids.slice(1)) {
+      pickFace(id);
+      ok(
+        card().includes(CHARS[id].name) && card().includes(charLock(id)) && !card().includes(CHARS[id].desc),
+        CHARS[id].name + ': 잠긴 카드에 여는 방법'
+      );
+      ok(seal() === CHARS[id].seal, CHARS[id].name + ': 인장 ' + seal());
+      ok(/locked/.test($('#charCard').className), CHARS[id].name + ': 잠긴 모습이 아님');
+      ok($('#startBtn').disabled === true, CHARS[id].name + ': 잠겼는데 출정 준비가 눌림');
+      ok(selChar === 'seonbi', CHARS[id].name + ': 잠긴 퇴마사가 골라짐');
+      ok(titleFaces().find(f => f.sel).id === id, CHARS[id].name + ': 본 얼굴에 테가 없음');
+    }
+    // 잠긴 카드를 본 채로 다른 창에 다녀와도 고른 퇴마사로 돌아온다
+    for (const go of ['#shopBtn', '#hubBtn', '#codexBtn', '#archBtn', '#helpBtn', '#setBtn']) {
+      pickFace('mudang');
+      $(go).onclick();
+      ok(modal !== 'title', go + ': 창이 열리지 않음');
+      renderTitle();
+      show('title');
+      ok(
+        card().includes(CHARS.seonbi.desc) && $('#startBtn').disabled === false,
+        go + '에 다녀온 뒤 고른 퇴마사의 카드가 아님'
+      );
+    }
+    // 잠긴 얼굴을 본 채 난이도를 눌러도 보던 얼굴 그대로, 출정 준비는 여전히 흐림
+    pickFace('jangsu');
+    const d0 = prep.diff;
+    prep.diff = 'hard';
+    renderTitle();
+    ok(
+      titleFaces().find(f => f.sel).id === 'jangsu' && $('#startBtn').disabled === true,
+      '난이도를 눌렀더니 보던 얼굴이 바뀜'
+    );
+    prep.diff = d0;
+    // 4. 모두 연 사람
+    meta.unl = meta.unl.concat(ids.map(id => 'char:' + id));
+    for (const id of ids) {
+      pickFace(id);
+      ok(
+        selChar === id &&
+          $('#startBtn').disabled === false &&
+          card().includes(CHARS[id].desc) &&
+          !/locked/.test($('#charCard').className),
+        CHARS[id].name + ': 열렸는데 고를 수 없음'
+      );
+    }
+    // 고른 퇴마사가 다시 잠기면(다른 저장을 불러옴) 열린 퇴마사로
+    pickFace('gisaeng');
+    meta.unl = meta.unl.filter(k => k !== 'char:gisaeng');
+    titleView = null;
+    renderTitle();
+    ok(selChar === 'seonbi' && card().includes(CHARS.seonbi.desc), '잠긴 퇴마사가 골라진 채 ' + selChar);
+    // 5. 맨 아랫줄: 「·」마다 한 덩어리(줄이 넘어가도 글 가운데가 끊기지 않게)
+    const best0 = meta.best;
+    meta.best = {stage: 14, kills: 52318, win: true};
+    renderTitle();
+    const coin = $('#titleCoins').innerHTML,
+      bits = [...coin.matchAll(/<span>([^<]*)<\/span>/g)].map(m => m[1]);
+    ok(
+      bits.length === 3 && /엽전/.test(bits[0]) && /과업 \d+\/\d+/.test(bits[1]) && /최고 기록.*52318/.test(bits[2]),
+      '엽전 · 과업 · 최고 기록이 저마다 한 덩어리 ' + coin
+    );
+    ok(!bits.some(s => /·/.test(s) || s !== s.trim()), '덩어리 안에 가운뎃점이나 빈칸이 남음 ' + bits.join('|'));
+    meta.best = best0;
+    meta.unl = unl0;
+    selChar = null;
+    renderTitle();
+  }
+  // 6. 한 장에 담기: 넘칠 때만 한 단계씩(난이도 설명 → 소개 글 → 촘촘히) 줄이고, 펴 둔 코드 칸은 세지 않는다
+  if (has('fitTitle')) {
+    const T = $('#title'),
+      o = $('#overlay'),
+      pane = $('#codePane'),
+      on = new Set(),
+      cl0 = T.classList,
+      hid0 = T.hidden;
+    T.classList = {
+      toggle: (c, v) => (v ? on.add(c) : on.delete(c)),
+      contains: c => on.has(c),
+      add: c => on.add(c),
+      remove: c => on.delete(c)
+    };
+    T.hidden = false;
+    o.hidden = false;
+    const need = [860, 800, 730, 640], // 단계마다 필요한 높이
+      lv = () => ['f1', 'f2', 'f3'].filter(c => on.has(c)).length;
+    let open = 0;
+    Object.defineProperty(o, 'scrollHeight', {
+      configurable: true,
+      get: () => Math.max(o.clientHeight, need[lv()] + open)
+    });
+    pane.hidden = true;
+    for (const [h, want] of [
+      [900, 0],
+      [860, 0],
+      [830, 1],
+      [763, 2],
+      [664, 3],
+      [390, 3],
+      [900, 0]
+    ]) {
+      o.clientHeight = h;
+      fitTitle();
+      ok(lv() === want, `높이 ${h}: ${want}단계여야 하는데 ${lv()}단계`);
+    }
+    o.clientHeight = 830;
+    pane.hidden = false;
+    pane.offsetHeight = open = 90;
+    fitTitle();
+    ok(lv() === 1, '코드 칸을 폈다고 화면이 줄어듦 ' + lv());
+    pane.hidden = true;
+    // 배경의 달이 쓸 자리를 잰다
+    const bt = $('#setBtn'),
+      r0 = bt.getBoundingClientRect,
+      q0 = T.getBoundingClientRect;
+    bt.getBoundingClientRect = () => ({left: 300, right: 374, top: 12, bottom: 46});
+    T.getBoundingClientRect = () => ({left: 16, right: 374, top: 0, bottom: 600});
+    o.scrollTop = 30;
+    fitTitle();
+    ok(titleTop === 76 && titleEdge === 374, `윗줄의 아래 끝 ${titleTop} · 칸의 오른쪽 끝 ${titleEdge}`);
+    o.scrollTop = 0;
+    bt.getBoundingClientRect = r0;
+    T.getBoundingClientRect = q0;
+    delete o.scrollHeight;
+    o.clientHeight = undefined;
+    T.classList = cl0;
+    T.hidden = hid0;
+    // 시작 화면이 열릴 때와 화면 크기가 바뀔 때 다시 잰다
+    let n = 0;
+    const f0 = fitTitle;
+    fitTitle = () => n++;
+    show('title');
+    ok(n > 0, '시작 화면을 열 때 재지 않음');
+    n = 0;
+    for (const f of __ev.resize || []) f();
+    ok(n > 0, '화면 크기가 바뀌어도 재지 않음');
+    fitTitle = f0;
+  } else ok(false, 'fitTitle(): 재어서 한 장에 담는 함수가 없음');
+  // 7. 그림 단추 넷: 16×16을 벗어나지 않고 저마다 다르다
+  if (typeof MENU_ART === 'object') {
+    const pic = {};
+    for (const k of ['hub', 'book', 'arch', 'dojo']) {
+      const px = Array(256).fill('');
+      let out = 0;
+      MENU_ART[k]((x, y, w, h, c) => {
+        for (let j = y; j < y + h; j++)
+          for (let i = x; i < x + w; i++) i < 0 || j < 0 || i > 15 || j > 15 ? out++ : (px[j * 16 + i] = c);
+      });
+      pic[k] = px.join();
+      ok(out === 0, `${k}: 칸 밖에 ${out}점`);
+      ok(
+        px.filter(Boolean).length > 110 && new Set(px).size >= 7,
+        `${k}: 그림이 비었거나 밋밋함 ${px.filter(Boolean).length} · ${new Set(px).size}`
+      );
+    }
+    ok(new Set(Object.values(pic)).size === 4, '같은 그림이 있음');
+    renderTitle();
+    for (const [id, n] of [
+      ['#hubBtn', '본부'],
+      ['#codexBtn', '퇴마록'],
+      ['#archBtn', '기록관'],
+      ['#shopBtn', '수련 도장']
+    ])
+      ok(/<img /.test($(id).innerHTML) && $(id).innerHTML.includes(`<span>${n}</span>`), id + ' ' + $(id).innerHTML);
+  } else ok(false, 'MENU_ART');
+  // 8. 쓰지 않게 된 옛 모양은 남기지 않는다
+  ok(!/\.ch[.{ :[]/.test(shell) && !/\.chars\b/.test(shell), '옛 카드 모양 규칙(.ch · .chars)이 남음');
+  if (fails.length) {
+    console.log('FAIL title_tidy (' + fails.length + ')\n  ' + [...new Set(fails)].slice(0, 60).join('\n  '));
+    process.exitCode = 1;
+  } else console.log('PASS title_tidy');
+}
