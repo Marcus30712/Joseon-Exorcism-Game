@@ -17,12 +17,13 @@ const ok = (c, m) => {
       show(null);
       G.enemies.length = 0;
     },
-    /* f가 drawSpr에 넘긴 것: [그림, x, y, 뒤집힘, 하양, 배율, 진하기] */
+    /* f가 drawSpr에 넘긴 것: [그림, x, y, 뒤집힘, 하양, 배율, 진하기]. seen = 화면에 실제로 칠해지는 진하기 */
     calls = f => {
       const L = [],
         d0 = drawSpr;
       drawSpr = (...a) => {
         L.push(a);
+        a.seen = a[6] < 1 ? a[6] : b.globalAlpha;
         return d0(...a);
       };
       try {
@@ -306,6 +307,98 @@ const ok = (c, m) => {
         if (c.length) F.add(nameOf(c[0][0]));
       }
     ok(F.size === 2 && F.has('cart0') && F.has('cart1'), '수레의 바퀴 두 장면 (' + [...F] + ')');
+  }
+
+  /* ---------- 하늘 신령: 내려오는 1.5초 동안 가호의 손짓, 그 뒤로는 떠 있는다 ---------- */
+  for (const k of ['pung', 'usa', 'unsa']) {
+    start();
+    G.sky = {k, fx: SKY[k].fx[0].id, n: '', t: 30, tk: 1};
+    G.skyGod = {k, x: G.P.x + 28, y: G.P.y - 30, t: 4.5};
+    const at = t => {
+      G.skyGod.t = t;
+      const el = b.ellipse;
+      let n = 0;
+      b.ellipse = (...a) => (n++, el.apply(b, a));
+      const c = calls(drawSky);
+      b.ellipse = el;
+      return [c, n];
+    };
+    for (const t of [4.4, 3.1]) {
+      const [c] = at(t);
+      ok(c.length === 1 && nameOf(c[0][0]) === k + '2', `${k} ${t}초 남음: ${c.map(q => nameOf(q[0]))} (${k}2)`);
+      ok(c[0].seen === 1, `${k} 흐리게 그려짐 (${c[0].seen})`);
+    }
+    const F = new Set();
+    for (let i = 0; i < 40; i++) {
+      G.time += 0.05;
+      F.add(nameOf(at(2.9 - i * 0.05)[0][0][0]));
+    }
+    ok(F.size === 2 && F.has(k + '0') && F.has(k + '1'), `${k} 떠 있는 두 장면 (${[...F]})`);
+    // 퇴마사를 보고(오른쪽에 있으면 왼쪽을), 퇴마사의 몸을 덮지 않는다
+    for (const v of [1, 2]) {
+      setEnt(v);
+      const [c] = at(2),
+        [s, x, y, fl, , sc] = c[0],
+        hero = heroFrames(playerLook()).stand,
+        hw = (hero.w * heroK()) / 2,
+        hh = hero.hgt * heroK();
+      ok(fl === true && sc === allyK(), `${k} 크기 설정 ${v}: 퇴마사를 봄 ${fl}, 배율 ${sc}`);
+      const ow = Math.min(x + (s.w * sc) / 2, G.P.x + hw) - Math.max(x - (s.w * sc) / 2, G.P.x - hw),
+        oh = Math.min(y, G.P.y) - Math.max(y - s.hgt * sc, G.P.y - hh);
+      ok(
+        ow <= 0 || oh <= 0 || (ow * oh) / (4 * hw * hh) < 0.08,
+        `${k} 크기 설정 ${v}: 퇴마사와 겹침 ${Math.round(ow)}×${Math.round(oh)}`
+      );
+    }
+    setEnt(1);
+    ok(!SKY[k].look, k + ' 옛 차림이 표에 남음');
+  }
+
+  /* ---------- 안내인: 말하는 동안 손짓, 아니면 서 있기. 말풍선은 머리 위, 물건은 가리지 않는다 ---------- */
+  for (const [kind, id, item] of [
+    ['shrine', 'halmi', [-14, -60, 16, 4]], // 서낭나무 줄기와 돌무더기
+    ['anom', 'pojol', [-18, -18, 18, 8]], // 금줄 친 자리
+    ['dk', 'dokkaebiG', [-10, -26, 18, 2]] // 문과 방망이
+  ]) {
+    start();
+    const g = GUIDE[kind],
+      go = say => calls(() => drawGuideNpc(kind, 200, 100, say));
+    BUBQ.length = 0;
+    let [c] = go({txt: '시험', t: 1});
+    ok(nameOf(c[0]) === id + '2', `${kind} 말하는 동안 손짓 (${nameOf(c[0])})`);
+    for (const v of [1, 2]) {
+      setEnt(v);
+      BUBQ.length = 0;
+      [c] = go({txt: '시험', t: 1});
+      const k = allyK();
+      ok(
+        c[5] === k && Math.abs(BUBQ[0].y + RCY - (100 + g.at[1] - c[0].hgt * k)) < 1.5,
+        `${kind} 크기 설정 ${v}: 말풍선이 머리 위 (${BUBQ[0].y + RCY})`
+      );
+      const x0 = c[1] - (c[0].w * k) / 2,
+        x1 = c[1] + (c[0].w * k) / 2,
+        ow = Math.min(x1, 200 + item[2]) - Math.max(x0, 200 + item[0]),
+        oh = Math.min(c[2], 100 + item[3]) - Math.max(c[2] - c[0].hgt * k, 100 + item[1]),
+        part = ow > 0 && oh > 0 ? (ow * oh) / ((item[2] - item[0]) * (item[3] - item[1])) : 0;
+      ok(part < 1 / 3, `${kind} 크기 설정 ${v}: 물건의 ${Math.round(part * 100)}%를 가림`);
+    }
+    setEnt(1);
+    const F = new Set();
+    for (let i = 0; i < 60; i++) {
+      G.time += 0.05;
+      F.add(nameOf(go(null)[0][0]));
+    }
+    ok(F.size === 2 && F.has(id + '0') && F.has(id + '1'), `${kind} 서 있는 두 장면 (${[...F]})`);
+    ok(!!go(null)[0][3] === g.face < 0, kind + ' 보는 쪽');
+    LOW = true;
+    F.clear();
+    for (let i = 0; i < 60; i++) {
+      G.time += 0.05;
+      F.add(nameOf(go(null)[0][0]));
+    }
+    LOW = false;
+    ok(F.size === 1 && F.has(id + '0'), `${kind} 절약 모드에서는 가만히 (${[...F]})`);
+    BUBQ.length = 0;
   }
 }
 if (fails.length) {

@@ -2566,14 +2566,6 @@ const SKY = {
     t: '바람을 다스리는 신',
     col: '#bfe8ff',
     rgb: '191,232,255',
-    look: lk('crown', '#dfeef8', {
-      H: '#efe6d2',
-      h: '#8fd3ff',
-      T: '#8fd3ff',
-      L: '#3a6fd0',
-      item: 'fan',
-      aura: '#bfe8ff'
-    }),
     fx: [
       {id: 'gale', n: '순풍', d: '이동 속도 +35%'},
       {id: 'swift', n: '질풍', d: '투사체 속도 +40% · 범위 +15%'},
@@ -2585,7 +2577,6 @@ const SKY = {
     t: '비를 다스리는 신',
     col: '#7fb0ff',
     rgb: '127,176,255',
-    look: lk('jeongja', '#3a5f9e', {T: '#7fb0ff', L: '#efe6d2', C: '#efe6d2', item: 'gourd', aura: '#7fb0ff'}),
     fx: [
       {id: 'rain', n: '단비', d: '초당 체력 회복 +3'},
       {id: 'mire', n: '진창', d: '요괴 이동 속도 −30%'},
@@ -2597,14 +2588,6 @@ const SKY = {
     t: '구름을 다스리는 신',
     col: '#efe6d2',
     rgb: '239,230,210',
-    look: lk('hwagwan', '#efe6d2', {
-      H: '#efe6d2',
-      h: '#b0b8c8',
-      T: '#b0b8c8',
-      L: '#e0b048',
-      item: 'staff',
-      aura: '#ffffff'
-    }),
     fx: [
       {id: 'veil', n: '운무', d: '받는 피해 −25%'},
       {id: 'mist', n: '구름 장막', d: '재사용 대기 −20%'},
@@ -2698,32 +2681,25 @@ function updSky(dt) {
   if (k.fx === 'rain' && rand() < 0.4)
     particle(P.x + rnd(-W / 2, W / 2), P.y + rnd(-H / 2, H / 2), '#7fb0ff', 1, 6, 0.4);
 }
+/* 하늘 신령(v23.12): 제 구름을 타고 떠 있다. 내려오는 1.5초 동안 가호를 내리는 손짓(장면 2), 그 뒤로는 떠 있기(0·1) */
 function drawSky() {
   const g = G.skyGod;
   if (!g) return;
   const a = Math.min(1, g.t * 1.5),
-    god = SKY[g.k];
-  b.globalAlpha = a * 0.85;
-  b.fillStyle = '#efe6d2';
-  for (const [ox, oy, r] of [
-    [-7, 1, 5],
-    [0, 0, 7],
-    [7, 1, 5],
-    [-3, 3, 5],
-    [4, 3, 5]
-  ]) {
+    k = allyK(),
+    s = allyPic(g.k, g.t > 3 ? 2 : Math.sin(G.time * 8) > 0 ? 1 : 0),
+    x = g.x + (k - 1) * 20, // 커진 퇴마사와 겹치지 않게 그만큼 비켜 선다
+    y = g.y + 3 - (k - 1) * 24 + Math.sin(G.time * 2) * 1.5;
+  // 뒤의 빛: 가운데로 갈수록 밝은 둥치
+  b.fillStyle = SKY[g.k].col;
+  for (const r of [1, 0.8, 0.6]) {
+    b.globalAlpha = a * 0.09;
     b.beginPath();
-    b.ellipse(g.x + ox, g.y + oy, r, r * 0.55, 0, 0, TAU);
+    b.ellipse(x, y - s.hgt * 0.5 * k, 21 * r * k, 24 * r * k, 0, 0, TAU);
     b.fill();
   }
-  b.globalAlpha = a * 0.3;
-  b.fillStyle = god.col;
-  b.beginPath();
-  b.ellipse(g.x, g.y - 8, 10, 12, 0, 0, TAU);
-  b.fill();
-  b.globalAlpha = a;
-  drawSpr(charSpr(god.look), g.x, g.y - 1 + Math.sin(G.time * 2) * 1.5, g.x > G.P.x);
   b.globalAlpha = 1;
+  drawSpr(s, x, y, x > G.P.x, false, k, a);
 }
 const JW_LOOK = lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'});
 const JW_BODY = {...JW_LOOK, b: 'seonbi', br: 1, n: 0}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸(설화의 보스와 본부 식구는 위의 옛 차림)

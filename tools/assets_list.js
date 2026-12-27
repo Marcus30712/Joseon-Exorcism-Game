@@ -153,7 +153,7 @@ function assetSpr(d) {
     return l ? charSpr(l) : GNPC[d.npcLook] || null; // 도깨비는 차림 대신 떠돌이 도깨비 그림
   }
   if (d.npc) return GNPC[d.npc];
-  if (d.sky) return charSpr(SKY[d.sky].look);
+  if (d.sky) return allyPic(d.sky, 0);
   if (d.pet) return PSPR[d.pet];
   return null;
 }

@@ -781,16 +781,17 @@ function drawSpirits() {
     L = G.spirits.some(allyMan) ? [...G.spirits].sort((a, c) => at(a) - at(c) || a.id - c.id) : G.spirits;
   for (const s of L) drawSpirit(s);
 }
-/* 안내인 그리기: 자리·방향은 GUIDE 표, 말풍선은 화면 글 대기열(BUBQ)로 */
+/* 안내인 그리기(v23.12): 자리·방향은 GUIDE 표, 말풍선은 화면 글 대기열(BUBQ)로. 말하는 동안 손짓(장면 2), 아니면 숨 쉬듯 두 장면. 절약 모드에서는 가만히 */
 function drawGuideNpc(kind, x, y, say, al = 1) {
   const g = GUIDE[kind],
     k = allyK(),
-    spr = GNPC[g.npc],
+    talk = say && say.txt,
+    spr = npcArt(g.npc, talk ? 2 : !LOW && Math.sin(G.time * 5) > 0 ? 1 : 0),
     nx = x + g.at[0],
     ny = y + g.at[1];
-  shadow(nx, ny, 4 * k);
-  drawSpr(spr, nx, ny + (LOW ? 0 : Math.round(Math.sin(G.time * 3) * 0.5)), g.face < 0, false, k);
-  if (say && say.txt) BUBQ.push({x: nx - RCX, y: ny - spr.hgt * k - RCY, txt: say.txt, col: g.col, a: al});
+  shadow(nx, ny, 7 * k);
+  drawSpr(spr, nx, ny, g.face < 0, false, k);
+  if (talk) BUBQ.push({x: nx - RCX, y: ny - spr.hgt * k - RCY, txt: say.txt, col: g.col, a: al});
 }
 /* 괴이 둘레 금줄: 말뚝 넷, 새끼줄에 고추·숯·흰 종이 */
 const ROPE_IMG = guideCache(40, 28, g => {
@@ -843,10 +844,10 @@ function drawDk(d) {
   b.fillStyle = '#4a3020';
   b.fillRect(x + 12, y - 17, 1, 1);
   b.fillRect(x + 14, y - 15, 1, 1);
-  b.globalAlpha = LOW ? 0.3 : 0.35 + Math.sin(G.time * 4) * 0.15;
+  b.globalAlpha = LOW ? 0.18 : 0.2 + Math.sin(G.time * 4) * 0.08; // v23.12 길잡이가 커진 만큼 넓히고 옅게
   b.fillStyle = '#5af0d0';
   b.beginPath();
-  b.ellipse(x - 22, y - 8, 9, 13, 0, 0, TAU);
+  b.ellipse(x - 22, y - 7, 15 * allyK(), 14 * allyK(), 0, 0, TAU);
   b.fill();
   b.globalAlpha = 1;
   drawGuideNpc('dk', x, y, d.say);
