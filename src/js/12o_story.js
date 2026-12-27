@@ -10,6 +10,8 @@ function storyLook() {
     sk = taleSkin(cid);
   return sk ? skinLook(CHARS[cid].look, sk.A) : CHARS[cid].look;
 }
+/* 이번 출정에 함께 가는 견습('boy' · 'girl' · 없으면 null) */
+const storyKid = () => (G && G.ap ? G.ap.kid : null);
 const storyDraw = id => {
   const g = new StoryPx();
   STORY_PIC[id](g);
@@ -20,7 +22,7 @@ const storySeen = {look: null, kid: null, m: new Map()};
 function storyPic(id) {
   if (!STORY_PIC[id]) return null;
   const look = storyLook(),
-    kid = G && G.ap ? G.ap.kid : null;
+    kid = storyKid();
   if (storySeen.look !== look || storySeen.kid !== kid) {
     Object.assign(storySeen, {look, kid});
     storySeen.m.clear();

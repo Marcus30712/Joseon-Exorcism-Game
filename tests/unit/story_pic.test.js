@@ -7,13 +7,16 @@ const ok = (c, m) => {
   const has = typeof STORY_PIC === 'object' && typeof storyDraw === 'function' && typeof storyPic === 'function';
   ok(has, 'STORY_PIC · storyDraw · storyPic 있음');
   if (has) {
-    const WANT = [];
-    for (const n of [1, 2, 3, 4, 5]) WANT.push(n + 's', n + 'e');
-    WANT.push('10s', '15s');
-    ok(
-      WANT.every(id => STORY_PIC[id]),
-      '① 없는 쪽: ' + WANT.filter(id => !STORY_PIC[id]).join()
-    );
+    /* 막 앞(s)은 열다섯, 막 뒤(e)는 제10막과 제15막을 뺀 열셋(그 둘은 결말이 맡는다). 거기에 결말 · 2부 결말 · 전갈 · 견습 */
+    const WANT = ['end', 'north', 'dispatch', 'kids'];
+    for (let n = 1; n <= 15; n++) {
+      WANT.push(n + 's');
+      if (n !== 10 && n !== 15) WANT.push(n + 'e');
+    }
+    const none = WANT.filter(id => !STORY_PIC[id]),
+      odd = Object.keys(STORY_PIC).filter(id => !WANT.includes(id));
+    ok(WANT.length === 32 && !none.length, '① 없는 쪽: ' + none.join());
+    ok(!odd.length, '① 모르는 쪽: ' + odd.join());
     /* 화면 없는 시험에는 진짜 캔버스가 없다: 불러 쓰는 그림(보스 · 퇴마사)은 네모난 몸으로 바꿔 끼운다 */
     const asked = [];
     stRead = cv => (asked.push(cv), {w: 12, h: 18, px: new Int32Array(12 * 18).fill(0x808080)});
@@ -69,6 +72,26 @@ const ok = (c, m) => {
         seen.add(n);
       }
     ok(seen.size === Object.keys(CHARS).length * 2, '⑧ 차림이 겹침 ' + seen.size);
+    /* 제15막 앞과 2부 결말에는 이번 출정에 함께 가는 견습만 나온다 */
+    const kidOf = id => {
+      asked.length = 0;
+      storyDraw(id);
+      return Object.keys(AP_KIDS).filter(k => {
+        const p = charSpr(AP_KIDS[k].look);
+        return asked.includes((p.raw || p).n);
+      });
+    };
+    if (!none.length) {
+      for (const id of ['15s', 'north']) {
+        for (const k of ['boy', 'girl']) {
+          G.ap = {kid: k};
+          ok(kidOf(id).join() === k, '⑪ ' + id + ' 견습 ' + k + ' → ' + kidOf(id).join());
+        }
+        G.ap = null;
+        ok(kidOf(id).length === 0, '⑪ ' + id + ' 혼자인데 견습이 나옴');
+      }
+      ok(kidOf('kids').length === 2, '⑪ 견습을 만나는 장면에는 둘 다');
+    }
     /* 한 번 그린 것은 기억하고, 차림이 바뀌면 새로 그린다 */
     const a = storyPic('1e');
     ok(storyPic('1e') === a, '⑨ 두 번째에도 새로 그림');
