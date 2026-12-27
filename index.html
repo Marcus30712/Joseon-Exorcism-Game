@@ -690,7 +690,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
 .tbk canvas.ink{opacity:1;animation:inkin .35s ease-out}@keyframes inkin{from{opacity:0;filter:blur(3px)}}
 .tbk .ln{position:absolute;inset:8px;border:2px solid #5a4334;pointer-events:none}.tbk .ln::after{content:"";position:absolute;inset:3px;border:1px solid #5a433488}.tbk .pg .ln{display:none}
 .tlab{position:absolute;z-index:2;top:0;left:26px;padding:20px 5px 12px;background:#a4302a;color:#f8ecd2;writing-mode:vertical-rl;font:17px/1.15 var(--f-disp);letter-spacing:.14em;box-shadow:2px 2px 0 #0004}
-.tlab b{font-weight:400;color:#ffd98a;margin-inline-end:9px}.tlab i{font-style:normal;text-combine-upright:all;-webkit-text-combine:horizontal;letter-spacing:0}
+.tlab b{font-weight:400;color:#ffd98a;margin-inline-end:9px}.tlab i{font-style:normal;text-combine-upright:all;-webkit-text-combine:horizontal;letter-spacing:0;margin-inline-end:.14em}
 .tbk .wr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px 32px 0;overflow-y:auto;touch-action:pan-y}.tbk .tx{margin:auto 0;display:flex;flex-direction:column;gap:10px} /* 글이 짧으면 가운데, 길면 위에서부터 굴러간다 */
 .tbk h3{margin:0;font:400 22px/1.2 var(--f-disp);color:#7c2620;display:flex;align-items:center;gap:10px}.tbk h3::after{content:"";flex:1;height:1px;background:#5a433466}
 .tbk p{margin:0;font:var(--tf)/1.78 var(--f-body);word-break:keep-all;overflow-wrap:anywhere;color:#2b211d}.tbk p.ft{font-size:14px;color:#7a2018;font-weight:700}.tbk p.ft:empty{display:none}
@@ -711,6 +711,18 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
 /* 사파리의 막대까지 보이는 눕힌 휴대폰: 그림 쪽은 그림만 하게, 글 쪽을 넓게 */
 @media (min-aspect-ratio:1/1) and (max-height:385px){.tbk{aspect-ratio:auto;width:100%;max-width:min(100%,780px)}.tbk .l{flex:none;height:100%;aspect-ratio:.93}.tbk .r{flex:1 1 0}.tbk .wr{padding:16px 66px 0 32px}.tbk .tx{gap:6px}.tbk p{line-height:1.56}.tbk h3{font-size:18px}.tbk .go{padding:3px 66px 16px 32px}.tbk .btn{padding:9px 18px;font-size:16px}.tlab{right:20px}}
 @media (prefers-reduced-motion:reduce){.tbk canvas.ink{animation:none}}
+/* 퇴마록의 「이야기」 탭: 막마다 책장 두 쪽. 다섯 탭은 320 너비에서도 한 줄 */
+#codex .tabs{flex-wrap:nowrap}#codex .tabs button{min-width:0;white-space:nowrap}#codexSum{word-break:keep-all;text-wrap:balance}
+@media (max-width:480px){#codex .tabs{gap:5px}#codex .tabs button{padding:8px 9px;font-size:15px}}
+@media (max-width:374px){#codex .tabs{gap:4px}#codex .tabs button{padding:8px 5px;font-size:14px}}
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:12px}
+.stl .rw{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 12px 10px 9px;background:#ebe0c7 var(--hj);color:#2b211d;box-shadow:0 0 0 1px #2a1e1a,2px 3px 0 #0006}
+.stl .rw>b{padding:8px 7px;background:#a4302a;color:#f8ecd2;font:400 13.5px/1.1 var(--f-disp);writing-mode:vertical-rl;letter-spacing:.08em;white-space:nowrap}
+.stl .rw>b i{font-style:normal;text-combine-upright:all;-webkit-text-combine:horizontal;letter-spacing:0;margin-inline-end:.1em;color:#ffd98a}
+.stl .lf{display:grid;gap:3px;align-content:start;justify-items:center;min-width:0;padding:0;border:0;background:none;color:#6a4a3a;font:12.5px/1.3 var(--f-body)}
+.stl canvas{display:block;width:100%;height:auto}@media (min-resolution:2dppx){.stl canvas{image-rendering:pixelated}}
+.stl .lf>i{width:100%;aspect-ratio:160/176;border:1px dashed #8a7048;display:grid;place-items:center;font:normal 15px var(--f-disp);color:#7a6240}
+@media (hover:hover){.stl button.lf:hover canvas{filter:brightness(1.12)}.stl button.lf:hover span{color:#a4302a}}
 </style>
 
 <canvas id="game" aria-label="게임 화면"></canvas>
@@ -958,6 +970,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
       <button role="tab" id="tabDogam" aria-selected="false">요괴 도감</button>
       <button role="tab" id="tabAnom" aria-selected="false">괴이록</button>
       <button role="tab" id="tabTale" aria-selected="false">설화록</button>
+      <button role="tab" id="tabStory" aria-selected="false"></button>
     </div>
     <p class="coinline" id="codexSum"></p>
     <div id="codexBody"></div>
@@ -15085,22 +15098,18 @@ const ENDING = {
   common: [
     {
       title: '그림자가 무너지다',
-      art: 'en:geuseunde',
       t: '근정전 앞뜰에서 그슨대가 무너지자, 그 속에서 수많은 그림자가 흩어져 나왔다. 도깨비 웃음소리, 여우 울음, 쇠를 씹는 소리. 모두 어디선가 들어 본 이야기의 소리였다.'
     },
     {
       title: '그슨대의 정체',
-      art: 'en:dokkaebi',
       t: '할머니 무릎에서 듣던 이야기, 장터 이야기꾼의 입담, 굿판의 무가. 더는 아무도 들려주지 않게 된 이야기들이 갈 곳을 잃고 밤마다 쌓였다. 그 밤이 그슨대였다.'
     },
     {
       title: '퇴마록이 펼쳐지다',
-      art: 'prop:scroll',
       t: '퇴마록이 저절로 펼쳐졌다. 지난밤 물리친 요괴의 이름이 한 줄씩 적혀 있었다. 이름이 적힌 그림자는 더는 사람을 덮치지 않고, 책장 속으로 돌아가 조용히 누웠다.'
     },
     {
       title: '새벽',
-      art: 'prop:dawn',
       t: '동이 텄다. 저잣거리에 첫 장이 서고, 주막 굴뚝에서 국밥 김이 올랐다. 누군가 아이를 무릎에 앉히고 입을 열었다. "옛날 옛적, 요괴가 들끓던 조선 팔도에……"'
     }
   ],
@@ -17105,7 +17114,7 @@ function openEndless() {
     endlessCards()
   );
 }
-/* 판의금부사 전갈(10막 평정 뒤, 아직 북으로 가지 않은 판). 처음 한 번은 이야기 장면, 그 뒤로는 선택 창만 */
+/* 판의금부사 전갈(10막 평정 뒤, 아직 북으로 가지 않은 판). 처음 한 번은 책장 세 쪽, 그 뒤로는 선택 창만 */
 function openNorth() {
   recordClear();
   const pick = () =>
@@ -17135,26 +17144,26 @@ function openNorth() {
         ...endlessCards()
       ]
     );
-  if (!meta.north.seen) openScene(ENDING.dispatch, pick);
+  if (!meta.north.seen) openBook(ENDING.dispatch, pick);
   else pick();
 }
 ENDING.dispatch = [ // v22.0 번역 표(ENDING)에 함께 둠
   {
     eye: '전갈 1/3',
     title: '밤중의 역마',
-    art: 'npc:pangeumbu',
+    pic: 'dispatch',
     t: '그슨대가 무너지고 첫닭이 울 무렵, 붉은 관복의 대감이 말을 몰아 찾아왔다. 의금부의 판의금부사라 했다. 나라를 흔드는 큰일을 맡는 관아의 으뜸 벼슬이었다.'
   },
   {
     eye: '전갈 2/3',
     title: '북쪽에서 온 장계',
-    art: 'prop:scroll',
+    pic: 'dispatch',
     t: '「요동 땅에서 명과 청이 맞붙어 싸우는 소리가 그치지 않소. 그 어지러움에 오래 잠들어 있던 것들이 깨어났다 하오. 머리 아홉 달린 뱀, 사람 얼굴을 한 새, 날개 돋친 물고기. 옛 책 『산해경』에나 나오던 것들이 압록강을 건너왔다는 장계가 고을마다 올라오고 있소.」'
   },
   {
     eye: '전갈 3/3',
     title: '압록강까지',
-    art: 'en:sangryu',
+    pic: 'dispatch',
     t: '「그것들이 벌써 홍제원 고개를 넘보고 있소. 의주로를 따라 임진나루, 개성, 평양을 지나 압록강 밖으로 몰아내 주시오. 조정이 갚을 길은 없으나, 이 길을 기억하는 이야기는 남을 것이오.」'
   }
 ];
@@ -17697,18 +17706,20 @@ function taleCodexHTML() {
   }
   return h + '</div>';
 }
-/* ---- 본편 결말 (제10막 첫 평정) ---- */
+/* ---- 본편 결말 (제10막 평정) ----
+   첫 평정에는 언제나 뜬다. 그 뒤로는 설정 「막 이야기」가 「늘」일 때만 다시(v23.13). 창은 옛 책의 책장(12o_story.js) */
+const endingBook = () =>
+  ENDING.common.map((c, i) => ({eye: _t('결말 {p}/4', {p: i + 1}), title: c.title, t: c.t, pic: 'end'}));
 function endingPages(cid) {
   const E = meta.ending,
-    l = [];
-  if (!E.seen)
-    ENDING.common.forEach((c, i) => l.push({eye: _t('결말 {p}/4', {p: i + 1}), title: c.title, t: c.t, art: c.art}));
-  if (!E.epi.includes(cid))
+    again = meta.set.story === 'on',
+    l = E.seen && !again ? [] : endingBook();
+  if (!E.epi.includes(cid) || again)
     l.push({
       eye: _t('맺음말'),
       title: _t('{name}의 새벽', {name: CHARS[cid].name}),
       t: ENDING.epi[cid],
-      art: 'ch:' + cid,
+      pic: 'end',
       foot: E.seen && E.epi.length ? '' : _t('퇴마록 「설화록」에서 다시 읽을 수 있다.')
     });
   return l;
@@ -17716,14 +17727,16 @@ function endingPages(cid) {
 function openEnding(done) {
   const cid = G.cid,
     l = endingPages(cid);
-  openScene(l, () => {
+  if (!l.length) return void done();
+  openBook(l, () => {
     const E = meta.ending;
     E.seen = true;
     if (!E.epi.includes(cid)) E.epi.push(cid);
+    meta.story['10e'] = 1;
     G.rs.ending = 1;
     saveMeta();
     checkTasks();
-    done && done();
+    done();
   });
 }
 /* ---- 설화 출정 한 판 ---- */
@@ -23558,37 +23571,36 @@ STAGES.push(
 );
 BOSS_HP.push(60000, 76000, 95000, 118000, 145000);
 
-/* ---- 2부 결말(제15막 첫 평정) ---- */
+/* ---- 2부 결말(제15막 평정) ---- 첫 평정에는 언제나, 그 뒤로는 설정 「막 이야기」가 「늘」인 첫 바퀴에만 다시(v23.13) */
 ENDING.north = [ // v22.0 번역 표(ENDING)에 함께 둠
   {
     eye: '2부 결말 1/3',
     title: '해가 다시 뜨다',
-    art: 'en:chokeum',
+    pic: 'north',
     t: '압록강 얼음 위에서 촉음이 마침내 눈을 감고 잠들자, 밤과 낮이 제자리를 찾았다. 강 건너로 날개 돋친 물고기와 머리 아홉 달린 그림자가 하나둘 물러갔다.'
   },
   {
     eye: '2부 결말 2/3',
     title: '돌아오는 길',
-    art: 'npc:pangeumbu',
+    pic: 'north',
     t: '의주에서 한양까지 내려오는 길, 고을마다 사람들이 나와 길을 쓸었다. 판의금부사 대감은 장계 끝에 짧게 적었다. 「요괴는 강 밖으로 물러갔고, 길은 다시 열렸다.」'
   },
   {
     eye: '2부 결말 3/3',
     title: '퇴마록의 새 장',
-    art: 'prop:scroll',
+    pic: 'north',
     t: '퇴마록에 낯선 이름들이 더해졌다. 필방, 상류, 제강, 촉음. 먼 옛 책에 적혀 있던 것들도 이제 이 땅의 이야기가 되었다. 밤은 여전히 길지만, 길을 아는 이가 있다.'
   }
 ];
-function northEndingPages() {
-  return meta.north && !meta.north.ending ? ENDING.north : [];
-}
 function openNorthEnding(done) {
-  openScene(northEndingPages(), () => {
+  if (meta.north.ending && (G.loop || meta.set.story !== 'on')) return void done();
+  openBook(ENDING.north, () => {
     meta.north.ending = true;
+    meta.story['15e'] = 1;
     meta.stats.northEnding = 1;
     saveMeta();
     checkTasks();
-    done && done();
+    done();
   });
 }
 
@@ -24392,19 +24404,19 @@ function apApply(o) {
   }
   refreshSlots();
 }
-/* ---- 등장: 북으로 간 뒤(처음엔 장면 2쪽) 고르기 ---- */
+/* ---- 등장: 북으로 간 뒤(처음엔 책장 두 쪽) 고르기 ---- */
 ENDING.apprentice = [
   // v22.1 번역 표(ENDING)에 함께 둠
   {
     eye: '견습 1/2',
     title: '길 어귀의 아이들',
-    art: null, // apIntro가 그 판 퇴마사로 채움
+    pic: 'kids',
     t: '북으로 떠나려는 새벽, 길 어귀에 아이 둘이 서 있었다. 장터에서 지게를 지던 복돌이와 나루터 주막집 딸 연이. 지난밤 요괴에게서 마을을 지켜 준 퇴마사를 기억하고 있었다.'
   },
   {
     eye: '견습 2/2',
     title: '저도 데려가 주세요',
-    art: 'prop:scroll',
+    pic: 'kids',
     t: '「심부름이라도 하겠어요. 위험하면 숨으라는 말도 꼭 들을게요.」 퇴마사는 한 아이에게만 고개를 끄덕였다. 압록강까지의 길에 견습 하나가 함께한다.'
   }
 ];
@@ -24453,7 +24465,7 @@ function apIntro(done) {
         f: () => apWeaponPick('girl', done)
       }
     ]);
-  if (!meta.ap.seen) openScene(ENDING.apprentice.map((p, i) => (i ? p : {...p, art: 'ch:' + G.cid})), pick);
+  if (!meta.ap.seen) openBook(ENDING.apprentice, pick);
   else pick();
 }
 /* ======================= v23.2 막 보스의 변신 · v23.5 중간 보스의 변신 =======================
@@ -35086,12 +35098,11 @@ function openTavern() {
   }
   if (G.stage >= stageEnd()) {
     // v22.0: 10막(아직 북으로 안 감) → 본편 결말 → 판의금부사 전갈 / 15막 → 2부 결말 → 끝없는 밤
-    const at1 = G.stage === ACT1_END && G.mode === 'normal' && !G.loop; // 1부 끝없는 밤 2바퀴째부터는 전갈 없이(검토 지적)
-    const next = at1 ? openNorth : openEndless;
-    if (G.mode === 'normal' && at1 && endingPages(G.cid).length) openEnding(next);
-    else if (G.mode === 'normal' && !at1 && typeof northEndingPages === 'function' && northEndingPages().length)
-      openNorthEnding(next);
-    else next();
+    const at = G.mode === 'normal' ? G.stage : -1;
+    if (at === ACT1_END && !G.loop)
+      openEnding(openNorth); // 1부 끝없는 밤 2바퀴째부터는 결말과 전갈 없이(검토 지적)
+    else if (at === ACT2_END) openNorthEnding(openEndless);
+    else openEndless();
     return;
   }
   G.tavBuy = {};
@@ -35502,7 +35513,16 @@ function renderCodex() {
   $('#tabDogam').setAttribute('aria-selected', codexTab === 'dogam');
   $('#tabAnom').setAttribute('aria-selected', codexTab === 'anom');
   $('#tabTale').setAttribute('aria-selected', codexTab === 'tale');
+  $('#tabStory').setAttribute('aria-selected', codexTab === 'story');
+  $('#tabStory').textContent = _t('이야기|탭'); // 본부 식구의 「이야기」(聊天)와 간체가 달라 여기서 쓴다
   const body = $('#codexBody');
+  if (codexTab === 'story') {
+    // v23.13 막 앞뒤의 이야기(12o_story.js)
+    $('#codexSum').textContent = storySum();
+    body.innerHTML = storyTabHTML();
+    storyTabDraw();
+    return;
+  }
   if (codexTab === 'tale') {
     const f = TALE_IDS.reduce((a, id) => a + meta.tale.frag[id], 0);
     $('#codexSum').textContent = _t('설화 조각 {f} / {p} · 끝맺은 설화 {length} / {length2}', {
@@ -36836,6 +36856,14 @@ $('#tabTask').onclick = () => {
 $('#tabTale').onclick = () => {
   codexTab = 'tale';
   renderCodex();
+};
+$('#tabStory').onclick = () => {
+  codexTab = 'story';
+  renderCodex();
+};
+$('#codexBody').onclick = e => {
+  const b = e.target.closest && e.target.closest('[data-story]');
+  if (b) storyOpen(b.dataset.story);
 };
 $('#tabAnom').onclick = () => {
   codexTab = 'anom';
@@ -48036,7 +48064,7 @@ STORY_PIC.dispatch = g => {
   g.p([[78,112],[104,112],[108,126],[82,128]],'#2f5a8a').p([[78,112],[104,112],[104,114],[78,114]],'#e8c050').p([[82,126],[108,124],[108,126],[82,128]],'#e8c050');
   // 판의금부사: 붉은 단령, 사모, 치켜든 장계
   {const R='#c83a30',RD='#8a2222',RL='#ec6a50';g.p([[78,114],[80,96],[84,84],[100,84],[108,98],[116,112],[122,124],[112,122],[104,114]],R).p([[100,84],[108,98],[116,112],[122,124],[112,122],[104,112],[98,96]],RD).p([[82,112],[90,112],[92,126],[84,130]],RL);
-    g.r(80,102,24,3,'#1a1418').r(88,102,4,3,'#e8c868').r(86,88,9,10,'#2a4a7a').r(87,89,7,8,'#4a7ab0').dots;STB.dots(g,87,89,`..w.... .www.w. wwwwww. ..wwww. ...w.w. .w..... www....`,{w:'#ffffff'});
+    g.r(80,102,24,3,'#1a1418').r(88,102,4,3,'#e8c868').r(86,88,9,10,'#2a4a7a').r(87,89,7,8,'#4a7ab0');STB.dots(g,87,89,`..w.... .www.w. wwwwww. ..wwww. ...w.w. .w..... www....`,{w:'#ffffff'});
     g.p([[84,86],[78,92],[66,100],[64,104],[70,104],[82,98],[88,92]],R).r(62,101,4,4,'#e8b890'); // 고삐 쥔 팔
     g.p([[98,86],[108,80],[114,66],[119,68],[114,84],[104,94]],R).p([[108,80],[114,66],[119,68],[114,84]],RD).r(114,61,5,5,'#e8b890').r(112,50,4,22,'#f4e8cc').r(112,50,1,22,'#ffffff').r(115,50,1,22,'#c8b48c').r(111,49,6,2,'#8a5a34').r(111,71,6,2,'#8a5a34').r(112,59,4,2,'#c8322a').glow(114,60,14,'#fff0c0',.4);
     g.r(85,72,12,12,'#e8b890').r(93,73,4,10,'#c08a64').r(87,76,2,2,'#1a1418').r(92,76,2,2,'#1a1418').r(86,74,4,1,'#1a1418').r(91,74,4,1,'#1a1418').r(86,80,9,1,'#4a3a3a').p([[88,81],[94,81],[91,89]],'#5a4a4a');
@@ -48194,7 +48222,8 @@ function storyPic(id) {
 const BOOK_ARM = 600; // 싸우던 손가락이 읽기도 전에 넘기지 않게
 let bookPages = null,
   bookI = 0,
-  bookDone = null;
+  bookDone = null,
+  bookArt = null; // 지금 그려져 있는 삽화. 다음 쪽도 같은 삽화면(결말 · 전갈 · 견습) 그대로 두어 깜빡이지 않게
 /* 한지의 결. 처음 열 때 한 번 만든다 */
 function bookPaper() {
   if (bookPaper.on) return;
@@ -48251,6 +48280,7 @@ function bookPaint() {
     if (!im) return;
     c.getContext('2d').drawImage(im, 0, 0);
     c.classList.add('ink');
+    bookArt = pg.pic;
   } catch (e) {
     diagNote('이야기 그림', pg.pic + ' ' + e.message); // 그림이 안 되어도 글은 읽고 넘어갈 수 있다
   }
@@ -48268,9 +48298,10 @@ function renderBook() {
   $('#storyNo').textContent = eye[2] || '';
   $('#storyNext').textContent = pg.go || (last ? _t('책을 덮는다') : _t('책장을 넘긴다'));
   c.setAttribute('aria-label', pg.title || '');
+  $('#storyBody').scrollTop = 0;
+  if (bookArt === pg.pic) return;
   c.getContext('2d').clearRect(0, 0, STW, STH);
   c.classList.remove('ink');
-  $('#storyBody').scrollTop = 0;
   setTimeout(bookPaint, 40);
 }
 function openBook(pages, done) {
@@ -48278,6 +48309,7 @@ function openBook(pages, done) {
   bookPages = pages;
   bookI = 0;
   bookDone = done || null;
+  bookArt = null;
   bookPaper();
   show('story');
   renderBook();
@@ -48296,6 +48328,66 @@ function bookNext() {
   bookPages = bookDone = null;
   show(null);
   if (cb) cb();
+}
+
+/* ── 퇴마록의 「이야기」 탭 ──
+   막마다 책장 두 쪽. 읽은 쪽은 눌러 다시 읽고, 읽지 않은 쪽은 빈 종이다. 다시 읽는 것은 판에도 기록에도 닿지 않는다 */
+const STORY_IDS = STAGES.map((s, i) => [i + 1 + 's', i + 1 + 'e']);
+const STORY_END = {'10e': 'end', '15e': 'north'}; // 결말이 뒤를 맡는 두 막과 그 삽화
+const storyCap = id =>
+  id === '10e' ? _t('결말') : id === '15e' ? _t('2부 결말') : id.endsWith('e') ? _t('평정 뒤') : _t('길을 나서며');
+const storySum = () => {
+  const n = STORY_IDS.flat().filter(id => meta.story[id]).length,
+    m = STORY_IDS.length * 2;
+  return n
+    ? _t('막 이야기 {n} / {m} · 책장을 누르면 다시 읽습니다', {n, m})
+    : _t('막 이야기 {n} / {m} · 막을 넘을 때마다 빈 종이가 채워집니다', {n, m});
+};
+function storyTabHTML() {
+  bookPaper();
+  const leaf = id =>
+    meta.story[id]
+      ? `<button class="lf" data-story="${id}"><canvas width="${STW}" height="${STH}" data-pic="${STORY_END[id] || id}" aria-hidden="true"></canvas><span>${storyCap(id)}</span></button>`
+      : `<div class="lf"><i>${_t('빈 종이')}</i><span>${storyCap(id)}</span></div>`;
+  return `<div class="stl">${STAGES.map(
+    (s, i) =>
+      `<div class="rw"><b>${s.sub.replace(/\d+/, '<i>$&</i>')} ${s.name}</b>${STORY_IDS[i].map(leaf).join('')}</div>`
+  ).join('')}</div>`;
+}
+/* 탭의 삽화는 보이는 것부터 한 장면에 한 장씩. 탭을 떠나면 멈춘다 */
+let storyDrawing = 0; // 그리는 차례의 번호. 탭을 다시 열면 앞의 것은 멈춘다
+function storyTabDraw() {
+  const run = ++storyDrawing,
+    next = () => {
+      if (run !== storyDrawing || modal !== 'codex' || codexTab !== 'story') return;
+      const L = [...$('#codexBody').querySelectorAll('canvas[data-pic]')],
+        c =
+          L.find(e => {
+            const r = e.getBoundingClientRect();
+            return r.bottom > 0 && r.top < innerHeight;
+          }) || L[0];
+      if (!c) return;
+      const id = c.dataset.pic;
+      c.removeAttribute('data-pic');
+      try {
+        c.getContext('2d').drawImage(storyPic(id), 0, 0);
+      } catch (e) {
+        diagNote('이야기 그림', id + ' ' + e.message);
+      }
+      requestAnimationFrame(next);
+    };
+  next();
+}
+/* 책장을 눌러 다시 읽는다. 덮으면 보던 자리로 */
+function storyOpen(id) {
+  if (!meta.story[id]) return;
+  const o = $('#overlay'),
+    y = o.scrollTop;
+  openBook(id === '10e' ? endingBook() : id === '15e' ? ENDING.north : [storyPage(id, true)], () => {
+    show('codex');
+    o.scrollTop = y;
+    storyTabDraw();
+  });
 }
 /* ======================= render ======================= */
 function resize() {

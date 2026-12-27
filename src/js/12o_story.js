@@ -119,7 +119,8 @@ function storyPic(id) {
 const BOOK_ARM = 600; // 싸우던 손가락이 읽기도 전에 넘기지 않게
 let bookPages = null,
   bookI = 0,
-  bookDone = null;
+  bookDone = null,
+  bookArt = null; // 지금 그려져 있는 삽화. 다음 쪽도 같은 삽화면(결말 · 전갈 · 견습) 그대로 두어 깜빡이지 않게
 /* 한지의 결. 처음 열 때 한 번 만든다 */
 function bookPaper() {
   if (bookPaper.on) return;
@@ -176,6 +177,7 @@ function bookPaint() {
     if (!im) return;
     c.getContext('2d').drawImage(im, 0, 0);
     c.classList.add('ink');
+    bookArt = pg.pic;
   } catch (e) {
     diagNote('이야기 그림', pg.pic + ' ' + e.message); // 그림이 안 되어도 글은 읽고 넘어갈 수 있다
   }
@@ -193,9 +195,10 @@ function renderBook() {
   $('#storyNo').textContent = eye[2] || '';
   $('#storyNext').textContent = pg.go || (last ? _t('책을 덮는다') : _t('책장을 넘긴다'));
   c.setAttribute('aria-label', pg.title || '');
+  $('#storyBody').scrollTop = 0;
+  if (bookArt === pg.pic) return;
   c.getContext('2d').clearRect(0, 0, STW, STH);
   c.classList.remove('ink');
-  $('#storyBody').scrollTop = 0;
   setTimeout(bookPaint, 40);
 }
 function openBook(pages, done) {
@@ -203,6 +206,7 @@ function openBook(pages, done) {
   bookPages = pages;
   bookI = 0;
   bookDone = done || null;
+  bookArt = null;
   bookPaper();
   show('story');
   renderBook();
@@ -221,4 +225,64 @@ function bookNext() {
   bookPages = bookDone = null;
   show(null);
   if (cb) cb();
+}
+
+/* ── 퇴마록의 「이야기」 탭 ──
+   막마다 책장 두 쪽. 읽은 쪽은 눌러 다시 읽고, 읽지 않은 쪽은 빈 종이다. 다시 읽는 것은 판에도 기록에도 닿지 않는다 */
+const STORY_IDS = STAGES.map((s, i) => [i + 1 + 's', i + 1 + 'e']);
+const STORY_END = {'10e': 'end', '15e': 'north'}; // 결말이 뒤를 맡는 두 막과 그 삽화
+const storyCap = id =>
+  id === '10e' ? _t('결말') : id === '15e' ? _t('2부 결말') : id.endsWith('e') ? _t('평정 뒤') : _t('길을 나서며');
+const storySum = () => {
+  const n = STORY_IDS.flat().filter(id => meta.story[id]).length,
+    m = STORY_IDS.length * 2;
+  return n
+    ? _t('막 이야기 {n} / {m} · 책장을 누르면 다시 읽습니다', {n, m})
+    : _t('막 이야기 {n} / {m} · 막을 넘을 때마다 빈 종이가 채워집니다', {n, m});
+};
+function storyTabHTML() {
+  bookPaper();
+  const leaf = id =>
+    meta.story[id]
+      ? `<button class="lf" data-story="${id}"><canvas width="${STW}" height="${STH}" data-pic="${STORY_END[id] || id}" aria-hidden="true"></canvas><span>${storyCap(id)}</span></button>`
+      : `<div class="lf"><i>${_t('빈 종이')}</i><span>${storyCap(id)}</span></div>`;
+  return `<div class="stl">${STAGES.map(
+    (s, i) =>
+      `<div class="rw"><b>${s.sub.replace(/\d+/, '<i>$&</i>')} ${s.name}</b>${STORY_IDS[i].map(leaf).join('')}</div>`
+  ).join('')}</div>`;
+}
+/* 탭의 삽화는 보이는 것부터 한 장면에 한 장씩. 탭을 떠나면 멈춘다 */
+let storyDrawing = 0; // 그리는 차례의 번호. 탭을 다시 열면 앞의 것은 멈춘다
+function storyTabDraw() {
+  const run = ++storyDrawing,
+    next = () => {
+      if (run !== storyDrawing || modal !== 'codex' || codexTab !== 'story') return;
+      const L = [...$('#codexBody').querySelectorAll('canvas[data-pic]')],
+        c =
+          L.find(e => {
+            const r = e.getBoundingClientRect();
+            return r.bottom > 0 && r.top < innerHeight;
+          }) || L[0];
+      if (!c) return;
+      const id = c.dataset.pic;
+      c.removeAttribute('data-pic');
+      try {
+        c.getContext('2d').drawImage(storyPic(id), 0, 0);
+      } catch (e) {
+        diagNote('이야기 그림', id + ' ' + e.message);
+      }
+      requestAnimationFrame(next);
+    };
+  next();
+}
+/* 책장을 눌러 다시 읽는다. 덮으면 보던 자리로 */
+function storyOpen(id) {
+  if (!meta.story[id]) return;
+  const o = $('#overlay'),
+    y = o.scrollTop;
+  openBook(id === '10e' ? endingBook() : id === '15e' ? ENDING.north : [storyPage(id, true)], () => {
+    show('codex');
+    o.scrollTop = y;
+    storyTabDraw();
+  });
 }

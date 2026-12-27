@@ -105,8 +105,8 @@ const ok = (c, m) => {
     );
   }
 
-  /* 이야기 장면 창: 전갈의 판의금부사 · 『전우치전』의 전우치. 게임에 적힌 모든 장면의 그림이 있다 */
-  ok(nameOf(artSpr('npc:pangeumbu').n || artSpr('npc:pangeumbu')) === 'pangeumbu0', '전갈의 판의금부사');
+  /* 이야기 장면 창: 『전우치전』의 전우치. 게임에 적힌 모든 장면의 그림이 있다. 결말 · 전갈 · 견습은 v23.13부터 책장의 삽화 */
+  ok(nameOf(artSpr('npc:pangeumbu').n || artSpr('npc:pangeumbu')) === 'pangeumbu0', '판의금부사');
   ok(nameOf(artSpr('jw').n || artSpr('jw')) === 'jeonwoochi0', '설화의 전우치');
   ok(artSpr('npc:없는이') === null && artSpr('en:없는것') === null, '없는 이름이면 그림만 비고 창은 열린다');
   {
@@ -117,8 +117,9 @@ const ok = (c, m) => {
         for (const k in v) walk(v[k], d + 1);
       };
     walk(TALES, 0);
-    walk(ENDING, 0);
-    ok(arts.size > 8 && arts.has('npc:pangeumbu'), '장면 그림 ' + [...arts]);
+    ok(arts.size > 8, '장면 그림 ' + [...arts]);
+    for (const p of [...endingBook(), ...ENDING.north, ...ENDING.dispatch, ...ENDING.apprentice])
+      ok(!p.art && typeof STORY_PIC[p.pic] === 'function', '책장의 삽화가 없음 ' + p.eye);
     for (const a of arts) if (!a.endsWith(':')) ok(!!artSpr(a), '그림 없는 장면 ' + a);
   }
 

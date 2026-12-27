@@ -22,7 +22,7 @@ const n1=meta.done.filter(d=>d==='t_frag1').length;checkTasks();endGame(false);c
 ok(meta.done.filter(d=>d==='t_frag1').length===1&&n1===1,'과업은 한 번만');
 meta.tale.frag.woochi=3;taleStart('woochi');step(3);god();G.tale.force=true;for(let a=0;a<3;a++){step(TALE_T+2);killBoss();for(let i=0;i<300&&modal!=='scene';i++)step(1/60,{pick:false});armUntil=0;sceneNext();step(1);}
 ok(meta.done.includes('t_tale1'),'첫 설화 완주 과업');
-newGame('seonbi','gilil',0,'normal');show(null);G.stage=9;G.bossDone=true;openTavern();for(let i=0;i<8&&modal==='scene';i++){armUntil=0;sceneNext();}
+newGame('seonbi','gilil',0,'normal');show(null);G.stage=9;G.bossDone=true;openTavern();for(let i=0;i<8&&modal==='story';i++){armUntil=0;bookNext();}
 ok(meta.done.includes('t_ending'),'본편 결말 과업');
 ok(meta.coins>=c0+230,'엽전 보상 30+100+100 (늘어난 엽전 '+(meta.coins-c0)+')');
 // 기록관

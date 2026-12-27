@@ -3,7 +3,8 @@
   python3 tests/browser/story.py [게임.html] [캡처 둘 곳] [글꼴 도우미 realfont.py가 있는 곳]
   1) 열두 화면 × 두 언어 × 모든 쪽(막 앞뒤 스물여덟 · 결말과 맺음말 · 전갈 · 견습 · 2부 결말): 책장이 화면 안에 있고, 글이 넘치거나 밀리지 않고, 이름표가 글과 단추를 가리지 않고, 단추가 눌리는 자리에 있고, 그림이 너무 작지 않음
   2) 카메라 자리가 있는 아이폰: 그 자리에 책장이 들어가지 않음
-  3) 읽는 도중 눕혔다 세워도 그림과 글과 단추가 남음 · 글씨를 1.6배로 키워도 단추가 보이고 글은 안에서 굴러감"""
+  3) 읽는 도중 눕혔다 세워도 그림과 글과 단추가 남음 · 글씨를 1.6배로 키워도 단추가 보이고 글은 안에서 굴러감
+  4) 퇴마록의 「이야기」 탭: 다섯 탭이 한 줄에 들고, 막 이름표가 잘리지 않고, 읽은 쪽의 그림이 모두 그려짐. 손가락으로 눌러 다시 읽고 덮으면 보던 자리 · 결말은 네 쪽"""
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -28,9 +29,16 @@ MEAS = """i=>{const [n,P,k]=window.__L[i];openBook(P,null);bookI=k;renderBook();
  if(bk.width>bk.height){const a=R(q('.tbk .tx')),w=R(wr),u=a.top-w.top,v=w.bottom-a.bottom,pt=parseFloat(getComputedStyle(wr).paddingTop);if(Math.abs(u-pt-v)>3)bad.push('글이 가운데가 아님 '+Math.round(u-pt)+'/'+Math.round(v));}
  const side=Math.min(art.width/160,art.height/176);if(side*176<110)bad.push('그림이 작음 '+Math.round(side*176));if(!q('#storyArt').classList.contains('ink'))bad.push('그림이 없음');if(!q('#storyText').textContent||!q('#storyHead').textContent)bad.push('글이 비었음');
  return [n,[...new Set(bad)],Math.round(side*176),0];}"""
+TAB = """()=>{const q=s=>[...document.querySelectorAll(s)],o=document.querySelector('#overlay'),bad=[],W=innerWidth,B=q('#codex .tabs button').map(b=>[b,b.getBoundingClientRect()]);
+ if(B.length!==5)bad.push('탭 '+B.length);if(new Set(B.map(x=>Math.round(x[1].top))).size!==1)bad.push('탭이 두 줄');for(const [b,r] of B){if(r.left<4||r.right>W-4)bad.push('탭이 화면 밖 '+b.textContent);if(b.scrollWidth>b.clientWidth||r.height>46)bad.push('탭 글이 잘림 '+b.textContent);if(r.height<34)bad.push('탭이 낮음 '+r.height);}
+ if(o.scrollWidth>o.clientWidth+1)bad.push('옆으로 밀림');const L=q('.stl .rw>b');if(L.length!==15)bad.push('줄 '+L.length);for(const b of L){const g=document.createRange();g.selectNodeContents(b);const t=g.getBoundingClientRect(),r=b.getBoundingClientRect();if(t.bottom>r.bottom-3||t.right>r.right+1||t.left<r.left-1)bad.push('막 이름표가 잘림 '+b.textContent);}
+ for(const f of q('.stl .lf')){const s=f.querySelector('span').getBoundingClientRect(),r=f.closest('.rw').getBoundingClientRect();if(s.bottom>r.bottom-6||s.width>f.getBoundingClientRect().width+1)bad.push('쪽 이름이 넘침 '+f.textContent);}
+ const C=q('.stl canvas');if(C.length!==15)bad.push('그림 '+C.length);for(const c of C)if(c.dataset.pic||c.getContext('2d').getImageData(80,90,1,1).data[3]!==255)bad.push('안 그려진 그림 '+c.closest('.rw').textContent);if(q('.stl .lf>i').length!==15)bad.push('빈 종이 '+q('.stl .lf>i').length);
+ return [...new Set(bad)];}"""
 fails = []; note = []
-def ctx_of(br, w, h, **kw):
-    c = br.new_context(viewport={'width': w, 'height': h}, **{'device_scale_factor': 1, 'locale': 'ko-KR', **kw}); c.add_init_script(INIT)
+def ctx_of(br, w, h, live=False, **kw):
+    c = br.new_context(viewport={'width': w, 'height': h}, **{'device_scale_factor': 1, 'locale': 'ko-KR', **kw})
+    if not live: c.add_init_script(INIT)
     if real: real(c)
     else: c.route('**/fonts.g*/**', lambda r: r.abort())
     pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto('file://' + str(game)); pg.wait_for_timeout(300); pg.evaluate("()=>document.fonts.ready")
@@ -71,6 +79,33 @@ with sync_playwright() as p:
     pg.add_style_tag(content='#story{--tf:26px!important}'); big = pg.evaluate("i=>{const [n,P,k]=window.__L[i];openBook(P,null);renderBook();const q=s=>document.querySelector(s),b=q('#storyNext').getBoundingClientRect(),w=q('#storyBody');w.scrollTop=1e4;const r=[...(()=>{const g=document.createRange();g.selectNodeContents(q('#storyText'));return g.getClientRects();})()].pop(),k2=w.getBoundingClientRect();return [b.bottom<=innerHeight-8,w.scrollHeight-w.clientHeight,r.bottom<=k2.bottom+1];}", 1)
     if not big[0] or not big[2]: fails.append(f'큰 글씨: {big}')
     if errs: fails.append(f'돌리기 오류 {errs[:2]}')
-    c.close(); br.close()
+    c.close()
+    # 퇴마록의 「이야기」 탭
+    for w, h in SIZES:
+        phone = w < 700 or h < 500
+        c, pg, errs = ctx_of(br, w, h, live=True, is_mobile=phone, has_touch=phone)
+        for lang in ('ko', 'zh'):
+            pg.evaluate("l=>{setLang(l);meta.story={};for(const k of ['1s','1e','2s','2e','3s','3e','4s','4e','7s','7e','10s','10e','13s','14e','15e'])meta.story[k]=1;openCodex('title');}", lang)
+            (pg.tap if phone else pg.click)('#tabStory')
+            try: pg.wait_for_function("()=>!document.querySelector('canvas[data-pic]')", timeout=20000)
+            except Exception: pass
+            for b in pg.evaluate(TAB): fails.append(f'{w}×{h} {lang} 탭: {b}')
+            if out and (w, h) in ((320, 568), (390, 844), (1440, 900)): pg.screenshot(path=str(out / f'tab_{w}x{h}_{lang}.png'))
+        if (w, h) in ((390, 844), (1440, 900)):
+            press = pg.tap if phone else pg.click
+            pg.evaluate("()=>{setLang('ko');renderCodex();}"); before = pg.evaluate("()=>JSON.stringify([meta.story,meta.ending,meta.north,meta.stats,meta.coins])")
+            for k, title, n in (('13s', '길을 나서며', 1), ('10e', '그림자가 무너지다', 4), ('15e', '해가 다시 뜨다', 3)):
+                pg.evaluate("k=>document.querySelector('[data-story=\"'+k+'\"]').scrollIntoView({block:'center'})", k); y = pg.evaluate("()=>document.querySelector('#overlay').scrollTop"); press(f'[data-story="{k}"]'); pg.wait_for_timeout(900)
+                got = pg.evaluate("()=>[modal,document.querySelector('#storyHead').textContent,document.querySelector('#storyArt').classList.contains('ink')]"); seen = 0
+                if got != ['story', title, True]: fails.append(f'{w}×{h} {k} 다시 읽기: {got}')
+                while pg.evaluate("()=>modal") == 'story' and seen < 9: press('#storyNext'); seen += 1; pg.wait_for_timeout(450)
+                end = pg.evaluate("()=>[modal,codexTab,document.querySelector('#overlay').scrollTop,document.querySelectorAll('canvas[data-pic]').length]")
+                if seen != n or end[0] != 'codex' or end[1] != 'story' or abs(end[2] - y) > 2: fails.append(f'{w}×{h} {k} 덮은 뒤: {seen}쪽 {end} 자리 {y}')
+            if pg.evaluate("()=>JSON.stringify([meta.story,meta.ending,meta.north,meta.stats,meta.coins])") != before: fails.append(f'{w}×{h} 다시 읽었더니 기록이 바뀜')
+            press('#codexBack'); pg.wait_for_timeout(200)
+            if pg.evaluate("()=>modal") != 'title': fails.append(f'{w}×{h} 돌아가기')
+        if errs: fails.append(f'{w}×{h} 탭 오류 {errs[:2]}')
+        c.close()
+    br.close()
 if fails: print(f'FAIL story ({len(fails)})\n  ' + '\n  '.join(fails[:400])); print('  ' + ' | '.join(note)); sys.exit(1)
 print('PASS story (' + ' | '.join(note) + ')')

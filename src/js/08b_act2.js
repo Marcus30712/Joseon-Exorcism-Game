@@ -675,37 +675,36 @@ STAGES.push(
 );
 BOSS_HP.push(60000, 76000, 95000, 118000, 145000);
 
-/* ---- 2부 결말(제15막 첫 평정) ---- */
+/* ---- 2부 결말(제15막 평정) ---- 첫 평정에는 언제나, 그 뒤로는 설정 「막 이야기」가 「늘」인 첫 바퀴에만 다시(v23.13) */
 ENDING.north = [ // v22.0 번역 표(ENDING)에 함께 둠
   {
     eye: '2부 결말 1/3',
     title: '해가 다시 뜨다',
-    art: 'en:chokeum',
+    pic: 'north',
     t: '압록강 얼음 위에서 촉음이 마침내 눈을 감고 잠들자, 밤과 낮이 제자리를 찾았다. 강 건너로 날개 돋친 물고기와 머리 아홉 달린 그림자가 하나둘 물러갔다.'
   },
   {
     eye: '2부 결말 2/3',
     title: '돌아오는 길',
-    art: 'npc:pangeumbu',
+    pic: 'north',
     t: '의주에서 한양까지 내려오는 길, 고을마다 사람들이 나와 길을 쓸었다. 판의금부사 대감은 장계 끝에 짧게 적었다. 「요괴는 강 밖으로 물러갔고, 길은 다시 열렸다.」'
   },
   {
     eye: '2부 결말 3/3',
     title: '퇴마록의 새 장',
-    art: 'prop:scroll',
+    pic: 'north',
     t: '퇴마록에 낯선 이름들이 더해졌다. 필방, 상류, 제강, 촉음. 먼 옛 책에 적혀 있던 것들도 이제 이 땅의 이야기가 되었다. 밤은 여전히 길지만, 길을 아는 이가 있다.'
   }
 ];
-function northEndingPages() {
-  return meta.north && !meta.north.ending ? ENDING.north : [];
-}
 function openNorthEnding(done) {
-  openScene(northEndingPages(), () => {
+  if (meta.north.ending && (G.loop || meta.set.story !== 'on')) return void done();
+  openBook(ENDING.north, () => {
     meta.north.ending = true;
+    meta.story['15e'] = 1;
     meta.stats.northEnding = 1;
     saveMeta();
     checkTasks();
-    done && done();
+    done();
   });
 }
 

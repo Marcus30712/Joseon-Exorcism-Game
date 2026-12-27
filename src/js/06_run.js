@@ -1005,7 +1005,7 @@ function openEndless() {
     endlessCards()
   );
 }
-/* 판의금부사 전갈(10막 평정 뒤, 아직 북으로 가지 않은 판). 처음 한 번은 이야기 장면, 그 뒤로는 선택 창만 */
+/* 판의금부사 전갈(10막 평정 뒤, 아직 북으로 가지 않은 판). 처음 한 번은 책장 세 쪽, 그 뒤로는 선택 창만 */
 function openNorth() {
   recordClear();
   const pick = () =>
@@ -1035,26 +1035,26 @@ function openNorth() {
         ...endlessCards()
       ]
     );
-  if (!meta.north.seen) openScene(ENDING.dispatch, pick);
+  if (!meta.north.seen) openBook(ENDING.dispatch, pick);
   else pick();
 }
 ENDING.dispatch = [ // v22.0 번역 표(ENDING)에 함께 둠
   {
     eye: '전갈 1/3',
     title: '밤중의 역마',
-    art: 'npc:pangeumbu',
+    pic: 'dispatch',
     t: '그슨대가 무너지고 첫닭이 울 무렵, 붉은 관복의 대감이 말을 몰아 찾아왔다. 의금부의 판의금부사라 했다. 나라를 흔드는 큰일을 맡는 관아의 으뜸 벼슬이었다.'
   },
   {
     eye: '전갈 2/3',
     title: '북쪽에서 온 장계',
-    art: 'prop:scroll',
+    pic: 'dispatch',
     t: '「요동 땅에서 명과 청이 맞붙어 싸우는 소리가 그치지 않소. 그 어지러움에 오래 잠들어 있던 것들이 깨어났다 하오. 머리 아홉 달린 뱀, 사람 얼굴을 한 새, 날개 돋친 물고기. 옛 책 『산해경』에나 나오던 것들이 압록강을 건너왔다는 장계가 고을마다 올라오고 있소.」'
   },
   {
     eye: '전갈 3/3',
     title: '압록강까지',
-    art: 'en:sangryu',
+    pic: 'dispatch',
     t: '「그것들이 벌써 홍제원 고개를 넘보고 있소. 의주로를 따라 임진나루, 개성, 평양을 지나 압록강 밖으로 몰아내 주시오. 조정이 갚을 길은 없으나, 이 길을 기억하는 이야기는 남을 것이오.」'
   }
 ];
@@ -1597,18 +1597,20 @@ function taleCodexHTML() {
   }
   return h + '</div>';
 }
-/* ---- 본편 결말 (제10막 첫 평정) ---- */
+/* ---- 본편 결말 (제10막 평정) ----
+   첫 평정에는 언제나 뜬다. 그 뒤로는 설정 「막 이야기」가 「늘」일 때만 다시(v23.13). 창은 옛 책의 책장(12o_story.js) */
+const endingBook = () =>
+  ENDING.common.map((c, i) => ({eye: _t('결말 {p}/4', {p: i + 1}), title: c.title, t: c.t, pic: 'end'}));
 function endingPages(cid) {
   const E = meta.ending,
-    l = [];
-  if (!E.seen)
-    ENDING.common.forEach((c, i) => l.push({eye: _t('결말 {p}/4', {p: i + 1}), title: c.title, t: c.t, art: c.art}));
-  if (!E.epi.includes(cid))
+    again = meta.set.story === 'on',
+    l = E.seen && !again ? [] : endingBook();
+  if (!E.epi.includes(cid) || again)
     l.push({
       eye: _t('맺음말'),
       title: _t('{name}의 새벽', {name: CHARS[cid].name}),
       t: ENDING.epi[cid],
-      art: 'ch:' + cid,
+      pic: 'end',
       foot: E.seen && E.epi.length ? '' : _t('퇴마록 「설화록」에서 다시 읽을 수 있다.')
     });
   return l;
@@ -1616,14 +1618,16 @@ function endingPages(cid) {
 function openEnding(done) {
   const cid = G.cid,
     l = endingPages(cid);
-  openScene(l, () => {
+  if (!l.length) return void done();
+  openBook(l, () => {
     const E = meta.ending;
     E.seen = true;
     if (!E.epi.includes(cid)) E.epi.push(cid);
+    meta.story['10e'] = 1;
     G.rs.ending = 1;
     saveMeta();
     checkTasks();
-    done && done();
+    done();
   });
 }
 /* ---- 설화 출정 한 판 ---- */

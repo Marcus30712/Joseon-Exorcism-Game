@@ -1382,12 +1382,11 @@ function openTavern() {
   }
   if (G.stage >= stageEnd()) {
     // v22.0: 10막(아직 북으로 안 감) → 본편 결말 → 판의금부사 전갈 / 15막 → 2부 결말 → 끝없는 밤
-    const at1 = G.stage === ACT1_END && G.mode === 'normal' && !G.loop; // 1부 끝없는 밤 2바퀴째부터는 전갈 없이(검토 지적)
-    const next = at1 ? openNorth : openEndless;
-    if (G.mode === 'normal' && at1 && endingPages(G.cid).length) openEnding(next);
-    else if (G.mode === 'normal' && !at1 && typeof northEndingPages === 'function' && northEndingPages().length)
-      openNorthEnding(next);
-    else next();
+    const at = G.mode === 'normal' ? G.stage : -1;
+    if (at === ACT1_END && !G.loop)
+      openEnding(openNorth); // 1부 끝없는 밤 2바퀴째부터는 결말과 전갈 없이(검토 지적)
+    else if (at === ACT2_END) openNorthEnding(openEndless);
+    else openEndless();
     return;
   }
   G.tavBuy = {};
@@ -1798,7 +1797,16 @@ function renderCodex() {
   $('#tabDogam').setAttribute('aria-selected', codexTab === 'dogam');
   $('#tabAnom').setAttribute('aria-selected', codexTab === 'anom');
   $('#tabTale').setAttribute('aria-selected', codexTab === 'tale');
+  $('#tabStory').setAttribute('aria-selected', codexTab === 'story');
+  $('#tabStory').textContent = _t('이야기|탭'); // 본부 식구의 「이야기」(聊天)와 간체가 달라 여기서 쓴다
   const body = $('#codexBody');
+  if (codexTab === 'story') {
+    // v23.13 막 앞뒤의 이야기(12o_story.js)
+    $('#codexSum').textContent = storySum();
+    body.innerHTML = storyTabHTML();
+    storyTabDraw();
+    return;
+  }
   if (codexTab === 'tale') {
     const f = TALE_IDS.reduce((a, id) => a + meta.tale.frag[id], 0);
     $('#codexSum').textContent = _t('설화 조각 {f} / {p} · 끝맺은 설화 {length} / {length2}', {
@@ -3132,6 +3140,14 @@ $('#tabTask').onclick = () => {
 $('#tabTale').onclick = () => {
   codexTab = 'tale';
   renderCodex();
+};
+$('#tabStory').onclick = () => {
+  codexTab = 'story';
+  renderCodex();
+};
+$('#codexBody').onclick = e => {
+  const b = e.target.closest && e.target.closest('[data-story]');
+  if (b) storyOpen(b.dataset.story);
 };
 $('#tabAnom').onclick = () => {
   codexTab = 'anom';
