@@ -1025,7 +1025,6 @@ function openNorth() {
           f: () => {
             G.north = true;
             G.rs.north = 1;
-            meta.north.seen = true;
             meta.stats.northEnter = (meta.stats.northEnter || 0) + 1;
             saveMeta();
             show(null);
@@ -1035,8 +1034,12 @@ function openNorth() {
         ...endlessCards()
       ]
     );
-  if (!meta.north.seen) openBook(ENDING.dispatch, pick);
-  else pick();
+  if (meta.north.seen) return pick();
+  openBook(ENDING.dispatch, () => {
+    meta.north.seen = true; // 읽으면 그만. 북으로 가지 않고 새벽을 맞아도 다음 평정에서 다시 뜨지 않는다(v23.13 검토 지적)
+    saveMeta();
+    pick();
+  });
 }
 ENDING.dispatch = [ // v22.0 번역 표(ENDING)에 함께 둠
   {

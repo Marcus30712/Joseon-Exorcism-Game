@@ -98,6 +98,18 @@ const ok = (c, m) => {
     G.P.tier = 0;
     ok(storyPic('1e') !== a, '⑨ 차림이 바뀌어도 옛 그림');
     ok(storyPic('없는 쪽') === null, '⑩ 없는 쪽은 null');
+    {
+      const r0 = meta.set.refine,
+        p = storyPic('1e');
+      meta.set.refine = r0 === 'on' ? 'off' : 'on';
+      ok(storyPic('1e') !== p, '⑨ 그림 다듬기를 바꿔도 옛 그림');
+      meta.set.refine = r0;
+    }
+    G.ap = {kid: 'boy'};
+    const k = storyPic('15s');
+    ok(storyPic('15s') === k, '⑨ 견습이 그대로인데 새로 그림');
+    G.ap = {kid: 'girl'};
+    ok(storyPic('15s') !== k, '⑨ 견습이 바뀌어도 옛 그림');
   }
 }
 if (fails.length) {

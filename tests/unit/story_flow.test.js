@@ -168,6 +168,28 @@ const ok = (c, m) => {
     meta.set.story = '엉뚱';
     normSet();
     ok(meta.set.story === 'on', '⑬ 모르는 값은 처음 값으로');
+    /* ⑭ 읽은 쪽은 창을 여는 순간 저장에 남는다(읽는 도중 앱이 닫혀도) */
+    meta.story = {};
+    saveMeta();
+    start();
+    ok(
+      modal === 'story' && (JSON.parse(localStorage.getItem(SAVE_KEY)).story || {})['1s'] === 1,
+      '⑭ 여는 순간 저장되지 않음'
+    );
+    read();
+    /* ⑮ 간체로 바꾸면 스물여덟 편이 모두 간체, 돌아오면 원문 */
+    const ko = {...ACT_STORY},
+      han = o => Object.values(o).filter(t => /[가-힣]/.test(t)).length;
+    setLang('zh', false);
+    ok(
+      han(ACT_STORY) === 0 && !/[가-힣]/.test(storyPage('1s').go + storyPage('1e').title),
+      '⑮ 간체인데 한글 ' + han(ACT_STORY)
+    );
+    setLang('ko', false);
+    ok(
+      Object.keys(ko).every(k => ACT_STORY[k] === ko[k]),
+      '⑮ 한국어로 돌아오지 않음'
+    );
   }
 }
 if (fails.length) {

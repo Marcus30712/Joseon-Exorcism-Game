@@ -753,6 +753,7 @@ const armed = () => performance.now() >= armUntil;
       if (btnOf(e) !== d.bt || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 14) return;
       if (d.bt.disabled || !PICK_SCREENS.has(modal) || !armed() || !document.body.contains(d.bt)) return;
       tapAt = performance.now();
+      tapHere(e.clientX, e.clientY); // v23.13 창이 닫히면 뒤따르는 진짜 클릭은 드러난 판의 단추에 떨어진다. 그것도 거르게 자리를 적어 둔다
       d.bt.click();
     },
     true
@@ -3470,6 +3471,7 @@ $('#resetBtn').onclick = () => {
   location.reload();
 };
 
+let shutAt = -1e9; // v23.13 글쇠로 책장이나 장면을 덮은 때. 바로 뒤의 둘째 Space가 신내림을 쓰지 않게
 addEventListener('keydown', e => {
   if (e.target && e.target.className === 'codein') return; // v23.3 코드를 치는 동안은 게임 글쇠로 읽지 않음
   keys[e.code] = true;
@@ -3501,7 +3503,7 @@ addEventListener('keydown', e => {
   else if (modal === 'bless' && n >= 1 && n <= blessPick.length) blessPick[n - 1]();
   else if (modal === 'petpick' && n >= 1 && n <= petPick.length) petPick[n - 1]();
   else if (modal === 'pick' && n >= 1 && n <= pickFns.length) pickFns[n - 1]();
-  if (!modal && e.code === 'Space' && !e.repeat) castCall();
+  if (!modal && e.code === 'Space' && !e.repeat && performance.now() - shutAt > GHOST_MS) castCall();
   if (modal === 'chest' && (e.code === 'Enter' || e.code === 'Space')) {
     e.preventDefault();
     $('#chestOk').click();
@@ -3510,6 +3512,7 @@ addEventListener('keydown', e => {
     e.preventDefault();
     if (modal === 'story') bookNext();
     else sceneNext();
+    if (!modal) shutAt = performance.now();
   }
   if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
 });

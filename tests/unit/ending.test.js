@@ -26,5 +26,7 @@ meta.ending={seen:false,epi:[]};
 newGame('jangsu','gilil',0,'normal','rush');ok(typeof rushReward==='function','원정 모드 있음');
 meta.tale.frag.jiha=3;taleStart('jiha');step(3);god();G.tale.force=true;for(let a=0;a<3;a++){step(TALE_T+2);killBoss();for(let i=0;i<300&&modal!=='scene';i++)step(1/60,{pick:false});armUntil=0;sceneNext();step(1);}
 ok(G.over&&meta.ending.seen===false,'설화 출정 완주로는 결말이 열리지 않음');
+// 본편이 아니면 제10막의 자리에서도 결말이 없다
+meta.set.story='on';newGame('jangsu','gilil',0,'normal','rush');show(null);G.stage=ACT1_END;openTavern();ok(modal!=='story'&&meta.ending.seen===false,'원정에서 결말이 뜸 ('+modal+')');
 console.log(fails.length?'FAIL | '+fails.join(' | '):'PASS ending');
 if(fails.length)process.exitCode=1;

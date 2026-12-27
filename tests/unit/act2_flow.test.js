@@ -34,6 +34,12 @@ show(null);nextStage();ok(G.stage===10&&curStg().sub==='제11막','11막으로 (
 // 두 번째 판: 전갈은 짧게(장면 없이 바로 선택)
 newGame('seonbi','gilil',0,'normal','normal');show(null);clearAt(9);
 ok(modal==='pick','두 번째부터는 장면 없이 선택 창 (지금 '+modal+')');
+// v23.13 전갈은 읽으면 그만: 북으로 가지 않고 새벽을 맞아도 다음 평정에서 다시 뜨지 않는다(어느 설정이든)
+for(const v of ['on','once','off']){meta.set.story=v;meta.north={seen:false,clear:0,ending:false};let r=[];
+ for(let k=0;k<2;k++){newGame('seonbi','gilil',0,'normal','normal');show(null);clearAt(9);let d=0;while(modal==='story'&&d++<12){if(bookPages[bookI].pic==='dispatch')r.push(k);armUntil=0;bookNext();}const i=cardNames().findIndex(t=>/새벽/.test(t));pickFns[i]();}
+ ok(r.join('')==='000'&&meta.north.seen===true,v+': 전갈 세 쪽이 첫 평정에서만 (지금 '+r.join('')+')');}
+meta.set.story='once';meta.north={seen:true,clear:0,ending:false};
+newGame('seonbi','gilil',0,'normal','normal');show(null);clearAt(9);
 // 15막 평정 → 끝없는 밤 창
 pickFns[0]();if(modal==='pick')pickFns[0]();if(modal==='pick')pickFns[0]();show(null);
 clearAt(14);
@@ -46,7 +52,8 @@ show(null);clearAt(9);
 ok(modal==='tavern','2바퀴째 10막 뒤엔 창 없이 주막 (지금 '+modal+')');
 // v23.13 「늘」: 15막을 다시 평정해도 2부 결말. 끝없는 밤 2바퀴째의 15막에서는 뜨지 않음
 meta.set.story='on';show(null);G.loop=0;clearAt(14);m=0;while(modal==='story'&&m<8){armUntil=0;bookNext();m++;}ok(m===3&&meta.story['15e']===1,'늘: 다시 평정해도 2부 결말 3쪽 (지금 '+m+')');
-show(null);G.loop=1;clearAt(14);ok(modal==='pick','늘: 끝없는 밤의 15막 뒤에는 결말 없이 (지금 '+modal+')');meta.set.story='once';
+show(null);G.loop=1;clearAt(14);ok(modal==='pick','늘: 끝없는 밤의 15막 뒤에는 결말 없이 (지금 '+modal+')');
+for(const v of ['once','off']){meta.set.story=v;show(null);G.loop=0;clearAt(14);ok(modal==='pick',v+': 본 2부 결말은 다시 안 뜸 (지금 '+modal+')');}meta.set.story='once';
 // 새벽을 고르면 지금처럼 끝
 newGame('seonbi','gilil',0,'normal','normal');show(null);clearAt(9);
 const dawnI=cardNames().findIndex(t=>/새벽/.test(t));

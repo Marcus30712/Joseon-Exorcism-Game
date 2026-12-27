@@ -82,6 +82,22 @@ const ok = (c, m) => {
       __keydown(e);
       ok(done === 1, '⑤ ' + e.code + '로 넘어가지 않음');
     }
+    /* Space로 책을 덮고 곧바로 한 번 더 쳐도 신내림이 나가지 않는다. 0.4초가 지나면 신내림 */
+    {
+      let called = 0;
+      const c0 = castCall;
+      castCall = () => called++;
+      openBook([PG[0]], end);
+      T += 700;
+      __keydown({code: 'Space'});
+      T += 120;
+      __keydown({code: 'Space'});
+      ok(modal === null && called === 0, '⑤ 두 번 친 Space가 신내림을 씀 ' + called);
+      T += 500;
+      __keydown({code: 'Space'});
+      ok(called === 1, '⑤ 조금 뒤의 Space로도 신내림이 안 나감 ' + called);
+      castCall = c0;
+    }
     /* 쪽이 없으면 창 없이 바로 다음 일 */
     done = 0;
     openBook([], end);
@@ -115,13 +131,15 @@ const ok = (c, m) => {
     ok(names() === '', '⑧ 떠 있던 알림이 책장을 가림 ' + names());
     taskToast(b);
     ok(names() === '', '⑧ 읽는 동안 온 알림이 책장을 가림 ' + names());
-    for (const [f] of timers.splice(0)) f(); // 앞서 걸어 둔 시계가 다 되어도
+    const old = timers.splice(0); // 앞서 걸어 둔 시계는 덮은 뒤에 다 된다
     T += 700;
     bookNext();
     ok(names() === '', '⑧ 책장을 넘겼을 뿐인데 알림이 뜸');
     T += 700;
     bookNext();
     ok(names() === a.n + ',' + b.n, '⑧ 덮은 뒤에 알림이 돌아오지 않음 ' + names());
+    for (const [f] of old) f();
+    ok(names() === a.n + ',' + b.n, '⑧ 거두기 전의 시계가 다시 띄운 알림을 지움 ' + names());
     ok(timers.filter(x => x[1] === 5000).length === 2, '⑧ 다섯 초씩 ' + timers.map(x => x[1]));
     for (const [f] of timers.splice(0)) f();
     ok(names() === '', '⑧ 때가 지나도 알림이 남음');
@@ -131,6 +149,42 @@ const ok = (c, m) => {
     ok(names() === '', '⑧ 지난 알림이 다시 뜸');
     setTimeout = st0;
     document.createElement = ce0;
+    /* 다음 쪽도 같은 삽화면 그대로 두고, 다른 삽화면 지우고 새로 */
+    let wiped = 0;
+    $('#storyArt').getContext = () => ({clearRect: () => wiped++, drawImage() {}});
+    const flip = pics => {
+      wiped = 0;
+      openBook(
+        pics.map(pic => ({eye: '시험', title: '가', t: '나', pic})),
+        null
+      );
+      for (const _ of pics) (T += 700), bookNext();
+      return wiped;
+    };
+    ok(flip(['end', 'end', 'end']) === 1, '⑨ 같은 삽화인데 다시 그려 깜빡임 ' + wiped);
+    ok(flip(['end', 'north']) === 2, '⑨ 다른 삽화인데 그대로 ' + wiped);
+    ok(flip(['end']) === 1, '⑨ 새로 열었는데 앞의 삽화가 남음 ' + wiped);
+    /* 삽화가 틀려도 창은 열리고 넘어간다. 까닭은 오류 기록에 */
+    const p0 = STORY_PIC['3s'],
+      note0 = diagNote,
+      notes = [];
+    STORY_PIC['3s'] = () => {
+      throw new Error('붓이 부러짐');
+    };
+    diagNote = (k, m) => notes.push(k + ' ' + m);
+    storySeen.m.clear();
+    let broke = '';
+    done = 0;
+    try {
+      openBook([storyPage('3s')], end);
+      T += 700;
+      bookNext();
+    } catch (e) {
+      broke = e.message;
+    }
+    ok(!broke && done === 1 && /붓이 부러짐/.test(notes.join()), '⑩ 삽화가 틀리면 창이 막힘 ' + broke + ' ' + notes);
+    STORY_PIC['3s'] = p0;
+    diagNote = note0;
   }
 }
 if (fails.length) {

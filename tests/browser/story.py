@@ -5,7 +5,8 @@
   2) 카메라 자리가 있는 아이폰: 그 자리에 책장이 들어가지 않음
   3) 읽는 도중 눕혔다 세워도 그림과 글과 단추가 남음 · 글씨를 1.6배로 키워도 단추가 보이고 글은 안에서 굴러감
   4) 퇴마록의 「이야기」 탭: 다섯 탭이 한 줄에 들고, 막 이름표가 잘리지 않고, 읽은 쪽의 그림이 모두 그려짐. 손가락으로 눌러 다시 읽고 덮으면 보던 자리 · 결말은 네 쪽
-  5) 실제로 눌러서 출정 → 첫 이야기 → 1막 → 평정 뒤 → 상자 → 주막 → 갈림길 → 길을 나서며 → 2막(세운 · 눕힌 휴대폰, PC). 너무 일찍 누르면 넘어가지 않고, 읽는 동안 시간이 멈춤"""
+  5) 실제로 눌러서 출정 → 첫 이야기 → 1막 → 평정 뒤 → 상자 → 주막 → 갈림길 → 길을 나서며 → 2막(세운 · 눕힌 휴대폰, PC). 너무 일찍 누르면 넘어가지 않고, 읽는 동안 시간이 멈춤
+  6) 책장의 단추를 한 번 · 빠르게 두 번 눌러도, 덮인 뒤 그 밑에서 드러난 판의 단추(소리 · 상태 · 정지 · 신내림)나 「이야기」 탭의 다른 책장이 눌리지 않음"""
 import sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SIZES = ((320, 568), (375, 560), (390, 664), (390, 844), (430, 932), (768, 1024), (667, 331), (667, 375), (844, 390), (1024, 768), (1366, 657), (1440, 900), (1920, 1080))
@@ -136,7 +137,7 @@ def main():
             if t1[0] is not None or not t1[3] > t0[3]: fails.append(f'{nm} 첫 이야기 뒤 싸움이 안 움직임 {t0} {t1}')
             shot('play'); pg.evaluate("()=>{G.queue.length=0;if(modal)show(null);}"); pg.evaluate(WIN); read('제1막한양 저잣거리·평정 뒤', '1e'); seen = []
             for _ in range(24):   # 상자 · 레벨업 · 주막 · 갈림길을 눌러 넘긴다
-                pg.wait_for_function("()=>!modal||modal==='story'||performance.now()>=armUntil"); m = pg.evaluate("()=>modal")
+                pg.wait_for_function("()=>!modal||modal==='story'||performance.now()>=armUntil&&performance.now()-turnAt>GHOST_MS"); m = pg.evaluate("()=>modal")   # 창이 바뀐 지 0.4초 안에 같은 자리를 누르면 버려지므로 사람처럼 기다린다
                 if m == 'story' or m is None: break
                 seen.append(m); b = {'chest': '#chestOk', 'tavern': '#tavGo', 'pick': '#pickCards button', 'levelup': '#luCards button', 'bless': '#blessCards button', 'adv': '#advCards button', 'petpick': '#petCards button'}.get(m)
                 if not b: fails.append(f'{nm} 모르는 창 {m}'); break
@@ -147,6 +148,27 @@ def main():
             shot('act2')
             if pg.evaluate("()=>Object.keys(meta.story).sort().join()") != '1e,1s,2s': fails.append(f'{nm} 읽은 쪽 ' + pg.evaluate("()=>Object.keys(meta.story).join()"))
             if errs: fails.append(f'{nm} 오류 {errs[:2]}')
+            c.close()
+        # 덮인 책장 밑에서 드러난 단추
+        for w, h, ys in ((667, 375, (.5,)), (740, 360, (.5,)), (667, 331, (.5,)), (320, 568, (.5,)), (932, 380, (.5,)), (390, 664, (.5, .85)), (375, 667, (.85,)), (844, 390, (.5,))):
+            for fy in ys:
+                for times in (1, 2):
+                    c, pg, errs = ctx_of(br, w, h, live=True, is_mobile=True, has_touch=True); at = f'{w}×{h} 단추의 {fy} 자리를 {times}번'
+                    pg.evaluate("()=>{selChar='seonbi';prep.mode='normal';begin();G.call=100;}"); pg.wait_for_timeout(750)
+                    x, y = pg.evaluate("fy=>{const r=document.querySelector('#storyNext').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height*fy];}", fy)
+                    for k in range(times): pg.touchscreen.tap(x, y); pg.wait_for_timeout(110)
+                    pg.wait_for_timeout(350); v = pg.evaluate("()=>[modal,muted,Math.round(G.call)]")
+                    if v != [None, False, 100]: fails.append(f'{at}: 밑의 단추가 눌림 (창 {v[0]} · 소리 끔 {v[1]} · 신내림 {v[2]})')
+                    c.close()
+        for w, h in ((390, 844), (667, 375)):
+            c, pg, errs = ctx_of(br, w, h, live=True, is_mobile=True, has_touch=True)
+            for k in ('3s', '6e', '9s'):
+                pg.evaluate("()=>{for(const id in ACT_STORY)meta.story[id]=1;show(null);openCodex('title');document.querySelector('#tabStory').click();}"); pg.wait_for_timeout(500)
+                pg.evaluate("k=>document.querySelector('[data-story=\"'+k+'\"]').scrollIntoView({block:'center'})", k); pg.tap(f'[data-story="{k}"]'); pg.wait_for_timeout(750)
+                x, y = pg.evaluate("()=>{const r=document.querySelector('#storyNext').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];}")
+                for _ in range(2): pg.touchscreen.tap(x, y); pg.wait_for_timeout(110)
+                pg.wait_for_timeout(350); v = pg.evaluate("()=>modal")
+                if v != 'codex': fails.append(f'{w}×{h} 「이야기」 탭 {k}: 두 번 눌러 덮었더니 다른 책장이 열림 ({v})')
             c.close()
         br.close()
     if fails: print(f'FAIL story ({len(fails)})\n  ' + '\n  '.join(fails[:400])); print('  ' + ' | '.join(note)); sys.exit(1)

@@ -307,6 +307,12 @@
       now('#setVol') === '80 · 막대 80' && now('#setBgm') === '20 · 막대 20',
       `열 때의 크기 ${now('#setVol')} · ${now('#setBgm')}`
     );
+    // v23.13 막 이야기: 연 때의 값을 보인다
+    for (const v of ['once', 'off', 'on']) {
+      meta.set.story = v;
+      openSettings('pause');
+      ok($('#setStory').value === v, `막 이야기 ${v} → ${$('#setStory').value}`);
+    }
     // 6. 오류 기록은 있을 때만 글상자가 보인다
     diagClear();
     openSettings('pause');

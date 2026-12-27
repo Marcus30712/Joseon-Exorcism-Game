@@ -29,6 +29,13 @@ const ok = (c, m) => {
     );
     ok(/막 이야기 0 \/ 30/.test($('#codexSum').textContent), '① 셈 ' + $('#codexSum').textContent);
     for (const s of STAGES) ok(H.includes(s.name), '① 막 이름이 없음 ' + s.name);
+    /* 이야기를 끈 사람에게는 채우는 법을 알린다(막을 넘어도 채워지지 않으므로) */
+    meta.set.story = 'off';
+    renderCodex();
+    ok(/설정에서/.test($('#codexSum').textContent), '① 끈 사람의 안내 ' + $('#codexSum').textContent);
+    meta.set.story = 'on';
+    renderCodex();
+    ok(/막을 넘을 때마다/.test($('#codexSum').textContent), '① 켠 사람의 안내 ' + $('#codexSum').textContent);
     /* 읽은 쪽만 눌린다 */
     meta.story = {'1s': 1, '1e': 1, '7s': 1, '10e': 1, '15e': 1};
     renderCodex();
