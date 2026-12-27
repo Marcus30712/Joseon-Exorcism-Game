@@ -166,6 +166,147 @@ const ok = (c, m) => {
     }
     meta.set.flash = keep;
   }
+
+  /* ---------- 기술로 부르는 사람들 ---------- */
+  const MEN = ['yeokjol', 'navy', 'uibyeong', 'porter', 'peddler'],
+    men = (look, n, sp = 125) => {
+      const w = {id: 'zz' + look, lv: 1};
+      G.weapons.push(w);
+      summon(w, n, 1, look, sp);
+      return G.spirits.filter(q => q.own === w.id);
+    },
+    step = n => {
+      for (let i = 0; i < n; i++) {
+        G.time += 1 / 60;
+        updSpirits(1 / 60);
+      }
+    },
+    drawMen = () => calls(() => drawSpirits());
+  for (const look of MEN) {
+    start();
+    const [s] = men(look, 1);
+    // 걷는 동안: 두 장면을 번갈아, 발 자리는 늘 y + 4, 위아래로 흔들리지 않는다
+    const F = new Set(),
+      off = new Set();
+    G.P.x += 400;
+    for (let i = 0; i < 60; i++) {
+      step(1);
+      const [c] = drawMen();
+      F.add(nameOf(c[0]));
+      off.add(Math.round((c[2] - s.y) * 100) / 100);
+    }
+    ok(F.size === 2 && F.has(look + '0') && F.has(look + '1'), `${look} 걷는 두 장면 (${[...F]})`);
+    ok(off.size === 1 && off.has(4), `${look} 발 자리 ${[...off]}`);
+    ok(!drawMen()[0][3], look + ' 오른쪽으로 갈 때 뒤집지 않음');
+    G.P.x -= 900;
+    step(5);
+    ok(drawMen()[0][3] === true, look + ' 왼쪽으로 갈 때 뒤집음');
+    // 요괴를 치면 0.2초 동안 치는 장면
+    start();
+    const [q] = men(look, 1),
+      e = foe(G.P.x + 40, G.P.y);
+    buildGrid();
+    let hit = 0,
+      n = 0;
+    for (let i = 0; i < 240; i++) {
+      step(1);
+      const k = nameOf(drawMen()[0][0]);
+      if (q.hitT !== undefined) {
+        n++;
+        if (k === look + '2') hit++;
+      } else ok(k !== look + '2', look + ' 치기 전에 치는 장면');
+    }
+    ok(n > 100 && hit / n > 0.45 && hit / n < 0.75, `${look} 치는 장면의 몫 ${hit}/${n} (0.35초마다 0.2초)`);
+    ok(e.hp < e.maxHp, look + ' 요괴가 맞음');
+  }
+  /* 여덟이 한 요괴에게 몰려도 저마다 보인다: 양옆으로 벌려 서서 요괴를 보고, 떨지 않는다. 맞는 자리는 그대로 */
+  for (const kind of ['gwihwa', 'dokchief']) {
+    start();
+    const L = men('porter', 8);
+    let e;
+    if (kind === 'dokchief') {
+      spawnBoss(kind, false);
+      e = G.boss;
+      Object.assign(e, {x: G.P.x + 50, y: G.P.y, hp: 1e9, maxHp: 1e9, inv: false});
+    } else e = foe(G.P.x + 50, G.P.y);
+    buildGrid();
+    step(150);
+    ok(
+      L.every(s => Math.hypot(s.x - e.x, s.y - e.y) < 1),
+      kind + ' 규칙의 자리는 예전처럼 요괴 위'
+    );
+    const at = drawMen().map(c => ({x: c[1] - e.x, y: c[2] - e.y, l: !!c[3]})),
+      left = at.filter(a => a.x < 0),
+      xs = at.map(a => a.x).sort((a, c) => a - c);
+    ok(at.length === 8 && left.length === 4, `${kind} 양옆으로 넷씩 (${left.length})`);
+    ok(
+      xs.every((x, i) => !i || x - xs[i - 1] > 4),
+      `${kind} 겹쳐 서지 않음 (${xs.map(x => Math.round(x))})`
+    );
+    ok(
+      at.every(a => a.l === a.x > 0),
+      kind + ' 모두 요괴를 봄'
+    );
+    ok(Math.max(...xs) < ESPR[kind].w / 2 + 40, `${kind} 너무 멀지 않음 (${Math.round(Math.max(...xs))})`);
+    // 맞아 밀리는 요괴를 따라가도 좌우로 떨지 않는다
+    let turn = 0;
+    const was = new Map();
+    for (let i = 0; i < 120; i++) {
+      e.x += i % 2 ? 1.5 : -1.5;
+      step(1);
+      drawSpirits();
+      for (const s of L) {
+        if (was.has(s) && was.get(s) !== s.fl) turn++;
+        was.set(s, s.fl);
+      }
+    }
+    ok(!turn, `${kind} 제자리에서 돌아섬 ${turn}번`);
+  }
+  /* 아래에 선 사람이 앞: 나중에 그린다. 넋 · 칼 · 벌레 · 연은 예전 그대로 */
+  {
+    start();
+    const L = men('navy', 6);
+    L.forEach((s, i) => Object.assign(s, {x: G.P.x + i, y: G.P.y + [5, -9, 3, 12, -2, 0][i]}));
+    const ys = drawMen().map(c => c[2]);
+    ok(
+      ys.every((y, i) => !i || y >= ys[i - 1]),
+      '아래 사람이 나중에 (' + ys.map(y => Math.round(y - G.P.y)) + ')'
+    );
+    const old = ['kite', 'sword', 'bug', 'soul', undefined];
+    for (const look of old) {
+      G.spirits.length = 0;
+      G.spirits.push({own: 'temp', look, x: G.P.x, y: G.P.y, ph: 0.3, id: 0.5, fx: 1});
+      let n = 0;
+      const r0 = b.fillRect;
+      b.fillRect = (...a) => (n++, r0.apply(b, a));
+      const c = drawMen();
+      b.fillRect = r0;
+      ok(!c.length && n > 2, `${look}: 예전 그림 (${n})`);
+    }
+  }
+  for (const [v, k] of [
+    [1, 1],
+    [2, 1.5]
+  ]) {
+    setEnt(v);
+    start();
+    men('uibyeong', 1);
+    ok(drawMen()[0][5] === k, `부르는 사람 크기 설정 ${v}: 배율 ${drawMen()[0][5]}`);
+  }
+  setEnt(1);
+  /* 장돌림 수레: 새 보부상이 끈다. 왼쪽으로 가면 뒤집히고, 바퀴가 돈다 */
+  {
+    start();
+    const F = new Set();
+    for (const dir of [1, -1])
+      for (let i = 0; i < 20; i++) {
+        G.time += 0.05;
+        const c = calls(() => drawShip({kind: 'cart', x: 100, y: 50, dir, r: 16}));
+        ok(c.length === 1 && !!c[0][3] === dir < 0, `수레 방향 ${dir}: 뒤집힘 ${c[0] && c[0][3]}`);
+        if (c.length) F.add(nameOf(c[0][0]));
+      }
+    ok(F.size === 2 && F.has('cart0') && F.has('cart1'), '수레의 바퀴 두 장면 (' + [...F] + ')');
+  }
 }
 if (fails.length) {
   console.log('FAIL ally_draw (' + fails.length + ')\n  ' + [...new Set(fails)].slice(0, 40).join('\n  '));

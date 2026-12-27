@@ -507,6 +507,7 @@ function drawHpBar() {
   b.fillRect(x, y, R(w * clamp(P.hp / P.maxHp, 0, 1)), 2);
 }
 function drawSpirit(s) {
+  if (allyMan(s)) return drawMan(s);
   const x = R(s.x),
     y = R(s.y + Math.sin(s.ph) * 2);
   if (s.look === 'kite') {
@@ -528,29 +529,6 @@ function drawSpirit(s) {
     b.moveTo(x, y - 3);
     b.lineTo(x + Math.sin(t) * 4, y + 6);
     b.stroke();
-    return;
-  }
-  if (s.look === 'porter' || s.look === 'peddler') {
-    drawSpr(s.look === 'porter' ? SPR_PT : SPR_BS, x, y + 4, s.fx < 0, false);
-    b.fillStyle = '#4a3a30';
-    b.fillRect(x + (s.fx > 0 ? 3 : -5), y - 8 + (Math.sin(s.ph * 3) > 0 ? 0 : 2), 1, 9);
-    if (s.look === 'peddler') {
-      b.fillStyle = '#8a8494';
-      b.fillRect(x + (s.fx > 0 ? 3 : -5), y + 1, 1, 1);
-    }
-    return;
-  }
-  if (s.look === 'uibyeong') {
-    drawSpr(SPR_UB, x, y + 4, s.fx < 0, false);
-    b.fillStyle = '#dfe6f0';
-    b.fillRect(x + (s.fx > 0 ? 3 : -4), y - 9 + (Math.sin(s.ph * 3) > 0 ? 0 : 2), 1, 8);
-    return;
-  } // v19.0 홍의 의병
-  if (s.look === 'yeokjol' || s.look === 'navy') {
-    drawSpr(s.look === 'navy' ? NAVY : SPR_YJ, x, y + 4, s.fx < 0, false);
-    b.fillStyle = s.look === 'navy' ? '#8a8494' : '#8a5a2b';
-    if (s.look === 'navy') b.fillRect(x + (s.fx > 0 ? 3 : -4), y - 10, 1, 12);
-    else b.fillRect(x + (s.fx > 0 ? 3 : -5), y - 6 + (Math.sin(s.ph * 3) > 0 ? 0 : 2), 2, 6);
     return;
   }
   if (s.look === 'sword') {
@@ -595,79 +573,6 @@ function drawSpirit(s) {
   }
   b.globalAlpha = 1;
 }
-const SPR_PT = variants(
-  mk(
-    [
-      '.o....o.',
-      '.oooooo.',
-      '.oSSSSo.',
-      '.oskkso.',
-      '..ssss..',
-      '.nnnnnn.',
-      'snwwwwns',
-      '.nnnnnn.',
-      '.nn..nn.',
-      '.kk..kk.'
-    ],
-    {...PAL, S: '#c9a06a'}
-  )
-);
-const SPR_BS = variants(
-  mk([
-    'w.kkkk.w',
-    '.kkkkkk.',
-    '..ssss..',
-    '..skks..',
-    '..ssss..',
-    '.oooooo.',
-    'soyyyyos',
-    '.oooooo.',
-    '.oo..oo.',
-    '.kk..kk.'
-  ])
-);
-const SPR_UB = variants(
-  mk([
-    '..kkkk..',
-    '.kkkkkk.',
-    '..ssss..',
-    '..skks..',
-    '..ssss..',
-    '.rrrrrr.',
-    'srrRRrrs',
-    '.rrrrrr.',
-    '.rr..rr.',
-    '.kk..kk.'
-  ])
-); // v19.0 붉은 옷 의병
-const SPR_YJ = variants(
-  mk([
-    '..kkkk..',
-    '.kkkkkk.',
-    '..ssss..',
-    '..skks..',
-    '..ssss..',
-    '.kkkkkk.',
-    'skrrrrks',
-    '.kkkkkk.',
-    '.kk..kk.',
-    '.kk..kk.'
-  ])
-);
-const NAVY = variants(
-  mk([
-    '...rr...',
-    '..xxxx..',
-    '..ssss..',
-    '..skks..',
-    '..ssss..',
-    '.BBBBBB.',
-    'sByyyyBs',
-    '.BBBBBB.',
-    '.BB..BB.',
-    '.kk..kk.'
-  ])
-);
 function drawJW() {
   const h = G.helper;
   if (!h) return;
@@ -697,31 +602,11 @@ function drawJW() {
   drawSpr(s, h.x, h.y - 1, G.P.x < h.x, false, jk);
   b.globalAlpha = 1;
 }
+/* 장돌림 수레(v23.12): 보부상이 채를 잡고 끈다. 맞는 자리(r 16)의 한가운데에 그린다 */
 function drawCart(m) {
-  const x = R(m.x),
-    y = R(m.y),
-    d = m.dir;
-  b.save();
-  b.translate(x, y);
-  b.scale(d, 1);
-  b.fillStyle = '#6a4a2a';
-  b.fillRect(-12, -8, 22, 6);
-  b.fillStyle = '#c9a06a';
-  b.fillRect(-11, -14, 8, 6);
-  b.fillRect(-2, -13, 7, 5);
-  b.fillStyle = '#efe6d2';
-  b.fillRect(-10, -13, 2, 1);
-  b.fillStyle = '#4a3a30';
-  b.fillRect(10, -6, 8, 1);
-  const sp = Math.floor(G.time * 12) % 2;
-  b.fillStyle = '#2a1a10';
-  b.fillRect(-9, -3, 5, 5);
-  b.fillRect(3, -3, 5, 5);
-  b.fillStyle = '#8a6a4a';
-  b.fillRect(-7 + sp, -1, 1, 1);
-  b.fillRect(5 + sp, -1, 1, 1);
-  drawSpr(SPR_BS, 15, 2, false, false);
-  b.restore();
+  const k = allyK();
+  shadow(m.x, m.y + 5, 18 * k);
+  drawSpr(allyPic('cart', Math.floor(G.time * 12) % 2), m.x, m.y + 5, m.dir < 0, false, k);
 }
 function drawShip(m) {
   if (m.kind === 'cart') {
@@ -858,6 +743,43 @@ function drawShrine(s) {
     b.arc(x, y - 6, 18, -Math.PI / 2, -Math.PI / 2 + (TAU * s.prog) / s.need);
     b.stroke();
   }
+}
+/* ---------- 기술로 부르는 사람(v23.12) ---------- */
+const allyMan = s => !!ALLY_ART[s.look];
+/* 요괴 그림의 반 너비: 곁에 선 사람이 요괴를 덮지 않게 */
+const foeHalf = e =>
+  e.boss && bigBoss(e.kind)
+    ? bossPic(e.kind, e.pn || 0, 0).w * 0.34
+    : Math.max(e.r, ESPR[e.kind] ? ESPR[e.kind].w * e.sc * entK(e) * 0.34 : 0);
+/* 설 자리(그림에만 쓴다: ox·oy 옮긴 만큼, fl 왼쪽을 봄). 규칙에서는 한 요괴를 쫓는 이들이 모두 요괴 한가운데의 한 점에 겹쳐 선다.
+   그대로 그리면 여덟이 한 사람으로 보이므로, k번째 사람을 번갈아 양옆으로 벌려 세운다. 맞는 자리와 피해는 s.x·s.y 그대로다 */
+function manPlace(s, k, tg, dx, d, dt) {
+  const j = k >> 1,
+    on = tg ? clamp((tg.r + 30 - d) / 24, 0, 1) : 0, // 다가갈수록 벌려 선다
+    q = Math.min(1, 10 * dt),
+    row = (j >> 2) % 3, // 한쪽에 넷이 넘으면 앞줄, 그다음은 뒷줄
+    x = on && on * (k % 2 ? 1 : -1) * (foeHalf(tg) + (7 + 9 * (j % 4) + 4 * (row % 2)) * allyK()),
+    y = on && on * ([0, 3, -2, 2][j % 4] + [0, 7, -6][row]) * allyK();
+  s.ox = (s.ox || 0) + (x - (s.ox || 0)) * q;
+  s.oy = (s.oy || 0) + (y - (s.oy || 0)) * q;
+  // 요괴 곁에서는 요괴를, 걸을 때는 가는 쪽을 본다. 한 자리에서 좌우로 떨지 않게 조금 움직인 것은 못 본 척한다
+  if (on > 0.5 && Math.abs(s.ox) > 1) s.fl = s.ox > 0;
+  else if (Math.abs(dx) > 2) s.fl = dx < 0;
+}
+/* 걷기 두 장면, 치고 난 0.2초는 치는 장면. 발은 늘 땅에 닿는다 */
+function drawMan(s) {
+  const k = allyK(),
+    f = G.time - s.hitT < 0.2 ? 2 : allyStep(s.ph / 4),
+    x = s.x + (s.ox || 0),
+    y = s.y + 4 + (s.oy || 0);
+  shadow(x, y, 6 * k);
+  drawSpr(allyPic(s.look, f), x, y, !!s.fl, false, k);
+}
+/* 아래에 선 사람이 앞에 오게 그린다. 같은 줄이면 늘 같은 차례(깜빡이지 않게) */
+function drawSpirits() {
+  const at = s => Math.round(s.y + (s.oy || 0)),
+    L = G.spirits.some(allyMan) ? [...G.spirits].sort((a, c) => at(a) - at(c) || a.id - c.id) : G.spirits;
+  for (const s of L) drawSpirit(s);
 }
 /* 안내인 그리기: 자리·방향은 GUIDE 표, 말풍선은 화면 글 대기열(BUBQ)로 */
 function drawGuideNpc(kind, x, y, say, al = 1) {
@@ -1313,7 +1235,7 @@ function render() {
     }
   }
   if (row) rings();
-  for (const s of G.spirits) drawSpirit(s);
+  drawSpirits();
   for (const m of G.movers) drawShip(m);
   drawBurrow(); // v23.5 금돼지의 굴과 명주실
   drawDoll(); // v23.5 염매의 짚 인형

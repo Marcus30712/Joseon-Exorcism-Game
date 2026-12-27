@@ -2158,6 +2158,7 @@ function resolveWarn(w) {
 }
 function updSpirits(dt) {
   const P = G.P;
+  let men = 0;
   for (const s of G.spirits) {
     if (s.life !== undefined) {
       s.life -= dt;
@@ -2186,8 +2187,10 @@ function updSpirits(dt) {
     s.x += (dx / d) * Math.min(s.sp * dt, d);
     s.y += (dy / d) * Math.min(s.sp * dt, d);
     s.fx = dx > 0 ? 1 : -1;
+    if (allyMan(s)) manPlace(s, men++, tg, dx, d, dt); // 그림의 자리만(v23.12)
     if (tg && d < tg.r + 4 && (tg.hc['s' + s.id] || 0) < G.time) {
       tg.hc['s' + s.id] = G.time + 0.35;
+      s.hitT = G.time; // 그림에만 쓴다: 치는 장면(v23.12)
       if (s.dot) {
         (tg.dotSrc = s.src || (s.own !== 'temp' ? s.own : null) || tg.dotSrc), (tg.dot = Math.max(tg.dot || 0, s.dot));
         tg.dotT = 3;
