@@ -133,9 +133,9 @@ storyTabHTML() / storyTabDraw()               // 「이야기」 탭: 글 먼저
 
 ## 작업 8: 기록 · 안내서 · 판 번호
 
-- [ ] `GAME_VER = 'v23.13'` → 빌드. LOG · `docs/개발-과정.md` · README · `docs/guide/`(이야기 탭과 설정) · `docs/기술-구조.md`
-- [ ] 에셋 도감에 삽화 서른두 장(`tools/assets_list.js`)
-- [ ] 커밋
+- [x] `GAME_VER = 'v23.13'` → 빌드. LOG · `docs/개발-과정.md` · README · `docs/guide/`(이야기 탭과 설정) · `docs/기술-구조.md`
+- [x] 에셋 도감에 삽화 서른두 장(`tools/assets_list.js`)
+- [x] 커밋
 
 ## 작업 9: 마지막 확인
 
