@@ -5,10 +5,11 @@ const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 ok(typeof AWD==='object'&&typeof APD==='object'&&typeof apTick==='function','견습 표·동작 있음');
 if(typeof AWD==='object'){
 let lastCards=[];const _op=openPick;openPick=(e,t,l,c)=>{lastCards=c;return _op(e,t,l,c);};
+meta.set.story='once'; // v23.13 본 결말은 다시 뜨지 않게(「늘」은 ending 시험에서)
 meta.ending={seen:true,epi:Object.keys(CHARS)};meta.north={seen:true,clear:0,ending:true};meta.ap={seen:false};
 newGame('seonbi','gilil',0,'normal','normal');show(null);G.stage=ACT1_END;G.bossDone=true;openTavern();
 ok(modal==='pick','전갈 창');pickFns[0]();
-let n=0;while(modal==='scene'&&n<6){armUntil=0;sceneNext();n++;}
+let n=0;while(modal==='story'&&n<6){ok(bookPages[bookI].pic==='kids','견습을 만나는 장면의 그림');armUntil=0;bookNext();n++;}
 ok(n===2,'처음엔 견습 장면 2쪽 (지금 '+n+')');
 ok(modal==='pick'&&lastCards.length===2&&/복돌/.test(lastCards[0].name)&&/연이/.test(lastCards[1].name),'고르기 창: 복돌 / 연이 ('+lastCards.map(c=>c.name).join('/')+')');
 pickFns[0]();

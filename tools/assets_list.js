@@ -36,7 +36,8 @@ const ASSET_KINDS = [
   ['scene', '막마다의 장면', null, 2], // v23.8
   ['ruin', '무너진 토막', null, 3],
   ['title', '시작 화면', null, 1], // v23.9
-  ['prep', '출정 준비', null, 1] // v23.10
+  ['prep', '출정 준비', null, 1], // v23.10
+  ['story', '막 앞뒤의 이야기', null, 2] // v23.13
 ];
 /* v23.9 시작 화면의 그림. 단추 그림의 이름표는 MENU_ART의 열쇠 */
 const TITLE_NAMES = {
@@ -46,6 +47,13 @@ const TITLE_NAMES = {
 /* v23.10 출정 준비의 칸 그림. 이름표는 PREP_ART의 열쇠 */
 const PREP_NAMES = {
   mode: '출정 방식: 영기(令旗)', tale: '설화: 두루마리', diff: '난이도: 도깨비 얼굴 기와', curse: '액운 단계: 액막이 방패연', ks: '정표: 노리개', pae: '점괘 패: 산통', hyung: '흉괘: 달을 등진 까마귀'
+};
+/* v23.13 막 이야기의 삽화. 막 앞뒤가 아닌 넷의 이름과 나오는 곳 */
+const STORY_NAMES = {
+  end: ['결말: 책 속으로 돌아가는 그림자', '제10막 뒤의 결말 네 쪽과 맺음말'],
+  north: ['2부 결말: 잠든 촉음', '제15막 뒤의 결말 세 쪽'],
+  dispatch: ['전갈: 말을 달려온 판의금부사', '제10막 뒤의 전갈 세 쪽'],
+  kids: ['견습: 길 어귀의 두 아이', '북으로 떠나는 새벽의 두 쪽']
 };
 /* v23.8 장면과 토막의 이름. 게임 화면에는 나오지 않아 표(SC_SCENE · SC_RUIN)에는 주석으로만 있다 */
 const SCENE_NAMES = {
@@ -151,6 +159,11 @@ function assetList() {
     T.forEach((L, si) => L.forEach((s, i) => add(kind, s.id, SCENE_NAMES[s.id], {t: 'scene', ruin: kind === 'ruin', si, i}, {used: `제${si + 1}막`, since: 'v23.8'})));
   for (const k of ['night', 'wide', 'moon', 'lamp', ...Object.keys(MENU_ART)]) add('title', k, TITLE_NAMES[k], {t: 'title', k}, {used: '시작 화면', since: 'v23.9'});
   for (const k in PREP_ART) add('prep', k, PREP_NAMES[k], {t: 'prep', k}, {used: '출정 준비', since: 'v23.10'});
+  for (const id in STORY_PIC) {
+    const S = STAGES[storyAct(id)], // 막 앞뒤가 아니면 없음
+      [name, used] = STORY_NAMES[id] || [`${S.sub} ${id.endsWith('e') ? '평정 뒤' : '길을 나서며'}`, `${S.sub} ${S.name}`];
+    add('story', id, name, {t: 'story', id}, {used, since: 'v23.13'});
+  }
   return L;
 }
 /* 다듬기 끔(raw)·켬(ref)을 설정과 상관없이 직접 고름 */
@@ -193,6 +206,7 @@ function assetCanvas(a, refined) {
     return c;
   }
   if (d.t === 'prep') return ntPix(16, 16, PREP_ART[d.k]);
+  if (d.t === 'story') return storyDraw(d.id).leaf(d.id.charCodeAt(0)); // 게임의 storyPic과 같은 그림(고른 퇴마사의 처음 차림)
   if (d.t === 'title') {
     if (MENU_ART[d.k]) return ntPix(16, 16, MENU_ART[d.k]);
     const [W, H] = d.k === 'wide' ? [427, 240] : [195, 332],

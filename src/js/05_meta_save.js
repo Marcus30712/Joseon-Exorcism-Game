@@ -317,22 +317,18 @@ const ENDING = {
   common: [
     {
       title: '그림자가 무너지다',
-      art: 'en:geuseunde',
       t: '근정전 앞뜰에서 그슨대가 무너지자, 그 속에서 수많은 그림자가 흩어져 나왔다. 도깨비 웃음소리, 여우 울음, 쇠를 씹는 소리. 모두 어디선가 들어 본 이야기의 소리였다.'
     },
     {
       title: '그슨대의 정체',
-      art: 'en:dokkaebi',
       t: '할머니 무릎에서 듣던 이야기, 장터 이야기꾼의 입담, 굿판의 무가. 더는 아무도 들려주지 않게 된 이야기들이 갈 곳을 잃고 밤마다 쌓였다. 그 밤이 그슨대였다.'
     },
     {
       title: '퇴마록이 펼쳐지다',
-      art: 'prop:scroll',
       t: '퇴마록이 저절로 펼쳐졌다. 지난밤 물리친 요괴의 이름이 한 줄씩 적혀 있었다. 이름이 적힌 그림자는 더는 사람을 덮치지 않고, 책장 속으로 돌아가 조용히 누웠다.'
     },
     {
       title: '새벽',
-      art: 'prop:dawn',
       t: '동이 텄다. 저잣거리에 첫 장이 서고, 주막 굴뚝에서 국밥 김이 올랐다. 누군가 아이를 무릎에 앉히고 입을 열었다. "옛날 옛적, 요괴가 들끓던 조선 팔도에……"'
     }
   ],
@@ -468,6 +464,7 @@ function metaSetDefaults(set) {
       fxA: 1,
       vfx: 'on',
       gore: 'on', // v23.4 시체와 핏자국
+      story: 'on', // v23.13 막 이야기: on 늘 · once 처음 한 번 · off 끔
       refine: 'on',
       apTalk: true // v22.5 견습 말풍선
     },
@@ -496,6 +493,7 @@ function normSet() {
   const t = meta.set;
   if (!['on', 'soft', 'off'].includes(t.vfx)) t.vfx = 'on'; // v18.2 분위기 효과
   if (!['off', 'on', 'max'].includes(t.gore)) t.gore = 'on'; // v23.4 시체와 핏자국
+  if (!['on', 'once', 'off'].includes(t.story)) t.story = 'on'; // v23.13 막 이야기
   if (!['on', 'off'].includes(t.refine)) t.refine = 'on'; // v18.6 그림 다듬기
   if (![1, 0.7, 0.4].includes(t.fxA)) t.fxA = 1;
   if (![1, 2].includes(t.ent)) t.ent = 1;
@@ -623,7 +621,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.12',
+const GAME_VER = 'v23.13',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};

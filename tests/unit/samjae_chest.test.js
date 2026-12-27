@@ -1,6 +1,7 @@
 // v19.6: 삼재의 「강화 하나 더」는 막 끝 상자에만(길에서 줍는 상자는 하나) — 어려움+점괘 세 장에서 4막에 거의 다 최대 레벨이 되던 문제
 const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 {
+meta.set.story='off'; /* v23.13 상자의 수만 본다: 막 이야기가 상자보다 먼저 뜨는 것은 story_flow가 본다 */
 const oc=openChest;let got=[];openChest=(n,cb)=>{got.push(n);};
 try{
  for(const [cards,field,end] of [[['samjae'],1,3],[[],1,2]])   /* v20.6 막 끝 상자 3 → 2(삼재 +1 그대로) */{

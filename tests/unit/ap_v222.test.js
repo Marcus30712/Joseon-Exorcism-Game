@@ -33,7 +33,7 @@ const R0=G.P;R0.x=0;R0.y=0;for(let i=0;i<90;i++)apTick(STEP);
 const gd=Math.hypot(G.ap.x-R0.x,G.ap.y-R0.y);ok(gd>24&&gd<32,'연이: 곁 27 남짓에 섬 (지금 '+gd.toFixed(1)+')');
 // ---- ③ 무기 고르기 · 바꾸기 없음 ----
 let last=[];const _op=openPick;openPick=(eye,t,l,c)=>{last=c;return _op(eye,t,l,c);};
-meta.ending={seen:true,epi:Object.keys(CHARS)};meta.north={seen:true,clear:0,ending:true};meta.ap={seen:true};
+meta.set.story='once'; /* v23.13 본 결말은 다시 뜨지 않게(「늘」은 ending 시험에서) */meta.ending={seen:true,epi:Object.keys(CHARS)};meta.north={seen:true,clear:0,ending:true};meta.ap={seen:true};
 newGame('seonbi','gilil',0,'normal','normal');show(null);G.stage=ACT1_END;G.bossDone=true;openTavern();pickFns[0]();
 ok(modal==='pick'&&last.length===2,'견습 고르기 창');pickFns[1]();
 ok(modal==='pick'&&last.length===3&&last.every(c=>/새총|활|물총/.test(c.name)),'연이 무기 고르기 창 3개 ('+last.map(c=>c.name).join('/')+')');

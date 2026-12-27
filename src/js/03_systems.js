@@ -504,8 +504,9 @@ const PATHS = {
   temper: {s: '담금질', n: '대장간', g: '鍛', d: '다음 막을 평정하면 명장의 담금질로 무기 하나의 움직임을 바꾼다.'}
 };
 function openPath() {
+  const before = G.stage + 2 + 's'; // v23.13 막 이야기 「길을 나서며」를 읽고 떠난다
   if (G.stage + 1 >= stageEnd()) {
-    nextStage();
+    storyGo(before, nextStage);
     return;
   }
   let ids = Object.keys(PATHS)
@@ -534,8 +535,10 @@ function openPath() {
           (hard ? _t(' 요괴 체력 +30% · 수 +15%.') : ''),
         f: () => {
           G.path = {id, hard};
-          nextStage();
-          toast(_t('갈림길 · {n}{p}', {n: pth.n, p: hard ? _t(' (험로)') : ''}));
+          storyGo(before, () => {
+            nextStage();
+            toast(_t('갈림길 · {n}{p}', {n: pth.n, p: hard ? _t(' (험로)') : ''}));
+          });
         }
       };
     })

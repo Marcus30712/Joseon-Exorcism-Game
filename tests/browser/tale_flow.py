@@ -110,7 +110,7 @@ with sync_playwright() as p:
         ok(st['modal'] == 'over' and st['done'] and st['done']['n'] == 1 and st['skin'] == 'jjok', f"{tag}: 완주 → 결과 화면·기록·빛깔 ({st}, 장면 {seen})")
         ok('2막' in seen[0] and '3막' in seen[1] and '끝맺음' in seen[2], f"{tag}: 막 사이 장면 순서 ({seen})")
         shot('tale_over')
-        # 4) 본편 결말: 한 번에 한 쪽
+        # 4) 본편 결말: 한 번에 한 쪽(v23.13부터 옛 책의 책장)
         pg.evaluate("()=>{meta.ending={seen:false,epi:[]};newGame('seonbi','gilil',0,'normal');G.queue.length=0;openEnding(()=>{window.__endDone=(window.__endDone||0)+1;});}")
         pg.wait_for_timeout(650); shot('ending1')
         idx = []
@@ -120,14 +120,14 @@ with sync_playwright() as p:
             elif k == 2 and mob:
                 # 5) 이동 손가락을 누른 채 두 번째 손가락으로 탭
                 T = lambda typ, pts: cdp.send('Input.dispatchTouchEvent', {'type': typ, 'touchPoints': pts})
-                b = pg.locator('#sceneNext').bounding_box(); x2, y2 = b['x'] + b['width'] / 2, b['y'] + b['height'] / 2
+                b = pg.locator('#storyNext').bounding_box(); x2, y2 = b['x'] + b['width'] / 2, b['y'] + b['height'] / 2
                 T('touchStart', [tp(60, 780, 1)]); pg.wait_for_timeout(40)
                 T('touchStart', [tp(60, 780, 1), tp(x2, y2, 2)]); pg.wait_for_timeout(60); T('touchEnd', [tp(x2, y2, 2)])
                 pg.wait_for_timeout(60); T('touchEnd', [tp(60, 780, 1)])
             else:
-                press('#sceneNext')
+                press('#storyNext')
             pg.wait_for_timeout(300)
-            idx.append(pg.evaluate("()=>modal==='scene'?sceneI:-1"))
+            idx.append(pg.evaluate("()=>modal==='story'?bookI:-1"))
             if k == 3: shot('ending_epi')
             pg.wait_for_timeout(400)
         st = pg.evaluate("()=>({done:window.__endDone||0,seen:meta.ending.seen,epi:meta.ending.epi})")

@@ -27,7 +27,8 @@
     const fs = require('fs'),
       shell = fs.readFileSync('src/shell.html', 'utf8'),
       A = shell.indexOf('/* ── v23.10 출정 준비 한 장'),
-      css = shell.slice(A, shell.indexOf('</style>', A)).replace(/\/\*[\s\S]*?\*\//g, ''),
+      B = shell.indexOf('/* ── v', A + 9), // 뒤에 다른 창의 묶음이 이어지면 거기까지(v23.13 막 이야기)
+      css = shell.slice(A, B > 0 ? B : shell.indexOf('</style>', A)).replace(/\/\*[\s\S]*?\*\//g, ''),
       own = (shell.match(/<section class="screen" id="prep"[\s\S]*?<\/section>/) || [''])[0],
       other = [shell.slice(shell.indexOf('</style>', A)).replace(own, '')].concat(
         fs

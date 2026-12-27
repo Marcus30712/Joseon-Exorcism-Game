@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.12",
+ "version": "v23.13",
  "kinds": [
   {
    "kind": "char",
@@ -167,6 +167,11 @@ window.ASSETS = {
    "kind": "prep",
    "name": "출정 준비",
    "count": 7
+  },
+  {
+   "kind": "story",
+   "name": "막 앞뒤의 이야기",
+   "count": 32
   }
  ],
  "assets": [
@@ -11415,6 +11420,326 @@ window.ASSETS = {
    "w": 16,
    "h": 16,
    "since": "v23.10"
+  },
+  {
+   "kind": "story",
+   "id": "1s",
+   "name": "제1막 길을 나서며",
+   "used": "제1막 한양 저잣거리",
+   "file": "img/story/1s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "1e",
+   "name": "제1막 평정 뒤",
+   "used": "제1막 한양 저잣거리",
+   "file": "img/story/1e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "2s",
+   "name": "제2막 길을 나서며",
+   "used": "제2막 대숲 오솔길",
+   "file": "img/story/2s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "2e",
+   "name": "제2막 평정 뒤",
+   "used": "제2막 대숲 오솔길",
+   "file": "img/story/2e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "3s",
+   "name": "제3막 길을 나서며",
+   "used": "제3막 범 나오는 고개",
+   "file": "img/story/3s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "3e",
+   "name": "제3막 평정 뒤",
+   "used": "제3막 범 나오는 고개",
+   "file": "img/story/3e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "4s",
+   "name": "제4막 길을 나서며",
+   "used": "제4막 안개 낀 나루",
+   "file": "img/story/4s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "4e",
+   "name": "제4막 평정 뒤",
+   "used": "제4막 안개 낀 나루",
+   "file": "img/story/4e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "5s",
+   "name": "제5막 길을 나서며",
+   "used": "제5막 폐허가 된 산사",
+   "file": "img/story/5s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "5e",
+   "name": "제5막 평정 뒤",
+   "used": "제5막 폐허가 된 산사",
+   "file": "img/story/5e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "6s",
+   "name": "제6막 길을 나서며",
+   "used": "제6막 역병 도는 마을",
+   "file": "img/story/6s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "6e",
+   "name": "제6막 평정 뒤",
+   "used": "제6막 역병 도는 마을",
+   "file": "img/story/6e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "7s",
+   "name": "제7막 길을 나서며",
+   "used": "제7막 백두산 골짜기",
+   "file": "img/story/7s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "7e",
+   "name": "제7막 평정 뒤",
+   "used": "제7막 백두산 골짜기",
+   "file": "img/story/7e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "8s",
+   "name": "제8막 길을 나서며",
+   "used": "제8막 동해 바닷가",
+   "file": "img/story/8s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "8e",
+   "name": "제8막 평정 뒤",
+   "used": "제8막 동해 바닷가",
+   "file": "img/story/8e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "9s",
+   "name": "제9막 길을 나서며",
+   "used": "제9막 저승길",
+   "file": "img/story/9s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "9e",
+   "name": "제9막 평정 뒤",
+   "used": "제9막 저승길",
+   "file": "img/story/9e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "10s",
+   "name": "제10막 길을 나서며",
+   "used": "제10막 근정전 앞뜰",
+   "file": "img/story/10s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "end",
+   "name": "결말: 책 속으로 돌아가는 그림자",
+   "used": "제10막 뒤의 결말 네 쪽과 맺음말",
+   "file": "img/story/end.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "11s",
+   "name": "제11막 길을 나서며",
+   "used": "제11막 홍제원 고개",
+   "file": "img/story/11s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "11e",
+   "name": "제11막 평정 뒤",
+   "used": "제11막 홍제원 고개",
+   "file": "img/story/11e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "12s",
+   "name": "제12막 길을 나서며",
+   "used": "제12막 임진나루",
+   "file": "img/story/12s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "12e",
+   "name": "제12막 평정 뒤",
+   "used": "제12막 임진나루",
+   "file": "img/story/12e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "13s",
+   "name": "제13막 길을 나서며",
+   "used": "제13막 송악 아래 개성",
+   "file": "img/story/13s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "13e",
+   "name": "제13막 평정 뒤",
+   "used": "제13막 송악 아래 개성",
+   "file": "img/story/13e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "14s",
+   "name": "제14막 길을 나서며",
+   "used": "제14막 대동강 평양성",
+   "file": "img/story/14s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "14e",
+   "name": "제14막 평정 뒤",
+   "used": "제14막 대동강 평양성",
+   "file": "img/story/14e.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "15s",
+   "name": "제15막 길을 나서며",
+   "used": "제15막 의주 압록강",
+   "file": "img/story/15s.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "north",
+   "name": "2부 결말: 잠든 촉음",
+   "used": "제15막 뒤의 결말 세 쪽",
+   "file": "img/story/north.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "dispatch",
+   "name": "전갈: 말을 달려온 판의금부사",
+   "used": "제10막 뒤의 전갈 세 쪽",
+   "file": "img/story/dispatch.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
+  },
+  {
+   "kind": "story",
+   "id": "kids",
+   "name": "견습: 길 어귀의 두 아이",
+   "used": "북으로 떠나는 새벽의 두 쪽",
+   "file": "img/story/kids.png",
+   "w": 160,
+   "h": 176,
+   "since": "v23.13"
   }
  ]
 };

@@ -788,19 +788,19 @@ function apApply(o) {
   }
   refreshSlots();
 }
-/* ---- 등장: 북으로 간 뒤(처음엔 장면 2쪽) 고르기 ---- */
+/* ---- 등장: 북으로 간 뒤(처음엔 책장 두 쪽) 고르기 ---- */
 ENDING.apprentice = [
   // v22.1 번역 표(ENDING)에 함께 둠
   {
     eye: '견습 1/2',
     title: '길 어귀의 아이들',
-    art: null, // apIntro가 그 판 퇴마사로 채움
+    pic: 'kids',
     t: '북으로 떠나려는 새벽, 길 어귀에 아이 둘이 서 있었다. 장터에서 지게를 지던 복돌이와 나루터 주막집 딸 연이. 지난밤 요괴에게서 마을을 지켜 준 퇴마사를 기억하고 있었다.'
   },
   {
     eye: '견습 2/2',
     title: '저도 데려가 주세요',
-    art: 'prop:scroll',
+    pic: 'kids',
     t: '「심부름이라도 하겠어요. 위험하면 숨으라는 말도 꼭 들을게요.」 퇴마사는 한 아이에게만 고개를 끄덕였다. 압록강까지의 길에 견습 하나가 함께한다.'
   }
 ];
@@ -849,6 +849,6 @@ function apIntro(done) {
         f: () => apWeaponPick('girl', done)
       }
     ]);
-  if (!meta.ap.seen) openScene(ENDING.apprentice.map((p, i) => (i ? p : {...p, art: 'ch:' + G.cid})), pick);
+  if (!meta.ap.seen) openBook(ENDING.apprentice, pick);
   else pick();
 }

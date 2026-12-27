@@ -61,7 +61,8 @@ const L10N_TABLES = () => ({
   FLOWERS,
   GRADES,
   JMON,
-  JDAY
+  JDAY,
+  ACT_STORY // v23.13 막 앞뒤의 이야기
 });
 const L10N_ORIG = new WeakMap(),
   HANGUL = /[가-힣]/;

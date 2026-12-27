@@ -10,7 +10,7 @@ function pick(){
   if(modal==='pick'&&pickFns.length)return pickFns[0](),1;
   if(modal==='chest')return $('#chestOk').onclick(),1;
   if(modal==='tavern')return $('#tavGo').onclick(),1;
-  if(modal==='scene')return sceneNext(),1;
+  if(modal==='scene')return sceneNext(),1;if(modal==='story')return bookNext(),1; /* v23.13 막 이야기 */
   return 0;}
 // opts.draw: 매 장면 그림 · opts.step: performance.now 한 번에 흐르는 ms(기기 빠르기) · opts.low: 절약 모드
 const META0=JSON.stringify(meta);   // 판에서 얻은 과업·엽전·해금이 다음 판에 이어지지 않게 매번 처음 저장으로

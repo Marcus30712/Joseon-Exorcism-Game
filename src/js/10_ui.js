@@ -313,9 +313,27 @@ function taskBadge(t) {
   }
   return (badgeCache[t.id] = big(c, 2));
 }
-function taskToast(t) {
+/* 오른쪽 위의 알림 하나를 ms 동안. 막 이야기를 읽는 동안에는 글을 가리지 않게 기다린다(v23.13) */
+const achWait = [];
+function achPut(d, ms) {
   const box = $('#ach');
   if (!box) return;
+  if (modal === 'story') return void achWait.push(d);
+  box.appendChild(d);
+  while (box.children && box.children.length > 4) box.firstChild.remove();
+  setTimeout(() => d.remove(), ms);
+}
+/* 책장을 펴면 떠 있던 알림을 거두고(본을 떠 두어 앞서 걸린 시계와 끊는다), 덮으면 처음부터 다시 */
+function achHold() {
+  for (const d of [...$('#ach').children]) {
+    achWait.push(d.cloneNode(true));
+    d.remove();
+  }
+}
+function achFree() {
+  for (const d of achWait.splice(0)) achPut(d, 5000);
+}
+function taskToast(t) {
   const d = document.createElement('div');
   d.className = 'achv';
   d.setAttribute('role', 'status');
@@ -323,9 +341,7 @@ function taskToast(t) {
     '<img src="{p}" alt=""><div><small>과업 달성</small><b>{n}</b><span>{d}</span><em>{rwText}</em></div>',
     {p: taskBadge(t), n: t.n, d: t.d, rwText: t.rwText}
   );
-  box.appendChild(d);
-  while (box.children && box.children.length > 4) box.firstChild.remove();
-  setTimeout(() => d.remove(), 5000);
+  achPut(d, 5000);
   snd(880, 0.12, 'triangle', 0.04);
   setTimeout(() => snd(1320, 0.18, 'triangle', 0.035), 110);
 }
@@ -666,7 +682,7 @@ function applyOpt(o) {
 
 /* ======================= screens ======================= */
 const ARM_MS = 500; // 입력 보호: 고르기 창이 열린 뒤 0.5초 동안 누름 무시(프로젝트 규칙 0.3~0.6초, v17.2에서 0.18초 → 0.5초로 되돌림)
-const PICK_SCREENS = new Set(['levelup', 'adv', 'bless', 'petpick', 'pick', 'chest', 'scene']);
+const PICK_SCREENS = new Set(['levelup', 'adv', 'bless', 'petpick', 'pick', 'chest', 'scene', 'story']);
 let armUntil = 0;
 /* v23.9 빠르게 두 번 누르면 둘째 누름이 새로 열린 창의 같은 자리에 떨어진다(「수련 도장」을 두 번 누르니 수련을 사 버림).
    누름 하나로 창이 바뀐 지 0.4초 안에 같은 자리에 온 누름은 버린다. 저절로 열린 창의 첫 누름은 버리지 않는다. 거는 곳은 아래의 #overlay click
@@ -696,10 +712,11 @@ function show(id) {
     document.activeElement.blur(); /* 창이 떠도 누르고 있는 이동 손가락은 놓지 않는다(v16.3 이동 중 카드 고르기, v17.2에서 되돌림) */
   const ov = $('#overlay');
   if (PICK_SCREENS.has(id)) {
-    armUntil = performance.now() + ARM_MS;
+    const ms = id === 'story' ? BOOK_ARM : ARM_MS; // v23.13 이야기는 조금 더 길게
+    armUntil = performance.now() + ms;
     ov.classList.add('arming');
     clearTimeout(show._t);
-    show._t = setTimeout(() => ov.classList.remove('arming'), ARM_MS);
+    show._t = setTimeout(() => ov.classList.remove('arming'), ms);
   } else ov.classList.remove('arming');
   if (id === 'title') {
     fitTitle();
@@ -736,6 +753,7 @@ const armed = () => performance.now() >= armUntil;
       if (btnOf(e) !== d.bt || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 14) return;
       if (d.bt.disabled || !PICK_SCREENS.has(modal) || !armed() || !document.body.contains(d.bt)) return;
       tapAt = performance.now();
+      tapHere(e.clientX, e.clientY); // v23.13 창이 닫히면 뒤따르는 진짜 클릭은 드러난 판의 단추에 떨어진다. 그것도 거르게 자리를 적어 둔다
       d.bt.click();
     },
     true
@@ -1381,12 +1399,11 @@ function openTavern() {
   }
   if (G.stage >= stageEnd()) {
     // v22.0: 10막(아직 북으로 안 감) → 본편 결말 → 판의금부사 전갈 / 15막 → 2부 결말 → 끝없는 밤
-    const at1 = G.stage === ACT1_END && G.mode === 'normal' && !G.loop; // 1부 끝없는 밤 2바퀴째부터는 전갈 없이(검토 지적)
-    const next = at1 ? openNorth : openEndless;
-    if (G.mode === 'normal' && at1 && endingPages(G.cid).length) openEnding(next);
-    else if (G.mode === 'normal' && !at1 && typeof northEndingPages === 'function' && northEndingPages().length)
-      openNorthEnding(next);
-    else next();
+    const at = G.mode === 'normal' ? G.stage : -1;
+    if (at === ACT1_END && !G.loop)
+      openEnding(openNorth); // 1부 끝없는 밤 2바퀴째부터는 결말과 전갈 없이(검토 지적)
+    else if (at === ACT2_END) openNorthEnding(openEndless);
+    else openEndless();
     return;
   }
   G.tavBuy = {};
@@ -1797,7 +1814,16 @@ function renderCodex() {
   $('#tabDogam').setAttribute('aria-selected', codexTab === 'dogam');
   $('#tabAnom').setAttribute('aria-selected', codexTab === 'anom');
   $('#tabTale').setAttribute('aria-selected', codexTab === 'tale');
+  $('#tabStory').setAttribute('aria-selected', codexTab === 'story');
+  $('#tabStory').textContent = _t('이야기|탭'); // 본부 식구의 「이야기」(聊天)와 간체가 달라 여기서 쓴다
   const body = $('#codexBody');
+  if (codexTab === 'story') {
+    // v23.13 막 앞뒤의 이야기(12o_story.js)
+    $('#codexSum').textContent = storySum();
+    body.innerHTML = storyTabHTML();
+    storyTabDraw();
+    return;
+  }
   if (codexTab === 'tale') {
     const f = TALE_IDS.reduce((a, id) => a + meta.tale.frag[id], 0);
     $('#codexSum').textContent = _t('설화 조각 {f} / {p} · 끝맺은 설화 {length} / {length2}', {
@@ -1967,6 +1993,7 @@ function openSettings(from) {
   $('#setScale').value = s.scale;
   $('#setVfx').value = s.vfx;
   $('#setGore').value = s.gore;
+  $('#setStory').value = s.story;
   {
     const r = $('#setRefine');
     if (r) r.value = s.refine;
@@ -2064,6 +2091,10 @@ function bindSettings() {
     s.vfx = ['on', 'soft', 'off'].includes(v) ? v : 'on';
     VFXS.dk.key = '';
     trReset(); // v23.4 끄고 켜는 사이의 피
+    save();
+  };
+  $('#setStory').onchange = e => {
+    s.story = ['on', 'once', 'off'].includes(e.target.value) ? e.target.value : 'on'; // v23.13 막 이야기
     save();
   };
   $('#setGore').onchange = e => {
@@ -2399,6 +2430,12 @@ function renderHelp() {
         )
       ) +
         r(I.chest, _t('막 보스를 쓰러뜨리면 보물상자를 열고 <b>주막</b>에 들른 뒤 다음 막으로 간다.')) +
+        r(
+          I.book,
+          _t(
+            '막을 떠날 때와 평정한 뒤에는 옛 책의 <b>책장</b>이 떠서 이야기를 보여 준다. 읽는 동안 싸움은 멈춘다. 읽은 쪽은 퇴마록의 「이야기」에서 다시 읽는다. 처음 한 번만 보거나 끄려면 설정 → 「기본」의 <b>「막 이야기」</b>를 바꾼다.'
+          )
+        ) +
         r(I.gem, _t('요괴가 떨군 구슬로 레벨이 오른다. 레벨이 오를 때마다 무기나 보패 하나를 고른다.')) +
         r(I.tier, _t('레벨 10·20·30·40·50·60에 <b>전직</b>한다.'))
     );
@@ -3081,6 +3118,11 @@ function begin() {
     return;
   }
   newGame(selChar, prep.cards.concat(prep.hyung || []), prep.curse, prep.diff, prep.mode || 'normal');
+  storyStart();
+}
+/* v23.13 출정하면 첫 이야기부터. 막 알림은 책장 뒤에서 사라지므로 닫힌 뒤에 다시 띄운다 */
+function storyStart() {
+  if (storyDue('1s')) storyGo('1s', stageToast);
 }
 function goHome() {
   G = null;
@@ -3122,6 +3164,14 @@ $('#tabTale').onclick = () => {
   codexTab = 'tale';
   renderCodex();
 };
+$('#tabStory').onclick = () => {
+  codexTab = 'story';
+  renderCodex();
+};
+$('#codexBody').onclick = e => {
+  const b = e.target.closest && e.target.closest('[data-story]');
+  if (b) storyOpen(b.dataset.story);
+};
 $('#tabAnom').onclick = () => {
   codexTab = 'anom';
   renderCodex();
@@ -3148,6 +3198,7 @@ $('#setBack').onclick = () => {
   }
 };
 $('#sceneNext').onclick = () => sceneNext();
+$('#storyNext').onclick = () => bookNext(); // v23.13
 $('#chestOk').onclick = () => {
   const cb = chestCb;
   chestCb = null;
@@ -3166,6 +3217,7 @@ $('#againBtn').onclick = () => {
     return;
   }
   newGame(G.cid, G.cards.concat(G.hyung || []), G.curse, G.diff, G.mode);
+  storyStart();
 };
 $('#homeBtn').onclick = () => {
   $('#toast').innerHTML = '';
@@ -3419,6 +3471,7 @@ $('#resetBtn').onclick = () => {
   location.reload();
 };
 
+let shutAt = -1e9; // v23.13 글쇠로 책장이나 장면을 덮은 때. 바로 뒤의 둘째 Space가 신내림을 쓰지 않게
 addEventListener('keydown', e => {
   if (e.target && e.target.className === 'codein') return; // v23.3 코드를 치는 동안은 게임 글쇠로 읽지 않음
   keys[e.code] = true;
@@ -3450,14 +3503,16 @@ addEventListener('keydown', e => {
   else if (modal === 'bless' && n >= 1 && n <= blessPick.length) blessPick[n - 1]();
   else if (modal === 'petpick' && n >= 1 && n <= petPick.length) petPick[n - 1]();
   else if (modal === 'pick' && n >= 1 && n <= pickFns.length) pickFns[n - 1]();
-  if (!modal && e.code === 'Space' && !e.repeat) castCall();
+  if (!modal && e.code === 'Space' && !e.repeat && performance.now() - shutAt > GHOST_MS) castCall();
   if (modal === 'chest' && (e.code === 'Enter' || e.code === 'Space')) {
     e.preventDefault();
     $('#chestOk').click();
   }
-  if (modal === 'scene' && (e.code === 'Enter' || e.code === 'Space' || n === 1)) {
+  if ((modal === 'scene' || modal === 'story') && (e.code === 'Enter' || e.code === 'Space' || n === 1)) {
     e.preventDefault();
-    sceneNext();
+    if (modal === 'story') bookNext();
+    else sceneNext();
+    if (!modal) shutAt = performance.now();
   }
   if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
 });
