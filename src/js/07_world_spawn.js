@@ -2701,8 +2701,12 @@ function drawSky() {
   b.globalAlpha = 1;
   drawSpr(s, x, y, x > G.P.x, false, k, a);
 }
-const JW_LOOK = lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'});
-const JW_BODY = {...JW_LOOK, b: 'seonbi', br: 1, n: 0}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸(설화의 보스와 본부 식구는 위의 옛 차림)
+const JW_BODY = {
+  ...lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'}),
+  b: 'seonbi',
+  br: 1,
+  n: 0
+}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸
 /* 설화 소품 도트(흔적·규칙 소품·장면 그림) */
 const PROP = {
   scroll: mk(
@@ -2772,12 +2776,12 @@ const PROP = {
 ICS.grain = PROP.grain;
 function artSpr(a) {
   if (!a) return null;
-  if (a === 'jw') return charSpr(JW_LOOK);
+  if (a === 'jw') return npcArt('jeonwoochi', 0).n;
   const [k, v] = a.split(':');
   if (k === 'en') return ESPR[v] ? ESPR[v].n : null;
   if (k === 'ch') return CHARS[v] ? charSpr(CHARS[v].look).n : null;
   if (k === 'prop') return PROP[v] || null;
-  if (k === 'npc') return NPC_LOOK[v] ? charSpr(NPC_LOOK[v]).n : null; // v22.0 판의금부사
+  if (k === 'npc') return npcArt(v, 0).n; // v22.0 판의금부사
   return null;
 }
 /* 이야기 장면 창: openScene(쪽 배열, 다 읽은 뒤 할 일) */

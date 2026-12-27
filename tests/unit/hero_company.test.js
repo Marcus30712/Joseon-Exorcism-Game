@@ -15,7 +15,7 @@ const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
   setEnt(1);}
  // 2. 설화의 분신은 보스 그림, 도술 그림자는 졸개 그림(v23.12)
  ok(ESPR.jwclone===bossPic('jwclone',0,0)&&ESPR.jwshade===mobPic('jwshade',0)&&ESPR.jwshade!==ESPR.jwclone,'설화의 분신과 도술 그림자가 새 그림이 아님');
- {const g=charGrid(JW_LOOK);ok(g.length===13&&g[0].length===12,`옛 전우치 ${g[0].length}×${g.length}`);ok(NPCS.jeonwoochi.look()===JW_LOOK,'본부 식구 전우치는 옛 그림');}
+ ok(artSpr('jw')===npcArt('jeonwoochi',0).n&&!NPCS.jeonwoochi.look,'본부 식구 전우치와 설화의 장면 창이 새 그림이 아님');
  // 3. 견습 둘: 16×18칸, 서로 다름, 퇴마사와 같은 배율
  {const G2=k=>charGrid(AP_KIDS[k].look),a=G2('boy'),c=G2('girl');for(const [n,g] of [['복돌',a],['연이',c]])ok(g.length===18&&g.every(r=>r.length===16),`${n} ${g[0].length}×${g.length}`);ok(a.join()!==c.join(),'복돌과 연이가 같은 그림');}
  for(const kid of ['boy','girl'])for(const [v,k] of [[1,1],[2,1.5]]){setEnt(v);start();apStart(kid,kid==='boy'?'mokgeom':'saechong');const A=G.ap;A.x=G.P.x+30;A.y=G.P.y;A.hidden=false;A.down=false;A.say=null;A.swing=0;A.hp=A.maxHp;const at=`${AP_KIDS[kid].n} 크기 설정 ${v}: `;

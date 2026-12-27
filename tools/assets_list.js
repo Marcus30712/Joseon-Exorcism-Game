@@ -148,10 +148,7 @@ function assetSpr(d) {
     return charSpr(bi === undefined ? C.look : C.branches[bi].tiers[ti].look);
   }
   if (d.en) return d.form ? bossPic(d.en, d.form, 0) : ESPR[d.en];
-  if (d.npcLook) {
-    const l = NPCS[d.npcLook].look();
-    return l ? charSpr(l) : GNPC[d.npcLook] || null; // 도깨비는 차림 대신 떠돌이 도깨비 그림
-  }
+  if (d.npcLook) return npcArt(d.npcLook, 0);
   if (d.npc) return GNPC[d.npc];
   if (d.sky) return allyPic(d.sky, 0);
   if (d.pet) return PSPR[d.pet];

@@ -309,8 +309,10 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .npcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
 .npc{background:var(--hanji);color:var(--sumi);display:flex;gap:10px;padding:10px;box-shadow:4px 4px 0 #00000055;min-width:0}
 .npc.eq{box-shadow:0 0 0 3px var(--gold),4px 4px 0 #00000055}
-.npc .pic{width:64px;flex:none;display:grid;place-items:center;background:#2a2228}
-.npc .pic img{width:56px;image-rendering:pixelated}
+.npc .pic{width:84px;flex:none;display:grid;place-items:center;background:#2a2228}
+.duo{display:block;overflow:hidden}
+.duo img{display:block;width:200%;max-width:none;height:auto;image-rendering:pixelated;animation:duo 1.2s step-end infinite}
+@keyframes duo{50%{transform:translateX(-50%)}}
 .npc .cm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .npc b{font:19px var(--f-disp);font-weight:400}
 .npc small{font-size:11px;color:#6b5f52}
@@ -350,7 +352,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .upg2{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .upg2 button{min-width:0 !important;padding:4px 8px !important;font:11px var(--f-pix) !important;background:#d9ccb0 !important;color:var(--sumi) !important}
 .upg2 button[aria-pressed="true"]{background:var(--red) !important;color:var(--hanji) !important}
-@media (prefers-reduced-motion:reduce){.achv{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}}
+@media (prefers-reduced-motion:reduce){.achv,.duo img{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}}
 /* ── v23.9 시작 화면 한 장 (움직임은 10c_tidy.js · 뒤의 한양의 밤은 12j_title_night.js) ── */
 #title{max-width:560px;gap:13px;padding-block:0}
 #overlay:has(#title:not([hidden])){padding-block:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px))}

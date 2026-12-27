@@ -237,7 +237,8 @@ const ok = (c, m) => {
       ok(ESPR[id + '_s'] && ESPR[id + '_s'].hgt < bossPic(id, 0, 0).hgt * 0.8, '⑥ ' + id + ' 작은 그림');
       ok(BOSS[id].m2, '⑥ ' + id + ' 변신 표');
     }
-    ok(Object.keys(BOSS_ART).every(id => BOSS[id].p2 || BOSS[id].m2), '⑥ 새 그림이 있는 보스는 모두 변신한다');
+    // 설화의 전우치 분신은 그림만 새것이고 변신하지 않는다(v23.12 설계서 §2)
+    ok(Object.keys(BOSS_ART).every(id => BOSS[id].p2 || BOSS[id].m2 || EN[id].tale), '⑥ 새 그림이 있는 보스는 모두 변신한다');
     /* ⑦ 쓰러진 자리: 몸이 남는 것은 쓰러질 때의 모습. 일어선 설산 괴수(둘째 모습)는 부서지지 않는다 */
     {
       const rec = (id, pn) => ({kind: id, spr: id, boss: true, pn, sc: 1});

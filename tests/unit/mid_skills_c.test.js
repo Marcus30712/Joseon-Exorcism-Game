@@ -191,7 +191,8 @@ const ok = (c, m) => {
       ok(bossUlts(q.def, true).join() === '0.25', '⑦ ' + id + ' 필살기 25%');
     }
     ok(STAGES.every(s => BOSS[s.mid].m2), '⑦ 중간 보스 열다섯이 모두 한 번 변함');
-    ok(Object.keys(BOSS_ART).every(id => BOSS[id].p2 || BOSS[id].m2), '⑦ 새 그림이 있는 보스는 모두 변신한다');
+    // 설화의 전우치 분신은 그림만 새것이고 변신하지 않는다(v23.12 설계서 §2)
+    ok(Object.keys(BOSS_ART).every(id => BOSS[id].p2 || BOSS[id].m2 || EN[id].tale), '⑦ 새 그림이 있는 보스는 모두 변신한다');
     ok(Object.keys(NEW).every(k => !BORROW.includes(k)), '⑦ 빌려 쓰는 목록에 없음');
     /* ⑧ 좁은 화면에서도 수풀 다섯과 경돌 여섯은 모두 화면 안 */
     for (const [w, h, z] of VIEWS) {

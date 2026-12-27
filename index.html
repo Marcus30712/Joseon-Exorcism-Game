@@ -309,8 +309,10 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .npcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
 .npc{background:var(--hanji);color:var(--sumi);display:flex;gap:10px;padding:10px;box-shadow:4px 4px 0 #00000055;min-width:0}
 .npc.eq{box-shadow:0 0 0 3px var(--gold),4px 4px 0 #00000055}
-.npc .pic{width:64px;flex:none;display:grid;place-items:center;background:#2a2228}
-.npc .pic img{width:56px;image-rendering:pixelated}
+.npc .pic{width:84px;flex:none;display:grid;place-items:center;background:#2a2228}
+.duo{display:block;overflow:hidden}
+.duo img{display:block;width:200%;max-width:none;height:auto;image-rendering:pixelated;animation:duo 1.2s step-end infinite}
+@keyframes duo{50%{transform:translateX(-50%)}}
 .npc .cm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .npc b{font:19px var(--f-disp);font-weight:400}
 .npc small{font-size:11px;color:#6b5f52}
@@ -350,7 +352,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .upg2{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .upg2 button{min-width:0 !important;padding:4px 8px !important;font:11px var(--f-pix) !important;background:#d9ccb0 !important;color:var(--sumi) !important}
 .upg2 button[aria-pressed="true"]{background:var(--red) !important;color:var(--hanji) !important}
-@media (prefers-reduced-motion:reduce){.achv{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}}
+@media (prefers-reduced-motion:reduce){.achv,.duo img{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}}
 /* ── v23.9 시작 화면 한 장 (움직임은 10c_tidy.js · 뒤의 한양의 밤은 12j_title_night.js) ── */
 #title{max-width:560px;gap:13px;padding-block:0}
 #overlay:has(#title:not([hidden])){padding-block:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px))}
@@ -1402,8 +1404,8 @@ function big(c, s) {
 }
 
 /* --- character composer: hat + face + robe + held item, so every class tier has its own look ---
-   v23.0부터 퇴마사 91가지 차림은 04c_exorcists가 그린다(모자 EX_HAT · 물건 EX_ITEM). 여기 HATS·ITEMS·APRON은 이름표(look.b)가 없는 사람만 쓴다: 본부 식구·설화 인물·신.
-   퇴마사만 쓰던 모자와 물건도 남아 있지만 화면에 나오지 않는다 */
+   v23.0부터 퇴마사 91가지 차림은 04c_exorcists가 그린다(모자 EX_HAT · 물건 EX_ITEM). 여기 HATS·ITEMS·APRON은 이름표(look.b)가 없는 사람만 쓴다.
+   v23.12부터는 본부 식구·설화 인물·신도 저마다 따로 그려서(08t·08u) 이 옛 부품으로 그리는 이는 화면에 없다 */
 const HATS = {
   gat: ['...HHHH...', '...HHHH...', 'HHHHHHHHHH'],
   samo: ['...HHHH...', 'hH.HHHH.Hh', '...HHHH...'],
@@ -20863,8 +20865,12 @@ function drawSky() {
   b.globalAlpha = 1;
   drawSpr(s, x, y, x > G.P.x, false, k, a);
 }
-const JW_LOOK = lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'});
-const JW_BODY = {...JW_LOOK, b: 'seonbi', br: 1, n: 0}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸(설화의 보스와 본부 식구는 위의 옛 차림)
+const JW_BODY = {
+  ...lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'}),
+  b: 'seonbi',
+  br: 1,
+  n: 0
+}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸
 /* 설화 소품 도트(흔적·규칙 소품·장면 그림) */
 const PROP = {
   scroll: mk(
@@ -20934,12 +20940,12 @@ const PROP = {
 ICS.grain = PROP.grain;
 function artSpr(a) {
   if (!a) return null;
-  if (a === 'jw') return charSpr(JW_LOOK);
+  if (a === 'jw') return npcArt('jeonwoochi', 0).n;
   const [k, v] = a.split(':');
   if (k === 'en') return ESPR[v] ? ESPR[v].n : null;
   if (k === 'ch') return CHARS[v] ? charSpr(CHARS[v].look).n : null;
   if (k === 'prop') return PROP[v] || null;
-  if (k === 'npc') return NPC_LOOK[v] ? charSpr(NPC_LOOK[v]).n : null; // v22.0 판의금부사
+  if (k === 'npc') return npcArt(v, 0).n; // v22.0 판의금부사
   return null;
 }
 /* 이야기 장면 창: openScene(쪽 배열, 다 읽은 뒤 할 일) */
@@ -22813,8 +22819,7 @@ function eliteRage(e, dt, P) {
 
 /* ---- 전갈을 가져오는 판의금부사(이름 없는 가상 인물) ----
    판의금부사(判義禁府事): 의금부의 종1품 벼슬, 다른 관서 관원이 겸직. 출처: 한국민족문화대백과사전 「지의금부사」
-   https://encykorea.aks.ac.kr/Article/E0054332 (2026-11-23 확인). 붉은 관복·사모는 게임 속 묘사(품계별 복식 고증 아님) */
-const NPC_LOOK = {pangeumbu: lk('samo', '#a8322a', {T: '#e0b048', C: '#1a2b4a', item: 'book'})};
+   https://encykorea.aks.ac.kr/Article/E0054332 (2026-11-23 확인). 그림(붉은 단령·사모·학 흉배)은 08u */
 
 /* ---- 새 몸틀(코드 도트). 글자: A·B 요괴 색, k 검정, w 흰색, s 살빛, r 붉은색, y 금빛 ---- */
 Object.assign(TPL, {
@@ -32069,6 +32074,7 @@ oooooqrqoLooo..
   });
 })();
 regBossArt(['jwclone']);
+BOSS_FACE.jwclone = [24, 15];
 regMobArt(['jwshade']);
 /* ======================= v12: 담금질 · 도깨비 샛길 · 막 의뢰 · 연격 · 본부 · 정표 · 기록관 ======================= */
 /* ---- 피해 출처 기록 (기록관용) ---- */
@@ -32559,7 +32565,6 @@ const NPCS = {
     col: '#9a4a2a',
     n: '주모 순덕',
     role: '주막 주인',
-    look: () => lk('hood', '#9a6a4a', {T: '#efe6d2', item: 'gourd'}),
     ks: {id: 'gukja', n: '놋 국자', d: '떡 회복량 +50%.'},
     lines: [
       {
@@ -32597,7 +32602,6 @@ const NPCS = {
     col: '#3a5f9e',
     n: '도사 전우치',
     role: '떠돌이 도사',
-    look: () => JW_LOOK,
     ks: {id: 'buchae', n: '도술 부채', d: '전우치가 25% 더 자주 돕는다.'},
     lines: [
       {
@@ -32632,7 +32636,6 @@ const NPCS = {
     col: '#6a4a3a',
     n: '대장장이 무쇠',
     role: '명장',
-    look: () => lk('hood', '#5a4a3a', {T: '#3a3030', item: 'staff'}),
     ks: {id: 'mangchi', n: '작은 망치', d: '갈림길에 대장간이 꼭 나오고, 출정 10초 뒤 담금질 하나를 받는다.'},
     lines: [
       {r: {}, t: '…무기 가져와. 두드려 줄게. 갈림길에서 내 대장간 표시(鍛)를 보면 들러.'},
@@ -32657,7 +32660,6 @@ const NPCS = {
     col: '#7a2018',
     n: '무녀 할멈',
     role: '산통 점쟁이',
-    look: () => lk('gokkal', '#efe6d2', {T: '#c23b2a', item: 'bell'}),
     ks: {id: 'bangul', n: '방울 한 쌍', d: '출정마다 산통 흔들기 +2 · 물리기 +1.'},
     lines: [
       {r: {}, t: '산통 한번 흔들어 볼까? 쯧, 괘가 험하구나. 그래도 나가겠지. 다들 그래.'},
@@ -32679,7 +32681,6 @@ const NPCS = {
     col: '#2f6b5a',
     n: '성황신',
     role: '마을 지킴이',
-    look: () => lk('crown', '#2f6b5a', {T: '#e0b048', item: 'flag'}),
     ks: {id: 'ocheon', n: '오색 천', d: '성황당 기도 시간 −40% · 신내림 게이지 30으로 시작.'},
     lines: [
       {r: {}, t: '(서낭나무 가지가 바람도 없이 흔들린다) …이 마을을 지키는 자가 또 하나 늘었구나.'},
@@ -32694,8 +32695,6 @@ const NPCS = {
     col: '#2a6a6a',
     n: '패랭이 도깨비',
     role: '샛길 주인',
-    look: () => null,
-    spr: () => GNPC.dokkaebi,
     ks: {id: 'gamtu', n: '헌 감투', d: '도깨비 샛길이 막마다 열리고, 샛길에 내는 체력이 절반이 된다.'},
     appear: () => (meta.stats.dkIn || 0) > 0,
     lines: [
@@ -32773,10 +32772,16 @@ function openHub() {
   renderHub();
   show('hub');
 }
-/* 본부 식구 그림: 차림(look)이 있으면 퇴마사 도트, 따로 그린 도트(spr)가 있으면 그것(v17.5 패랭이 도깨비), 없으면 요괴 도깨비 */
-function npcPic(N) {
-  const L = N.look();
-  return big(L ? charSpr(L).n : N.spr ? N.spr().n : ESPR.dokkaebi.n, 4);
+/* 본부 식구 그림(v23.12): 두 장면을 옆으로 이은 한 장. 0.6초마다 바꾸는 것은 shell의 .duo가 맡는다. 점 하나가 2픽셀 */
+function npcPic(id) {
+  const [a, c] = [0, 1].map(f => npcArt(id, f).n),
+    o = document.createElement('canvas');
+  o.width = a.width * 2;
+  o.height = a.height;
+  const x = o.getContext('2d');
+  x.drawImage(a, 0, 0);
+  x.drawImage(c, a.width, 0);
+  return `<span class="duo" style="width:${a.width * 2}px"><img src="${big(o, 2)}" alt=""></span>`;
 }
 function renderHub(msg) {
   const h = meta.hub,
@@ -32811,7 +32816,7 @@ function renderHub(msg) {
       own = aff >= 1,
       eq = h.ks === N.ks.id,
       nw = npcHasNew(id);
-    const pic = `<img src="${npcPic(N)}" alt="">`;
+    const pic = npcPic(id);
     const d = document.createElement('div');
     d.className = 'npc' + (eq ? ' eq' : '');
     d.innerHTML = _t(

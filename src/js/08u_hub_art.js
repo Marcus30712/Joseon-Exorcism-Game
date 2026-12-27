@@ -1005,4 +1005,5 @@ oooooqrqoLooo..
   });
 })();
 regBossArt(['jwclone']);
+BOSS_FACE.jwclone = [24, 15];
 regMobArt(['jwshade']);
