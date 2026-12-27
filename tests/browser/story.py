@@ -9,7 +9,7 @@ import sys, pathlib
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 game = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'index.html').resolve()
-out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
+out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] else None
 if out: out.mkdir(parents=True, exist_ok=True)
 real = None
 if len(sys.argv) > 3:
@@ -25,6 +25,7 @@ MEAS = """i=>{const [n,P,k]=window.__L[i];openBook(P,null);bookI=k;renderBook();
  const x=document.elementFromPoint(bt.x+bt.width/2,bt.y+bt.height/2);if(!(x&&(x.id==='storyNext'||getComputedStyle(q('#storyNext')).pointerEvents==='none'))||bt.bottom>bk.bottom-12||bt.right>bk.right-12)bad.push('단추가 안 눌리는 자리');if(bt.height<34)bad.push('단추가 낮음 '+bt.height);
  const hit=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1,lines=e=>{const g=document.createRange();g.selectNodeContents(e);return [...g.getClientRects()].filter(r=>r.width>1);};
  for(const s of ['#storyHead','#storyText','#storyFoot','#storyNo'])for(const r of lines(q(s))){if(hit(r,lab))bad.push('이름표가 가림 '+s);if(r.left<bk.left+16||r.right>bk.right-16||r.bottom>bt.top+2&&s!=='#storyNo')bad.push('글이 테두리에 닿음 '+s);if(s!=='#storyNo'&&hit(r,art)&&r.top<art.bottom-2)bad.push('글이 그림에 겹침 '+s);}
+ if(LANG==='zh'){const L=lines(q('#storyText')).filter(r=>r.width>1),row={};for(const r of L){const y=Math.round(r.top/6);row[y]=(row[y]||0)+r.width;}const w=Object.values(row),full=q('#storyText').getBoundingClientRect().width;if(w.slice(0,-1).some(x=>x<full*.72))bad.push('간체 줄이 짧게 끊김');}
  if(hit(lab,bt))bad.push('이름표가 단추를 가림');if(lab.bottom>bk.bottom-6)bad.push('이름표가 책장보다 김');
  if(bk.width>bk.height){const a=R(q('.tbk .tx')),w=R(wr),u=a.top-w.top,v=w.bottom-a.bottom,pt=parseFloat(getComputedStyle(wr).paddingTop);if(Math.abs(u-pt-v)>3)bad.push('글이 가운데가 아님 '+Math.round(u-pt)+'/'+Math.round(v));}
  const side=Math.min(art.width/160,art.height/176);if(side*176<110)bad.push('그림이 작음 '+Math.round(side*176));if(!q('#storyArt').classList.contains('ink'))bad.push('그림이 없음');if(!q('#storyText').textContent||!q('#storyHead').textContent)bad.push('글이 비었음');

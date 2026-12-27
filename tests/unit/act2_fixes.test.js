@@ -6,7 +6,7 @@ const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 // 1) 빌려 쓰는 기술 목록에 2부 기술이 없어야 1부 어려움·원정 보스가 그대로
 ok(!BORROW.includes('quills')&&!BORROW.includes('dance'),'BORROW에 2부 기술 없음');
 // 2) 북으로 간 뒤 12막에서 쓰러져도 평정 인정(엽전·완주 기록)
-meta.north={seen:true,clear:0,ending:true};meta.ending={seen:true,epi:Object.keys(CHARS)};
+meta.north={seen:true,clear:0,ending:true};meta.set.story='once'; /* v23.13 본 결말은 다시 뜨지 않게(「늘」은 ending 시험에서) */meta.ending={seen:true,epi:Object.keys(CHARS)};
 newGame('seonbi','gilil',0,'normal','normal');show(null);G.stage=ACT1_END;G.bossDone=true;openTavern();pickFns[0]();show(null);nextStage();nextStage();
 const best0=meta.best;let cl=null;const re=runEarned;runEarned=c=>{cl=c;return re(c);};endGame(false);runEarned=re;
 ok(cl===true,'2부에서 쓰러짐 → 평정으로 셈 (지금 '+cl+')');
