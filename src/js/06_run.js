@@ -1240,7 +1240,6 @@ const GUIDE = {
     col: '#e0b048',
     at: [-14, 6],
     face: 1,
-    sc: 1.4, // v23.0 새 퇴마사의 키에 맞춤
     lines: {
       appear: ['길손, 이리 오시게', '방울 소리 들리는가?', '서낭님이 기다리시네'],
       near: ['돌 세 개 얹고 가시게', '서낭님께 빌어 보시게', '어서 오시게, 젊은이'],
@@ -1253,7 +1252,6 @@ const GUIDE = {
     col: '#c080ff',
     at: [30, 8],
     face: -1,
-    sc: 1.4,
     lines: {
       appear: ['퇴마사 나리, 여기요!', '괴이한 일이오!', '여보시오, 이리 좀 와 보시오!'],
       near: ['저기 {n}이 있소!', '해괴하오, 살펴 주시오', '아이고, 또 움직였소'],
@@ -1266,7 +1264,6 @@ const GUIDE = {
     col: '#5af0d0',
     at: [-22, 4],
     face: 1,
-    sc: 1.4,
     lines: {
       appear: ['어이, 퇴마사!', '이쪽이야, 이쪽!', '심심한데 놀다 가'],
       near: ['씨름 한 판 하고 갈래?', '내 길로 들어올 테냐?', '겁나면 지나가든가'],
@@ -1275,65 +1272,7 @@ const GUIDE = {
     }
   }
 };
-const GNPC = (() => {
-  const npc = (hat, L, item, over = {}) => {
-    const pal = {...PAL, H: L.H, h: L.h, A: L.A, T: L.T || L.A, L: L.L || '#1a1418', C: L.C || L.A, ...over};
-    const g = [...hat, ...FACE, ...BODY].map(r => ('.' + r + '.').split(''));
-    for (const [x, y, c] of item) g[y][x] = c;
-    return variants(
-      mk(
-        g.map(r => r.join('')),
-        pal
-      )
-    );
-  };
-  const pojol = [
-    '......rr....',
-    '.....rrrr...',
-    '....rrrr....',
-    '.....kk.....',
-    '..kkkkkkkk..',
-    '.kkkkkkkkkk.',
-    '....ssss....',
-    '....sksk....',
-    '....ssss....',
-    '...AAwwAA...',
-    '..wAAwwAAw..',
-    '..wAAwwAAw..',
-    '..sbbbbbbs..',
-    '...AAbbAA...',
-    '...AA..AA...',
-    '...BB..BB...',
-    '...kk..kk...'
-  ].map(r => r.split('')); // 사용자 사진 바탕: 전립·상모·쾌자·허리띠
-  for (const [x, y, c] of [
-    [10, 9, 'n'],
-    [10, 10, 'o'],
-    [10, 11, 'o'],
-    [10, 12, 'o'],
-    [10, 13, 'o']
-  ])
-    pojol[y][x] = c;
-  return {
-    halmi: npc(
-      ['..........', '...HHHH...', '..HHHHHHh.'],
-      {H: '#d8d4cc', h: '#c23b2a', A: '#e6dccb', T: '#7a5a8a', L: '#7a5a8a'},
-      [...col(11, 6, 12, 'n'), [10, 6, 'n']]
-    ),
-    pojol: variants(
-      mk(
-        pojol.map(r => r.join('')),
-        {...PAL, A: '#24284a', w: '#efe6d2', b: '#3a6fd0', B: '#1a1c30', r: '#d0281c'}
-      )
-    ),
-    dokkaebi: npc(
-      HATS.paraengi,
-      {H: '#a08850', h: '#6a5a30', A: '#4a5a48', T: '#8a7a50', L: '#2a1a14'},
-      [[10, 4, 'o'], [11, 4, 'o'], [10, 5, 'o'], [11, 5, 'n'], [10, 6, 'o'], [11, 6, 'o'], ...col(11, 7, 11, 'n')],
-      {s: '#a8d0b8', k: '#f0e060'}
-    )
-  };
-})();
+const GNPC = {}; // v23.12 그림은 08t_ally_art.js가 채운다
 const GICON = (() => {
   const I = {
     shrine: [

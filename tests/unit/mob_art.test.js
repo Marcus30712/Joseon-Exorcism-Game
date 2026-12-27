@@ -13,7 +13,7 @@ const ok = (c, m) => {
   ok(IDS.length === 38, '① 졸개 서른여섯과 덤 둘 (' + IDS.length + ')');
   ok(!none.length, '① 새 그림 없음: ' + none.join());
   if (has && !none.length) {
-    ok(Object.keys(MOB_ART).length === 38 && !newMob('jwshade') && !newMob('gumiho'), '① 졸개가 아닌 것의 그림');
+    ok(Object.keys(MOB_ART).length === 39 && newMob('jwshade') && !newMob('gumiho'), '① 졸개가 아닌 것의 그림'); // v23.12 설화의 도술 그림자까지 서른아홉(ally_art가 살핀다)
     ok(made < 6, '① 켤 때 모두 만들지 않음 (' + made + ')');
     const N = id => (EN[id].ai === 'charge' ? 4 : 3),
       pc = pxCanvas,

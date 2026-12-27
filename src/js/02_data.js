@@ -790,11 +790,7 @@ for (const id in EN) {
   ESPR[id] = variants(mk(TPL[e.t], {...PAL, A: e.A, B: e.B || e.A, ...(e.pal || {})}));
 }
 const DOGAM_IDS = Object.keys(EN).filter(id => !EN[id].tale);
-const PSPR = {
-  tiger: variants(mk(TPL.tiger, {...PAL, A: '#d8862a', B: '#1a1418', k: '#1a1418', w: '#efe6d2'})),
-  bear: variants(mk(TPL.bear, {...PAL, A: '#5a3e2a', B: '#efe6d2', k: '#1a1418', w: '#2a1a12'})),
-  falcon: variants(mk(TPL.bird, {...PAL, A: '#8a8494', s: '#c8c4cc', k: '#e0b048', r: '#e0b048'}))
-};
+const PSPR = {}; // v23.12 그림은 08t_ally_art.js가 채운다
 const PETS = {
   tiger: {
     n: '범',

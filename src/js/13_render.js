@@ -859,10 +859,10 @@ function drawShrine(s) {
     b.stroke();
   }
 }
-/* 안내인 그리기: 자리·방향·배율은 GUIDE 표, 말풍선은 화면 글 대기열(BUBQ)로 */
+/* 안내인 그리기: 자리·방향은 GUIDE 표, 말풍선은 화면 글 대기열(BUBQ)로 */
 function drawGuideNpc(kind, x, y, say, al = 1) {
   const g = GUIDE[kind],
-    k = (g.sc || 1) * entK(),
+    k = allyK(),
     spr = GNPC[g.npc],
     nx = x + g.at[0],
     ny = y + g.at[1];

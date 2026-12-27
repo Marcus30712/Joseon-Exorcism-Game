@@ -33,10 +33,8 @@ const eImgs=id=>{const s=ESPR[id];return [s.n,s.f,s.h,s.hf];};
 for(const k of [1,2]){const c=frameAt(k,()=>{spawnEnemy(nid,G.P.x+30,G.P.y);});const e=G.enemies[0];const w=wOf(c,eImgs(e.spr||nid));
  ok(Math.abs(w-(ESPR[e.spr||nid].w+2*(ESPR[e.spr||nid].pad||0))*e.sc*(k===2?1.5:1))<1e-6,`요괴 그림 폭 ×${k===2?1.5:1} (크기 설정 ${k}, 지금 ${w})`);}
 for(const k of [1,2]){setEnt(k);const hero=ps().hgt*heroK(),big=Object.keys(MOB_ART).filter(id=>ESPR[id].hgt*entK({kind:id,spr:id})>=hero);ok(!big.length,`크기 설정 ${k}에서도 졸개는 퇴마사보다 작다 (${big})`);}
-const bid='jwclone';/* 설화의 전우치 분신: 옛 그림으로 남은 하나 */for(const k of [1,2]){const c=frameAt(k,()=>{G.stage=10;G.st=STAGE_T+1;G.midDone=true;spawnBoss(bid,false);G.boss.x=G.P.x+40;G.boss.y=G.P.y;});const e=G.boss;const w=wOf(c,eImgs(e.spr||e.kind));
- ok(Math.abs(w-(ESPR[e.spr||e.kind].w+2*(ESPR[e.spr||e.kind].pad||0))*e.sc*(k===2?1.5:1))<1e-6,`보스는 2배를 골라도 1.5배 (k ${k}, 지금 ${w})`);}
-// v23.2 새 그림의 보스(제1~15막)는 그림이 이미 커서 언제나 1배
-for(const k of [1,2]){const c=frameAt(k,()=>{G.st=STAGE_T+1;G.midDone=true;spawnBoss('gumiho',false);G.boss.x=G.P.x+40;G.boss.y=G.P.y;});const s=ESPR.gumiho,w=wOf(c,eImgs('gumiho'));ok(Math.abs(w-(s.w+2*(s.pad||0)))<1e-6,`새 그림의 보스는 1배 (k ${k}, 지금 ${w} / 기본 ${s.w})`);}
+// v23.2 새 그림의 보스(제1~15막)는 그림이 이미 커서 언제나 1배. v23.12부터 설화의 전우치 분신도 새 그림이라 옛 규칙(1.5배까지)을 쓰는 보스는 없다
+for(const bid of ['gumiho','jwclone'])for(const k of [1,2]){const c=frameAt(k,()=>{if(bid==='jwclone')G.stage=10;G.st=STAGE_T+1;G.midDone=true;spawnBoss(bid,false);G.boss.x=G.P.x+40;G.boss.y=G.P.y;});const s=ESPR[bid],w=wOf(c,eImgs(bid));ok(Math.abs(w-(s.w+2*(s.pad||0)))<1e-6,`새 그림의 보스 ${bid}는 1배 (k ${k}, 지금 ${w} / 기본 ${s.w})`);}
 {let inI=false;const dI=drawImugi;drawImugi=e=>{inI=true;try{return dI(e);}finally{inI=false;}};const fr0=b.fillRect;b.fillRect=function(...a){if(inI)rec.push(['fr',...a]);};const pick=k=>frameAt(k,()=>{G.stage=3;spawnBoss('imugi',false);G.boss.x=G.P.x+40;G.boss.y=G.P.y;}).filter(a=>a[0]==='fr').map(a=>a.slice(1).join(',')).join('|');
  const p1=pick(1);ok(p1===pick(2)&&p1.length>200,'이무기 보스는 그대로');b.fillRect=fr0;drawImugi=dI;}
 // 보스의 분신(천년 환영)도 보스처럼 1.5배까지: 보스와 분신의 크기 비율이 기본과 2배에서 같다

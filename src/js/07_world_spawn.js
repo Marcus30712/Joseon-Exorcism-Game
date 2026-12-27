@@ -2723,7 +2723,6 @@ function drawSky() {
   b.globalAlpha = 1;
 }
 const JW_LOOK = lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'});
-ESPR.jwclone = ESPR.jwshade = charSpr(JW_LOOK);
 const JW_BODY = {...JW_LOOK, b: 'seonbi', br: 1, n: 0}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸(설화의 보스와 본부 식구는 위의 옛 차림)
 /* 설화 소품 도트(흔적·규칙 소품·장면 그림) */
 const PROP = {
