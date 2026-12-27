@@ -32,7 +32,7 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| 새로 `src/js/12k_story_brush.js` | 붓 `StoryPx`(하늘 · 달 · 안개 · 산등성이 · 그림 얹기 · 종이로 굳히기)와 함께 쓰는 물건 `SB` |
+| 새로 `src/js/12k_story_brush.js` | 붓 `StoryPx`(하늘 · 달 · 안개 · 산등성이 · 그림 얹기 · 종이로 굳히기)와 함께 쓰는 물건 `STB` |
 | 새로 `src/js/12l_story_1to5.js` · `12m_story_6to10.js` · `12n_story_11to15.js` | 삽화 서른두 장. 결말은 6~10에, 2부 결말 · 전갈 · 견습은 11~15에 |
 | 새로 `src/js/12o_story.js` | 글 표 · 언제 뜨나 · 창 · 「이야기」 탭 |
 | 고침 `src/js/05_meta_save.js` | `meta.story` · `meta.set.story` · 판 번호 |
@@ -71,10 +71,10 @@ storyTabHTML() / storyTabDraw()               // 「이야기」 탭: 글 먼저
 
 **파일:** `12k_story_brush.js` · `12l_story_1to5.js` · `12m_story_6to10.js`(제10막 앞) · `12n_story_11to15.js`(제15막 앞) · `tests/unit/story_pic.test.js`
 
-- [ ] 실패하는 시험 `story_pic.test.js`: 쪽마다 160×176, 빈 그림이 아니다(칠한 칸 60% 이상), 두 번 그리면 같다, `rand` · `Math.random`을 부르지 않는다, 네 귀퉁이가 비어 있다(들쭉날쭉한 가장자리), 일곱 퇴마사의 처음 차림과 6차 차림에서 오류가 없고 서로 다르다
-- [ ] 실패를 본다 → 시안을 옮긴다(이름만 `Scn` → `StoryPx`, `sx_` → `SB`, `SCN` → `STORY_PIC`) → 통과
-- [ ] 시안과 한 점씩 견준다: 열두 장 모두 같음
-- [ ] 커밋
+- [x] 실패하는 시험 `story_pic.test.js`: 쪽마다 160×176, 빈 그림이 아니다(칠한 칸 60% 이상), 두 번 그리면 같다, `rand` · `Math.random`을 부르지 않는다, 네 귀퉁이가 비어 있다(들쭉날쭉한 가장자리), 일곱 퇴마사의 처음 차림과 6차 차림에서 오류가 없고 서로 다르다
+- [x] 실패를 본다 → 시안을 옮긴다(이름만 `Scn` → `StoryPx`, `sx_` → `STB`, `SCN` → `STORY_PIC`) → 통과
+- [x] 시안과 한 점씩 견준다: 열두 장 모두 같음
+- [x] 커밋
 
 ## 작업 2: 나머지 스무 장
 
