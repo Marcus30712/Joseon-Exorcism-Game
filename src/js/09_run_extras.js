@@ -487,7 +487,6 @@ const NPCS = {
     col: '#9a4a2a',
     n: '주모 순덕',
     role: '주막 주인',
-    look: () => lk('hood', '#9a6a4a', {T: '#efe6d2', item: 'gourd'}),
     ks: {id: 'gukja', n: '놋 국자', d: '떡 회복량 +50%.'},
     lines: [
       {
@@ -525,7 +524,6 @@ const NPCS = {
     col: '#3a5f9e',
     n: '도사 전우치',
     role: '떠돌이 도사',
-    look: () => JW_LOOK,
     ks: {id: 'buchae', n: '도술 부채', d: '전우치가 25% 더 자주 돕는다.'},
     lines: [
       {
@@ -560,7 +558,6 @@ const NPCS = {
     col: '#6a4a3a',
     n: '대장장이 무쇠',
     role: '명장',
-    look: () => lk('hood', '#5a4a3a', {T: '#3a3030', item: 'staff'}),
     ks: {id: 'mangchi', n: '작은 망치', d: '갈림길에 대장간이 꼭 나오고, 출정 10초 뒤 담금질 하나를 받는다.'},
     lines: [
       {r: {}, t: '…무기 가져와. 두드려 줄게. 갈림길에서 내 대장간 표시(鍛)를 보면 들러.'},
@@ -585,7 +582,6 @@ const NPCS = {
     col: '#7a2018',
     n: '무녀 할멈',
     role: '산통 점쟁이',
-    look: () => lk('gokkal', '#efe6d2', {T: '#c23b2a', item: 'bell'}),
     ks: {id: 'bangul', n: '방울 한 쌍', d: '출정마다 산통 흔들기 +2 · 물리기 +1.'},
     lines: [
       {r: {}, t: '산통 한번 흔들어 볼까? 쯧, 괘가 험하구나. 그래도 나가겠지. 다들 그래.'},
@@ -607,7 +603,6 @@ const NPCS = {
     col: '#2f6b5a',
     n: '성황신',
     role: '마을 지킴이',
-    look: () => lk('crown', '#2f6b5a', {T: '#e0b048', item: 'flag'}),
     ks: {id: 'ocheon', n: '오색 천', d: '성황당 기도 시간 −40% · 신내림 게이지 30으로 시작.'},
     lines: [
       {r: {}, t: '(서낭나무 가지가 바람도 없이 흔들린다) …이 마을을 지키는 자가 또 하나 늘었구나.'},
@@ -622,8 +617,6 @@ const NPCS = {
     col: '#2a6a6a',
     n: '패랭이 도깨비',
     role: '샛길 주인',
-    look: () => null,
-    spr: () => GNPC.dokkaebi,
     ks: {id: 'gamtu', n: '헌 감투', d: '도깨비 샛길이 막마다 열리고, 샛길에 내는 체력이 절반이 된다.'},
     appear: () => (meta.stats.dkIn || 0) > 0,
     lines: [
@@ -701,10 +694,16 @@ function openHub() {
   renderHub();
   show('hub');
 }
-/* 본부 식구 그림: 차림(look)이 있으면 퇴마사 도트, 따로 그린 도트(spr)가 있으면 그것(v17.5 패랭이 도깨비), 없으면 요괴 도깨비 */
-function npcPic(N) {
-  const L = N.look();
-  return big(L ? charSpr(L).n : N.spr ? N.spr().n : ESPR.dokkaebi.n, 4);
+/* 본부 식구 그림(v23.12): 두 장면을 옆으로 이은 한 장. 0.6초마다 바꾸는 것은 shell의 .duo가 맡는다. 점 하나가 2픽셀 */
+function npcPic(id) {
+  const [a, c] = [0, 1].map(f => npcArt(id, f).n),
+    o = document.createElement('canvas');
+  o.width = a.width * 2;
+  o.height = a.height;
+  const x = o.getContext('2d');
+  x.drawImage(a, 0, 0);
+  x.drawImage(c, a.width, 0);
+  return `<span class="duo" style="width:${a.width * 2}px"><img src="${big(o, 2)}" alt=""></span>`;
 }
 function renderHub(msg) {
   const h = meta.hub,
@@ -739,7 +738,7 @@ function renderHub(msg) {
       own = aff >= 1,
       eq = h.ks === N.ks.id,
       nw = npcHasNew(id);
-    const pic = `<img src="${npcPic(N)}" alt="">`;
+    const pic = npcPic(id);
     const d = document.createElement('div');
     d.className = 'npc' + (eq ? ' eq' : '');
     d.innerHTML = _t(
@@ -1378,7 +1377,7 @@ function renderStatus() {
         _t(
           '<div class="strow"><span class="ic"><img src="{p}" alt=""></span><div><p><b>{n}</b> <small>펫 Lv {lv}/10</small></p><p>{p2}</p></div>{p3}</div>',
           {
-            p: big(PSPR[pt.type].n, 2),
+            p: big(petPic(pt.type, pt.lv, 0).n, 2),
             n: Pp.n,
             lv: pt.lv,
             p2:

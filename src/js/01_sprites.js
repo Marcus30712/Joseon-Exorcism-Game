@@ -292,8 +292,8 @@ function big(c, s) {
 }
 
 /* --- character composer: hat + face + robe + held item, so every class tier has its own look ---
-   v23.0부터 퇴마사 91가지 차림은 04c_exorcists가 그린다(모자 EX_HAT · 물건 EX_ITEM). 여기 HATS·ITEMS·APRON은 이름표(look.b)가 없는 사람만 쓴다: 본부 식구·설화 인물·신.
-   퇴마사만 쓰던 모자와 물건도 남아 있지만 화면에 나오지 않는다 */
+   v23.0부터 퇴마사 91가지 차림은 04c_exorcists가 그린다(모자 EX_HAT · 물건 EX_ITEM). 여기 HATS·ITEMS·APRON은 이름표(look.b)가 없는 사람만 쓴다.
+   v23.12부터는 본부 식구·설화 인물·신도 저마다 따로 그려서(08t·08u) 이 옛 부품으로 그리는 이는 화면에 없다 */
 const HATS = {
   gat: ['...HHHH...', '...HHHH...', 'HHHHHHHHHH'],
   samo: ['...HHHH...', 'hH.HHHH.Hh', '...HHHH...'],

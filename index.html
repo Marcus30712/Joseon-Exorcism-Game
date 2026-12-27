@@ -43,6 +43,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #slots{display:flex;flex-wrap:wrap;gap:3px;max-width:45%}
 .slot{position:relative;width:24px;height:24px;background:rgba(10,8,14,.7);border:1px solid var(--line);display:grid;place-items:center}
 .slot img{width:16px;height:16px;image-rendering:pixelated}
+.slot.pet img{width:20px;height:20px;object-fit:contain}
 .slot b{position:absolute;right:1px;bottom:-1px;font:8px var(--f-pix);color:var(--gold)}
 .slot.evo{border-color:var(--gold)}
 .slot.cls{border-color:var(--red)}
@@ -151,11 +152,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .badge.job{background:#2f6b5a}
 .badge.god{background:#2f6b5a}
 .advcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+@media (min-width:900px){#petCards{grid-template-columns:repeat(3,1fr)}#petCards .adv{gap:6px;padding:16px 18px}}
 .adv{background:var(--hanji);color:var(--sumi);border:0;text-align:left;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 4px 0 #00000055;min-width:0}
 button.adv:hover{background:#fff6e2}
 .adv .top{display:flex;gap:14px;align-items:center}
 .adv .top img{width:96px;height:auto;image-rendering:pixelated;background:#2a2228;padding:6px}
 .adv b{font:32px var(--f-disp);font-weight:400}
+.adv .grow{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:flex-end;gap:5px 6px;background:#2a2228;padding:8px 6px 7px}
+.adv .grow em{flex:1 0 100%;text-align:center;font-style:normal;font-size:12.5px;line-height:1.3;color:#e0b048}
+.adv .grow span{display:grid;justify-items:center;gap:3px;min-width:0}
+.adv .grow img{max-width:100%;height:auto;image-rendering:pixelated}
+.adv .grow small{color:#cbb894;font-size:12px;line-height:1}
 .adv .sk{display:flex;gap:10px;align-items:center;font-size:15px;color:#7a2a1e}
 .adv .sk .seal{width:32px;height:32px;font-size:22px}
 .adv p{margin:0;font-size:14px;line-height:1.5;color:#4a3f38}
@@ -210,6 +217,7 @@ button.adv:hover{background:#fff6e2}
 .buildlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .buildlist .slot{width:34px;height:34px}
 .buildlist .slot img{width:24px;height:24px}
+.buildlist .slot.pet img{width:28px;height:28px}
 .buildlist .slot .si{width:26px;height:26px;line-height:26px;font-size:18px}
 .tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .tabs button{padding:8px 18px;background:var(--panel);border:1px solid var(--line);font:16px var(--f-disp)}
@@ -288,7 +296,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .sthead .bar.xp i{background:#5ab0d0}
 .strow{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:start;border-top:1px dashed #c9b998;padding-top:8px;min-width:0}
 .strow .ic{width:40px;height:40px;display:grid;place-items:center;background:#2a2228}
-.strow .ic img{width:32px;height:32px;image-rendering:pixelated}
+.strow .ic img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
 .strow .ic .seal{width:32px;height:32px;font-size:16px}
 .strow p{margin:0;font-size:12.5px;line-height:1.5;color:#3a302a}
 .strow b{font:17px var(--f-disp);font-weight:400}
@@ -303,8 +311,10 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .npcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
 .npc{background:var(--hanji);color:var(--sumi);display:flex;gap:10px;padding:10px;box-shadow:4px 4px 0 #00000055;min-width:0}
 .npc.eq{box-shadow:0 0 0 3px var(--gold),4px 4px 0 #00000055}
-.npc .pic{width:64px;flex:none;display:grid;place-items:center;background:#2a2228}
-.npc .pic img{width:56px;image-rendering:pixelated}
+.npc .pic{width:84px;flex:none;display:grid;place-items:center;background:#2a2228}
+.duo{display:block;overflow:hidden}
+.duo img{display:block;width:200%;max-width:none;height:auto;image-rendering:pixelated;animation:duo 1.2s step-end infinite}
+@keyframes duo{50%{transform:translateX(-50%)}}
 .npc .cm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .npc b{font:19px var(--f-disp);font-weight:400}
 .npc small{font-size:11px;color:#6b5f52}
@@ -344,7 +354,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .upg2{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .upg2 button{min-width:0 !important;padding:4px 8px !important;font:11px var(--f-pix) !important;background:#d9ccb0 !important;color:var(--sumi) !important}
 .upg2 button[aria-pressed="true"]{background:var(--red) !important;color:var(--hanji) !important}
-@media (prefers-reduced-motion:reduce){.achv{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}}
+@media (prefers-reduced-motion:reduce){.achv,.duo img{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}}
 /* ── v23.9 시작 화면 한 장 (움직임은 10c_tidy.js · 뒤의 한양의 밤은 12j_title_night.js) ── */
 #title{max-width:560px;gap:13px;padding-block:0}
 #overlay:has(#title:not([hidden])){padding-block:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px))}
@@ -726,7 +736,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
       </div>
     </div>
     <div class="oneline" id="fullBox" hidden><div class="ol"><span>완전판 · 제1막~제15막</span><em>코드가 확인되었습니다</em></div></div>
-    <div class="tfoot"><p class="coinline" id="titleCoins"></p><p class="ver" id="verTag">v23.11</p></div>
+    <div class="tfoot"><p class="coinline" id="titleCoins"></p><p class="ver" id="verTag">v23.12</p></div>
   </section>
 
   <section class="screen" id="prep" hidden>
@@ -1101,6 +1111,7 @@ Object.assign(I18N.zh,{"엉키는 아홉 목":"缠结的九颈","번지는 늪":
 Object.assign(I18N.zh,{});   // 88_scenes.json
 Object.assign(I18N.zh,{"퇴마사 고르기":"选择退魔师","해가 지면 요괴가 몰려온다.":"日落之后，妖怪蜂拥而至。","한양 저잣거리에서 압록강까지, 열다섯 막을 버텨라.":"从汉阳的集市到鸭绿江，撑过十五幕吧。","본부":"本部","완전판 코드 넣기":"输入完整版激活码","완전판 · 제1막~제15막":"完整版 · 第1幕～第15幕","코드가 확인되었습니다":"激活码已确认","업데이트 안내: 이제 퇴마사는 퇴마록 과업을 이뤄야 열립니다. 예전 저장에서 저절로 열렸던 퇴마사는 다시 잠그고, 이미 이룬 과업으로 열린 퇴마사는 그대로 두었습니다. 완전히 새로 하려면 설정 → 「저장」의 「저장 지우기」.":"更新说明：现在必须达成退魔录中的功绩才能解锁退魔师。旧存档中自动解锁的退魔师已重新锁定，凭已达成功绩解锁的退魔师保持不变。若想完全重新开始，请前往设置 →「存档」，点击「清除存档」。","저장 안내: 이 브라우저의 저장을 읽을 수 없고 백업도 없어 처음부터 시작합니다. 저장 코드를 복사해 둔 것이 있다면 설정 → 「저장」의 「저장 코드」에서 불러오세요.":"存档提示：无法读取此浏览器中的存档，也没有备份，将从头开始。如果之前复制过存档码，请在设置 →「存档」的「存档码」中导入。","기본|탭":"常规","화면|탭":"画面","저장|탭":"存档","앱|탭":"应用","놀이":"游戏","크기":"大小","효과":"效果","성능":"性能","작게":"小","크게":"大","흐리게":"淡","절약":"节能","자동":"自动","보이는 넓이와 맞는 범위는 그대로":"可视范围和受击范围不变","화면이 느려져 기본 크기로 돌렸습니다. 2배를 누르면 다시 켭니다":"画面变卡，已恢复默认大小。点「2倍」可重新开启","내 기술 효과":"我方技能特效","흐리게: 요괴 탄이 잘 보임":"淡：更易看清妖怪弹幕","지금 고화질 · 느려지면 절약":"当前高画质，变卡转节能","작을수록 넓게 보임":"越小视野越广","인터넷에 닿지 않아 받지 못했습니다":"无法连接网络，未能获取","느려져서 절약으로 도는 중":"画面变卡，正以节能模式运行","파일로 옮기기":"用文件转移","휴대폰을 바꾸거나 기록이 지워질까 걱정되면 받아 두세요":"要换手机，或担心记录丢失时，请先导出保存","내보내기":"导出","가져오기":"导入","글자로 옮기기":"用文字转移","파일을 못 쓸 때 글자 한 줄로 옮깁니다":"无法使用文件时，可用一行文字转移","진행과 설정은 이 브라우저에만 저장됩니다.":"进度与设置只保存在此浏览器中。","모든 진행을 지우고 처음부터 다시":"清除全部进度，从头开始","저장 지우기":"清除存档","이 코드의 진행(엽전 {coins}닢)으로 바꾸고 다시 시작합니다. 지금 진행은 설정 → 「저장」의 「불러오기 전으로」로 되돌릴 수 있습니다. 바꿀까요?":"将换成此存档码的进度（铜钱 {coins} 枚）并重新开始。当前进度可在设置 →「存档」中用「回到导入前」恢复。要换吗？","업데이트":"更新","지금 판":"当前版本","방법 보기":"查看方法","추가하기":"添加","앞으로는 그 아이콘으로 여세요. 사파리와 홈 화면 앱은 저장이 따로라, 옮길 때는 「저장」 탭의 「저장 내보내기」를 쓰세요.":"以后请用这个图标打开。Safari 与主屏幕应用的存档是分开的，转移时请使用「存档」标签页里的「导出存档」。","멈추거나 오류가 나면 이 기기에만 적어 둡니다. 바깥으로 보내지 않습니다":"游戏卡住或出错时，只会记录在本设备上，不会向外发送","<b>저장과 홈 화면 앱</b>: 진행은 이 브라우저에만 남는다. 휴대폰을 바꿀 때는 설정 → 「저장」의 「저장 내보내기」로 파일을 받아 새 기기에서 「저장 가져오기」. 설정 → 「앱」의 「홈 화면에 추가」에서 기기에 맞는 방법을 볼 수 있다(아이폰은 사파리에서). 홈 화면 앱은 인터넷 없이도 열린다.":"<b>存档与主屏幕应用</b>：进度只保存在此浏览器中。换手机时，在设置 →「存档」中用「导出存档」取得文件，再在新设备上「导入存档」。在设置 →「应用」的「添加到主屏幕」中可以查看适合本设备的方法（iPhone 请用 Safari）。主屏幕应用没有网络也能打开。","쓰러진 요괴는 <b>몸이나 물건</b>을 남기고 피를 흘린다. 보이기만 하는 그림이라 밟아도 아무 일이 없다. 보고 싶지 않으면 설정 → 「화면」에서 <b>「시체와 핏자국」</b>을 끈다.":"倒下的妖怪会留下<b>躯体或物件</b>，并流出血迹。这只是画面效果，踩到也不会有任何影响。不想看到的话，可在设置 →「画面」中关闭<b>「尸体与血迹」</b>。","길가의 무너진 집과 쓰러진 사람, 까마귀와 들개는 <b>그 막에서 있었던 일</b>을 보여 주는 그림이다. 밟고 지나갈 수 있고, 때릴 수도 맞을 수도 없다. 설정 → 「화면」에서 <b>「시체와 핏자국」</b>을 끄면 사라진다. 다만 <b>홀로 선 무너진 담과 기둥</b>은 나무나 바위처럼 길을 막고, 끄면 그 자리에 나무와 바위로 보인다.":"路旁倒塌的房屋、倒下的人，还有乌鸦和野狗，都是讲述<b>这一幕发生过什么</b>的画面。可以踩着走过去，既打不到它们，也不会被它们伤到。在设置 →「画面」中关闭<b>「尸体与血迹」</b>后就会消失。不过，<b>单独立着的残墙和断柱</b>会像树木、岩石一样挡路，关闭后，原处会显示为树木或岩石。","새 판이 나왔습니다: {ver}":"新版本已发布：{ver}","새 판을 받는 중…":"正在获取新版本…","확인하는 중…":"正在检查…","출정을 마치고 시작 화면에서 받을 수 있습니다":"结束本次出征后，可在开始画面更新","최신 판입니다":"已是最新版本","인터넷에 닿지 않아 확인하지 못했습니다":"无法连接网络，未能检查","이 주소에서는 확인할 수 없습니다 (플레이 사이트 주소로 열면 됩니다)":"此地址无法检查更新（请用游戏网站的地址打开）","새 판이 나오면 시작 화면에서 알려 줍니다. 저장은 그대로 남습니다":"有新版本时会在开始画面提示。存档保持不变","지금 받기":"立即更新","업데이트 확인":"检查更新","새 판이 아직 퍼지는 중입니다. 잠시 뒤 다시 열어 주세요":"新版本仍在同步中，请稍后重新打开","새 판으로 바뀌었습니다: {ver}. 저장은 그대로입니다":"已更新到新版本：{ver}。存档保持不变"});   // 89_title.json
 Object.assign(I18N.zh,{"액운이 없는 평범한 밤":"没有厄运的普通夜晚","아직 받지 못했다.":"尚未得到。","아직 닫혀 있다.":"尚未开启。","설화를 하나 고른다. 퇴마사와 시작 힘은 설화마다 정해져 있다.":"请选择一篇传说。每篇传说的退魔师与初始实力是固定的。","아직 열린 설화가 없다. 출정 중 관련 막에 나타나는 금빛 흔적을 조사해 설화 조각 3개를 모으면 열린다.":"尚未开启任何传说。出征时调查相关幕中出现的金色痕迹，集齐 3 张传说残页即可开启。","설화 출정에서 얻은 옷 빛깔. 모든 전직 차림의 옷 색이 바뀐다.":"传说出征中获得的配色，会改变所有转职装扮的衣服颜色。","고른 단계까지 모두 일어난다. 한 단계마다 엽전 +15%.":"所选等级及以下的效果全部生效。每级铜钱 +15%。","세 장까지 고른다.":"最多选三张。","과업을 이루면 패가 늘어난다.":"达成功绩后卦签会增加。","제10막을 한 번 깨면 흉괘를 얹을 수 있다.":"通关第10幕一次后即可加上凶卦。","나쁜 일만 일어난다. 세 장까지, 한 장마다 엽전 +15%.":"只会带来坏事。最多三张，每张铜钱 +15%。","지금 +{p}%":"当前 +{p}%","모두 빼기":"全部取消"});   // 90_prep.json
+Object.assign(I18N.zh,{"펫 레벨 4 · 6 · 8에 모습이 자란다":"灵兽 4、6、8 级时会长大变样"});   // 91_allies.json
 /* ======================= pixel sprite toolkit ======================= */
 const PAL = {
   k: '#1a1418',
@@ -1395,8 +1406,8 @@ function big(c, s) {
 }
 
 /* --- character composer: hat + face + robe + held item, so every class tier has its own look ---
-   v23.0부터 퇴마사 91가지 차림은 04c_exorcists가 그린다(모자 EX_HAT · 물건 EX_ITEM). 여기 HATS·ITEMS·APRON은 이름표(look.b)가 없는 사람만 쓴다: 본부 식구·설화 인물·신.
-   퇴마사만 쓰던 모자와 물건도 남아 있지만 화면에 나오지 않는다 */
+   v23.0부터 퇴마사 91가지 차림은 04c_exorcists가 그린다(모자 EX_HAT · 물건 EX_ITEM). 여기 HATS·ITEMS·APRON은 이름표(look.b)가 없는 사람만 쓴다.
+   v23.12부터는 본부 식구·설화 인물·신도 저마다 따로 그려서(08t·08u) 이 옛 부품으로 그리는 이는 화면에 없다 */
 const HATS = {
   gat: ['...HHHH...', '...HHHH...', 'HHHHHHHHHH'],
   samo: ['...HHHH...', 'hH.HHHH.Hh', '...HHHH...'],
@@ -3036,11 +3047,7 @@ for (const id in EN) {
   ESPR[id] = variants(mk(TPL[e.t], {...PAL, A: e.A, B: e.B || e.A, ...(e.pal || {})}));
 }
 const DOGAM_IDS = Object.keys(EN).filter(id => !EN[id].tale);
-const PSPR = {
-  tiger: variants(mk(TPL.tiger, {...PAL, A: '#d8862a', B: '#1a1418', k: '#1a1418', w: '#efe6d2'})),
-  bear: variants(mk(TPL.bear, {...PAL, A: '#5a3e2a', B: '#efe6d2', k: '#1a1418', w: '#2a1a12'})),
-  falcon: variants(mk(TPL.bird, {...PAL, A: '#8a8494', s: '#c8c4cc', k: '#e0b048', r: '#e0b048'}))
-};
+const PSPR = {}; // v23.12 그림은 08t_ally_art.js가 채운다
 const PETS = {
   tiger: {
     n: '범',
@@ -15337,7 +15344,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.11',
+const GAME_VER = 'v23.12',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
@@ -17284,7 +17291,6 @@ const GUIDE = {
     col: '#e0b048',
     at: [-14, 6],
     face: 1,
-    sc: 1.4, // v23.0 새 퇴마사의 키에 맞춤
     lines: {
       appear: ['길손, 이리 오시게', '방울 소리 들리는가?', '서낭님이 기다리시네'],
       near: ['돌 세 개 얹고 가시게', '서낭님께 빌어 보시게', '어서 오시게, 젊은이'],
@@ -17297,7 +17303,6 @@ const GUIDE = {
     col: '#c080ff',
     at: [30, 8],
     face: -1,
-    sc: 1.4,
     lines: {
       appear: ['퇴마사 나리, 여기요!', '괴이한 일이오!', '여보시오, 이리 좀 와 보시오!'],
       near: ['저기 {n}이 있소!', '해괴하오, 살펴 주시오', '아이고, 또 움직였소'],
@@ -17310,7 +17315,6 @@ const GUIDE = {
     col: '#5af0d0',
     at: [-22, 4],
     face: 1,
-    sc: 1.4,
     lines: {
       appear: ['어이, 퇴마사!', '이쪽이야, 이쪽!', '심심한데 놀다 가'],
       near: ['씨름 한 판 하고 갈래?', '내 길로 들어올 테냐?', '겁나면 지나가든가'],
@@ -17319,65 +17323,7 @@ const GUIDE = {
     }
   }
 };
-const GNPC = (() => {
-  const npc = (hat, L, item, over = {}) => {
-    const pal = {...PAL, H: L.H, h: L.h, A: L.A, T: L.T || L.A, L: L.L || '#1a1418', C: L.C || L.A, ...over};
-    const g = [...hat, ...FACE, ...BODY].map(r => ('.' + r + '.').split(''));
-    for (const [x, y, c] of item) g[y][x] = c;
-    return variants(
-      mk(
-        g.map(r => r.join('')),
-        pal
-      )
-    );
-  };
-  const pojol = [
-    '......rr....',
-    '.....rrrr...',
-    '....rrrr....',
-    '.....kk.....',
-    '..kkkkkkkk..',
-    '.kkkkkkkkkk.',
-    '....ssss....',
-    '....sksk....',
-    '....ssss....',
-    '...AAwwAA...',
-    '..wAAwwAAw..',
-    '..wAAwwAAw..',
-    '..sbbbbbbs..',
-    '...AAbbAA...',
-    '...AA..AA...',
-    '...BB..BB...',
-    '...kk..kk...'
-  ].map(r => r.split('')); // 사용자 사진 바탕: 전립·상모·쾌자·허리띠
-  for (const [x, y, c] of [
-    [10, 9, 'n'],
-    [10, 10, 'o'],
-    [10, 11, 'o'],
-    [10, 12, 'o'],
-    [10, 13, 'o']
-  ])
-    pojol[y][x] = c;
-  return {
-    halmi: npc(
-      ['..........', '...HHHH...', '..HHHHHHh.'],
-      {H: '#d8d4cc', h: '#c23b2a', A: '#e6dccb', T: '#7a5a8a', L: '#7a5a8a'},
-      [...col(11, 6, 12, 'n'), [10, 6, 'n']]
-    ),
-    pojol: variants(
-      mk(
-        pojol.map(r => r.join('')),
-        {...PAL, A: '#24284a', w: '#efe6d2', b: '#3a6fd0', B: '#1a1c30', r: '#d0281c'}
-      )
-    ),
-    dokkaebi: npc(
-      HATS.paraengi,
-      {H: '#a08850', h: '#6a5a30', A: '#4a5a48', T: '#8a7a50', L: '#2a1a14'},
-      [[10, 4, 'o'], [11, 4, 'o'], [10, 5, 'o'], [11, 5, 'n'], [10, 6, 'o'], [11, 6, 'o'], ...col(11, 7, 11, 'n')],
-      {s: '#a8d0b8', k: '#f0e060'}
-    )
-  };
-})();
+const GNPC = {}; // v23.12 그림은 08t_ally_art.js가 채운다
 const GICON = (() => {
   const I = {
     shrine: [
@@ -18684,7 +18630,7 @@ function spawnEnemy(id, x, y, opt = {}) {
     dot: 0,
     dotT: 0,
     dotTick: 0,
-    left: LEFT_FACING.has(d.t) && !newElite(id) && (!newMob(id) || !!opt.spr) // 이름만 빌린 분신은 예전대로
+    left: LEFT_FACING.has(d.t) && !newElite(id) && !newMob(id) // 새 그림은 모두 오른쪽을 본다. 이름만 빌린 분신도(v23.12)
   };
   Object.assign(e, opt);
   G.enemies.push(e);
@@ -20378,6 +20324,7 @@ function resolveWarn(w) {
 }
 function updSpirits(dt) {
   const P = G.P;
+  let men = 0;
   for (const s of G.spirits) {
     if (s.life !== undefined) {
       s.life -= dt;
@@ -20406,8 +20353,10 @@ function updSpirits(dt) {
     s.x += (dx / d) * Math.min(s.sp * dt, d);
     s.y += (dy / d) * Math.min(s.sp * dt, d);
     s.fx = dx > 0 ? 1 : -1;
+    if (allyMan(s)) manPlace(s, men++, tg, dx, d, dt); // 그림의 자리만(v23.12)
     if (tg && d < tg.r + 4 && (tg.hc['s' + s.id] || 0) < G.time) {
       tg.hc['s' + s.id] = G.time + 0.35;
+      s.hitT = G.time; // 그림에만 쓴다: 치는 장면(v23.12)
       if (s.dot) {
         (tg.dotSrc = s.src || (s.own !== 'temp' ? s.own : null) || tg.dotSrc), (tg.dot = Math.max(tg.dot || 0, s.dot));
         tg.dotT = 3;
@@ -20783,14 +20732,6 @@ const SKY = {
     t: '바람을 다스리는 신',
     col: '#bfe8ff',
     rgb: '191,232,255',
-    look: lk('crown', '#dfeef8', {
-      H: '#efe6d2',
-      h: '#8fd3ff',
-      T: '#8fd3ff',
-      L: '#3a6fd0',
-      item: 'fan',
-      aura: '#bfe8ff'
-    }),
     fx: [
       {id: 'gale', n: '순풍', d: '이동 속도 +35%'},
       {id: 'swift', n: '질풍', d: '투사체 속도 +40% · 범위 +15%'},
@@ -20802,7 +20743,6 @@ const SKY = {
     t: '비를 다스리는 신',
     col: '#7fb0ff',
     rgb: '127,176,255',
-    look: lk('jeongja', '#3a5f9e', {T: '#7fb0ff', L: '#efe6d2', C: '#efe6d2', item: 'gourd', aura: '#7fb0ff'}),
     fx: [
       {id: 'rain', n: '단비', d: '초당 체력 회복 +3'},
       {id: 'mire', n: '진창', d: '요괴 이동 속도 −30%'},
@@ -20814,14 +20754,6 @@ const SKY = {
     t: '구름을 다스리는 신',
     col: '#efe6d2',
     rgb: '239,230,210',
-    look: lk('hwagwan', '#efe6d2', {
-      H: '#efe6d2',
-      h: '#b0b8c8',
-      T: '#b0b8c8',
-      L: '#e0b048',
-      item: 'staff',
-      aura: '#ffffff'
-    }),
     fx: [
       {id: 'veil', n: '운무', d: '받는 피해 −25%'},
       {id: 'mist', n: '구름 장막', d: '재사용 대기 −20%'},
@@ -20915,36 +20847,32 @@ function updSky(dt) {
   if (k.fx === 'rain' && rand() < 0.4)
     particle(P.x + rnd(-W / 2, W / 2), P.y + rnd(-H / 2, H / 2), '#7fb0ff', 1, 6, 0.4);
 }
+/* 하늘 신령(v23.12): 제 구름을 타고 떠 있다. 내려오는 1.5초 동안 가호를 내리는 손짓(장면 2), 그 뒤로는 떠 있기(0·1) */
 function drawSky() {
   const g = G.skyGod;
   if (!g) return;
   const a = Math.min(1, g.t * 1.5),
-    god = SKY[g.k];
-  b.globalAlpha = a * 0.85;
-  b.fillStyle = '#efe6d2';
-  for (const [ox, oy, r] of [
-    [-7, 1, 5],
-    [0, 0, 7],
-    [7, 1, 5],
-    [-3, 3, 5],
-    [4, 3, 5]
-  ]) {
+    k = allyK(),
+    s = allyPic(g.k, g.t > 3 ? 2 : Math.sin(G.time * 8) > 0 ? 1 : 0),
+    x = g.x + (k - 1) * 20, // 커진 퇴마사와 겹치지 않게 그만큼 비켜 선다
+    y = g.y + 3 - (k - 1) * 24 + Math.sin(G.time * 2) * 1.5;
+  // 뒤의 빛: 가운데로 갈수록 밝은 둥치
+  b.fillStyle = SKY[g.k].col;
+  for (const r of [1, 0.8, 0.6]) {
+    b.globalAlpha = a * 0.09;
     b.beginPath();
-    b.ellipse(g.x + ox, g.y + oy, r, r * 0.55, 0, 0, TAU);
+    b.ellipse(x, y - s.hgt * 0.5 * k, 21 * r * k, 24 * r * k, 0, 0, TAU);
     b.fill();
   }
-  b.globalAlpha = a * 0.3;
-  b.fillStyle = god.col;
-  b.beginPath();
-  b.ellipse(g.x, g.y - 8, 10, 12, 0, 0, TAU);
-  b.fill();
-  b.globalAlpha = a;
-  drawSpr(charSpr(god.look), g.x, g.y - 1 + Math.sin(G.time * 2) * 1.5, g.x > G.P.x);
   b.globalAlpha = 1;
+  drawSpr(s, x, y, x > G.P.x, false, k, a);
 }
-const JW_LOOK = lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'});
-ESPR.jwclone = ESPR.jwshade = charSpr(JW_LOOK);
-const JW_BODY = {...JW_LOOK, b: 'seonbi', br: 1, n: 0}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸(설화의 보스와 본부 식구는 위의 옛 차림)
+const JW_BODY = {
+  ...lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'}),
+  b: 'seonbi',
+  br: 1,
+  n: 0
+}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸
 /* 설화 소품 도트(흔적·규칙 소품·장면 그림) */
 const PROP = {
   scroll: mk(
@@ -21014,12 +20942,12 @@ const PROP = {
 ICS.grain = PROP.grain;
 function artSpr(a) {
   if (!a) return null;
-  if (a === 'jw') return charSpr(JW_LOOK);
+  if (a === 'jw') return npcArt('jeonwoochi', 0).n;
   const [k, v] = a.split(':');
   if (k === 'en') return ESPR[v] ? ESPR[v].n : null;
   if (k === 'ch') return CHARS[v] ? charSpr(CHARS[v].look).n : null;
   if (k === 'prop') return PROP[v] || null;
-  if (k === 'npc') return NPC_LOOK[v] ? charSpr(NPC_LOOK[v]).n : null; // v22.0 판의금부사
+  if (k === 'npc') return ALLY_ART[v] ? allyPic(v, 0).n : null; // v22.0 판의금부사
   return null;
 }
 /* 이야기 장면 창: openScene(쪽 배열, 다 읽은 뒤 할 일) */
@@ -21171,8 +21099,13 @@ function pickPet(type) {
   toast(_t('{n}이(가) 따라나섰다', {n: PETS[type].n}), 'big');
   refreshSlots();
 }
+/* 펫의 pose(덤비는 자세의 남은 시간)·go(걷는 중)·vx(보는 쪽)·ox·oy(그림을 비켜 세운 만큼)는 그림에만 쓴다(v23.12). 규칙은 이 칸들을 읽지 않는다 */
+const petAct = (pt, t) => (pt.pose = Math.max(pt.pose || 0, t));
 function petJump(pt, x, y) {
   particle(pt.x, pt.y - 4, PETS[pt.type].col, 4, 30, 0.3);
+  pt.vx = x - pt.x || pt.vx;
+  petAct(pt, 0.35);
+  pt.ox = pt.oy = 0;
   pt.x = x;
   pt.y = y;
   pt.hold = 0.4;
@@ -21222,6 +21155,7 @@ const PETSK = {
       }
       snd(110, 0.3, 'sawtooth', 0.05);
       if (meta.set.shake) G.shake = Math.max(G.shake, 2);
+      petAct(pt, 0.6);
       return true;
     },
     u(pt) {
@@ -21286,6 +21220,7 @@ const PETSK = {
       if (!any) return false;
       G.fx.push({t: 'ring', x: pt.x, y: pt.y, r: R0, maxR: 6, col: '#efe6d2', life: 0.4, max: 0.4});
       snd(140, 0.3, 'triangle', 0.05);
+      petAct(pt, 0.6);
       return true;
     },
     u(pt) {
@@ -21293,6 +21228,7 @@ const PETSK = {
         k = big ? 4 : 3;
       toast(big ? _t('반달곰 · 대지진') : _t('반달곰 · 산 무너뜨리기'));
       if (big) G.petGuard = 5;
+      petAct(pt, k * 0.35 + 0.2);
       for (let i = 0; i < k; i++)
         qpush({
           t: i * 0.35,
@@ -21406,15 +21342,18 @@ function petUpd(dt) {
   const P = G.P;
   pt.ph += dt;
   pt.white = Math.max(0, pt.white - dt);
+  pt.pose = Math.max(0, (pt.pose || 0) - dt);
   const fy = pt.type === 'falcon';
   if (pt.hold > 0) pt.hold -= dt;
   else {
     const tx = P.x + (fy ? Math.cos(pt.ph * 1.5) * 22 : -14 * P.face),
       ty = P.y + (fy ? -18 + Math.sin(pt.ph * 1.5) * 8 : -1);
     pt.vx = tx - pt.x;
+    pt.go = Math.hypot(tx - pt.x, ty - pt.y) > 2;
     pt.x += (tx - pt.x) * Math.min(1, 4 * dt);
     pt.y += (ty - pt.y) * Math.min(1, 4 * dt);
   }
+  petPlace(pt, dt);
   pt.cdA -= dt;
   pt.cdH -= dt;
   pt.cdU -= dt;
@@ -21423,18 +21362,32 @@ function petUpd(dt) {
   if (pt.lv >= 2 && pt.cdH <= 0) pt.cdH = SK.h(pt) ? PET_CD.h : 1;
   if (pt.lv >= 4 && pt.cdU <= 0) pt.cdU = SK.u(pt) ? PET_CD.u : 1;
 }
+/* 커진 펫이 퇴마사 뒤에 가리지 않게, 곁에 있는 동안 그림만 비켜 세운다: 짐승은 옆으로, 매는 머리 위로. 덮친 동안에는 덮친 자리에 그대로 */
+function petPlace(pt, dt) {
+  const near = !(pt.hold > 0),
+    fy = pt.type === 'falcon',
+    dx = pt.x - G.P.x,
+    gap = 11 * heroK() + petPic(pt.type, pt.lv, 0).w * 0.5 * allyK() - Math.abs(dx),
+    x = near && !fy && gap > 0 && Math.abs(pt.y - G.P.y) < 24 ? (dx < 0 ? -gap : gap) : 0,
+    y = near && fy ? -10 * heroK() : 0,
+    q = Math.min(1, 9 * dt);
+  pt.ox = (pt.ox || 0) + (x - (pt.ox || 0)) * q;
+  pt.oy = (pt.oy || 0) + (y - (pt.oy || 0)) * q;
+}
+/* 펫(v23.12): 레벨 1·4·6·8의 모습. 덤비는 동안 장면 2, 걷는 동안 0·1, 서 있으면 0. 매는 늘 날갯짓한다. 백호 현신 동안에는 하얗게 깜빡인다 */
 function drawPet() {
   const pt = G.pet;
   if (!pt) return;
-  const s = PSPR[pt.type],
-    fy = pt.type === 'falcon';
-  const pk = entK();
-  if (fy) {
-    shadow(pt.x, pt.y + 14, 3 * pk);
-  } else shadow(pt.x, pt.y, 5 * pk);
-  const bob = fy ? Math.sin(pt.ph * 8) * 1.5 : Math.sin(pt.ph * 10) > 0 ? -1 : 0;
-  const flip = (pt.vx || 0) > 0;
-  drawSpr(s, pt.x, pt.y + bob, flip, pt.white > 0, pk);
+  const fy = pt.type === 'falcon',
+    f = pt.pose > 0 ? 2 : fy || pt.go ? allyStep(pt.ph) : 0,
+    s = petPic(pt.type, pt.lv, f),
+    pk = allyK(),
+    x = pt.x + (pt.ox || 0),
+    y = pt.y + (pt.oy || 0);
+  if (fy) shadow(x, pt.y + 14, s.w * 0.2 * pk);
+  else shadow(x, y, s.w * 0.36 * pk);
+  const white = pt.white > 0 && meta.set.flash && Math.floor(pt.white * 10) % 2 === 0;
+  drawSpr(s, x, y, (pt.vx || 0) < 0, white, pk);
   if (G.petGuard > 0) {
     const hk = heroU();
     b.strokeStyle = 'rgba(176,112,46,0.7)';
@@ -22884,8 +22837,7 @@ function eliteRage(e, dt, P) {
 
 /* ---- 전갈을 가져오는 판의금부사(이름 없는 가상 인물) ----
    판의금부사(判義禁府事): 의금부의 종1품 벼슬, 다른 관서 관원이 겸직. 출처: 한국민족문화대백과사전 「지의금부사」
-   https://encykorea.aks.ac.kr/Article/E0054332 (2026-11-23 확인). 붉은 관복·사모는 게임 속 묘사(품계별 복식 고증 아님) */
-const NPC_LOOK = {pangeumbu: lk('samo', '#a8322a', {T: '#e0b048', C: '#1a2b4a', item: 'book'})};
+   https://encykorea.aks.ac.kr/Article/E0054332 (2026-11-23 확인). 그림(붉은 단령·사모·학 흉배)은 08u */
 
 /* ---- 새 몸틀(코드 도트). 글자: A·B 요괴 색, k 검정, w 흰색, s 살빛, r 붉은색, y 금빛 ---- */
 Object.assign(TPL, {
@@ -30287,6 +30239,1861 @@ regMobArt([
   'heumwon',
   'seogeo'
 ]);
+/* ======================= v23.12 조력자의 그림 =======================
+   곁에서 돕는 이들: 산짐승 동무(레벨 1·4·6·8에 자란다) · 기술로 부르는 사람들 · 하늘 신령 · 안내인. 창에서 보는 이들은 08u에 있다.
+   장면은 0·1 걷기(떠 있기·서 있기), 2 치기(가호·손짓). 모두 오른쪽을 본다. 규칙은 하나도 건드리지 않는다.
+   그림의 근거와 각색: docs/superpowers/specs/2026-12-27-helpers-design.md §7
+   글자 그림(02b의 rows): 글자 하나가 도트 한 칸, 빈칸이나 줄바꿈에서 줄이 바뀐다. 02(PSPR)·06(GNPC)이 비워 둔 자리를 채우므로 그 뒤에 있어야 한다 */
+const ALLY_ART = {}, // 이름표 → {n: 장면 수, pic: 장면 → 그림}
+  ALLY_PICS = {};
+/* 그림 한 벌: n 장면 수, w·h 도트 크기(테두리 한 칸은 따로 붙는다), dy 통째로 내려 그리는 칸.
+   cx = 몸의 가운데 줄(테두리 칸까지 센 자리). 무기가 앞으로 길어도 몸이 제자리에 서고 돌아설 때 옆으로 튀지 않게, 모자란 쪽에 빈칸을 댄다.
+   fn(붓, 장면)이 테두리 색을 돌려준다.
+   퇴마사처럼 「검은 요괴용 밝은 테두리」는 두르지 않는다(동작에 따라 켜졌다 꺼졌다 하지 않게) */
+function ally(id, {n = 3, w, h, dy = 0, cx = 0}, fn) {
+  ALLY_ART[id] = {
+    n,
+    pic: f => {
+      const c = new BPX(w, h, 1, 0, dy),
+        line = fn(c, f),
+        g = c.g,
+        gap = cx ? Math.round(g.w - cx * 2) : 0;
+      if (gap) {
+        const q = new PX(g.w + Math.abs(gap), g.h);
+        g.m.forEach((v, i) => v && q.d((i % g.w) + Math.max(0, gap), Math.floor(i / g.w), v));
+        c.g = q;
+      }
+      return variants(c.paint(line), false);
+    }
+  };
+}
+const allyPic = (id, f) => ALLY_PICS[id + f] || (ALLY_PICS[id + f] = ALLY_ART[id].pic(f)); // 처음 쓸 때 만들어 기억한다
+const allyK = () => Math.min(1.5, entK()); // 「요괴와 물건 크기 2배」에서는 새 졸개처럼 1.5배까지
+const allyStep = t => (Math.sin(t * 14) > 0 ? 1 : 0); // 걸음의 두 장면: 0.22초마다 번갈아
+/* 산짐승 동무는 레벨 1·4·6·8에 모습이 자란다 */
+const petForm = lv => (lv >= 8 ? 4 : lv >= 6 ? 3 : lv >= 4 ? 2 : 1);
+const petPic = (type, lv, f) => allyPic(type + petForm(lv), f);
+/* 옛 표의 자리: 펫을 고르는 창과 도움말은 레벨 4의 모습, 안내인은 첫 장 */
+for (const t of ['tiger', 'bear', 'falcon'])
+  Object.defineProperty(PSPR, t, {configurable: true, enumerable: true, get: () => petPic(t, 4, 0)});
+for (const [k, id] of [
+  ['halmi', 'halmi'],
+  ['pojol', 'pojol'],
+  ['dokkaebi', 'dokkaebiG']
+])
+  Object.defineProperty(GNPC, k, {configurable: true, enumerable: true, get: () => allyPic(id, 0)});
+
+/* 사람의 살과 흔히 쓰는 빛깔: s·S 살, p 뺨, k 눈, h·H 머리, w·W 흰 옷, m 입 */
+// prettier-ignore
+const HP = {s: '#f0c096', S: '#cf9468', p: '#ee9a84', k: '#1b1620', h: '#241a1e', H: '#4a3a40', w: '#f4efe2', W: '#cdc3ac', m: '#a0382e'};
+
+/* 범: 민화 까치호랑이의 둥근 눈과 얼룩. 새끼 범(1) → 범(4) → 산군(6, 이마의 王 무늬와 등에 앉은 까치) → 백호(8, 흰 털과 푸른 불꽃) */
+// prettier-ignore
+(() => {
+  const T = {o: '#e08a30', O: '#a8561c', L: '#ffc268', w: '#fff4de', k: '#2a1816', e: '#ffe45a', p: '#e8786a', m: '#a82a2a'};
+  const B = {o: '#e6ecf8', O: '#93a3c4', L: '#ffffff', w: '#ffffff', k: '#2a3658', e: '#7af0ff', p: '#e89aa8', m: '#b83a4a', f: '#5ac8ff', F: '#c8f4ff'};
+  ally('tiger1', {w: 15, h: 12}, (c, f) => {
+    const P = T,
+      y = f === 1 ? 1 : 0;
+    if (f === 2) {
+      c.rows(0, 3, 'k......... ok........ .oo....... ..oLooLooo .Ookookook OOwwwwwwww Ow........ w.........', P);
+      c.rows(8, 8, 'OOooo ..Oww', P);
+    } else {
+      c.rows(0, 2 + y, 'ok. o.. ko. .oo', P);
+      c.rows(2, 5 + y, '.oLooLo kookook kookook Owwwwww', P);
+      c.rows(2, 9 + y, f ? '.Oo.Oo. .ww.ww.' : 'Oo.oOo.o ww.www.w', P);
+    }
+    c.rows(5, f === 2 ? 0 : y, 'oo.....oo kLo...oLk .oookooo. ooookoooo oeekokeeo oekokokeo owwwpwwwo ' + (f === 2 ? '.wkmmmkw. ..owwwo..' : '.owwkwwo. ..owwwo..'), P);
+    return '#1c0e0c';
+  });
+  /* 얼굴: 앞을 보는 둥근 얼굴 */
+  const face = (c, x, y, P, roar) => c.rows(x, y, '.oo....oo. okLo..oLko .oookkooo. koookkoook ooeekkeeoo ooekookeoo kowwppwwok ' + (roar ? '.owkkkkwo. ..wmmmmw.. ..owwwwo..' : '.owwkkwwo. ..owwwwo..'), P);
+  ally('tiger2', {w: 19, h: 15}, (c, f) => {
+    const P = T,
+      y = f === 1 ? 1 : 0;
+    if (f === 2) {
+      c.rows(0, 3, 'kk.......... .ko......... ..oo........ ..ooooooooo. .okoLkoLkooo Ookookookooo OOkookookooo OOOwwwwwwwww Ok.......... ww..........', P);
+      c.rows(10, 10, 'OOoooo. ..OOoww', P);
+      face(c, 9, 0, P, 1);
+    } else {
+      c.rows(0, 1 + y, '.ok. ok.. o... k... ok.. .oo.', P);
+      c.rows(1, 6 + y, '..ooooooooo okoLkoLkoLk okookookook Ookookookook OOowwwwwwoo', P);
+      c.rows(1, 11 + y, f ? '.OOo..OOo. ..Oo...Oo. ..ww...ww.' : 'OO.oo.OO.oo Ok.ok.Ok.ok ww.ww.ww.ww', P);
+      face(c, 9, y, P, 0);
+    }
+
+    return '#1c0e0c';
+  });
+  /* 산군과 백호의 큰 얼굴 */
+  const big = (c, x, y, P, roar) => c.rows(x, y, '.oo.....oo. okLo...oLko .ookkkkkoo. ooookkkoooo koookkkoook oooeekeeooo ooweekeewoo kowwpppwwok ' + (roar ? 'oowkmmmkwoo .owwmmmwwo. ..owwwwwo..' : 'oowwkkkwwoo .owwwwwwwo. ..oowwwoo..'), P);
+  const body = (c, x, y, f, P) => {
+    c.rows(x, y, '..ooooooooooo .okoLkoLkoLko ookookookooko ookookookooko Ookookookooko OOoowwwwwwwoo .OOwwwwwwwwo.', P);
+    c.rows(x, y + 7, f ? '..OOo...OOo.. ..Ook...Ook.. ..www...www..' : '.OO.oo.OO.oo. .Ok.ok.Ok.ok. .ww.ww.ww.ww.', P);
+  };
+  const leap = (c, x, y, P) => {
+    c.rows(x, y, 'kk............ .ko........... ..oo.......... ...oooooooooo. ..kLookLookLoo .ookookookookoo Ookookookookoo OOookookookooo OOOwwwwwwwwwww OOk........... www...........', P);
+    c.rows(x + 11, y + 9, 'OOooook. ..OOooow ....OOww', P);
+  };
+  ally('tiger3', {w: 22, h: 17}, (c, f) => {
+    const P = T,
+      y = f === 1 ? 1 : 0;
+    if (f === 2) {
+      leap(c, 0, 3, P);
+      big(c, 11, 0, P, 1);
+    } else {
+      c.rows(0, 2 + y, '.okk okk. oo.. kk.. ko.. .oo.', P);
+      body(c, 1, 6 + y, f, P);
+      big(c, 11, y, P, 0);
+      c.rows(3, 2 + y, '...kk.. .ekwkk. ..wwkbb ...k...', {k: '#1c1826', w: '#ffffff', b: '#4a7ad0', e: '#f0b030'});
+    }
+
+    return '#1c0e0c';
+  });
+  ally('tiger4', {w: 24, h: 19}, (c, f) => {
+    const P = B,
+      y = f === 1 ? 1 : 0;
+    if (f === 2) {
+      leap(c, 1, 4, P);
+      c.rows(0, 2, '.f. fFf .f.', P);
+      c.rows(5, 5, 'f..f..f fF.fF.f', P);
+      big(c, 12, 0, P, 1);
+    } else {
+      c.rows(0, 1 + y, f ? '.fF. fFf. .k.. okk. oo.. kk.. ko.. .oo.' : '..f. .fF. .k.. okk. oo.. kk.. ko.. .oo.', P);
+      body(c, 2, 8 + y, f, P);
+      c.rows(4, 5 + y, f ? '.f..f..f fF.fF.fF .F..F..F' : 'f..f..f. fF.fF.fF F..F..F.', P);
+      big(c, 12, 1 + y, P, 0);
+    }
+
+    return '#141c34';
+  });
+})();
+
+/* 반달곰: 온몸이 검고 가슴에 흰 반달. 새끼(1) → 반달곰(4) → 큰 반달곰(6, 일어섬) → 달을 진 곰(8, 등 뒤에 초승달, 가슴의 반달이 빛남) */
+// prettier-ignore
+(() => {
+  const B = {o: '#54424a', O: '#34262e', L: '#7e666c', n: '#c8a07a', N: '#94704c', k: '#0c080c', w: '#fff8e8', r: '#b83a3a', e: '#ffffff'};
+  const M = {...B, o: '#444468', O: '#2a2846', L: '#7672a8', n: '#c8b0a8', w: '#fff6c8', y: '#ffd95a', Y: '#fff6c8', e: '#ffe27a'};
+  ally('bear1', {w: 14, h: 14}, (c, f) => {
+    const P = B,
+      y = f === 1 ? 1 : 0;
+    c.rows(1, 4 + y, '...ooooo. ..ooooooo .oooooooo oooooooow Oooooooww OOooooow. OOOooooo.', P);
+    c.rows(1, 11 + y, f === 2 ? '.OOo..... .kO......' : f ? '.OOo.OOo. .kO..kO..' : 'OOo.oOOo. kO..kkO..', P);
+    if (f === 2) c.rows(9, 8, '.ooL oooL OOok', P);
+    c.rows(5, f === 2 ? 1 : y, '.oo...oo. oLo...oLo .ooooooo. ooooooooo oekoooeko okkonokko' + ' oonnknnoo .onnnnno. ' + (f === 2 ? '..nrrrn..' : '..nnknn..'), P);
+    return '#120c10';
+  });
+  ally('bear2', {w: 19, h: 17}, (c, f) => {
+    const P = B,
+      y = f === 1 ? 2 : 1;
+    if (f === 2) {
+      // 몸을 세워 앞발을 치켜든다
+      c.rows(2, 6, '...ooooooo.. ..ooooooooo. .oooooooooo. .ooowoowooo. ooooowwwooo. oooooowoooo. OooooooooooO OOoooooooooO OOOoooooooOO .OOO....OOO. .kkk....kkk.', P);
+      c.rows(12, 4, '.LoL. oooo. .ooo. .oo.. oo...', P);
+      c.rows(0, 7, '.oo ooo LoL', P);
+      c.rows(4, 0, '.oo...oo. oLo...oLo .ooooooo. ooooooooo oekoooeko okkonokko oonnknnoo ..nrrrn..', P);
+    } else {
+      c.rows(1, 5 + y, '..oooooooo.. .ooooooooooo oooooooooooo oooooooooooo Oooooooooooo OOoooooooooo OOOooooooooo', P);
+      c.rows(1, 12 + y, f ? '.OOOo...OOOo .OOo....OOo. .kkk....kkk.' : 'OOOo.oo.OOOo OOo..oo.OOo. kkk..kk.kkk.', P);
+      c.rows(9, 2 + y, '.oo...oo. oLo...oLo .ooooooo. ooooooooo oekoooeko okkonokko oonnknnoo .onnnnno. ..nnknn..', P);
+      c.rows(10, 11 + y, 'w...w .www.', P);
+    }
+
+    return '#120c10';
+  });
+  const HEAD = (c, x, y, P, roar, glow) => c.rows(x, y, '.ooo...ooo. oLLo...oLLo .ooooooooo. ooooooooooo ' + (glow ? 'ooeeoooeeoo ooekoookeoo' : 'ooekoooekoo ookkoookkoo') + ' ooonnnnnooo oonnkkknnoo ' + (roar ? '.onrkkkrno. ..nrrrrrn..' : '.onnnknnno. ..nnkkknn..'), P);
+  ally('bear3', {w: 22, h: 19}, (c, f) => {
+    const P = B,
+      y = f === 1 ? 1 : 0;
+    c.rows(4, 8 + y, '..oooooooooo.. .oooooooooooo. oooooooooooooo oowwooooooowwo' + ' oowwwwoowwwwoo ooowwwwwwwwooo ooooowwwwooooo Oooooooooooooo OOooooooooooOO .OOOoooooooOO.', P);
+    c.rows(4, 18, f === 1 ? 'kkkk......kkkk' : 'kkkkk....kkkkk', P);
+    if (f === 2) {
+      c.rows(16, 2, 'L.L.L ooooo ooooo .oooo .ooo. .ooo. ooo.. oo...', P);
+      c.rows(1, 2, 'L.L.L ooooo ooooo oooo. .ooo. .oooo ..ooo ...oo', P);
+    } else {
+      c.rows(1, 10 + y, '..ooo .oooo oooo. oooo. LoLo.', P);
+      c.rows(16, 10 + y, 'ooo.. oooo. .oooo .oooo .LoLo', P);
+    }
+    HEAD(c, 6, f === 2 ? 0 : y, P, f === 2);
+    return '#120c10';
+  });
+  ally('bear4', {w: 27, h: 23}, (c, f) => {
+    const P = M,
+      y = f === 1 ? 1 : 0;
+    // 등 뒤의 초승달: 두 뿔이 어깨 위로 솟는다
+    for (let j = 0; j < 24; j++)
+      for (let i = 0; i < 29; i++) {
+        const a = ((i - 14) / 13) ** 2 + ((j - 9 - y) / 12.5) ** 2,
+          b = ((i - 14) / 11.2) ** 2 + ((j - 4 - y) / 11.5) ** 2;
+        if (a <= 1 && b > 1) c.g.d(i, j, b < 1.28 ? '#fff6c8' : a > 0.86 ? '#e8b93a' : '#ffe27a');
+      }
+    c.rows(6, 12 + y, '..oooooooooo.. .oooooooooooo. oooooooooooooo ooyyooooooyyoo ooyYYyooyYYyoo oooyYYYYYYyooo ooooyyYYyyoooo Oooooooooooooo OOooooooooooOO .OOOoooooooOO.', P);
+    c.rows(6, 22, f === 1 ? 'kkkk......kkkk' : 'kkkkk....kkkkk', P);
+    if (f === 2) {
+      c.rows(18, 5, 'Y.Y.Y ooooo ooooo .oooo .ooo. .ooo. ooo.. oo...', P);
+      c.rows(3, 5, 'Y.Y.Y ooooo ooooo oooo. .ooo. .oooo ..ooo ...oo', P);
+    } else {
+      c.rows(3, 14 + y, '..ooo .oooo oooo. oooo. YoYo.', P);
+      c.rows(18, 14 + y, 'ooo.. oooo. .oooo .oooo .YoYo', P);
+    }
+    HEAD(c, 8, f === 2 ? 3 : 4 + y, P, f === 2, 1);
+    return '#141028';
+  });
+})();
+
+/* 해동청: 등은 검푸른 회색, 배는 흰 바탕에 검은 가로무늬, 눈 밑에 검은 줄. 초지니(1, 난 지 한 해 안 된 매, 갈색 깃) → 재지니(4, 한두 해, 다리에 붉은 끈) → 삼지니(6, 두세 해) → 천리 해동청(8, 푸른 매) */
+// prettier-ignore
+(() => {
+  const F = {o: '#6c788e', O: '#3e465c', L: '#9aa6ba', w: '#f6f0e2', b: '#4a4038', k: '#14121a', y: '#ffd23a', Y: '#e09a28', e: '#ffd23a', r: '#d83a2a', g: '#e8b030'};
+  const Y = {...F, o: '#a07446', O: '#644022', L: '#d09c68', w: '#f8e6c2', b: '#7a5230', r: '#d83a2a'};
+  const S = {...F, o: '#3a66bc', O: '#1e3676', L: '#74aaf4', w: '#f6fbff', b: '#36508c', f: '#7ad8ff', F: '#d8f8ff', r: '#ffd76a', g: '#ffd76a'};
+  const far = P => ({...P, o: P.O, L: P.O, O: pxMix(P.O, '#000000', 0.35), f: P.O, F: P.O});
+  /* 0 날개를 치켜듦 · 1 날개를 내림 · 2 내리꽂기(날개를 접음) */
+  ally('falcon1', {w: 15, h: 14}, (c, f) => {
+    const P = Y;
+    if (f === 2) {
+      c.rows(0, 0, 'OO........... OoOO......... .OoooO....... ..OooooO..... ...OooooLL... ....OooookeY. ....wbowwOoYy .....wbwww.y. ......bww.... .......r.r...', P);
+      return '#201612';
+    }
+    const W0 = 'O.O..... OOoO.... .OooO... .OoLoO.. ..OoLoO. ...OoooO',
+      W1 = '..OoooO. .OoLoO.. .OooO... OOoO.... O.O.....';
+    if (f === 0) c.rows(5, 0, W0, far(P));
+    else c.rows(5, 8, W1, far(P));
+    c.rows(0, 4, '........oLLo. .......ookeY. OOO..ooooOoYy .OOooooowww.y ..OOwbwbww... ....wwbww.... .....r.r.....', P);
+    if (f === 0) c.rows(2, 0, W0, P);
+    else c.rows(1, 7, W1, P);
+
+    return '#201612';
+  });
+  const body2 = '...........OOOO... ..........OoooooO. OO........Ooookey. OOOO...ooooowwOyYy .OOOooooooowwOw.y. ..OOOoowbwbwwww... ....OwwbwbwbwO.... ......wwbwbw...... .......yy.yy...... .......r...r......';
+  ally('falcon2', {w: 19, h: 17}, (c, f) => {
+    const P = F;
+    const W0 = 'O..O..O.... OO.OO.OO... .OOooOoO... .OOoooooO.. ..OooLooO.. ...OooLooO. ....OoooooO',
+      W1 = '...OoooooO. ..OooLooO.. .OoooLoO... .OOooooO... OO.OO.OO... O..O..O....';
+    if (f === 2) {
+      c.rows(0, 0, 'OO................ OOOO.............. .OOooOO........... ..OOoooOOO........ ...OOoooooOOO..... ....OOooooooooO... .....OOoooookey... ......OwbwwwwOyYy. .......bwbwwwOw.y. .......wbwbwww.... ........wbwbw..... .........yy.yy.... .........r...r....', P);
+      return '#14141c';
+    }
+    if (f === 0) c.rows(6, 0, W0, far(P));
+    else c.rows(6, 10, W1, far(P));
+    c.rows(0, 4, body2, P);
+    if (f === 0) c.rows(2, 0, W0, P);
+    else c.rows(1, 9, W1, P);
+
+    return '#14141c';
+  });
+  const body3 = '..............OOOOO..... .............OooooooO... .............OooookkeY.. OO..........oooowwOwYYy. OOOO.....oooooowwwOww.Yy .OOOOOoooooooowwwwOww... ..OOOOOooowbwbwbwwww.... ....OOOwwbwbwbwbwwO..... ......OwwbwbwbwbwO...... ........wwbwbwbw........ ..........yy..yy........ .........gyy.gyy........';
+  ally('falcon3', {w: 24, h: 21}, (c, f) => {
+    const P = F;
+    const W0 = 'O...O...O...... OO..OO..OO..... .OO.OOO.OOO.... .OOOOooOoOOO... ..OOOoooooooO.. ..OOooLooLooOO. ...OOooLooLooO. ....OOoooooooOO',
+      W1 = '....OOoooooooOO ...OOooLooLooO. ..OOooLooLooO.. ..OOOoooooOO... .OOOOoOoOOO.... .OO.OOO.OOO.... OO..OO..OO..... O...O...O......';
+    if (f === 2) {
+      c.rows(
+        0,
+        0,
+        'OO..................... OOOO................... .OOOOOO................ ..OOooOOOO............. ...OOoooOOOOO.......... ....OOooooooOOOO....... .....OOooLoooooooOO.... ......OOooLoooookkeY... .......OOoooowwwwOwYYy. ........wbwbwbwwwOww.Yy ........bwbwbwbwwOww... .........bwbwbwbwww.... ..........bwbwbwww..... ...........yyy.yyy..... ...........gy..gy......',
+        P
+      );
+      return '#14141c';
+    }
+    if (f === 0) c.rows(8, 0, W0, far(P));
+    else c.rows(8, 12, W1, far(P));
+    c.rows(0, 6, body3, P);
+    if (f === 0) c.rows(3, 0, W0, P);
+    else c.rows(2, 12, W1, P);
+
+    return '#14141c';
+  });
+  ally('falcon4', {w: 28, h: 24}, (c, f) => {
+    const P = S;
+    const W0 = 'f....f....f....... fO...fO...fO...... OOO..OOO..OOO..... .OOO.OOOO.OOOO.... .OOOOOooOOooOOO... ..OOOooooooooooO.. ..OOOoLooLooLooOO. ...OOooLooLooLooO. ....OOooooooooooOO',
+      W1 = '....OOooooooooooOO ...OOooLooLooLooO. ..OOOoLooLooLooO.. ..OOOooooooooOO... .OOOOOoOOoOOOO.... .OOO.OOOO.OOO..... OOO..OOO..OO...... fO...fO...f....... f....f............';
+    if (f === 2) {
+      c.rows(
+        0,
+        0,
+        'f......................... fOO....................... .fOOOO.................... ..fOOooOO................. ...OOooooOOO.............. ....OOooooooOOO........... .....OOooLooooooOOO....... ......OOooLooLoooookkeY... .......OOooLoowwwwwOwYYy.. ........OwbwbwbwwwwOww.Yy. ........wbwbwbwbwwwOww.... .........wbwbwbwbwwww..... ..........wbwbwbwww....... ............yyy.yyy....... ............gy..gy........',
+        P
+      );
+      c.rows(0, 6, 'F.f..... .f.F.... ...f.F.. .....f.F', P);
+      return '#0c1430';
+    }
+    if (f === 0) c.rows(9, 0, W0, far(P));
+    else c.rows(9, 14, W1, far(P));
+    c.rows(
+      0,
+      7,
+      '.................OOOOO..... ................OooooooO... f...............OooookkeY.. OOO............oooowwOwYYy. fOOOO.......oooooowwwOww.Yy .OOOOOOoooooooooowwwwOww... ..fOOOOOoooowbwbwbwwwww.... .....OOOOwwbwbwbwbwbwwO.... ........OwwbwbwbwbwbwO..... ..........wwbwbwbwbw....... ............yy...yy........ ...........gyy..gyy........',
+      P
+    );
+    if (f === 0) c.rows(3, 0, W0, P);
+    else c.rows(2, 14, W1, P);
+
+    return '#0c1430';
+  });
+})();
+
+/* 기술로 부르는 사람들: 걷기 둘과 치기 하나. 저마다 쓴 것·입은 것·든 것·선 모습이 다르다 */
+// prettier-ignore
+(() => {
+  /* 다리: 바지와 행전, 짚신. f = 0 두 발 모음 · 1 벌림 · 2 내디딤 */
+  const legs = (c, x, y, f, P) => c.rows(x, y, f === 2 ? 'aaa..aaa. bb....bbb gg.....gg' : f ? '.aa.aaa. .bb..bb. .gg..gg.' : '.aaaaaa. .bb.bbb. .gg.ggg.', P);
+  /* 역졸: 검은 벙거지(하배라 장식이 없다), 흰 옷에 검은 더그레, 붉은 전대, 육모 방망이 */
+  ally('yeokjol', {w: 24, h: 18, cx: 8}, (c, f) => {
+    const P = {...HP, o: '#2c2834', O: '#1a1722', L: '#565066', r: '#c8402e', R: '#8a261c', a: '#f4efe2', b: '#cdc3ac', g: '#b8985a', c: '#a8482a', C: '#6e2a18', D: '#d87848'},
+      y = f === 1 ? 1 : 0,
+      d = f === 2 ? 1 : 0;
+    legs(c, 3 + d, 15, f, P);
+    c.rows(1 + d, 8 + y, '..wwooooww... .wwwoLoooww.. .wwoooooooww. .wwoLoooooow. .ssRrrrrrR... ...ooooooo... ...ooo.oooo..', P);
+    c.rows(4 + d, 0 + y, '..LooO... .LoooOO.. .LoooOO.. .OOOOOO..', P);
+    c.rows(1 + d, 3 + y, '.LLOOOOOOOLL. ooooooooooooo', P);
+    c.rows(4 + d, 5 + y, 'hssssss. hssksks. hSssssps .ssSSSs.', P);
+    if (f === 2) {
+      c.rows(12, 8, 'ww.... wwwss. ..wsss', P);
+      c.g.l(18, 11, 21, 14, '#a8482a', 2);
+      c.g.l(18, 10, 22, 14, '#d87848');
+      c.rows(16, 9, 'ss ss', P);
+    } else {
+      const Y = y;
+      c.g.l(13, 11 + Y, 17, 3 + Y, P.c, 2);
+      c.g.l(13, 10 + Y, 16, 4 + Y, P.D);
+      c.g.d(17, 2 + Y, P.D);
+      c.rows(11, 10 + Y, '.ss .ss', P);
+    }
+
+    return '#120e16';
+  });
+  /* 수군: 붉은 상모 전립, 쪽빛 더그레, 노란 전대, 긴 창 */
+  ally('navy', {w: 27, h: 21, cx: 9}, (c, f) => {
+    const P = {...HP, o: '#2f62ac', O: '#1c3c74', L: '#5c94dc', r: '#e04a34', R: '#a02a1e', y: '#f0c050', Y: '#b07c28', t: '#2a2632', T: '#544c60', a: '#f4efe2', b: '#cdc3ac', g: '#2a2430', i: '#eef2fa', I: '#9aa6ba', u: '#8a5630', U: '#5a3418'},
+      y = f === 1 ? 1 : 0,
+      d = f === 2 ? 2 : 0;
+    if (f !== 2) {
+      c.g.r(17, 6 + y, 1, 16 - y, P.u);
+      c.g.r(18, 6 + y, 1, 16 - y, P.U);
+      c.rows(15, 0 + y, '..i. .iiI .iiI .iiI .iiI ..I. .rrR .r.R', P);
+    }
+    legs(c, 4 + d, 18, f, P);
+    c.rows(2 + d, 11 + y, '..wwooooww... .wwwoLoooww.. .wwoooooooww. .wwoLoooooow. .ssYyyyyyY... ...ooooooo... ...ooO.Oooo..', P);
+    c.rows(1 + d, 0 + y, '...rrr...... .rRRrrr..... rR..rTttt... r...TTtttt.. ....yyyyyy.. ..TTTttttttt. .tttttttttttt', P);
+    c.rows(5 + d, 7 + y, 'hssssss. hssksks. hSssssps .ssSSSs.', P);
+    if (f === 2) {
+      c.g.r(6, 15, 15, 1, P.u);
+      c.g.r(6, 16, 15, 1, P.U);
+      c.rows(20, 13, 'r.... rriii riiiii rrIII r....', P);
+      c.rows(13, 14, 'ss ss', P);
+      c.rows(7, 14, 'ss ss', P);
+    } else c.rows(14, 13 + y, 'ww. wss .ss', P);
+
+    return '#0e1220';
+  });
+  /* 홍의 의병: 붉은 옷, 상투에 흰 머리띠, 환도 */
+  ally('uibyeong', {w: 24, h: 21, dy: 2, cx: 8}, (c, f) => {
+    const P = {...HP, o: '#d23c30', O: '#8e201c', L: '#f27058', a: '#d23c30', b: '#f4efe2', g: '#2a2430', e: '#f2f6ff', E: '#9aa8c0', y: '#f0c050', v: '#3a2a30'},
+      y = f === 1 ? 1 : 0,
+      d = f === 2 ? 2 : 0;
+    c.rows(1 + d, 15, f === 2 ? 'oooo...oooo.. OOo.....ooo.. .bb......bb.. .gg......ggg.' : f ? '..ooo..ooo... ..bbb..bbb... ..ggg..ggg...' : '..oooooooo... ...bbb.bbb... ...ggg.ggg...', P);
+    c.rows(1 + d, 8 + y, '..ooowwooo... .ooooowoooo.. .oLoooowooooo oooooooowoooo oOvvvvvvvO... .ooooooooo... .oLoooOooLo..', P);
+    c.rows(1 + d, 0 + y, '.....hhh..... .....hHh..... ......r...... ....hhhhh.... ...hhHhhhh... w..wwwwwwww.. ww.hssssss... .w.hssksks... w..hSssssps.. ....ssSSSs...', P);
+    if (f === 2) {
+      c.rows(12 + d, 9, 'oo.. ooss .oss', P);
+      c.g.l(17, 12, 24, 15, P.e);
+      c.g.l(17, 13, 24, 16, P.E);
+      c.g.d(16, 11, P.y);
+      c.g.d(17, 14, P.y);
+      c.g.d(16, 12, P.y);
+      c.g.d(16, 13, P.y);
+    } else {
+      c.g.l(15, 12 + y, 20, 2 + y, P.e);
+      c.g.l(16, 12 + y, 21, 3 + y, P.E);
+      c.rows(13, 9 + y, 'yyyy ssy. ss..', P);
+    }
+
+    return '#1a0c0e';
+  });
+  /* 객주 짐꾼: 지게에 쌀섬과 봇짐을 머리보다 높이 얹고, 흰 수건과 지겟작대기 */
+  ally('porter', {w: 23, h: 20, cx: 12}, (c, f) => {
+    const P = {...HP, o: '#a07a4c', O: '#6a4a2a', L: '#cba672', a: '#f4efe2', b: '#cdc3ac', g: '#b8985a', u: '#8a5630', U: '#4c2c16', n: '#e2c47e', N: '#a98640', M: '#6f5424', B: '#4a7ac0', D: '#2c4c86', l: '#8ab4ec'},
+      y = f === 1 ? 1 : 0,
+      d = f === 2 ? 1 : 0,
+      Y = y + (f === 2 ? 1 : 0);
+    // 짐: 쌀섬 둘, 그 위에 쪽빛 봇짐
+    c.rows(0 + d, 0 + Y, '....DBBD.... ..DBlBBBBD.. ..DBBlBBBD.. .MnnNnnNnnM. MnnnNnnNnnnM MnnnNnnNnnnM .MnnNnnNnnM. .MnnNnnNnnM. MnnnNnnNnnnM MnnnNnnNnnnM .MnnNnnNnnM.', P);
+    c.g.l(4 + d, 11 + Y, 2 + d, 18, P.u, 2);
+    c.g.l(1 + d, 11 + Y, 9 + d, 11 + Y, P.U);
+    legs(c, 7 + d, 17, f, P);
+    c.rows(6 + d, 11 + y, '.wwoowoow.. wwoooowoow. wwoLooooow. .woooooooo. .oUUUUUUo.. ..oooooo...', P);
+    c.rows(8 + d, 3 + y, '..www... .wwwwww. wwWWWWWw wwhsssss ..hsksks ..Sssssp ...sSSSs', P);
+    if (f === 2) {
+      c.rows(16, 11, 'ww. wss .ss', P);
+      c.g.l(15, 16, 22, 8, P.u);
+      c.g.l(16, 16, 23, 8, P.U);
+      c.g.d(21, 7, P.u);
+      c.g.d(23, 9, P.u);
+    } else {
+      c.g.r(18, 8 + y, 1, 13 - y, P.u);
+      c.g.r(19, 8 + y, 1, 13 - y, P.U);
+      c.g.d(17, 7 + y, P.u);
+      c.g.d(20, 7 + y, P.U);
+      c.g.d(17, 6 + y, P.u);
+      c.g.d(20, 6 + y, P.U);
+      c.rows(15, 12 + y, 'ww. wss .ss', P);
+    }
+
+    return '#1a100a';
+  });
+  /* 보부상의 머리: 목화 송이 단 패랭이와 얼굴. 수레를 끄는 이도 같은 사람이다 */
+  const PED = {...HP, o: '#6f8a58', O: '#445a34', L: '#9ab882', a: '#f4efe2', b: '#cdc3ac', g: '#b8985a', n: '#dcc07e', N: '#a4823e', c: '#ffffff', C: '#cfd4de', B: '#c8504a', D: '#8a2c2c', l: '#ec8a7c', y: '#f0c050', u: '#8a5630', U: '#5a3418', i: '#dfe6f0', I: '#8a94a6'};
+  const pedHead = (c, x, y, P) => {
+    c.rows(x, y, '.....nnnn...... ....nnnnNn..... ....nnnnNn..... .cc.nnnnNn.cc.. ccccOOOOOOcccc. cCcNnnnnnnNCcC. .NNNNNNNNNNNNN.', P);
+    c.rows(x + 4, y + 6, 'hssssss. hssksks. hSssssps .ssmmss.', P);
+  };
+  /* 보부상: 목화 송이 단 패랭이, 등에 큰 보따리, 쇠 달린 물미장 */
+  ally('peddler', {w: 23, h: 19, cx: 10}, (c, f) => {
+    const P = PED,
+      y = f === 1 ? 1 : 0,
+      d = f === 2 ? 1 : 0;
+    // 등의 보따리
+    c.rows(0 + d, 7 + y, '..DD.... .DlBBD.. DlBBBBD. DBBBBBD. DBByBBD. DBBBBBD. .DBBBD.. ..DDD...', P);
+    legs(c, 5 + d, 16, f, P);
+    c.rows(4 + d, 9 + y, '.wwoooow... wwoLooow... wwoooooow.. ssoLooooo.. .oDDDDDDo.. .ooooooo... .ooo.ooo...', P);
+    pedHead(c, 1 + d, y, P);
+    if (f === 2) {
+      c.rows(13, 9, 'ww. wss .ss', P);
+      c.g.l(8, 15, 22, 9, P.u);
+      c.g.l(8, 16, 22, 10, P.U);
+      c.g.r(21, 9, 2, 2, P.i);
+      c.g.d(23, 8, P.i);
+      c.g.d(23, 9, P.I);
+    } else {
+      c.g.r(17, 4 + y, 1, 13, P.u);
+      c.g.r(18, 4 + y, 1, 13, P.U);
+      c.g.r(17, 17 + y > 19 ? 17 : 17 + y, 2, 2, P.i);
+      c.g.r(17, 3 + y, 2, 1, P.i);
+      c.rows(13, 10 + y, 'ww.. wwss ..ss', P);
+    }
+
+    return '#15120c';
+  });
+  /* 장돌림 수레: 보부상이 채를 잡고 끈다. 등짐과 물미장은 수레에 실었다. 바퀴살이 도는 두 장면 */
+  ally('cart', {n: 2, w: 41, h: 22}, (c, f) => {
+    const P = {...PED, Y: '#ffd860', r: '#c8402e', R: '#8a261c', q: '#4a7ac0', Q: '#2c4c86', h: '#241a1e', j: '#8ab4ec'};
+    c.rows(
+      1,
+      0,
+      `...QqqQ...........
+..QjqqqQ...nnnn...
+..QqqqqQ..nNnnNn..
+.nnQQQQnnnnnnnnnn.
+nNnnnNnnnNnnNnnNnn
+nnnnnnnnnrrrrrrrrr
+nNnnnNnnNrYrrrrYrr
+nnnnnnnnnrrrrrrrrr
+.NNnNNnNNRRRRRRRRR`,
+      P
+    );
+    c.g.l(3, 10, 15, 2, '#8a5630');
+    c.g.r(14, 1, 2, 2, '#dfe6f0');
+    c.g.r(1, 10, 22, 1, '#a87044');
+    c.g.r(1, 11, 22, 2, '#6e4426');
+    c.g.l(23, 11, 34, 14, '#a87044');
+    c.g.l(23, 12, 34, 15, '#5a3418');
+    c.g.e(12, 17, 5, 5, '#3a2416');
+    c.g.e(12, 17, 4, 4, '#a87044');
+    c.g.e(12, 17, 3, 3, '#2a1a10');
+    if (f) {
+      c.g.r(12, 13, 1, 9, '#c89058');
+      c.g.r(8, 17, 9, 1, '#c89058');
+    } else {
+      c.g.l(9, 14, 15, 20, '#c89058');
+      c.g.l(15, 14, 9, 20, '#c89058');
+    }
+    c.g.r(11, 16, 3, 3, '#8a5630');
+    c.g.d(12, 17, '#e8b878');
+    legs(c, 29, 19, f ? 2 : 1, P);
+    c.rows(28, 12, '.wwoooow.. wwoLooow.. sswooooo.. ssoLooooo. ..oDDDDDo ..ooooooo ..ooo.ooo', P);
+    pedHead(c, 27, 3, P);
+    return '#15120c';
+  });
+})();
+
+/* 하늘 신령 셋(풍백·우사·운사): 단군 이야기에 이름만 전하고 정해진 모습은 없다 → 모습은 게임 속 각색.
+   떠 있기 둘과 가호를 내리는 손짓 하나 */
+// prettier-ignore
+(() => {
+  const rep = (s, o) => {
+    const R = s.trim().split(/\s+/);
+    for (const k in o) R[k] = o[k];
+    return R.join(' ');
+  };
+  /* 풍백: 바람을 탄 흰 수염의 신. 깃부채 하나로 바람을 일으킨다. 발밑은 소용돌이 바람 */
+  const PB = {...HP, o: '#7cc4ea', O: '#3f7fb4', L: '#c4ecff', f: '#e8f8ff', F: '#9ad0ea', w: '#ffffff', W: '#c8d6e2', y: '#ffd86a', Y: '#b88428', r: '#e0503a', c: '#f2fbff', C: '#8cc4e4', B: '#4f8ab8'};
+  const PBody = `........ww...ww............
+........wWw.wWw............
+.........wWwwW.............
+.........BByyBBBB..........
+........wBBBBBBBBB.........
+.......wwwsWWssWWs.........
+......wwwwssksskss.........
+.....wwwwwSsssssps.........
+....wwwwwwwwwwwwws.........
+..wwwwwwoowwwwwwo..........
+.wwWwwoooooowwwooo.........
+..ww.oooooooowoooooo.......
+....ooooLooooooooooo.......
+ff.ooooLoooooooooOO........
+fffoooooooooooo.OO.........
+.ffFoooooyyyyyyo...........
+..FfffooooLoooooo..........
+ff.FFfooooLooooooo.........
+fffffoooooLoooLoooo........
+.fFFooooooooooLooooO.......
+..FooooooooooooooooOO......
+...OOOoooooOOoooooOO.......`;
+  const PB2 = {
+    9: '.wwwwwwwoowwwwwwo..........',
+    10: 'wwWww.oooooowwwooo.........',
+    11: '.ww..oooooooowoooooo.......',
+    13: '.f.ooooLoooooooooOO........',
+    14: 'fffoooooooooooo.OO.........',
+    15: 'fffFoooooyyyyyyo...........',
+    16: '.FFfffooooLoooooo..........',
+    17: '...FFfooooLooooooo.........',
+    18: 'fffffoooooLoooLoooo........',
+    19: 'ffFFooooooooooLooooO.......'
+  };
+  const fan = (c, x, y, P) => c.rows(x, y, '....w.w... ..w.www.w. .wwwWwWww. wwWwWwWwWw .wWwWwWwww wwwWwWwWw. ..wwWwWww. ...wyyyw.. ....rr.... ....yr.... ....rr....', P);
+  const wind = (c, y, f, P) =>
+    c.rows(
+      2,
+      y,
+      f
+        ? '...cccccccccccccccccc.. ..cCCCCCCCCCCCCCCCCCcc. .ccccccccccccccccCCCCc. ...BCCCCCCCCCCCcccccc.. ....ccCCCCCCCCcccc..... .....cccccccCCCCc...... .......BCCCccccc....... .........cCCCc......... ..........ccc..........'
+        : '..cccccccccccccccccc... .cCCCCCCCCCCCCCCCCCccc. ..cccccccccccccccCCCCc. ....BCCCCCCCCCCccccccc. ...ccCCCCCCCCcccc...... ....cccccccCCCCCc...... ........BCCCcccc....... ........cCCCc.......... .........ccc...........',
+      P
+    );
+  ally('pung', {w: 33, h: 34, dy: 1, cx: 13.5}, (c, f) => {
+    const P = PB,
+      y = f === 1 ? 1 : 0;
+    wind(c, 24, f === 1, P);
+    c.rows(1, 1 + y, f === 1 ? rep(PBody, PB2) : PBody, P);
+    if (f === 2) {
+      c.rows(18, 7, '.....oo ...oooo ..ooooO .ooooO. oooOO..', P);
+      c.rows(24, 5, 'ss ss', P);
+      fan(c, 21, -1, P);
+      c.rows(23, 12, '..cccc... .c....c.. ....c..c. .....cc..', P);
+      c.rows(22, 17, '.ccccc... c.....c.. ...cc.c.. ....cc...', P);
+    } else {
+      c.rows(19, 12 + y, 'oo... oOss. .Osss ...s.', P);
+      fan(c, 20, 2 + y, P);
+    }
+
+    return '#123048';
+  });
+  /* 우사: 삿갓과 도롱이 차림. 호리병을 기울이면 비가 온다. 발밑은 먹구름 */
+  const US = {...HP, o: '#3668c4', O: '#1e3e86', L: '#6ea0f4', n: '#dcb466', N: '#a07832', M: '#6c4c1e', y: '#ffd86a', g: '#f0a040', G: '#a85e1c', q: '#ffe0a8', r: '#d8402e', b: '#8fdcff', v: '#e6f8ff', c: '#8a96b8', C: '#5c688e', D: '#3c4668', x: '#c0cae4'};
+  const UBody = `...........nn..............
+.........nnnnNn............
+.......nnnnnnNNnn..........
+.....nnnnnnnnnNNnnn........
+...nnnnnnnnnnnnNNnnnnn.....
+..NNNNNNNNNNNNNNNNNNNNN....
+........hssssssh...........
+........hssksskh...........
+........hShhhhhp...........
+.........shsshs............
+......nNnohhhhonNn.........
+....nNnNnoohhoonNnNn.......
+...nNnNnNoooooonNnNnN......
+..nNnNnNooLoooooNnNnN......
+..NnNnNnoooooooooNnN.......
+..nNnNnoooooooooo.N........
+...N.N.oyyyyyyyyo..........
+......oooooLoooooo.........
+......ooooLoooLoooo........
+.....oooooLoooLooooo.......
+.....OooooooooooooOO.......
+......OOoooOOoooOOO........`;
+  const gourd = (c, x, y, P, down) => c.rows(x, y, down ? '.ggggG. gqggggG gggggGG .gggGG. ...g... ..gqG.. ..gGG.. ...M...' : '...M... ..rrr.. ..gqG.. ..gGG.. ...g... .ggggG. gqggggG gggggGG .gggGG.', P);
+  const cloud = (c, y, f, P) =>
+    c.rows(1, y, f ? '...xxcc....xxxcc....... .xxxccccc.xxccccccc.... xxccccccccccccccccccc.. cccCccccCCccccCccccccC. .CCCCccCCCCCCCCCCcCCC.. ...DDDDD..DDDDDD.DD....' : '....xxxcc...xxcc....... ..xxccccccxxcccccc..... .xxcccccccccccccccccc.. xccccCccccCCccccCccccC. CCCcCCCCccCCCCCCCCCCC.. ..DDDDDD.DDDDD..DDDD...', P);
+  ally('usa', {w: 31, h: 35, cx: 13.5}, (c, f) => {
+    const P = US,
+      y = f === 1 ? 1 : 0;
+    cloud(c, 24, f === 1, P);
+    c.rows(1, 1 + y, UBody, P);
+    for (const [i, j] of [
+      [
+        [4, 29],
+        [9, 31],
+        [14, 29],
+        [19, 31]
+      ],
+      [
+        [5, 31],
+        [10, 29],
+        [15, 31],
+        [20, 29]
+      ],
+      [
+        [3, 29],
+        [7, 31],
+        [11, 29],
+        [15, 31],
+        [19, 29],
+        [22, 31]
+      ]
+    ][f])
+      c.g
+        .d(i + 1, j + 1, P.v)
+        .d(i + 1, j + 2, P.b)
+        .d(i, j + 3, P.b);
+    if (f === 2) {
+      c.rows(18, 8, '.....ss ....oss ...ooo. ..oooO. .oooO.. oooO...', P);
+      gourd(c, 22, 1, P, 1);
+      for (let j = 0; j < 15; j++) {
+        c.g.d(26, 10 + j, j % 3 === 1 ? P.v : P.b);
+        if (j > 3) c.g.d(j % 2 ? 25 : 27, 10 + j, P.b);
+        if (j > 9) c.g.d(j % 2 ? 28 : 24, 10 + j, P.v);
+      }
+    } else {
+      gourd(c, 20, 7 + y, P);
+      c.rows(18, 13 + y, 'oo.. ooss .oss', P);
+    }
+
+    return '#0c1836';
+  });
+  /* 운사: 흰 구름을 두른 신. 머리 위로 넘어가는 천의(범종의 비천이 두른 천)와 손 위의 구름 */
+  const UN = {...HP, o: '#f6f0fa', O: '#b4a4d4', L: '#ffffff', f: '#ffc8dc', F: '#e08cb4', y: '#ffd86a', Y: '#b88428', v: '#a884dc', V: '#7454ac', r: '#e0405a', c: '#ffffff', C: '#d4dcf4', D: '#a4b0d8', x: '#ffffff'};
+  const NBody = `..........y.y.y............
+.........yyYrYyy...........
+.........hhhhhhhh..........
+.........hhHhhhhh..........
+........hhsssssshh.........
+........hhssksskhh.........
+........hhSssssph..........
+........hhssrrss.h.........
+.......hh.ssSSs............
+......hh.oovvvoo...........
+.....hh.oooovoooo..........
+......ooooovovooooo........
+.....oooLooovoooLooo.......
+....oooLoooooooooLooo......
+....OoooOoooooooOoooO......
+.....OO.vvvvvvvv.OO........
+.......oooovVoooo..........
+......ooooovVooooo.........
+......oooLovVoLoooo........
+.....ooooLovVooLoooo.......
+.....OoooooooooooooO.......
+......OOOoooOOoooOO........`;
+  ally('unsa', {w: 29, h: 33, dy: 2, cx: 13}, (c, f) => {
+    const P = UN,
+      y = f === 1 ? 1 : 0;
+    // 머리 위로 넘어가는 천의
+    const pts = [
+      [3, 20],
+      [1, 15],
+      [1, 8],
+      [5, 2],
+      [12.5, -1.5],
+      [20, 2],
+      [24, 8],
+      [24, 15],
+      [22, 20]
+    ];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [a, b] = pts[i],
+        [p, q] = pts[i + 1];
+      c.g.l(a + 1, b + 3 + y, p + 1, q + 3 + y, P.F, 2);
+      c.g.l(a + 1, b + 3 + y, p + 1, q + 3 + y, P.f);
+    }
+    c.rows(0, 18 + y, f === 1 ? '..fF. .ffF. ffF.. fF...' : '...fF ..ffF .ffF. .fF..', P);
+    c.rows(22, 18 + y, f === 1 ? 'fF... ffF.. .ffF. ..fF.' : '.fF.. .ffF. ..ffF ...fF', P);
+    c.rows(1, 24, f === 1 ? '...cccc...ccccc........ .cccccccccccccccccc..... ccccccCccccccCcccccccc. cCCccCCCccCCCcccCCccCC. .CCDDCCCCDDCCCCDDCCCC.. ...DD....DDD...DDD.....' : '....cccc...cccc........ ..cccccccccccccccc..... .cccccCcccccCccccccccc. ccCCcCCCccCCCCccCCccCC. CCCDDCCCCDDCCCDDCCCCC.. ..DDD...DDDD...DDD.....', P);
+    c.rows(1, 2 + y, NBody, P);
+    if (f === 2) {
+      c.rows(18, 8, '....ss ...oss ..ooo. .oooO. .ooO.. ooO...', P);
+      c.rows(4, 8, 'ss.... sso... .ooo.. .Oooo. ..Oooo ...ooo', P);
+      c.rows(21, 3, '..cc.. .cccc. cccccC CCCCCD', P);
+      c.rows(0, 3, '..cc.. .cccc. cccccC CCCCCD', P);
+    } else {
+      c.rows(18, 14 + y, 'ss sss', P);
+      c.rows(18, 9 + y, '..cc.. .cccc. cccccC .CCCD.', P);
+    }
+
+    return '#2a2050';
+  });
+})();
+
+/* 안내인 셋: 서기 둘과 손짓 하나. 포졸은 사용자 사진 바탕의 전립·붉은 상모·쾌자·허리띠를 그대로 지킨다. 도깨비에게 뿔은 없다 */
+// prettier-ignore
+(() => {
+  /* 할미: 굽은 등, 흰 쪽머리에 붉은 비녀, 지팡이, 허리에 두른 행주치마 */
+  ally('halmi', {w: 19, h: 19, cx: 8.5}, (c, f) => {
+    const P = {...HP, v: '#ece8f2', V: '#b4aec6', o: '#e6d2b4', O: '#b0946c', L: '#fff4dc', u: '#8a62a8', U: '#5c3c7c', t: '#a884c4', r: '#e0402e', w: '#fbf6ea', W: '#d2c6ae', n: '#8a5630', N: '#5a3418', g: '#2a2430'},
+      y = f === 1 ? 1 : 0;
+    c.rows(
+      1,
+      1 + y,
+      `......vvvvv...
+.....vvvvvvv..
+.VV.vvvvvvvs..
+rvvVvvsssssss.
+rvvVvsskssks..
+.VV..SssssSp..
+......ssrrs...
+..oooOwwoo....
+.oooooowooo...
+.oLoooowoooo..
+.oooooooooo...
+..uuwwwwwuu...
+..uuwwwwwuu...
+.uutwwwwwutu..
+.uutwWwwWutu..
+.UUUuUUUuUUU..
+...gg...gg....`,
+      P
+    );
+    if (f === 2) {
+      c.rows(12, 5, '..ss s.s. ', P);
+      c.rows(11, 6, '....ss ...oss ..ooo. .ooO.. ooO...', P);
+      c.g.r(4, 9, 1, 10, P.n);
+      c.rows(2, 11, '.sso ssoo ooo.', P);
+      c.g.r(3, 9, 3, 1, P.n);
+    } else {
+      c.rows(11, 9 + y, 'oo... ooss. .Oss.', P);
+      c.g.r(15, 7 + y, 1, 12 - y, P.n);
+      c.g.r(16, 8 + y, 1, 11 - y, P.N);
+      c.g.r(14, 7 + y, 2, 1, P.n);
+      c.g.d(13, 8 + y, P.n);
+    }
+
+    return '#1a1220';
+  });
+  /* 포졸: 전립과 붉은 상모, 짙은 남빛 쾌자, 흰 소매, 푸른 허리띠, 육모 방망이 */
+  ally('pojol', {w: 21, h: 22, cx: 9.5}, (c, f) => {
+    const P = {...HP, o: '#2c3264', O: '#1a1e40', L: '#4c56a0', r: '#e6382a', R: '#a01e18', b: '#3f7fe0', B: '#2450a0', t: '#2a2632', T: '#5a5268', y: '#f0c050', a: '#f4efe2', e: '#cdc3ac', g: '#2a2430', c: '#a8562e', C: '#6e2f18', D: '#d88a50'},
+      y = f === 1 ? 1 : 0;
+    c.rows(
+      1,
+      0 + y,
+      `....rrrr......
+..rrRrrrr.....
+.rR..rTttt....
+.R...TTtttt...
+.....yyyyyy...
+..TTTtttttttt.
+.ttttttttttttt
+....hssssss...
+....hssksks...
+....hSssssps..
+.....ssSSSs...
+...aaoowwoaa..
+..aaaooowooaa.
+..aaeoLowooea.
+..sseooowooss.
+...ybbbbbbby..
+....BoobbooB..
+...oooobooooo.
+...oLoo.ooLoo.
+....aaa.aaa...
+....ggg.ggg...`,
+      P
+    );
+    if (f === 2) {
+      c.rows(13, 9, '....ss ..asss .aaas. aaa... aa....', P);
+      c.rows(2, 14, '.. .. ..', P);
+      c.g.l(3, 17, 1, 10, P.c, 2);
+      c.g.l(3, 16, 1, 11, P.D);
+      c.rows(2, 14, 'ss ss', P);
+    } else {
+      c.g.l(15, 15 + y, 18, 6 + y, P.c, 2);
+      c.g.l(15, 14 + y, 17, 7 + y, P.D);
+      c.g.d(16, 16 + y, P.r);
+      c.g.d(16, 17 + y, P.r);
+      c.rows(13, 12 + y, 'aa. ass .ss', P);
+    }
+
+    return '#0e1024';
+  });
+  /* 패랭이 도깨비: 쑥빛 살, 노란 눈, 큰 입, 헌 패랭이, 등에 짊어진 짐과 울퉁불퉁한 방망이 */
+  ally('dokkaebiG', {w: 23, h: 21, cx: 11.5}, (c, f) => {
+    const P = {
+        ...HP,
+        s: '#a4d8bc',
+        S: '#5f9c80',
+        p: '#f0a878',
+        e: '#fff07a',
+        k: '#1a2018',
+        n: '#dcbc78',
+        N: '#a07c3c',
+        M: '#6c5024',
+        r: '#c8402e',
+        R: '#8a261c',
+        y: '#e8b848',
+        h: '#2a2230',
+        o: '#7a5a8a',
+        O: '#4e3660',
+        L: '#a884bc',
+        w: '#ffffff',
+        m: '#8a2620',
+        c: '#a8642e',
+        C: '#6e3c18',
+        D: '#e09a54',
+        B: '#4a7ac0',
+        V: '#2c4c86',
+        q: '#8ab4ec',
+        g: '#5f9c80'
+      },
+      y = f === 1 ? 1 : 0;
+    c.rows(0, 8 + y, '.VVVV.. VBqBBV. BqBBBBV BBBBBBV BBBBBBV VBBBBVV .VVVVV.', P);
+    c.rows(
+      3,
+      0 + y,
+      `....nnnnn.......
+...nnnnnNn......
+...nnnnnNn......
+...rrrrrRR......
+nnnnnnnnnNnnnn..
+.NNNNNNNNNNNNNN.
+.hhhsssssssh....
+..hhkkksskkk....
+.hhhsekssekS....
+..hhsssSSssp....
+.hhhhsssssshh...
+..hhhwmmmwhh....
+...hhhhhhhhh....
+..oohhhhhhoo....
+.oooohhhhoooo...
+.oLoooooooOoo...
+..OyyyyyyyyO....
+..ooooo.ooooo...
+..sss.....sss...
+.gsss....gsss...`,
+      P
+    );
+    if (f === 2) {
+      c.rows(15, 9, '....ss ...sss ..sss. .sss.. ss....', P);
+      c.rows(14, 0, '...DDD. ..DcccD DccCccc cccccC. .cCcc.. ..cc...', P);
+      c.g.l(19, 6, 20, 9, P.c, 2);
+    } else {
+      c.rows(14, 13 + y, 'oo... oss.. .sss.', P);
+      c.g.l(17, 16 + y, 19, 8 + y, P.c, 2);
+      c.rows(17, 3 + y, '.DDD. DcccC DcCcc ccccC cCccC .ccC.', P);
+    }
+
+    return '#10180e';
+  });
+})();
+/* ======================= v23.12 창에서 보는 이들의 그림 =======================
+   본부 식구 다섯과 판의금부사(두 장면씩), 그리고 『전우치전』 설화의 요괴 둘. 붓과 꺼내 쓰는 법은 08t에 있다.
+   분신은 보스 그림 표(BOSS_ART), 도술 그림자는 졸개 그림 표(MOB_ART)에 넣어 그리기·도감·분신술이 다른 요괴와 같은 길을 탄다 */
+/* 본부 식구 한 사람. 패랭이 도깨비는 샛길의 안내인과 같은 이다 */
+const npcArt = (id, f) => allyPic(id === 'dokkaebi' ? 'dokkaebiG' : id, f);
+
+/* 본부 식구와 판의금부사: 창에서만 보는 큰 그림. 저마다 두 장면(숨쉬기와 손짓) */
+// prettier-ignore
+(() => {
+  /* 주모 순덕: 얹은머리에 붉은 댕기, 짧은 저고리, 앞을 치켜 여민 치마, 놋 국자와 김 나는 가마솥 */
+  ally('jumo', {n: 2, w: 31, h: 29}, (c, f) => {
+    const P = {...HP, H: '#54424c', y: '#f4cc64', Y: '#c08a30', L: '#ffe9a8', r: '#d8382c', R: '#8e1f1c', w: '#fbf6ea', W: '#cfc4ae', u: '#3c5a9c', U: '#26386a', t: '#6484c8', c: '#3a3844', C: '#5e5c6c', K: '#22202a', n: '#e8b848', N: '#9a6a1c', f: '#ff8a2a', F: '#ffd860', g: '#2a2430', q: '#ffffff', Q: '#d8d2c8'};
+    c.rows(
+      0,
+      1,
+      `......hhhhhhh......
+....hhHhhhhHhhh....
+...hhHhhhhhhhHhh...
+...hHhhhrrrhhhHh...
+...hhhhrrRrhhhhh...
+....hhssssssshh....
+....hssssssssshr...
+....hsskssskssrr...
+....hpssssssspsR...
+.....sssmmmsss.r...
+......sssssss......
+.....yywSSSwyy.....
+...yyyyywwwyyyyy...
+..yyyyyyrwyyyyyyy..
+..yyLyyrrryyyyLyyy.
+..yyyyyrrYYyyyyyyy.
+..yyyUuuruuuuUYyyy.
+..ww.UuuruuuuuU....
+..ss.utuuuuuutu....
+..ssuuutuuuutuuu...
+....uuuutuuutuuuu..
+...uuuuuutuuuuuuU..
+...uutuuuutuuutuU..
+...UuutuuwwwuuuUU..
+....UUuuwwWwwUUU...
+......wwwWwww......
+......www.www......
+.....ggg...ggg.....`,
+      P
+    );
+    // 가마솥과 김, 불
+    c.rows(
+      17,
+      20,
+      `....CCCC.....
+..CCccccCC...
+.ccccccccccc.
+KKKKKKKKKKKKK
+.cCccccccccc.
+.ccCcccccccK.
+..cccccccKK..
+..fFfFfFff...
+...fFFFFf....`,
+      P
+    );
+    c.rows(20, f ? 10 : 11, f ? '.q... qq..q .q..q ..qq. ..q.. .q...' : '..q.. .q..q .qq.q ..qq. .q... ..q..', {q: 'rgba(255,255,255,0.75)'});
+    if (f) {
+      c.rows(14, 13, '..yyy. ...yyy ....ww ....ss', P);
+      c.g.l(20, 16, 24, 21, P.n, 1);
+      c.g.l(21, 16, 25, 21, P.N, 1);
+    } else {
+      c.rows(14, 12, '..yyy. ...yyw ....ss ....s.', P);
+      c.g.l(20, 15, 22, 5, P.n, 1);
+      c.g.l(21, 15, 23, 5, P.N, 1);
+      c.rows(20, 1, '.nnn. nFnnN nnnnN .nNN.', P);
+    }
+
+    return '#1a1014';
+  });
+  /* 대장장이 무쇠: 상투에 수건, 텁수룩한 수염, 맨팔에 가죽 앞치마, 쇠메와 모루 */
+  ally('daejang', {n: 2, w: 33, h: 30}, (c, f) => {
+    const P = {...HP, s: '#d89a6c', S: '#a8683e', L: '#f0bc90', p: '#c86a50', w: '#efe6d2', W: '#b8ac94', a: '#7a4a28', A: '#4e2c16', B: '#a06a3e', o: '#5a5668', O: '#3a3646', g: '#1e1a24', i: '#c4ccd8', I: '#7e889a', J: '#4c5466', u: '#8a5630', U: '#5a3418', f: '#ff7a20', F: '#ffd84a', q: '#fff6c0', c: '#6a4a2e'};
+    c.rows(
+      0,
+      2,
+      `.........hhh..........
+.........hHh..........
+......wwwwwwww........
+.....wwWwwwwwww.......
+.....hhsssssshh.......
+.....hkkssskkss.......
+.....hsskssksss.......
+.....hsssSSssps.......
+.....hhhhhhhhhh.......
+......hhhmmhhh........
+......hhhhhhhh........
+....sssLhhhhsss.......
+..ssssaassssaassss....
+.sssLsaaaaaaaasLsss...
+.ssss.aaBaaaaa.ssss...
+.sSss.aaaaaaaa.sSss...
+.sss..aBaaaaaa..sss...
+.sss.oaaaaaaaao.......
+.ssS.oAAAAAAAAo.......
+..ss.oaaaaaaaao.......
+..SS.oaaBaaaaao.......
+....ooaaaaaaaaoo......
+....oooaaaaaaooo......
+....ooooo..ooooo......
+....oOooo..oooOo......
+....ooooo..ooooo......
+....ggggg..ggggg......
+...gggggg..gggggg.....`,
+      P
+    );
+    // 모루와 달군 쇠
+    c.rows(
+      19,
+      21,
+      `...fFFFff...
+iiiiiiiiiiii
+.IIiiiiiiII.
+...IIIIII...
+....JIIJ....
+...cJJJJc...
+..cccccccc..
+..cucccucc..
+..cccccccc..`,
+      P
+    );
+    if (f) {
+      // 내리침
+      c.rows(15, 14, 'ssss.. .sssss ...sss', P);
+      c.g.l(20, 16, 25, 17, P.u, 2);
+      c.rows(24, 14, 'IIIi IiiI IiiI IIII IIII', P);
+      for (const [x, y, k] of [
+        [21, 13, 'q'],
+        [19, 17, 'F'],
+        [30, 12, 'F'],
+        [31, 16, 'q'],
+        [29, 10, 'f'],
+        [22, 10, 'f'],
+        [18, 13, 'f'],
+        [32, 19, 'F']
+      ])
+        c.g.d(x + 1, y + 1, P[k]);
+    } else {
+      c.rows(15, 9, '....ss ...sss ..sss. .sss.. sss...', P);
+      c.g.l(20, 10, 24, 4, P.u, 2);
+      c.rows(21, 0, '.IIIII. IiiiiiI IiiiiiI JIIIIIJ .JJJJJ.', P);
+    }
+
+    return '#140c0c';
+  });
+  /* 무녀 할멈: 흰 고깔과 장삼, 붉은 띠, 방울 한 쌍, 산통과 산가지 */
+  ally('halmeom', {n: 2, w: 31, h: 29}, (c, f) => {
+    const P = {...HP, s: '#e8b890', S: '#b88058', w: '#ffffff', W: '#d4cadc', Q: '#a89cba', v: '#dcd8e4', V: '#a8a4b8', r: '#e0382c', R: '#94201c', y: '#ffd23a', Y: '#b8801c', b: '#3a78d8', G: '#3f9a5a', n: '#c08848', N: '#7a4a20', g: '#2a2430', l: '#fff6c0', d: '#34509c', q: '#6484cc'};
+    c.rows(
+      1,
+      0,
+      `...........ww........
+..........wwww.......
+.........wwwWww......
+........wwwwWwww.....
+.......wwwwwWWwww....
+......wwwwwwwWWwww...
+.....wwwwwwwwwWWwww..
+....WWWWWWWWWWWWWWWW.
+.....vvssssssssvv....
+.....vsSSssssSSsv....
+....vvsskkssskssv....
+....vvspsssssspsv....
+....v.ssSrrrrSss.....
+.......sSsssSss......
+......wwwSSSwww......
+....wwdddwwwdddww....
+...wwwdddrwwdddwww...
+...wwWdqddrwdqdWww...
+..wwwWddddwrdddWwww..
+..wwWWddddwwrddWWww..
+..wwW.ddddwwwrd.....
+..WWW.rrrrrrrrrr.....
+......dddwrrwddd.....
+.....dddqwrrwqddd....
+.....ddddwrrwdddd....
+....wwdddwrRwdddww...
+....wwWddwrRwddWww...
+....WWWWWWRRWWWWWW...
+......ggg....ggg.....`,
+      P
+    );
+    for (const [x, y, k, m] of [
+      [5, 5, '#e0384a', '#ffb0b8'],
+      [14, 5, '#ffd23a', '#fff2b0'],
+      [9, 2, '#4a90e0', '#c8e4ff'],
+      [10, 6, '#f08cb8', '#ffd8ea']
+    ]) {
+      c.g.r(x + 1, y + 1, 2, 2, k);
+      c.g.d(x + 1, y + 1, m);
+      c.g.d(x, y + 2, k).d(x + 3, y + 1, k);
+    }
+    // 산통: 산가지 꽂힌 통
+    c.rows(
+      0,
+      19,
+      `.l.l.l.
+.lNlNl.
+.l.l.l.
+nnnnnnn
+nNrrrNn
+nNrrrNn
+nNNNNNn
+nNNNNNn
+NNNNNNN`,
+      P
+    );
+    const B = (x, y) => {
+      for (const [i, j] of [
+        [0, 2],
+        [2, 0],
+        [4, 2],
+        [1, 4],
+        [3, 4],
+        [2, 7]
+      ])
+        c.rows(x + i, y + j, 'yy yY', P);
+      c.g.r(x + 3, y + 9, 1, 3, P.R);
+      c.g.r(x + 4, y + 9, 1, 3, P.r);
+    };
+    if (f) {
+      c.rows(18, 14, '..ww.. ..www. ..wWw. ...ss.', P);
+      B(21, 1);
+      c.rows(18, 12, '...ss ..wss .www. www..', P);
+      for (const [x, y] of [
+        [20, 3],
+        [28, 2],
+        [29, 7],
+        [19, 8]
+      ])
+        c.g.d(x + 1, y, P.l);
+      c.g.l(25, 13, 27, 18, P.b);
+      c.g.l(26, 13, 29, 17, P.G);
+    } else {
+      B(21, 6);
+      c.rows(17, 17, 'www... wwwss. .WWsss', P);
+      c.g.l(25, 19, 24, 25, P.b);
+      c.g.l(26, 19, 27, 25, P.G);
+      c.g.l(25, 19, 26, 26, P.r);
+    }
+
+    return '#1c1428';
+  });
+})();
+
+// prettier-ignore
+(() => {
+  /* 성황신: 서낭나무에 깃든 신. 나뭇가지 관에 오색 천, 나무껍질 살결, 발밑의 돌무더기 */
+  ally('seonghwang', {n: 2, w: 33, h: 32}, (c, f) => {
+    const P = {
+      ...HP,
+      s: '#c8a478',
+      S: '#8e6a44',
+      L: '#e8caa0',
+      v: '#eef4ec',
+      V: '#aebcae',
+      o: '#2f7a5e',
+      O: '#1c4c3c',
+      l: '#58a884',
+      y: '#f0c050',
+      Y: '#a8782c',
+      n: '#7a5232',
+      N: '#4c3018',
+      M: '#a27448',
+      G: '#4fae5a',
+      H: '#2c7a3e',
+      J: '#90dc80',
+      r: '#e0382c',
+      b: '#3a78d8',
+      q: '#ffd23a',
+      w: '#ffffff',
+      g: '#5fbf6a',
+      x: '#9aa0ac',
+      X: '#666c7a',
+      z: '#c8ced8',
+      e: '#fff6a0'
+    };
+    const R = (x, y, col, n, d) => {
+      for (let j = 0; j < n; j++) c.g.d(x + 1 + ((j + (f ? 3 : 0)) % 6 < 3 ? 0 : d), y + 1 + j, col);
+    };
+    // 가지와 잎
+    c.rows(
+      2,
+      0,
+      `..GJ.....GJJG.....JG....
+.GGJG..GJGGGGJG..GJGG...
+.HGGG.GGGGHGGGGG.GGGH...
+..nHGGGHGGNGGHGGGHGn....
+...nnHGGn.nn.nGGHnn.....
+..n..nnn..nn..nnn..n....
+......nnn.nn.nnn........
+.......nnnnnnnn.........
+........nMnnMn..........`,
+      P
+    );
+    // 얼굴과 긴 수염
+    c.rows(
+      6,
+      9,
+      `..ssssssssss..
+.sLsssssssssS.
+.svvssssssvvS.
+.sskksssskksS.
+.ssekssssekSS.
+..sssSSSSssS..
+..vvvvvvvvvv..
+.vvvvmmmmvvvv.
+.vvVvvvvvvVvv.
+..vvVvvvvVvv..
+...vvVvvVvv...
+....vvVVvv....
+.....vvvv.....`,
+      P
+    );
+    // 몸: 초록 옷과 금빛 깃
+    c.rows(
+      1,
+      18,
+      `....ooo........ooo.....
+...ooooo......ooooo....
+..oolooyo....oyoolooo..
+.oolooooyo..oyooooloo..
+.oolooooyyooyyoooolo...
+.ooo.ooooyyyyoooo.ooo..
+.sss.ooooooooooooo.....
+..ss.oloooooooolo......
+.....yyyyyyyyyyyy......
+....oolooooooolooo.....
+....oolooooooolooo.....
+...OOOOOOOOOOOOOOOO....`,
+      P
+    );
+    // 돌무더기
+    c.rows(
+      0,
+      29,
+      `...zxx..zxx...zxx..zx....
+.zxxxX.zxxxX.zxxxX.zxxX..
+zxxxxXzxxxxxXzxxxxXxxxxX.`,
+      P
+    );
+    // 오색 천
+    R(3, 6, P.r, 10, -1);
+    R(6, 7, P.q, 7, -1);
+    R(19, 7, P.b, 8, 1);
+    R(22, 6, P.w, 10, 1);
+    R(24, 4, P.g, 8, 1);
+    R(1, 4, P.b, 7, -1);
+    // 지팡이(서낭대)와 손
+    c.rows(20, f ? 17 : 20, 'oo.. ooss .oss', P);
+    c.g.r(25, f ? 6 : 9, 1, f ? 25 : 22, P.n);
+    c.g.r(26, f ? 6 : 9, 1, f ? 25 : 22, P.N);
+    c.rows(23, f ? 2 : 5, '..y.. .yYy. yYeYy .yYy. ..y..', P);
+    for (const [i, col] of [
+      [0, P.r],
+      [1, P.q],
+      [2, P.b],
+      [3, P.w],
+      [4, P.g]
+    ])
+      for (let j = 0; j < 4; j++) c.g.d(27 + i * (f ? 1 : 0.8) + (j % 2 ? 0.5 : 0), (f ? 8 : 11) + i * 0.8 + j, col);
+
+    return '#12201a';
+  });
+  /* 도사 전우치: 삐딱한 갓, 쪽빛 도포와 붉은 술띠, 부채와 호리병. 구름에 걸터앉음 */
+  ally('jeonwoochi', {n: 2, w: 33, h: 31}, (c, f) => {
+    const P = {...HP, k: '#1b1620', t: '#26222e', T: '#565066', y: '#f0c050', o: '#4c6aa4', O: '#2c3f70', L: '#7c9cd4', l: '#a8c4f0', w: '#fbf6ea', W: '#cfc4ae', r: '#e0402e', R: '#9a241c', g: '#2a2430', c: '#ffffff', C: '#d0d8f0', D: '#9ca8d4', n: '#e89a3c', N: '#a85e1c', q: '#ffd08a', u: '#8a5630'};
+    // 구름
+    c.rows(
+      0,
+      24,
+      f
+        ? `......cccc......cccc.......
+..ccccccccccccccccccccccc..
+ccccCccccccccccCccccccccccc
+cccCCccccccCCccccccccCCcccC
+CCCCCCCcCCCCCCCcCCCCCCCCCCC
+.CDDDDCCDDDDDDDCCCDDDDDCC..
+...DD.....DDD......DD......`
+        : `.....cccc.......cccc.......
+..cccccccccccccccccccccccc.
+cccccCcccccccccccCccccccccc
+CcccCCcccccccCCcccccccCCccc
+CCCCCCCCcCCCCCcCCCCCCCCCCCC
+..CDDDDCCDDDDDCCDDDDDDCCC..
+....DD....DD......DDD......`,
+      P
+    );
+    c.rows(
+      3,
+      0,
+      `..........tttt.........
+.........ttTtt.........
+.........tTttt.........
+........ttTttt.........
+........yyyyyy.........
+.TTTTttttttttttt.......
+....tttttttttttttttttt.
+......hssssssst........
+......hskkskksp........
+......hsksssksp........
+......hsssSSssS........
+.......shhhhhs.........
+.......sshmmhs.........
+........shhhss.........
+.....oowwShSwwoo.......
+...oooooowwwoooooo.....
+..ooooLooowoooLooooo...
+..oooLoooowoooooLooo...
+.ooooLoooowooooooo.....
+.ooo.oooorrrrooo.......
+.ww.ooooorRRrrooo......
+.ss.oooLooorroooooo....
+...oooooLoooorooooooo..
+..OooooooLoooroooooooo.
+..OOoooooooooroooOOOww.
+...OOOOOOOOOOORO...gg..`,
+      P
+    );
+    // 무릎 옆 호리병
+    c.rows(0, 17, '..r.. ..q.. .nnN. ..n.. .nqN. nnnnN nqnnN .nNN.', P);
+    if (f) {
+      c.rows(19, 12, '.oo.. oooss .oss.', P);
+      c.rows(21, 2, '....w.w.... .w.wWwWw.w. wwwWwWwWwww wWwWwWwWwWw .wWwWwWwWw. ..wWwWwWw.. ...rrrrr... ....rrr.... .....u..... .....u.....', P);
+    } else {
+      c.rows(19, 15, 'ooo.. oooss .oOss', P);
+      c.rows(22, 6, '...w.w.w.. .wwWwWwWw. wWwWwWwWww .WwWwWwWw. ..wWwWww.. ...rrrr... ....rr.... ....u..... ....u.....', P);
+    }
+
+    return '#141830';
+  });
+  /* 판의금부사: 사모, 붉은 단령에 두 마리 학 흉배, 물소뿔 띠, 두 손에 받든 전갈 */
+  ally('pangeumbu', {n: 2, w: 29, h: 32}, (c, f) => {
+    const P = {...HP, t: '#26222e', T: '#585068', o: '#b8302c', O: '#741a1c', L: '#dc5a4a', l: '#f08a70', b: '#1e3a74', B: '#3a62b0', w: '#ffffff', W: '#c8d0dc', r: '#e0402e', y: '#f0c860', Y: '#a87828', q: '#f8ecc8', Q: '#cdb888', g: '#1e1a24', x: '#efe6d2'};
+    c.rows(
+      0,
+      0,
+      `..........ttttt............
+.........ttTtttt...........
+.........tTttttt...........
+.........tTttttt...........
+..TTTTT.tttttttttt.TTTTT...
+.TttttTTttttttttttTTttttT..
+..TTTTT.tttttttttt.TTTTT...
+........hsssssssh..........
+........hskksskks..........
+........hssksskssS.........
+........pssssSssp..........
+.........shhhhhs...........
+.........sshmmhs...........
+..........hhhhh............
+..........shhhs............
+......oooxxhhhxxooo........
+....ooooooxxhxxoooooo......
+...oooLooooohoooooLooo.....
+...ooLoobbbbbbbbbooLoo.....
+..oooLoobwWbbbwWbooLooo....
+..ooLooobbwwbwwbbooLooo....
+..ooLooobBwwBwwBbooLooo....
+..oooooobbbbwbbbbooooo.....
+..OooOoobBBBBBBBbooOoO.....
+..OOO.yYyYyYyYyYy.OOO......
+......oooooooooooo.........
+.....oooLoooooLoooo........
+.....oooLoooooLoooo........
+....ooooLoooooLooooo.......
+....ooooooooooooooooo......
+....OOOOOOOOOOOOOOOOO......
+.....ggggg....ggggg........`,
+      P
+    );
+    if (f) {
+      c.rows(
+        4,
+        18,
+        `....................
+...qqqqqqqqqqqq.....
+..Qqqqqqqqqqqqqq....
+..QqkqkqkqkqkqrQ....
+.sQqkqkqkqkqkqrQs...
+.sQqkqqkqqkqkqqQs...
+..Qqqqqqqqqqqqqq....
+...QQQQQQQQQQQQ.....`,
+        P
+      );
+    } else {
+      c.rows(
+        8,
+        20,
+        `..............
+..............
+.ssqqqqqqqss..
+.sssqrqqqqsss.
+..ssqrqqqqss..
+....QQQQQQ....`,
+        P
+      );
+    }
+
+    return '#1c0c10';
+  });
+})();
+
+/* 『전우치전』 설화의 둘 */
+// prettier-ignore
+(() => {
+  const talis = (c, x, y, a, k = 1) => {
+    const C = Math.cos(a),
+      S = Math.sin(a),
+      q = (u, v) => [x + u * C - v * S, y + u * S + v * C];
+    c.p([q(-2.2 * k, -4 * k), q(2.2 * k, -4 * k), q(2.2 * k, 4 * k), q(-2.2 * k, 4 * k)], '#f4dc8c');
+    for (const [u, v] of [
+      [0, -2.6],
+      [-1, -1.4],
+      [1, -1.4],
+      [0, -0.2],
+      [-1, 1],
+      [1, 1],
+      [0, 2.4]
+    ]) {
+      const [i, j] = q(u * k, v * k);
+      c.d(i, j, '#d2402e');
+    }
+  };
+  /* 분신 한 사람의 윤곽: dx만큼 옆, 빛깔 K */
+  const shade = (c, dx, dy, K, D) => {
+    const m = P => P.map(([x, y]) => [x + dx, y + dy]);
+    c.p(
+      m([
+        [27, 7],
+        [39, 7],
+        [40, 18],
+        [26, 18]
+      ]),
+      K
+    )
+      .e(14 + dx, 15.5 + dy, 52 + dx, 22 + dy, K)
+      .p(
+        m([
+          [27, 20],
+          [39, 20],
+          [38, 31],
+          [35, 34],
+          [31, 34],
+          [28, 31]
+        ]),
+        K
+      )
+      .p(
+        m([
+          [22, 33],
+          [44, 33],
+          [50, 44],
+          [53, 64],
+          [46, 60],
+          [41, 67],
+          [35, 61],
+          [28, 68],
+          [22, 61],
+          [13, 66],
+          [16, 44]
+        ]),
+        K
+      )
+      .p(
+        m([
+          [30, 36],
+          [35, 36],
+          [34, 60],
+          [29, 62]
+        ]),
+        D
+      );
+  };
+  /* 전우치의 분신: 도술이 저 혼자 걸어 나온 것이라, 산 사람이 아니라 먹과 종이로 된 전우치다. 양옆으로 그림자 둘이 갈라져 나온다 */
+  BOSS_ART.jwclone = [
+    bigArt(
+      72,
+      72,
+      1,
+      3,
+      2,
+      (c, f) => {
+        const y = f ? 1 : 0,
+          o = '#34467c',
+          D = '#1d2750',
+          L = '#5c78ba',
+          I = '#10142a',
+          w = '#f6f0e0',
+          W = '#c6bca6';
+        // 양옆으로 갈라져 나오는 그림자 둘
+        shade(c, f ? -14 : -10, f ? 2 : 1, '#2a3664', '#36447a');
+        shade(c, f ? 14 : 10, f ? 2 : 1, '#2a3664', '#36447a');
+        for (const s of [-1, 1]) {
+          const X = 33 + s * (f ? 14 : 10);
+          c.r(X - 4, 26 + (f ? 2 : 1), 2, 2, '#8fd8ff').r(X + 2, 26 + (f ? 2 : 1), 2, 2, '#8fd8ff');
+        }
+        {
+          const B = [
+            [21, 34 + y],
+            [45, 34 + y],
+            [51, 45 + y],
+            [54, 63],
+            [49, 60],
+            [46, 66],
+            [41, 61],
+            [37, 68],
+            [32, 62],
+            [27, 69],
+            [23, 62],
+            [17, 67],
+            [12, 63],
+            [15, 45 + y]
+          ];
+          for (const [i, j] of [
+            [-1, 0],
+            [1, 0],
+            [0, -1]
+          ])
+            c.p(
+              B.map(([a, b]) => [a + i, b + j]),
+              I
+            );
+          c.p(
+            [
+              [25, 19 + y],
+              [41, 19 + y],
+              [41, 33 + y],
+              [37, 37 + y],
+              [29, 37 + y],
+              [25, 33 + y]
+            ],
+            I
+          );
+        }
+        // 가운데 몸: 도포 자락 끝은 먹물이 되어 흘러내린다
+        c.p(
+          [
+            [21, 34 + y],
+            [45, 34 + y],
+            [51, 45 + y],
+            [54, 63],
+            [49, 60],
+            [46, 66],
+            [41, 61],
+            [37, 68],
+            [32, 62],
+            [27, 69],
+            [23, 62],
+            [17, 67],
+            [12, 63],
+            [15, 45 + y]
+          ],
+          o
+        );
+        c.p(
+          [
+            [21, 34 + y],
+            [27, 34 + y],
+            [24, 50 + y],
+            [23, 62],
+            [17, 67],
+            [12, 63],
+            [15, 45 + y]
+          ],
+          D
+        ).p(
+          [
+            [43, 40 + y],
+            [51, 45 + y],
+            [54, 63],
+            [49, 60],
+            [46, 66],
+            [44, 56]
+          ],
+          D
+        );
+        c.p(
+          [
+            [28, 34 + y],
+            [38, 34 + y],
+            [34, 43 + y]
+          ],
+          w
+        )
+          .p(
+            [
+              [33, 40 + y],
+              [35, 40 + y],
+              [34, 60],
+              [31, 61]
+            ],
+            D
+          )
+          .l(27, 44 + y, 25, 58, L)
+          .l(39, 46 + y, 41, 58, L)
+          .l(20, 46 + y, 17, 58, L);
+        for (const [a, b, n] of [
+          [16, 66, 3],
+          [27, 68, 3],
+          [37, 67, 4],
+          [46, 65, 4],
+          [52, 62, 3]
+        ])
+          for (let j = 0; j < n; j++) c.d(a, b + j, j > 1 ? I : D);
+        // 붉은 술띠
+        c.p(
+          [
+            [20, 47 + y],
+            [46, 47 + y],
+            [46, 50 + y],
+            [20, 50 + y]
+          ],
+          '#c8362c'
+        )
+          .r(21, 49 + y, 24, 1, '#7c1c1c')
+          .p(
+            [
+              [29, 49 + y],
+              [33, 49 + y],
+              [31, 60 + y],
+              [27, 59 + y]
+            ],
+            '#e0503c'
+          )
+          .p(
+            [
+              [33, 49 + y],
+              [36, 49 + y],
+              [37, 57 + y],
+              [34, 58 + y]
+            ],
+            '#a8281f'
+          );
+        // 종이 얼굴: 붓으로 그린 눈썹과 눈, 한쪽 눈은 먹이 번졌다
+        c.p(
+          [
+            [26, 20 + y],
+            [40, 20 + y],
+            [40.5, 28 + y],
+            [39, 33 + y],
+            [35, 36 + y],
+            [31, 36 + y],
+            [27, 33 + y],
+            [25.5, 28 + y]
+          ],
+          w
+        ).p(
+          [
+            [26, 20 + y],
+            [28.6, 20 + y],
+            [29, 34.5 + y],
+            [27, 33 + y],
+            [25.5, 28 + y]
+          ],
+          W
+        );
+        c.l(28, 23 + y, 31, 22 + y, I, 1)
+          .l(35, 22 + y, 38, 23 + y, I, 1)
+          .r(29, 25 + y, 3, 2, I)
+          .d(30, 25 + y, '#8fd8ff');
+        c.r(35, 25 + y, 3, 2, I)
+          .d(36, 25 + y, '#8fd8ff')
+          .r(38, 26 + y, 2, 2, '#5a5648')
+          .r(37, 27 + y, 1, 5, I)
+          .r(39, 28 + y, 1, 3, '#5a5648')
+          .d(37, 33 + y, I);
+        c.d(32, 28 + y, W)
+          .d(33, 28 + y, '#a89c84')
+          .l(29, 31 + y, 32, 29.6 + y, I)
+          .l(34, 29.6 + y, 37, 31 + y, I)
+          .l(31, 32 + y, 35, 32 + y, '#a02c24')
+          .d(36, 31.5 + y, '#a02c24')
+          .r(32, 34 + y, 3, 4, I)
+          .d(33, 38 + y, I);
+        // 갓: 챙의 한쪽이 먹으로 흩어진다
+        c.e(13, 15 + y, 53, 22 + y, I)
+          .e(16, 16 + y, 50, 20 + y, '#262c4c')
+          .p(
+            [
+              [27, 5 + y],
+              [39, 5 + y],
+              [40.5, 18 + y],
+              [25.5, 18 + y]
+            ],
+            I
+          )
+          .p(
+            [
+              [28, 6 + y],
+              [30, 6 + y],
+              [29, 16 + y],
+              [27, 16 + y]
+            ],
+            '#444c78'
+          )
+          .r(26, 15 + y, 15, 2, '#c8362c');
+        for (const [a, b] of [
+          [11, 17],
+          [9, 19],
+          [8, 16],
+          [6, 18],
+          [5, 21],
+          [54, 20],
+          [56, 18],
+          [57, 21]
+        ])
+          c.r(a, b + y, 2, 1, I);
+        c.l(27, 21 + y, 28, 38 + y, '#7fd8c0').l(39, 21 + y, 38, 38 + y, '#7fd8c0');
+        // 소매와 손: 왼손은 부적을 뿌리고 오른손은 검은 부채
+        if (f) {
+          c.p(
+            [
+              [21, 35],
+              [27, 37],
+              [19, 45],
+              [8, 41],
+              [4, 34],
+              [10, 32]
+            ],
+            o
+          )
+            .p(
+              [
+                [4, 34],
+                [10, 32],
+                [12, 37],
+                [8, 41]
+              ],
+              D
+            )
+            .e(1, 30, 6, 35, w);
+          talis(c, 0, 24, -0.5);
+          talis(c, 8, 20, 0.3, 0.9);
+          talis(c, -1, 41, -1.1, 0.9);
+          c.p(
+            [
+              [45, 35],
+              [40, 37],
+              [48, 42],
+              [57, 33],
+              [60, 26],
+              [54, 25]
+            ],
+            o
+          )
+            .p(
+              [
+                [54, 25],
+                [60, 26],
+                [58, 31],
+                [53, 29]
+              ],
+              D
+            )
+            .e(56, 21, 61, 26, w);
+          c.p(
+            [
+              [59, 23],
+              [46, 8],
+              [53, 3],
+              [62, 1],
+              [70, 5]
+            ],
+            I
+          ).p(
+            [
+              [59, 22],
+              [49, 9],
+              [54, 5],
+              [62, 3],
+              [68, 6]
+            ],
+            '#2e3a68'
+          );
+          for (const [a, b] of [
+            [48, 9],
+            [53, 5],
+            [58, 3],
+            [63, 3],
+            [68, 6]
+          ])
+            c.l(59, 22, a, b, '#8fa4dc');
+          c.e(56, 5, 62, 11, '#ffe27a').e(58, 4, 64, 10, '#2e3a68');
+        } else {
+          c.p(
+            [
+              [21, 35],
+              [27, 37],
+              [22, 48],
+              [12, 50],
+              [9, 44],
+              [14, 40]
+            ],
+            o
+          )
+            .p(
+              [
+                [9, 44],
+                [14, 42],
+                [15, 49],
+                [12, 50]
+              ],
+              D
+            )
+            .e(8, 46, 13, 51, w);
+          talis(c, 7, 41, -0.35);
+          talis(c, 2, 34, -0.8, 0.9);
+          talis(c, 5, 54, 0.5, 0.9);
+          c.p(
+            [
+              [45, 35],
+              [40, 37],
+              [46, 48],
+              [55, 48],
+              [58, 42],
+              [52, 39]
+            ],
+            o
+          )
+            .p(
+              [
+                [52, 39],
+                [58, 42],
+                [55, 48],
+                [51, 46]
+              ],
+              D
+            )
+            .e(54, 40, 59, 45, w);
+          c.p(
+            [
+              [57, 42],
+              [50, 26],
+              [57, 22],
+              [65, 24],
+              [70, 31]
+            ],
+            I
+          ).p(
+            [
+              [57, 41],
+              [52, 27],
+              [58, 24],
+              [65, 26],
+              [68, 31]
+            ],
+            '#2e3a68'
+          );
+          for (const [a, b] of [
+            [52, 27],
+            [56, 24],
+            [61, 24],
+            [65, 26],
+            [68, 31]
+          ])
+            c.l(57, 41, a, b, '#8fa4dc');
+          c.e(58, 26, 63, 31, '#ffe27a').e(60, 25, 65, 30, '#2e3a68');
+        }
+        return '#060814';
+      },
+      2,
+      1,
+      1
+    )
+  ];
+  /* 도술 그림자: 먹으로 빚은 작은 전우치. 가슴의 부적이 몸을 묶고 있다. 떠 있기 둘과 부적 던지기 하나 */
+  MOB_ART.jwshade = mobArt(20, 20, (c, f) => {
+    const P = {o: '#3c4c86', O: '#232c54', L: '#6880c4', k: '#12162c', t: '#1a2040', T: '#4a568c', e: '#9fe4ff', q: '#f4dc8c', r: '#d2402e', y: '#c8362c', w: '#f6f0e0', I: '#0e1226'},
+      y = f === 1 ? 1 : 0;
+    c.rows(
+      1,
+      0 + y,
+      `....tttt.......
+...tTtttt......
+...tTtttt......
+...yyyyyy......
+TTtttttttttt...
+.tttttttttttt..
+...OOOOOOO.....
+...OeOOeOO.....
+...OOOOOOO.....
+..ooOOOOooo....
+.ooooqqqoooo...
+.oLooqrqoooo...
+oooooqrqoLooo..
+.oooyqqqyyoo...
+..oooooooooo...
+..oLoooooLoo...
+.ooooOooooooo..
+.oOoo.oOoo.oO..`,
+      P
+    );
+    c.rows(1, 18 + y, f ? '..O..o..O..O...' : '.O...O..o...O..', P);
+    if (f === 2) {
+      c.rows(12, 8, '....oo ..oooo ooooo. ooo... '.trim(), P);
+      c.rows(17, 4, 'qqq qrq qrq qqq', P);
+    } else c.rows(12, 10 + y, 'o.... ooo.. .ooo. ..o..', P);
+
+    return '#060814';
+  });
+})();
+regBossArt(['jwclone']);
+BOSS_FACE.jwclone = [24, 15];
+regMobArt(['jwshade']);
 /* ======================= v12: 담금질 · 도깨비 샛길 · 막 의뢰 · 연격 · 본부 · 정표 · 기록관 ======================= */
 /* ---- 피해 출처 기록 (기록관용) ---- */
 function tagNew(f0, m0, src) {
@@ -30776,7 +32583,6 @@ const NPCS = {
     col: '#9a4a2a',
     n: '주모 순덕',
     role: '주막 주인',
-    look: () => lk('hood', '#9a6a4a', {T: '#efe6d2', item: 'gourd'}),
     ks: {id: 'gukja', n: '놋 국자', d: '떡 회복량 +50%.'},
     lines: [
       {
@@ -30814,7 +32620,6 @@ const NPCS = {
     col: '#3a5f9e',
     n: '도사 전우치',
     role: '떠돌이 도사',
-    look: () => JW_LOOK,
     ks: {id: 'buchae', n: '도술 부채', d: '전우치가 25% 더 자주 돕는다.'},
     lines: [
       {
@@ -30849,7 +32654,6 @@ const NPCS = {
     col: '#6a4a3a',
     n: '대장장이 무쇠',
     role: '명장',
-    look: () => lk('hood', '#5a4a3a', {T: '#3a3030', item: 'staff'}),
     ks: {id: 'mangchi', n: '작은 망치', d: '갈림길에 대장간이 꼭 나오고, 출정 10초 뒤 담금질 하나를 받는다.'},
     lines: [
       {r: {}, t: '…무기 가져와. 두드려 줄게. 갈림길에서 내 대장간 표시(鍛)를 보면 들러.'},
@@ -30874,7 +32678,6 @@ const NPCS = {
     col: '#7a2018',
     n: '무녀 할멈',
     role: '산통 점쟁이',
-    look: () => lk('gokkal', '#efe6d2', {T: '#c23b2a', item: 'bell'}),
     ks: {id: 'bangul', n: '방울 한 쌍', d: '출정마다 산통 흔들기 +2 · 물리기 +1.'},
     lines: [
       {r: {}, t: '산통 한번 흔들어 볼까? 쯧, 괘가 험하구나. 그래도 나가겠지. 다들 그래.'},
@@ -30896,7 +32699,6 @@ const NPCS = {
     col: '#2f6b5a',
     n: '성황신',
     role: '마을 지킴이',
-    look: () => lk('crown', '#2f6b5a', {T: '#e0b048', item: 'flag'}),
     ks: {id: 'ocheon', n: '오색 천', d: '성황당 기도 시간 −40% · 신내림 게이지 30으로 시작.'},
     lines: [
       {r: {}, t: '(서낭나무 가지가 바람도 없이 흔들린다) …이 마을을 지키는 자가 또 하나 늘었구나.'},
@@ -30911,8 +32713,6 @@ const NPCS = {
     col: '#2a6a6a',
     n: '패랭이 도깨비',
     role: '샛길 주인',
-    look: () => null,
-    spr: () => GNPC.dokkaebi,
     ks: {id: 'gamtu', n: '헌 감투', d: '도깨비 샛길이 막마다 열리고, 샛길에 내는 체력이 절반이 된다.'},
     appear: () => (meta.stats.dkIn || 0) > 0,
     lines: [
@@ -30990,10 +32790,16 @@ function openHub() {
   renderHub();
   show('hub');
 }
-/* 본부 식구 그림: 차림(look)이 있으면 퇴마사 도트, 따로 그린 도트(spr)가 있으면 그것(v17.5 패랭이 도깨비), 없으면 요괴 도깨비 */
-function npcPic(N) {
-  const L = N.look();
-  return big(L ? charSpr(L).n : N.spr ? N.spr().n : ESPR.dokkaebi.n, 4);
+/* 본부 식구 그림(v23.12): 두 장면을 옆으로 이은 한 장. 0.6초마다 바꾸는 것은 shell의 .duo가 맡는다. 점 하나가 2픽셀 */
+function npcPic(id) {
+  const [a, c] = [0, 1].map(f => npcArt(id, f).n),
+    o = document.createElement('canvas');
+  o.width = a.width * 2;
+  o.height = a.height;
+  const x = o.getContext('2d');
+  x.drawImage(a, 0, 0);
+  x.drawImage(c, a.width, 0);
+  return `<span class="duo" style="width:${a.width * 2}px"><img src="${big(o, 2)}" alt=""></span>`;
 }
 function renderHub(msg) {
   const h = meta.hub,
@@ -31028,7 +32834,7 @@ function renderHub(msg) {
       own = aff >= 1,
       eq = h.ks === N.ks.id,
       nw = npcHasNew(id);
-    const pic = `<img src="${npcPic(N)}" alt="">`;
+    const pic = npcPic(id);
     const d = document.createElement('div');
     d.className = 'npc' + (eq ? ' eq' : '');
     d.innerHTML = _t(
@@ -31667,7 +33473,7 @@ function renderStatus() {
         _t(
           '<div class="strow"><span class="ic"><img src="{p}" alt=""></span><div><p><b>{n}</b> <small>펫 Lv {lv}/10</small></p><p>{p2}</p></div>{p3}</div>',
           {
-            p: big(PSPR[pt.type].n, 2),
+            p: big(petPic(pt.type, pt.lv, 0).n, 2),
             n: Pp.n,
             lv: pt.lv,
             p2:
@@ -32876,7 +34682,14 @@ function openPet() {
         p: PET_CD[k],
         p2: p.sk[k].map(s => `Lv ${s.lv} 「${s.n}」 ${s.d}`).join(' → ')
       });
-    bt.innerHTML = `<span class="badge" style="background:${p.col}">${p.kind}</span><div class="top"><img src="${big(PSPR[id].n, 5)}" alt=""><b>${p.n}</b></div><p>${p.d}</p>${row('a', _t('일반 공격'))}${row('h', _t('홀딩 기술'))}${row('u', _t('궁극기'))}`;
+    // 자라는 네 모습(v23.12): 점 하나를 2픽셀로, 넷 모두 같은 배율로 늘어놓아 커지는 것이 보이게
+    const grow = [1, 4, 6, 8]
+      .map(l => {
+        const s = petPic(id, l, 0).n;
+        return `<span><img src="${big(s, 2)}" alt="" style="width:${s.width * 2}px"><small>Lv ${l}</small></span>`;
+      })
+      .join('');
+    bt.innerHTML = `<span class="badge" style="background:${p.col}">${p.kind}</span><div class="top"><img src="${big(PSPR[id].n, 5)}" alt=""><b>${p.n}</b></div><p>${p.d}</p><div class="grow">${grow}<em>${_t('펫 레벨 4 · 6 · 8에 모습이 자란다')}</em></div>${row('a', _t('일반 공격'))}${row('h', _t('홀딩 기술'))}${row('u', _t('궁극기'))}`;
     const f = () => pickPet(id);
     bt.onclick = f;
     petPick.push(f);
@@ -33389,7 +35202,7 @@ function buildHTML() {
   return (
     apSlotsHTML() + // v22.1 견습 칸
     (G.pet
-      ? `<div class="slot pet" title="${PETS[G.pet.type].n}"><img src="${big(PSPR[G.pet.type].n, 2)}" alt="${PETS[G.pet.type].n}"><b>${G.pet.lv}</b></div>`
+      ? `<div class="slot pet" title="${PETS[G.pet.type].n}"><img src="${big(petPic(G.pet.type, G.pet.lv, 0).n, 2)}" alt="${PETS[G.pet.type].n}"><b>${G.pet.lv}</b></div>`
       : '') +
     G.weapons
       .map(w => {
@@ -38196,7 +40009,7 @@ function trFall(e, swept) {
     t: G.time,
     stay: !!(e.boss || e.elite), // 무리에 밀려나지 않고 제때까지 남는다
     life: e.boss ? Infinity : LOW ? TR_LIFE_LOW : e.elite ? TR_LIFE_EL : TR_LIFE,
-    flip: e.boss && bigBoss(e.kind) ? G.P.x < e.x : mobLook(e) ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0, // 살아 있을 때 보던 쪽
+    flip: e.boss && bigBoss(e.kind) ? G.P.x < e.x : mobLook(e) || e.clone ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0, // 살아 있을 때 보던 쪽
     e: lvRec(e, burn)
   });
   while (D.length > (LOW ? TR_CAP_LOW : TR_CAP)) {
@@ -44951,6 +46764,7 @@ function drawHpBar() {
   b.fillRect(x, y, R(w * clamp(P.hp / P.maxHp, 0, 1)), 2);
 }
 function drawSpirit(s) {
+  if (allyMan(s)) return drawMan(s);
   const x = R(s.x),
     y = R(s.y + Math.sin(s.ph) * 2);
   if (s.look === 'kite') {
@@ -44972,29 +46786,6 @@ function drawSpirit(s) {
     b.moveTo(x, y - 3);
     b.lineTo(x + Math.sin(t) * 4, y + 6);
     b.stroke();
-    return;
-  }
-  if (s.look === 'porter' || s.look === 'peddler') {
-    drawSpr(s.look === 'porter' ? SPR_PT : SPR_BS, x, y + 4, s.fx < 0, false);
-    b.fillStyle = '#4a3a30';
-    b.fillRect(x + (s.fx > 0 ? 3 : -5), y - 8 + (Math.sin(s.ph * 3) > 0 ? 0 : 2), 1, 9);
-    if (s.look === 'peddler') {
-      b.fillStyle = '#8a8494';
-      b.fillRect(x + (s.fx > 0 ? 3 : -5), y + 1, 1, 1);
-    }
-    return;
-  }
-  if (s.look === 'uibyeong') {
-    drawSpr(SPR_UB, x, y + 4, s.fx < 0, false);
-    b.fillStyle = '#dfe6f0';
-    b.fillRect(x + (s.fx > 0 ? 3 : -4), y - 9 + (Math.sin(s.ph * 3) > 0 ? 0 : 2), 1, 8);
-    return;
-  } // v19.0 홍의 의병
-  if (s.look === 'yeokjol' || s.look === 'navy') {
-    drawSpr(s.look === 'navy' ? NAVY : SPR_YJ, x, y + 4, s.fx < 0, false);
-    b.fillStyle = s.look === 'navy' ? '#8a8494' : '#8a5a2b';
-    if (s.look === 'navy') b.fillRect(x + (s.fx > 0 ? 3 : -4), y - 10, 1, 12);
-    else b.fillRect(x + (s.fx > 0 ? 3 : -5), y - 6 + (Math.sin(s.ph * 3) > 0 ? 0 : 2), 2, 6);
     return;
   }
   if (s.look === 'sword') {
@@ -45039,79 +46830,6 @@ function drawSpirit(s) {
   }
   b.globalAlpha = 1;
 }
-const SPR_PT = variants(
-  mk(
-    [
-      '.o....o.',
-      '.oooooo.',
-      '.oSSSSo.',
-      '.oskkso.',
-      '..ssss..',
-      '.nnnnnn.',
-      'snwwwwns',
-      '.nnnnnn.',
-      '.nn..nn.',
-      '.kk..kk.'
-    ],
-    {...PAL, S: '#c9a06a'}
-  )
-);
-const SPR_BS = variants(
-  mk([
-    'w.kkkk.w',
-    '.kkkkkk.',
-    '..ssss..',
-    '..skks..',
-    '..ssss..',
-    '.oooooo.',
-    'soyyyyos',
-    '.oooooo.',
-    '.oo..oo.',
-    '.kk..kk.'
-  ])
-);
-const SPR_UB = variants(
-  mk([
-    '..kkkk..',
-    '.kkkkkk.',
-    '..ssss..',
-    '..skks..',
-    '..ssss..',
-    '.rrrrrr.',
-    'srrRRrrs',
-    '.rrrrrr.',
-    '.rr..rr.',
-    '.kk..kk.'
-  ])
-); // v19.0 붉은 옷 의병
-const SPR_YJ = variants(
-  mk([
-    '..kkkk..',
-    '.kkkkkk.',
-    '..ssss..',
-    '..skks..',
-    '..ssss..',
-    '.kkkkkk.',
-    'skrrrrks',
-    '.kkkkkk.',
-    '.kk..kk.',
-    '.kk..kk.'
-  ])
-);
-const NAVY = variants(
-  mk([
-    '...rr...',
-    '..xxxx..',
-    '..ssss..',
-    '..skks..',
-    '..ssss..',
-    '.BBBBBB.',
-    'sByyyyBs',
-    '.BBBBBB.',
-    '.BB..BB.',
-    '.kk..kk.'
-  ])
-);
 function drawJW() {
   const h = G.helper;
   if (!h) return;
@@ -45141,31 +46859,11 @@ function drawJW() {
   drawSpr(s, h.x, h.y - 1, G.P.x < h.x, false, jk);
   b.globalAlpha = 1;
 }
+/* 장돌림 수레(v23.12): 보부상이 채를 잡고 끈다. 맞는 자리(r 16)의 한가운데에 그린다 */
 function drawCart(m) {
-  const x = R(m.x),
-    y = R(m.y),
-    d = m.dir;
-  b.save();
-  b.translate(x, y);
-  b.scale(d, 1);
-  b.fillStyle = '#6a4a2a';
-  b.fillRect(-12, -8, 22, 6);
-  b.fillStyle = '#c9a06a';
-  b.fillRect(-11, -14, 8, 6);
-  b.fillRect(-2, -13, 7, 5);
-  b.fillStyle = '#efe6d2';
-  b.fillRect(-10, -13, 2, 1);
-  b.fillStyle = '#4a3a30';
-  b.fillRect(10, -6, 8, 1);
-  const sp = Math.floor(G.time * 12) % 2;
-  b.fillStyle = '#2a1a10';
-  b.fillRect(-9, -3, 5, 5);
-  b.fillRect(3, -3, 5, 5);
-  b.fillStyle = '#8a6a4a';
-  b.fillRect(-7 + sp, -1, 1, 1);
-  b.fillRect(5 + sp, -1, 1, 1);
-  drawSpr(SPR_BS, 15, 2, false, false);
-  b.restore();
+  const k = allyK();
+  shadow(m.x, m.y + 5, 18 * k);
+  drawSpr(allyPic('cart', Math.floor(G.time * 12) % 2), m.x, m.y + 5, m.dir < 0, false, k);
 }
 function drawShip(m) {
   if (m.kind === 'cart') {
@@ -45303,16 +47001,65 @@ function drawShrine(s) {
     b.stroke();
   }
 }
-/* 안내인 그리기: 자리·방향·배율은 GUIDE 표, 말풍선은 화면 글 대기열(BUBQ)로 */
+/* ---------- 기술로 부르는 사람(v23.12) ---------- */
+const allyMan = s => !!ALLY_ART[s.look];
+/* 요괴 그림의 반 너비: 곁에 선 사람이 요괴를 덮지 않게 */
+const foeHalf = e =>
+  e.boss && bigBoss(e.kind)
+    ? bossPic(e.kind, e.pn || 0, 0).w * 0.34
+    : Math.max(e.r, ESPR[e.kind] ? ESPR[e.kind].w * e.sc * entK(e) * 0.34 : 0);
+/* 설 자리(그림에만 쓴다: ox·oy 옮긴 만큼, fl 왼쪽을 봄, sw 맞은편으로 옮겨 섬). 규칙에서는 한 요괴를 쫓는 이들이 모두 요괴 한가운데의 한 점에 겹쳐 선다.
+   그대로 그리면 여덟이 한 사람으로 보이므로, k번째 사람을 번갈아 양옆으로 벌려 세운다. 맞는 자리와 피해는 s.x·s.y 그대로다 */
+function manPlace(s, k, tg, dx, d, dt) {
+  const j = k >> 1,
+    on = tg ? clamp((tg.r + 30 - d) / 24, 0, 1) : 0, // 다가갈수록 벌려 선다
+    q = Math.min(1, 10 * dt),
+    row = (j >> 2) % 3, // 한쪽에 넷이 넘으면 앞줄, 그다음은 뒷줄
+    u = allyK();
+  let x = 0,
+    y = 0;
+  if (on) {
+    x = (k % 2 ? 1 : -1) * (foeHalf(tg) + (7 + 9 * (j % 4) + 4 * (row % 2)) * u);
+    y = ([0, 3, -2, 2][j % 4] + [0, 7, -6][row]) * u;
+    // 퇴마사가 선 자리는 비운다: 겹칠 사람은 맞은편 짝의 앞줄로. 한번 옮기면 넉넉히 벌어질 때까지 돌아오지 않는다(이쪽저쪽으로 뛰지 않게)
+    const far = (s.sw ? 27 : 19) * u;
+    s.sw = Math.abs(tg.x + x - G.P.x) < far && Math.abs(tg.y + y + 4 - G.P.y) < far;
+    if (s.sw) (x = -x), (y += 11 * u);
+  }
+  s.ox = (s.ox || 0) + (on * x - (s.ox || 0)) * q;
+  s.oy = (s.oy || 0) + (on * y - (s.oy || 0)) * q;
+  // 요괴 곁에서는 보이는 자리에서 요괴를, 걸을 때는 가는 쪽을 본다. 한 자리에서 좌우로 떨지 않게 조금 움직인 것은 못 본 척한다
+  const off = tg ? s.x + s.ox - tg.x : 0;
+  if (on > 0.5) {
+    if (Math.abs(off) > 2) s.fl = off > 0;
+  } else if (Math.abs(dx) > (tg ? 2 : 10 * dt)) s.fl = dx < 0;
+}
+/* 걷기 두 장면, 치고 난 0.2초는 치는 장면. 발은 늘 땅에 닿는다 */
+function drawMan(s) {
+  const k = allyK(),
+    f = G.time - s.hitT < 0.2 ? 2 : allyStep(s.ph / 4),
+    x = s.x + (s.ox || 0),
+    y = s.y + 4 + (s.oy || 0);
+  shadow(x, y, 6 * k);
+  drawSpr(allyPic(s.look, f), x, y, !!s.fl, false, k);
+}
+/* 아래에 선 사람이 앞에 오게 그린다. 같은 줄이면 늘 같은 차례(깜빡이지 않게) */
+function drawSpirits() {
+  const at = s => Math.round(s.y + (s.oy || 0)),
+    L = G.spirits.some(allyMan) ? [...G.spirits].sort((a, c) => at(a) - at(c) || a.id - c.id) : G.spirits;
+  for (const s of L) drawSpirit(s);
+}
+/* 안내인 그리기(v23.12): 자리·방향은 GUIDE 표, 말풍선은 화면 글 대기열(BUBQ)로. 말하는 동안 손짓(장면 2), 아니면 숨 쉬듯 두 장면. 절약 모드에서는 가만히 */
 function drawGuideNpc(kind, x, y, say, al = 1) {
   const g = GUIDE[kind],
-    k = (g.sc || 1) * entK(),
-    spr = GNPC[g.npc],
+    k = allyK(),
+    talk = say && say.txt,
+    spr = npcArt(g.npc, talk ? 2 : !LOW && Math.sin(G.time * 5) > 0 ? 1 : 0),
     nx = x + g.at[0],
     ny = y + g.at[1];
-  shadow(nx, ny, 4 * k);
-  drawSpr(spr, nx, ny + (LOW ? 0 : Math.round(Math.sin(G.time * 3) * 0.5)), g.face < 0, false, k);
-  if (say && say.txt) BUBQ.push({x: nx - RCX, y: ny - spr.hgt * k - RCY, txt: say.txt, col: g.col, a: al});
+  shadow(nx, ny, 7 * k);
+  drawSpr(spr, nx, ny, g.face < 0, false, k);
+  if (talk) BUBQ.push({x: nx - RCX, y: ny - spr.hgt * k - RCY, txt: say.txt, col: g.col, a: al});
 }
 /* 괴이 둘레 금줄: 말뚝 넷, 새끼줄에 고추·숯·흰 종이 */
 const ROPE_IMG = guideCache(40, 28, g => {
@@ -45365,10 +47112,10 @@ function drawDk(d) {
   b.fillStyle = '#4a3020';
   b.fillRect(x + 12, y - 17, 1, 1);
   b.fillRect(x + 14, y - 15, 1, 1);
-  b.globalAlpha = LOW ? 0.3 : 0.35 + Math.sin(G.time * 4) * 0.15;
+  b.globalAlpha = LOW ? 0.18 : 0.2 + Math.sin(G.time * 4) * 0.08; // v23.12 길잡이가 커진 만큼 넓히고 옅게
   b.fillStyle = '#5af0d0';
   b.beginPath();
-  b.ellipse(x - 22, y - 8, 9, 13, 0, 0, TAU);
+  b.ellipse(x - 22, y - 7, 15 * allyK(), 14 * allyK(), 0, 0, TAU);
   b.fill();
   b.globalAlpha = 1;
   drawGuideNpc('dk', x, y, d.say);
@@ -45717,7 +47464,7 @@ function render() {
       b.ellipse(e.x, e.y + 1, s.w * 0.34, 3.6, 0, 0, TAU);
       b.fill();
     }
-    const flip = mob ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0;
+    const flip = mob || e.clone ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0;
     const bob = e.fly ? Math.sin(e.bob) * 1.5 - 2 : (mob ? fr === 1 : Math.sin(e.bob) > 0) ? -1 : 0;
     if (e.boss && e.act && BSK[e.act].mv === 0 && Math.floor(G.time * 10) % 2) {
       b.fillStyle = 'rgba(255,60,40,0.35)';
@@ -45757,7 +47504,7 @@ function render() {
     }
   }
   if (row) rings();
-  for (const s of G.spirits) drawSpirit(s);
+  drawSpirits();
   for (const m of G.movers) drawShip(m);
   drawBurrow(); // v23.5 금돼지의 굴과 명주실
   drawDoll(); // v23.5 염매의 짚 인형

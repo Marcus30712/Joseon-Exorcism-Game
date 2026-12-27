@@ -44,7 +44,7 @@ if(typeof exGrid!=='function'||typeof exFrames!=='function')ok(false,'exGrid·ex
   const D=CHARS.seonbi.branches[1].tiers[2].look;delete charCache[JSON.stringify(D)];delete heroCache[JSON.stringify(D)];
   ok(mk0(()=>charSpr(D)).every(v=>v===false)&&mk0(()=>heroFrames(D).stand).every(v=>v===false),'퇴마사 그림은 테두리를 끈 채 다듬음');refineCanvas=r0;}
  // 8. 예전 틀을 쓰는 사람(본부 식구·전우치 분신·신)은 그대로 12×13
- for(const L of [JW_LOOK,NPC_LOOK.pangeumbu,SKY[Object.keys(SKY)[0]].look]){const g=charGrid(L);ok(!L.b&&g.length===13&&g[0].length===12,'예전 틀이 바뀜 '+L.hat+' '+g[0].length+'×'+g.length);}
+ for(const L of [lk('gat','#4a5a7a',{T:'#e0b048',item:'fan'}),lk('samo','#a8322a',{item:'book'})]){/* v23.12 본부·전갈·신령이 새 그림이 되어 예전 틀을 쓰는 이는 없다. 틀 자체는 그대로 둔다 */const g=charGrid(L);ok(!L.b&&g.length===13&&g[0].length===12,'예전 틀이 바뀜 '+L.hat+' '+g[0].length+'×'+g.length);}
  // 9. 싸움터: 크기 설정 「2배」에서 1.5배까지 · 맞는 범위는 그대로 · 둘레 상자·고리·말풍선이 새 키(23칸)에 맞음
  if(typeof heroK!=='function'||typeof heroU!=='function')ok(false,'heroK·heroU 없음');else{
   const setEnt=v=>{meta.set.ent=v;entOff=false;resize();};

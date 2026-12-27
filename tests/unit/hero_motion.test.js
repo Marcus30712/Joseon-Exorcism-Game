@@ -8,7 +8,7 @@ if(typeof heroGrids==='function'){
   // 모든 퇴마사·모든 전직 차림
   const looks=[];for(const id in CHARS){looks.push([id,CHARS[id].look]);for(const br of CHARS[id].branches)for(const t of br.tiers)looks.push([id+':'+t.n,t.look]);}
   ok(looks.length>=91,'차림 91가지 이상 (지금 '+looks.length+')');
-  looks.push(['예전 틀 전우치',JW_LOOK],...Object.keys(NPC_LOOK).map(k=>['예전 틀 '+k,NPC_LOOK[k]]));
+  looks.push(['예전 틀',lk('gat','#4a5a7a',{T:'#e0b048',L:'#c23b2a',C:'#efe6d2',item:'fan'})]); // v23.12 화면에서 쓰는 이는 없지만, 이름표(b)가 없는 차림도 그려지는지
   let bad=[];
   for(const [n,L] of looks){
     const g=charGrid(L),F=heroGrids(L);

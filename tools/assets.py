@@ -225,7 +225,7 @@ def sheet(kind, rows):
         font = ImageFont.load_default()
     ims = []
     for a, im in rows:
-        k = 1 if im.width >= 64 else 2 if im.width >= 24 else 4
+        k = 3 if kind == 'pet' else 1 if im.width >= 64 else 2 if im.width >= 24 else 4  # 펫은 자라는 것이 보이게 모두 같은 배율(v23.12)
         ims.append((a, im.resize((im.width * k, im.height * k), Image.NEAREST)))
     cw = max(96, max(i.width for _, i in ims) + 12)
     chh = max(i.height for _, i in ims) + 26

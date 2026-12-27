@@ -162,7 +162,7 @@ const ok = (c, m) => {
       ok(L.includes(ESPR.gumiho_s), '⑧ 분신이 제 그림이 아님');
       ok(L.filter(s => ESPR2.baekyeou.includes(s)).length === 1, '⑧ 진짜 백여우는 새 그림');
       ok(foesInOrder().join && foesInOrder()[1] === q && foesInOrder()[0] === c, '⑧ 분신은 졸개 위에');
-      ok(q.left === true && c.left === false, '⑧ 분신이 보는 쪽은 v23.10 그대로');
+      ok(!q.left && !c.left && mobFlip(q) === false && mobFlip(c) === true, '⑧ 분신도 졸개처럼 퇴마사를 본다'); // v23.12 예전에는 거꾸로 뒤집혔다(ally_windows가 화면으로 본다)
     }
     /* ⑨ 요괴 탄에는 어두운 테: 빛깔이 또렷한 졸개들 위에서도 묻히지 않는다. 테를 먼저, 탄을 그 위에 */
     {

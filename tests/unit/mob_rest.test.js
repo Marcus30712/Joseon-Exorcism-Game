@@ -70,7 +70,7 @@ const ok = (c, m) => {
   }
   /* ---- ③ 도감: 졸개의 그림도 한 장면에 한 장씩 채운다. 만난 것은 위에 그림, 아래에 글(엘리트와 같은 꼴) ---- */
   {
-    const IDS = Object.keys(MOB_ART).filter(id => !EN[id].helper),
+    const IDS = Object.keys(MOB_ART).filter(id => !EN[id].helper && !EN[id].tale), // 설화의 도술 그림자는 도감에 없다
       sv = meta.seen,
       body = $('#codexBody');
     meta.seen = {dokkaebi: {k: 3}, seogeo: {k: 1}};

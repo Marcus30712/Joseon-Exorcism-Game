@@ -8,7 +8,8 @@ const L=typeof assetList==='function'?assetList():[];
 const cnt=k=>L.filter(a=>a.kind===k).length;
 const tiers=Object.values(CHARS).reduce((n,C)=>n+1+C.branches.reduce((m,B)=>m+B.tiers.length,0),0);
 const forms=Object.values(BOSS).reduce((n,D)=>n+(D.p2?1:0)+(D.p3?1:0)+(D.m2?1:0),0); // v23.2 막 보스의 두 번째·세 번째 모습, v23.5 중간 보스의 두 번째 모습
-const want={char:tiers,enemy:Object.keys(EN).length,form:forms,npc:Object.keys(NPCS).length,wander:Object.keys(GNPC).length,sky:Object.keys(SKY).length,pet:Object.keys(PSPR).length,
+const want={char:tiers,enemy:Object.keys(EN).length,form:forms,npc:Object.keys(NPCS).length+1,wander:Object.keys(GNPC).length,sky:Object.keys(SKY).length,
+ pet:Object.keys(PSPR).length*4,ally:6, // v23.12 본부 사람에 판의금부사, 펫은 레벨 1·4·6·8의 네 모습, 부르는 사람 다섯과 장돌림 수레
  skill:Object.values(WD).filter(d=>d.type==='c').length,passive:Object.keys(PD).length,task:TASKS.length,seal:Object.keys(SEALS).length,
  temper:Object.keys(TEMPER).length,variant:Object.keys(VARIANTS).length,bless:Object.keys(BLESS).length,call:Object.keys(CALL).length,
  duo:Object.keys(DUO).length,path:Object.keys(PATHS).length,gift:Object.keys(GIFTS).length,dkb:Object.keys(DKB).length,ks:Object.keys(KS).length,
@@ -22,6 +23,8 @@ const keys=L.map(a=>a.kind+':'+a.id),dup=keys.filter((k,i)=>keys.indexOf(k)!==i)
 const rd=L.filter(a=>a.readme).map(a=>a.readme),rdup=rd.filter((k,i)=>rd.indexOf(k)!==i);ok(rdup.length===0,'README 이름 겹침 없음 '+rdup.slice(0,5));
 const noname=L.filter(a=>!a.name||a.name==='undefined'||/undefined/.test(a.name));ok(noname.length===0,'이름 빈 것 없음 '+noname.slice(0,5).map(a=>a.kind+':'+a.id));
 for(const k of ['scene','ruin']){const N=L.filter(a=>a.kind===k).map(a=>a.name),S=k==='scene'?SC_SCENE:SC_RUIN;ok(new Set(N).size>=N.length-2&&N.every(n=>/^[가-힣 『』·]+$/.test(n)),k+' 이름이 겹치거나 한글이 아님 '+N.filter((n,i)=>N.indexOf(n)!==i||!/^[가-힣 『』·]+$/.test(n)).slice(0,6));ok(S.every((A,i)=>A.every(s=>L.some(a=>a.kind===k&&a.id===s.id&&a.used==='제'+(i+1)+'막'))),k+' 막마다 모두');}
+// v23.12 스물둘의 그림이 모두 도감에 있음(전우치의 분신과 도술 그림자는 요괴 쪽)
+{const N=new Set(['cart','jumo','daejang','halmeom','seonghwang','jeonwoochi','pangeumbu',...Object.keys(ALLY_ART)]),got=new Set(L.filter(a=>a.draw.ally).map(a=>a.draw.ally));ok([...N].every(k=>got.has(k)),'도감에 없는 조력자 '+[...N].filter(k=>!got.has(k)));ok(L.filter(a=>a.draw.ally).every(a=>assetCanvas(a,false)===allyPic(a.draw.ally,0).raw.n),'조력자 그림이 게임과 다름');}
 // 그리기: 도트는 캔버스, 아이콘·휘장은 그림 주소, 도장은 글자와 색
 let bad=[];for(const a of L){const d=a.draw;
  if(d.t==='seal'){const c=assetCanvas(a,false);if(!d.g||!d.bg||!c||c.width!==32)bad.push(a.kind+':'+a.id+' 도장');}

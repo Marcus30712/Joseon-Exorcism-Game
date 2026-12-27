@@ -464,7 +464,7 @@ function spawnEnemy(id, x, y, opt = {}) {
     dot: 0,
     dotT: 0,
     dotTick: 0,
-    left: LEFT_FACING.has(d.t) && !newElite(id) && (!newMob(id) || !!opt.spr) // 이름만 빌린 분신은 예전대로
+    left: LEFT_FACING.has(d.t) && !newElite(id) && !newMob(id) // 새 그림은 모두 오른쪽을 본다. 이름만 빌린 분신도(v23.12)
   };
   Object.assign(e, opt);
   G.enemies.push(e);
@@ -2158,6 +2158,7 @@ function resolveWarn(w) {
 }
 function updSpirits(dt) {
   const P = G.P;
+  let men = 0;
   for (const s of G.spirits) {
     if (s.life !== undefined) {
       s.life -= dt;
@@ -2186,8 +2187,10 @@ function updSpirits(dt) {
     s.x += (dx / d) * Math.min(s.sp * dt, d);
     s.y += (dy / d) * Math.min(s.sp * dt, d);
     s.fx = dx > 0 ? 1 : -1;
+    if (allyMan(s)) manPlace(s, men++, tg, dx, d, dt); // 그림의 자리만(v23.12)
     if (tg && d < tg.r + 4 && (tg.hc['s' + s.id] || 0) < G.time) {
       tg.hc['s' + s.id] = G.time + 0.35;
+      s.hitT = G.time; // 그림에만 쓴다: 치는 장면(v23.12)
       if (s.dot) {
         (tg.dotSrc = s.src || (s.own !== 'temp' ? s.own : null) || tg.dotSrc), (tg.dot = Math.max(tg.dot || 0, s.dot));
         tg.dotT = 3;
@@ -2563,14 +2566,6 @@ const SKY = {
     t: '바람을 다스리는 신',
     col: '#bfe8ff',
     rgb: '191,232,255',
-    look: lk('crown', '#dfeef8', {
-      H: '#efe6d2',
-      h: '#8fd3ff',
-      T: '#8fd3ff',
-      L: '#3a6fd0',
-      item: 'fan',
-      aura: '#bfe8ff'
-    }),
     fx: [
       {id: 'gale', n: '순풍', d: '이동 속도 +35%'},
       {id: 'swift', n: '질풍', d: '투사체 속도 +40% · 범위 +15%'},
@@ -2582,7 +2577,6 @@ const SKY = {
     t: '비를 다스리는 신',
     col: '#7fb0ff',
     rgb: '127,176,255',
-    look: lk('jeongja', '#3a5f9e', {T: '#7fb0ff', L: '#efe6d2', C: '#efe6d2', item: 'gourd', aura: '#7fb0ff'}),
     fx: [
       {id: 'rain', n: '단비', d: '초당 체력 회복 +3'},
       {id: 'mire', n: '진창', d: '요괴 이동 속도 −30%'},
@@ -2594,14 +2588,6 @@ const SKY = {
     t: '구름을 다스리는 신',
     col: '#efe6d2',
     rgb: '239,230,210',
-    look: lk('hwagwan', '#efe6d2', {
-      H: '#efe6d2',
-      h: '#b0b8c8',
-      T: '#b0b8c8',
-      L: '#e0b048',
-      item: 'staff',
-      aura: '#ffffff'
-    }),
     fx: [
       {id: 'veil', n: '운무', d: '받는 피해 −25%'},
       {id: 'mist', n: '구름 장막', d: '재사용 대기 −20%'},
@@ -2695,36 +2681,32 @@ function updSky(dt) {
   if (k.fx === 'rain' && rand() < 0.4)
     particle(P.x + rnd(-W / 2, W / 2), P.y + rnd(-H / 2, H / 2), '#7fb0ff', 1, 6, 0.4);
 }
+/* 하늘 신령(v23.12): 제 구름을 타고 떠 있다. 내려오는 1.5초 동안 가호를 내리는 손짓(장면 2), 그 뒤로는 떠 있기(0·1) */
 function drawSky() {
   const g = G.skyGod;
   if (!g) return;
   const a = Math.min(1, g.t * 1.5),
-    god = SKY[g.k];
-  b.globalAlpha = a * 0.85;
-  b.fillStyle = '#efe6d2';
-  for (const [ox, oy, r] of [
-    [-7, 1, 5],
-    [0, 0, 7],
-    [7, 1, 5],
-    [-3, 3, 5],
-    [4, 3, 5]
-  ]) {
+    k = allyK(),
+    s = allyPic(g.k, g.t > 3 ? 2 : Math.sin(G.time * 8) > 0 ? 1 : 0),
+    x = g.x + (k - 1) * 20, // 커진 퇴마사와 겹치지 않게 그만큼 비켜 선다
+    y = g.y + 3 - (k - 1) * 24 + Math.sin(G.time * 2) * 1.5;
+  // 뒤의 빛: 가운데로 갈수록 밝은 둥치
+  b.fillStyle = SKY[g.k].col;
+  for (const r of [1, 0.8, 0.6]) {
+    b.globalAlpha = a * 0.09;
     b.beginPath();
-    b.ellipse(g.x + ox, g.y + oy, r, r * 0.55, 0, 0, TAU);
+    b.ellipse(x, y - s.hgt * 0.5 * k, 21 * r * k, 24 * r * k, 0, 0, TAU);
     b.fill();
   }
-  b.globalAlpha = a * 0.3;
-  b.fillStyle = god.col;
-  b.beginPath();
-  b.ellipse(g.x, g.y - 8, 10, 12, 0, 0, TAU);
-  b.fill();
-  b.globalAlpha = a;
-  drawSpr(charSpr(god.look), g.x, g.y - 1 + Math.sin(G.time * 2) * 1.5, g.x > G.P.x);
   b.globalAlpha = 1;
+  drawSpr(s, x, y, x > G.P.x, false, k, a);
 }
-const JW_LOOK = lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'});
-ESPR.jwclone = ESPR.jwshade = charSpr(JW_LOOK);
-const JW_BODY = {...JW_LOOK, b: 'seonbi', br: 1, n: 0}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸(설화의 보스와 본부 식구는 위의 옛 차림)
+const JW_BODY = {
+  ...lk('gat', '#4a5a7a', {T: '#e0b048', L: '#c23b2a', C: '#efe6d2', item: 'fan'}),
+  b: 'seonbi',
+  br: 1,
+  n: 0
+}; // v23.0 도움으로 오는 전우치는 새 퇴마사와 같은 몸
 /* 설화 소품 도트(흔적·규칙 소품·장면 그림) */
 const PROP = {
   scroll: mk(
@@ -2794,12 +2776,12 @@ const PROP = {
 ICS.grain = PROP.grain;
 function artSpr(a) {
   if (!a) return null;
-  if (a === 'jw') return charSpr(JW_LOOK);
+  if (a === 'jw') return npcArt('jeonwoochi', 0).n;
   const [k, v] = a.split(':');
   if (k === 'en') return ESPR[v] ? ESPR[v].n : null;
   if (k === 'ch') return CHARS[v] ? charSpr(CHARS[v].look).n : null;
   if (k === 'prop') return PROP[v] || null;
-  if (k === 'npc') return NPC_LOOK[v] ? charSpr(NPC_LOOK[v]).n : null; // v22.0 판의금부사
+  if (k === 'npc') return ALLY_ART[v] ? allyPic(v, 0).n : null; // v22.0 판의금부사
   return null;
 }
 /* 이야기 장면 창: openScene(쪽 배열, 다 읽은 뒤 할 일) */
@@ -2951,8 +2933,13 @@ function pickPet(type) {
   toast(_t('{n}이(가) 따라나섰다', {n: PETS[type].n}), 'big');
   refreshSlots();
 }
+/* 펫의 pose(덤비는 자세의 남은 시간)·go(걷는 중)·vx(보는 쪽)·ox·oy(그림을 비켜 세운 만큼)는 그림에만 쓴다(v23.12). 규칙은 이 칸들을 읽지 않는다 */
+const petAct = (pt, t) => (pt.pose = Math.max(pt.pose || 0, t));
 function petJump(pt, x, y) {
   particle(pt.x, pt.y - 4, PETS[pt.type].col, 4, 30, 0.3);
+  pt.vx = x - pt.x || pt.vx;
+  petAct(pt, 0.35);
+  pt.ox = pt.oy = 0;
   pt.x = x;
   pt.y = y;
   pt.hold = 0.4;
@@ -3002,6 +2989,7 @@ const PETSK = {
       }
       snd(110, 0.3, 'sawtooth', 0.05);
       if (meta.set.shake) G.shake = Math.max(G.shake, 2);
+      petAct(pt, 0.6);
       return true;
     },
     u(pt) {
@@ -3066,6 +3054,7 @@ const PETSK = {
       if (!any) return false;
       G.fx.push({t: 'ring', x: pt.x, y: pt.y, r: R0, maxR: 6, col: '#efe6d2', life: 0.4, max: 0.4});
       snd(140, 0.3, 'triangle', 0.05);
+      petAct(pt, 0.6);
       return true;
     },
     u(pt) {
@@ -3073,6 +3062,7 @@ const PETSK = {
         k = big ? 4 : 3;
       toast(big ? _t('반달곰 · 대지진') : _t('반달곰 · 산 무너뜨리기'));
       if (big) G.petGuard = 5;
+      petAct(pt, k * 0.35 + 0.2);
       for (let i = 0; i < k; i++)
         qpush({
           t: i * 0.35,
@@ -3186,15 +3176,18 @@ function petUpd(dt) {
   const P = G.P;
   pt.ph += dt;
   pt.white = Math.max(0, pt.white - dt);
+  pt.pose = Math.max(0, (pt.pose || 0) - dt);
   const fy = pt.type === 'falcon';
   if (pt.hold > 0) pt.hold -= dt;
   else {
     const tx = P.x + (fy ? Math.cos(pt.ph * 1.5) * 22 : -14 * P.face),
       ty = P.y + (fy ? -18 + Math.sin(pt.ph * 1.5) * 8 : -1);
     pt.vx = tx - pt.x;
+    pt.go = Math.hypot(tx - pt.x, ty - pt.y) > 2;
     pt.x += (tx - pt.x) * Math.min(1, 4 * dt);
     pt.y += (ty - pt.y) * Math.min(1, 4 * dt);
   }
+  petPlace(pt, dt);
   pt.cdA -= dt;
   pt.cdH -= dt;
   pt.cdU -= dt;
@@ -3203,18 +3196,32 @@ function petUpd(dt) {
   if (pt.lv >= 2 && pt.cdH <= 0) pt.cdH = SK.h(pt) ? PET_CD.h : 1;
   if (pt.lv >= 4 && pt.cdU <= 0) pt.cdU = SK.u(pt) ? PET_CD.u : 1;
 }
+/* 커진 펫이 퇴마사 뒤에 가리지 않게, 곁에 있는 동안 그림만 비켜 세운다: 짐승은 옆으로, 매는 머리 위로. 덮친 동안에는 덮친 자리에 그대로 */
+function petPlace(pt, dt) {
+  const near = !(pt.hold > 0),
+    fy = pt.type === 'falcon',
+    dx = pt.x - G.P.x,
+    gap = 11 * heroK() + petPic(pt.type, pt.lv, 0).w * 0.5 * allyK() - Math.abs(dx),
+    x = near && !fy && gap > 0 && Math.abs(pt.y - G.P.y) < 24 ? (dx < 0 ? -gap : gap) : 0,
+    y = near && fy ? -10 * heroK() : 0,
+    q = Math.min(1, 9 * dt);
+  pt.ox = (pt.ox || 0) + (x - (pt.ox || 0)) * q;
+  pt.oy = (pt.oy || 0) + (y - (pt.oy || 0)) * q;
+}
+/* 펫(v23.12): 레벨 1·4·6·8의 모습. 덤비는 동안 장면 2, 걷는 동안 0·1, 서 있으면 0. 매는 늘 날갯짓한다. 백호 현신 동안에는 하얗게 깜빡인다 */
 function drawPet() {
   const pt = G.pet;
   if (!pt) return;
-  const s = PSPR[pt.type],
-    fy = pt.type === 'falcon';
-  const pk = entK();
-  if (fy) {
-    shadow(pt.x, pt.y + 14, 3 * pk);
-  } else shadow(pt.x, pt.y, 5 * pk);
-  const bob = fy ? Math.sin(pt.ph * 8) * 1.5 : Math.sin(pt.ph * 10) > 0 ? -1 : 0;
-  const flip = (pt.vx || 0) > 0;
-  drawSpr(s, pt.x, pt.y + bob, flip, pt.white > 0, pk);
+  const fy = pt.type === 'falcon',
+    f = pt.pose > 0 ? 2 : fy || pt.go ? allyStep(pt.ph) : 0,
+    s = petPic(pt.type, pt.lv, f),
+    pk = allyK(),
+    x = pt.x + (pt.ox || 0),
+    y = pt.y + (pt.oy || 0);
+  if (fy) shadow(x, pt.y + 14, s.w * 0.2 * pk);
+  else shadow(x, y, s.w * 0.36 * pk);
+  const white = pt.white > 0 && meta.set.flash && Math.floor(pt.white * 10) % 2 === 0;
+  drawSpr(s, x, y, (pt.vx || 0) < 0, white, pk);
   if (G.petGuard > 0) {
     const hk = heroU();
     b.strokeStyle = 'rgba(176,112,46,0.7)';
