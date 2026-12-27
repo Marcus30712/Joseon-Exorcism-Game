@@ -7,10 +7,11 @@ const ASSET_KINDS = [
   ['char', '퇴마사·전직', 'char', 4],
   ['enemy', '요괴', 'e', 3],
   ['form', '막 보스의 모습', 'e', 2],
-  ['npc', '본부 사람', 'npc', 3],
-  ['wander', '길에서 만나는 이', null, 3],
-  ['sky', '하늘 손님', 'sky', 3],
+  ['npc', '본부 사람', 'npc', 2], // v23.12 새 그림이 세 배쯤 커서 ×3 → ×2
+  ['wander', '길에서 만나는 이', null, 2],
+  ['sky', '하늘 손님', 'sky', 2],
   ['pet', '펫', 'pet', 3],
+  ['ally', '기술로 부르는 이', 'ally', 2], // v23.12
   ['weapon', '무기·진화·합공', 'w', 1],
   ['skill', '직업 기술', 's', 1],
   ['passive', '보패', 'p', 1],
@@ -96,12 +97,24 @@ function assetList() {
         add('form', `${id}_${i + 2}`, F.n, {t: 'spr', en: id, form: i + 1}, {refine: true, used: `제${e.st}막 · ${e.n} ${i ? '세' : '두'} 번째 모습`})
       );
   }
-  for (const id in NPCS) add('npc', id, NPCS[id].n, {t: 'spr', npcLook: id}, {refine: true, used: NPCS[id].role || ''});
+  // v23.12 조력자는 모두 게임의 allyPic으로 그린다(draw.ally = ALLY_ART의 이름표)
+  const ally = (kind, id, name, key, x) => add(kind, id, name, {t: 'spr', ally: key}, {refine: true, ...x});
+  for (const id in NPCS) ally('npc', id, NPCS[id].n, id === 'dokkaebi' ? 'dokkaebiG' : id, {used: NPCS[id].role || ''});
+  ally('npc', 'pangeumbu', '판의금부사', 'pangeumbu', {used: '2부의 전갈', since: 'v22.0'});
   // 장소 안내인(06_run.js GUIDE의 설명: 성황당 = 당 지기 할머니, 괴이 = 포도청 포졸, 샛길 = 길잡이 도깨비)
   const GUIDE_N = {halmi: '당 지기 할머니', pojol: '포도청 포졸', dokkaebi: '길잡이 도깨비'};
-  for (const id in GNPC) add('wander', id, GUIDE_N[id] || id, {t: 'spr', npc: id}, {refine: true, used: '장소 안내인'});
-  for (const id in SKY) add('sky', id, SKY[id].n, {t: 'spr', sky: id}, {refine: true});
-  for (const id in PSPR) add('pet', id, (PETS[id] && PETS[id].n) || id, {t: 'spr', pet: id}, {refine: true});
+  for (const id in GNPC) ally('wander', id, GUIDE_N[id] || id, id === 'dokkaebi' ? 'dokkaebiG' : id, {used: '장소 안내인'});
+  for (const id in SKY) ally('sky', id, SKY[id].n, id);
+  // 펫은 레벨 1·4·6·8에 모습이 자란다. 레벨 4의 모습이 고르는 창의 그림이라 이름표가 짧다
+  const GROW_N = {
+    tiger: ['새끼 범', '범', '산군', '백호'],
+    bear: ['새끼 곰', '반달곰', '큰 반달곰', '달을 진 곰'],
+    falcon: ['초지니', '재지니', '삼지니', '천리 해동청']
+  };
+  for (const id in PSPR)
+    [1, 4, 6, 8].forEach((lv, i) => ally('pet', lv === 4 ? id : `${id}_${lv}`, GROW_N[id][i], id + (i + 1), {used: `${PETS[id].n} 레벨 ${lv}`, ...(lv === 4 ? {} : {since: 'v23.12'})}));
+  const CALLED = {yeokjol: ['역졸', 'yeokjol'], navy: ['수군', 'sugun'], uibyeong: ['홍의 의병', 'uibyeong'], porter: ['객주 짐꾼', 'gaekju'], peddler: ['보부상', 'tongmun'], cart: ['장돌림 수레', 'jangdol']}; // 이름, 부르는 기술
+  for (const k in CALLED) ally('ally', k, CALLED[k][0], k, {used: `기술 「${WD[CALLED[k][1]].name}」`, since: 'v23.12'});
   for (const id in WD) {
     const d = WD[id];
     if (d.type === 'c') add('skill', id, d.name, seal(d.g, d.col), {used: d.job ? (CHARS[d.job] || {}).name : ''});
@@ -148,10 +161,7 @@ function assetSpr(d) {
     return charSpr(bi === undefined ? C.look : C.branches[bi].tiers[ti].look);
   }
   if (d.en) return d.form ? bossPic(d.en, d.form, 0) : ESPR[d.en];
-  if (d.npcLook) return npcArt(d.npcLook, 0);
-  if (d.npc) return GNPC[d.npc];
-  if (d.sky) return allyPic(d.sky, 0);
-  if (d.pet) return PSPR[d.pet];
+  if (d.ally) return allyPic(d.ally, 0);
   return null;
 }
 function assetCanvas(a, refined) {

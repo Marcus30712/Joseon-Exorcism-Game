@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.11",
+ "version": "v23.12",
  "kinds": [
   {
    "kind": "char",
@@ -21,7 +21,7 @@ window.ASSETS = {
   {
    "kind": "npc",
    "name": "본부 사람",
-   "count": 6
+   "count": 7
   },
   {
    "kind": "wander",
@@ -36,7 +36,12 @@ window.ASSETS = {
   {
    "kind": "pet",
    "name": "펫",
-   "count": 3
+   "count": 12
+  },
+  {
+   "kind": "ally",
+   "name": "기술로 부르는 이",
+   "count": 6
   },
   {
    "kind": "weapon",
@@ -2210,8 +2215,8 @@ window.ASSETS = {
    "name": "전우치의 분신",
    "used": "설화",
    "file": "img/enemy/jwclone.png",
-   "w": 12,
-   "h": 13,
+   "w": 78,
+   "h": 76,
    "fileR": "img/enemy/jwclone@r.png",
    "readme": [
     "docs/img/e_jwclone.png"
@@ -2224,8 +2229,8 @@ window.ASSETS = {
    "name": "도술 그림자",
    "used": "설화",
    "file": "img/enemy/jwshade.png",
-   "w": 12,
-   "h": 13,
+   "w": 22,
+   "h": 22,
    "fileR": "img/enemy/jwshade@r.png",
    "readme": [
     "docs/img/e_jwshade.png"
@@ -3339,8 +3344,8 @@ window.ASSETS = {
    "name": "주모 순덕",
    "used": "주막 주인",
    "file": "img/npc/jumo.png",
-   "w": 12,
-   "h": 13,
+   "w": 33,
+   "h": 31,
    "fileR": "img/npc/jumo@r.png",
    "readme": [
     "docs/img/npc_jumo.png"
@@ -3353,8 +3358,8 @@ window.ASSETS = {
    "name": "도사 전우치",
    "used": "떠돌이 도사",
    "file": "img/npc/jeonwoochi.png",
-   "w": 12,
-   "h": 13,
+   "w": 35,
+   "h": 33,
    "fileR": "img/npc/jeonwoochi@r.png",
    "readme": [
     "docs/img/npc_jeonwoochi.png"
@@ -3367,8 +3372,8 @@ window.ASSETS = {
    "name": "대장장이 무쇠",
    "used": "명장",
    "file": "img/npc/daejang.png",
-   "w": 12,
-   "h": 13,
+   "w": 35,
+   "h": 32,
    "fileR": "img/npc/daejang@r.png",
    "readme": [
     "docs/img/npc_daejang.png"
@@ -3381,8 +3386,8 @@ window.ASSETS = {
    "name": "무녀 할멈",
    "used": "산통 점쟁이",
    "file": "img/npc/halmeom.png",
-   "w": 12,
-   "h": 13,
+   "w": 33,
+   "h": 31,
    "fileR": "img/npc/halmeom@r.png",
    "readme": [
     "docs/img/npc_halmeom.png"
@@ -3395,8 +3400,8 @@ window.ASSETS = {
    "name": "성황신",
    "used": "마을 지킴이",
    "file": "img/npc/seonghwang.png",
-   "w": 12,
-   "h": 13,
+   "w": 35,
+   "h": 34,
    "fileR": "img/npc/seonghwang@r.png",
    "readme": [
     "docs/img/npc_seonghwang.png"
@@ -3409,8 +3414,8 @@ window.ASSETS = {
    "name": "패랭이 도깨비",
    "used": "샛길 주인",
    "file": "img/npc/dokkaebi.png",
-   "w": 12,
-   "h": 13,
+   "w": 27,
+   "h": 23,
    "fileR": "img/npc/dokkaebi@r.png",
    "readme": [
     "docs/img/npc_dokkaebi.png"
@@ -3418,13 +3423,27 @@ window.ASSETS = {
    "since": "v9 이전"
   },
   {
+   "kind": "npc",
+   "id": "pangeumbu",
+   "name": "판의금부사",
+   "used": "2부의 전갈",
+   "file": "img/npc/pangeumbu.png",
+   "w": 31,
+   "h": 34,
+   "fileR": "img/npc/pangeumbu@r.png",
+   "readme": [
+    "docs/img/npc_pangeumbu.png"
+   ],
+   "since": "v22.0"
+  },
+  {
    "kind": "wander",
    "id": "halmi",
    "name": "당 지기 할머니",
    "used": "장소 안내인",
    "file": "img/wander/halmi.png",
-   "w": 12,
-   "h": 13,
+   "w": 25,
+   "h": 21,
    "fileR": "img/wander/halmi@r.png",
    "since": "v17.5"
   },
@@ -3434,8 +3453,8 @@ window.ASSETS = {
    "name": "포도청 포졸",
    "used": "장소 안내인",
    "file": "img/wander/pojol.png",
-   "w": 12,
-   "h": 17,
+   "w": 27,
+   "h": 24,
    "fileR": "img/wander/pojol@r.png",
    "since": "v17.5"
   },
@@ -3445,8 +3464,8 @@ window.ASSETS = {
    "name": "길잡이 도깨비",
    "used": "장소 안내인",
    "file": "img/wander/dokkaebi.png",
-   "w": 12,
-   "h": 13,
+   "w": 27,
+   "h": 23,
    "fileR": "img/wander/dokkaebi@r.png",
    "since": "v9 이전"
   },
@@ -3455,8 +3474,8 @@ window.ASSETS = {
    "id": "pung",
    "name": "풍백",
    "file": "img/sky/pung.png",
-   "w": 12,
-   "h": 13,
+   "w": 43,
+   "h": 36,
    "fileR": "img/sky/pung@r.png",
    "readme": [
     "docs/img/sky_pung.png"
@@ -3468,8 +3487,8 @@ window.ASSETS = {
    "id": "usa",
    "name": "우사",
    "file": "img/sky/usa.png",
-   "w": 12,
-   "h": 13,
+   "w": 39,
+   "h": 37,
    "fileR": "img/sky/usa@r.png",
    "readme": [
     "docs/img/sky_usa.png"
@@ -3481,8 +3500,8 @@ window.ASSETS = {
    "id": "unsa",
    "name": "운사",
    "file": "img/sky/unsa.png",
-   "w": 12,
-   "h": 13,
+   "w": 36,
+   "h": 35,
    "fileR": "img/sky/unsa@r.png",
    "readme": [
     "docs/img/sky_unsa.png"
@@ -3491,11 +3510,26 @@ window.ASSETS = {
   },
   {
    "kind": "pet",
+   "id": "tiger_1",
+   "name": "새끼 범",
+   "used": "범 레벨 1",
+   "file": "img/pet/tiger_1.png",
+   "w": 17,
+   "h": 14,
+   "fileR": "img/pet/tiger_1@r.png",
+   "readme": [
+    "docs/img/pet_tiger_1.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "pet",
    "id": "tiger",
    "name": "범",
+   "used": "범 레벨 4",
    "file": "img/pet/tiger.png",
-   "w": 12,
-   "h": 9,
+   "w": 21,
+   "h": 17,
    "fileR": "img/pet/tiger@r.png",
    "readme": [
     "docs/img/pet_tiger.png"
@@ -3504,11 +3538,54 @@ window.ASSETS = {
   },
   {
    "kind": "pet",
+   "id": "tiger_6",
+   "name": "산군",
+   "used": "범 레벨 6",
+   "file": "img/pet/tiger_6.png",
+   "w": 24,
+   "h": 19,
+   "fileR": "img/pet/tiger_6@r.png",
+   "readme": [
+    "docs/img/pet_tiger_6.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "pet",
+   "id": "tiger_8",
+   "name": "백호",
+   "used": "범 레벨 8",
+   "file": "img/pet/tiger_8.png",
+   "w": 26,
+   "h": 21,
+   "fileR": "img/pet/tiger_8@r.png",
+   "readme": [
+    "docs/img/pet_tiger_8.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "pet",
+   "id": "bear_1",
+   "name": "새끼 곰",
+   "used": "반달곰 레벨 1",
+   "file": "img/pet/bear_1.png",
+   "w": 16,
+   "h": 16,
+   "fileR": "img/pet/bear_1@r.png",
+   "readme": [
+    "docs/img/pet_bear_1.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "pet",
    "id": "bear",
    "name": "반달곰",
+   "used": "반달곰 레벨 4",
    "file": "img/pet/bear.png",
-   "w": 10,
-   "h": 9,
+   "w": 21,
+   "h": 19,
    "fileR": "img/pet/bear@r.png",
    "readme": [
     "docs/img/pet_bear.png"
@@ -3517,16 +3594,171 @@ window.ASSETS = {
   },
   {
    "kind": "pet",
+   "id": "bear_6",
+   "name": "큰 반달곰",
+   "used": "반달곰 레벨 6",
+   "file": "img/pet/bear_6.png",
+   "w": 24,
+   "h": 21,
+   "fileR": "img/pet/bear_6@r.png",
+   "readme": [
+    "docs/img/pet_bear_6.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "pet",
+   "id": "bear_8",
+   "name": "달을 진 곰",
+   "used": "반달곰 레벨 8",
+   "file": "img/pet/bear_8.png",
+   "w": 29,
+   "h": 25,
+   "fileR": "img/pet/bear_8@r.png",
+   "readme": [
+    "docs/img/pet_bear_8.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "pet",
+   "id": "falcon_1",
+   "name": "초지니",
+   "used": "해동청 레벨 1",
+   "file": "img/pet/falcon_1.png",
+   "w": 17,
+   "h": 16,
+   "fileR": "img/pet/falcon_1@r.png",
+   "readme": [
+    "docs/img/pet_falcon_1.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "pet",
    "id": "falcon",
-   "name": "해동청",
+   "name": "재지니",
+   "used": "해동청 레벨 4",
    "file": "img/pet/falcon.png",
-   "w": 10,
-   "h": 8,
+   "w": 21,
+   "h": 19,
    "fileR": "img/pet/falcon@r.png",
    "readme": [
     "docs/img/pet_falcon.png"
    ],
    "since": "v9 이전"
+  },
+  {
+   "kind": "pet",
+   "id": "falcon_6",
+   "name": "삼지니",
+   "used": "해동청 레벨 6",
+   "file": "img/pet/falcon_6.png",
+   "w": 26,
+   "h": 23,
+   "fileR": "img/pet/falcon_6@r.png",
+   "readme": [
+    "docs/img/pet_falcon_6.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "pet",
+   "id": "falcon_8",
+   "name": "천리 해동청",
+   "used": "해동청 레벨 8",
+   "file": "img/pet/falcon_8.png",
+   "w": 30,
+   "h": 26,
+   "fileR": "img/pet/falcon_8@r.png",
+   "readme": [
+    "docs/img/pet_falcon_8.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "ally",
+   "id": "yeokjol",
+   "name": "역졸",
+   "used": "기술 「역졸 소환」",
+   "file": "img/ally/yeokjol.png",
+   "w": 36,
+   "h": 20,
+   "fileR": "img/ally/yeokjol@r.png",
+   "readme": [
+    "docs/img/ally_yeokjol.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "ally",
+   "id": "navy",
+   "name": "수군",
+   "used": "기술 「수군 소환」",
+   "file": "img/ally/navy.png",
+   "w": 40,
+   "h": 23,
+   "fileR": "img/ally/navy@r.png",
+   "readme": [
+    "docs/img/ally_navy.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "ally",
+   "id": "uibyeong",
+   "name": "홍의 의병",
+   "used": "기술 「홍의 의병」",
+   "file": "img/ally/uibyeong.png",
+   "w": 36,
+   "h": 23,
+   "fileR": "img/ally/uibyeong@r.png",
+   "readme": [
+    "docs/img/ally_uibyeong.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "ally",
+   "id": "porter",
+   "name": "객주 짐꾼",
+   "used": "기술 「객주 짐꾼」",
+   "file": "img/ally/porter.png",
+   "w": 26,
+   "h": 22,
+   "fileR": "img/ally/porter@r.png",
+   "readme": [
+    "docs/img/ally_porter.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "ally",
+   "id": "peddler",
+   "name": "보부상",
+   "used": "기술 「통문」",
+   "file": "img/ally/peddler.png",
+   "w": 30,
+   "h": 21,
+   "fileR": "img/ally/peddler@r.png",
+   "readme": [
+    "docs/img/ally_peddler.png"
+   ],
+   "since": "v23.12"
+  },
+  {
+   "kind": "ally",
+   "id": "cart",
+   "name": "장돌림 수레",
+   "used": "기술 「장돌림」",
+   "file": "img/ally/cart.png",
+   "w": 43,
+   "h": 24,
+   "fileR": "img/ally/cart@r.png",
+   "readme": [
+    "docs/img/ally_cart.png"
+   ],
+   "since": "v23.12"
   },
   {
    "kind": "weapon",
