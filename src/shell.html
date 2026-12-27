@@ -679,6 +679,38 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
 @media (min-width:720px) and (min-height:521px){html:lang(zh-CN) .ptab b{font-size:18px}html:lang(zh-CN) .ptab u{font-size:14.5px;line-height:1.35}}
 @media (min-width:560px) and (max-height:520px){html:lang(zh-CN) .prbar h2{font-size:15.5px}}
 @media (min-width:560px) and (max-height:359px){html:lang(zh-CN) .ptab b{font-size:14px}}
+/* ── v23.13 막 앞뒤의 이야기: 옛 책 『퇴마록』의 책장(12o_story.js) ── 세운 화면은 한 쪽, 가로가 더 길면 펼친 두 쪽 */
+#overlay:has(#story:not([hidden])){background:radial-gradient(120% 90% at 50% 40%,#2c2433,#0d0a11 78%);padding:calc(env(safe-area-inset-top,0px) + 10px) calc(env(safe-area-inset-right,0px) + 10px) calc(env(safe-area-inset-bottom,0px) + 10px) calc(env(safe-area-inset-left,0px) + 10px)}
+#story{--tw:min(100vw - 20px,440px);--tf:16.5px;max-width:none;height:100%;margin:0;padding:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tbk{position:relative;width:100%;max-width:var(--tw);max-height:100%;display:flex;flex-direction:column;color:#2b211d;background:#ebe0c7 var(--hj);box-shadow:0 0 0 1px #2a1e1a,0 14px 40px #000c,inset 0 0 46px #b79a6a55}
+.tbk .pg{position:relative;min-height:0;min-width:0;display:flex;flex-direction:column}
+.tbk .l{flex:0 9999 calc(20px + (var(--tw) - 40px)*1.1);min-height:110px}.tbk .r{flex:0 1 auto}
+.tbk .art{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:20px 20px 0}
+.tbk canvas{display:block;width:100%;height:100%;min-height:0;object-fit:contain;image-rendering:pixelated;opacity:0}
+.tbk canvas.ink{opacity:1;animation:inkin .35s ease-out}@keyframes inkin{from{opacity:0;filter:blur(3px)}}
+.tbk .ln{position:absolute;inset:8px;border:2px solid #5a4334;pointer-events:none}.tbk .ln::after{content:"";position:absolute;inset:3px;border:1px solid #5a433488}.tbk .pg .ln{display:none}
+.tlab{position:absolute;z-index:2;top:0;left:26px;padding:20px 5px 12px;background:#a4302a;color:#f8ecd2;writing-mode:vertical-rl;font:17px/1.15 var(--f-disp);letter-spacing:.14em;box-shadow:2px 2px 0 #0004}
+.tlab b{font-weight:400;color:#ffd98a;margin-inline-end:9px}.tlab i{font-style:normal;text-combine-upright:all;-webkit-text-combine:horizontal;letter-spacing:0}
+.tbk .wr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px 32px 0;overflow-y:auto;touch-action:pan-y}.tbk .tx{margin:auto 0;display:flex;flex-direction:column;gap:10px} /* 글이 짧으면 가운데, 길면 위에서부터 굴러간다 */
+.tbk h3{margin:0;font:400 22px/1.2 var(--f-disp);color:#7c2620;display:flex;align-items:center;gap:10px}.tbk h3::after{content:"";flex:1;height:1px;background:#5a433466}
+.tbk p{margin:0;font:var(--tf)/1.78 var(--f-body);word-break:keep-all;overflow-wrap:anywhere;color:#2b211d}.tbk p.ft{font-size:14px;color:#7a2018;font-weight:700}.tbk p.ft:empty{display:none}
+.tbk .go{flex:none;padding:18px 32px 30px;display:flex;align-items:center;justify-content:flex-end;gap:14px}.tbk .go span{font:12px var(--f-pix);color:#7a604a}
+.tbk .btn{min-width:150px;font-size:19px;padding:11px 24px;box-shadow:2px 2px 0 #0005}
+@media (max-width:340px) and (max-aspect-ratio:1/1){#story{--tf:15.5px}.tbk p{line-height:1.66}.tbk h3{font-size:20px}.tlab{font-size:14.5px;letter-spacing:.1em;padding:16px 4px 9px}.tbk .go{padding:14px 32px 26px}} /* 아이폰 SE 첫 판처럼 작은 화면: 그림이 너무 줄지 않게 */
+@media (min-width:700px) and (max-aspect-ratio:1/1){#story{--tw:min(100vw - 20px,(100vh - 20px)*.62,620px);--tf:20px}.tbk h3{font-size:27px}}
+@media (min-aspect-ratio:1/1){
+.tbk{height:100%;max-height:730px;width:auto;max-width:100%;aspect-ratio:1.62;flex-direction:row}
+.tbk .l,.tbk .r{flex:1 1 50%;min-height:0}.tbk .art{padding:22px}
+.tbk>.ln{display:none}.tbk .pg .ln{display:block}.tbk .r .ln{left:14px}.tbk .l .ln{right:14px}
+.tbk .r::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:-26px;width:52px;background:linear-gradient(90deg,#0000,#6b4c2e2e 34%,#3b271866 50%,#6b4c2e2e 66%,#0000);pointer-events:none}
+.tlab{left:auto;right:32px;font-size:clamp(15px,2.7vh,22px);padding:26px 8px 18px}
+.tbk .wr{padding:26px 100px 0 52px}.tbk .tx{gap:18px}
+.tbk h3{font-size:clamp(20px,3.6vh,30px)}#story{--tf:clamp(14.5px,2.65vh,23px)}.tbk p{line-height:1.9}
+.tbk .go{padding:12px 100px 40px 52px}}
+@media (min-aspect-ratio:1/1) and (max-height:480px){.tbk .wr{padding:18px 74px 0 34px}.tbk .tx{gap:8px}.tbk p{line-height:1.62}.tbk .go{padding:4px 74px 20px 34px}.tbk .btn{padding:7px 20px;font-size:17px}.tlab{font-size:15px;padding-top:14px;right:24px}.tbk .art{padding:14px}}
+/* 사파리의 막대까지 보이는 눕힌 휴대폰: 그림 쪽은 그림만 하게, 글 쪽을 넓게 */
+@media (min-aspect-ratio:1/1) and (max-height:385px){.tbk{aspect-ratio:auto;width:100%;max-width:min(100%,780px)}.tbk .l{flex:none;height:100%;aspect-ratio:.93}.tbk .r{flex:1 1 0}.tbk .wr{padding:16px 66px 0 32px}.tbk .tx{gap:6px}.tbk p{line-height:1.56}.tbk h3{font-size:18px}.tbk .go{padding:3px 66px 16px 32px}.tbk .btn{padding:9px 18px;font-size:16px}.tlab{right:20px}}
+@media (prefers-reduced-motion:reduce){.tbk canvas.ink{animation:none}}
 </style>
 
 <canvas id="game" aria-label="게임 화면"></canvas>
@@ -810,6 +842,17 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
     <h2 id="sceneTitle"></h2>
     <div class="sheet sceneSheet"><p id="sceneText"></p><p class="sceneFoot" id="sceneFoot"></p></div>
     <div class="row"><button class="btn" id="sceneNext">다음</button></div>
+  </section>
+  <section class="screen" id="story" hidden>
+    <div class="tbk">
+      <i class="ln one"></i>
+      <div class="pg l"><i class="ln"></i><div class="art"><canvas id="storyArt" width="160" height="176" role="img"></canvas></div></div>
+      <div class="pg r"><i class="ln"></i>
+        <div class="wr" id="storyBody"><div class="tx"><h3 id="storyHead"></h3><p id="storyText"></p><p class="ft" id="storyFoot"></p></div></div>
+        <div class="go"><span id="storyNo"></span><button class="btn" id="storyNext"></button></div>
+      </div>
+      <div class="tlab" id="storyLab"></div>
+    </div>
   </section>
   <section class="screen" id="lab" hidden>
     <div class="eyebrow">COMBO LAB · 개발용</div>

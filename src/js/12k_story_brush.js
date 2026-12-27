@@ -32,10 +32,11 @@ function stRead(cv) {
   if (q) return q;
   const w = cv.width,
     h = cv.height,
-    im = cv.getContext('2d').getImageData(0, 0, w, h).data,
-    px = new Int32Array(w * h);
-  for (let i = 0; i < px.length; i++)
-    px[i] = im[i * 4 + 3] < 110 ? -1 : (im[i * 4] << 16) | (im[i * 4 + 1] << 8) | im[i * 4 + 2];
+    got = cv.getContext('2d').getImageData(0, 0, w, h),
+    im = got && got.data, // 화면 없는 시험(하네스)에는 점이 없다
+    px = new Int32Array(w * h).fill(-1);
+  for (let i = 0; im && i < px.length; i++)
+    if (im[i * 4 + 3] >= 110) px[i] = (im[i * 4] << 16) | (im[i * 4 + 1] << 8) | im[i * 4 + 2];
   stSeen.set(cv, (q = {w, h, px}));
   return q;
 }

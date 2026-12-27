@@ -666,7 +666,7 @@ function applyOpt(o) {
 
 /* ======================= screens ======================= */
 const ARM_MS = 500; // 입력 보호: 고르기 창이 열린 뒤 0.5초 동안 누름 무시(프로젝트 규칙 0.3~0.6초, v17.2에서 0.18초 → 0.5초로 되돌림)
-const PICK_SCREENS = new Set(['levelup', 'adv', 'bless', 'petpick', 'pick', 'chest', 'scene']);
+const PICK_SCREENS = new Set(['levelup', 'adv', 'bless', 'petpick', 'pick', 'chest', 'scene', 'story']);
 let armUntil = 0;
 /* v23.9 빠르게 두 번 누르면 둘째 누름이 새로 열린 창의 같은 자리에 떨어진다(「수련 도장」을 두 번 누르니 수련을 사 버림).
    누름 하나로 창이 바뀐 지 0.4초 안에 같은 자리에 온 누름은 버린다. 저절로 열린 창의 첫 누름은 버리지 않는다. 거는 곳은 아래의 #overlay click
@@ -696,10 +696,11 @@ function show(id) {
     document.activeElement.blur(); /* 창이 떠도 누르고 있는 이동 손가락은 놓지 않는다(v16.3 이동 중 카드 고르기, v17.2에서 되돌림) */
   const ov = $('#overlay');
   if (PICK_SCREENS.has(id)) {
-    armUntil = performance.now() + ARM_MS;
+    const ms = id === 'story' ? BOOK_ARM : ARM_MS; // v23.13 이야기는 조금 더 길게
+    armUntil = performance.now() + ms;
     ov.classList.add('arming');
     clearTimeout(show._t);
-    show._t = setTimeout(() => ov.classList.remove('arming'), ARM_MS);
+    show._t = setTimeout(() => ov.classList.remove('arming'), ms);
   } else ov.classList.remove('arming');
   if (id === 'title') {
     fitTitle();
@@ -3148,6 +3149,7 @@ $('#setBack').onclick = () => {
   }
 };
 $('#sceneNext').onclick = () => sceneNext();
+$('#storyNext').onclick = () => bookNext(); // v23.13
 $('#chestOk').onclick = () => {
   const cb = chestCb;
   chestCb = null;
@@ -3455,9 +3457,10 @@ addEventListener('keydown', e => {
     e.preventDefault();
     $('#chestOk').click();
   }
-  if (modal === 'scene' && (e.code === 'Enter' || e.code === 'Space' || n === 1)) {
+  if ((modal === 'scene' || modal === 'story') && (e.code === 'Enter' || e.code === 'Space' || n === 1)) {
     e.preventDefault();
-    sceneNext();
+    if (modal === 'story') bookNext();
+    else sceneNext();
   }
   if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
 });
