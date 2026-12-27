@@ -31,6 +31,11 @@ const ok = (c, m) => {
       last = {w, h, at: (x, y) => m[y * w + x]};
       return pc(m, w, h);
     };
+    /* 밝은 테두리를 두를지는 그림을 굳힐 때 정한다(가짜 화면에는 다듬은 점이 없어, 넘긴 값으로 본다) */
+    const rims = {},
+      va = variants;
+    let rim = null;
+    variants = (c, r = true) => ((rim = r), va(c, r));
     const dots = mk => {
         last = null;
         mk();
@@ -55,8 +60,10 @@ const ok = (c, m) => {
         ok(false, k + ' 그리다 터짐: ' + e.message);
         continue;
       }
+      rims[k] = rim;
       let sum = '',
         n = 0,
+        sx = 0,
         low = -1,
         x0 = 99,
         x1 = -1,
@@ -69,6 +76,7 @@ const ok = (c, m) => {
           sum += c + ';';
           if (!c) continue;
           n++;
+          sx += x;
           x0 = Math.min(x0, x);
           x1 = Math.max(x1, x);
           y0 = Math.min(y0, y);
@@ -84,10 +92,19 @@ const ok = (c, m) => {
       ok(FLY.has(id) || low >= g.h - 1 - lift, k + ' 발이 땅에서 뜸 ' + (g.h - 1 - low) + '칸');
       ok(edge.size <= 1, k + ' 가장자리에서 잘림: 빛깔 ' + edge.size);
       area[k] = n;
+      // 무기가 앞으로 길어도 몸이 한가운데에 선다(돌아설 때 옆으로 튀지 않게). 치는 장면은 앞으로 쏠리고, 본부는 살림을 곁에 둔다
+      if (!HUB.includes(id) && !/^cart|^jw/.test(id) && !k.endsWith('2'))
+        ok(
+          Math.abs(sx / n - (g.w - 1) / 2) < 2.6,
+          `${k} 몸이 한가운데에서 ${(sx / n - (g.w - 1) / 2).toFixed(1)}칸 벗어남`
+        );
       if (MEN.includes(id)) ok(y1 - y0 + 1 <= 24, k + ' 키 ' + (y1 - y0 + 1));
       if (GUIDES.includes(id)) ok(y1 - y0 + 1 <= 23, k + ' 키 ' + (y1 - y0 + 1));
     }
     pxCanvas = pc;
+    variants = va;
+    const lit = Object.keys(rims).filter(k => rims[k] && !k.startsWith('jw'));
+    ok(!lit.length, '밝은 테두리를 두른 조력자: ' + lit);
     for (const t of PET)
       for (const n of [1, 2, 3])
         ok(

@@ -705,7 +705,7 @@ function trFall(e, swept) {
     t: G.time,
     stay: !!(e.boss || e.elite), // 무리에 밀려나지 않고 제때까지 남는다
     life: e.boss ? Infinity : LOW ? TR_LIFE_LOW : e.elite ? TR_LIFE_EL : TR_LIFE,
-    flip: e.boss && bigBoss(e.kind) ? G.P.x < e.x : mobLook(e) ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0, // 살아 있을 때 보던 쪽
+    flip: e.boss && bigBoss(e.kind) ? G.P.x < e.x : mobLook(e) || e.clone ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0, // 살아 있을 때 보던 쪽
     e: lvRec(e, burn)
   });
   while (D.length > (LOW ? TR_CAP_LOW : TR_CAP)) {

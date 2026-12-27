@@ -152,12 +152,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .badge.job{background:#2f6b5a}
 .badge.god{background:#2f6b5a}
 .advcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+@media (min-width:900px){#petCards{grid-template-columns:repeat(3,1fr)}#petCards .adv{gap:6px;padding:16px 18px}}
 .adv{background:var(--hanji);color:var(--sumi);border:0;text-align:left;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 4px 0 #00000055;min-width:0}
 button.adv:hover{background:#fff6e2}
 .adv .top{display:flex;gap:14px;align-items:center}
 .adv .top img{width:96px;height:auto;image-rendering:pixelated;background:#2a2228;padding:6px}
 .adv b{font:32px var(--f-disp);font-weight:400}
-.adv .grow{display:flex;justify-content:space-around;align-items:flex-end;gap:6px;background:#2a2228;padding:8px 6px 5px}
+.adv .grow{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:flex-end;gap:5px 6px;background:#2a2228;padding:8px 6px 7px}
+.adv .grow em{flex:1 0 100%;text-align:center;font-style:normal;font-size:12.5px;line-height:1.3;color:#e0b048}
 .adv .grow span{display:grid;justify-items:center;gap:3px;min-width:0}
 .adv .grow img{max-width:100%;height:auto;image-rendering:pixelated}
 .adv .grow small{color:#cbb894;font-size:12px;line-height:1}
@@ -18628,7 +18630,7 @@ function spawnEnemy(id, x, y, opt = {}) {
     dot: 0,
     dotT: 0,
     dotTick: 0,
-    left: LEFT_FACING.has(d.t) && !newElite(id) && (!newMob(id) || !!opt.spr) // 이름만 빌린 분신은 예전대로
+    left: LEFT_FACING.has(d.t) && !newElite(id) && !newMob(id) // 새 그림은 모두 오른쪽을 본다. 이름만 빌린 분신도(v23.12)
   };
   Object.assign(e, opt);
   G.enemies.push(e);
@@ -20945,7 +20947,7 @@ function artSpr(a) {
   if (k === 'en') return ESPR[v] ? ESPR[v].n : null;
   if (k === 'ch') return CHARS[v] ? charSpr(CHARS[v].look).n : null;
   if (k === 'prop') return PROP[v] || null;
-  if (k === 'npc') return npcArt(v, 0).n; // v22.0 판의금부사
+  if (k === 'npc') return ALLY_ART[v] ? allyPic(v, 0).n : null; // v22.0 판의금부사
   return null;
 }
 /* 이야기 장면 창: openScene(쪽 배열, 다 읽은 뒤 할 일) */
@@ -30438,7 +30440,7 @@ const HP = {s: '#f0c096', S: '#cf9468', p: '#ee9a84', k: '#1b1620', h: '#241a1e'
   });
 })();
 
-/* 해동청: 등은 검푸른 회색, 배는 흰 바탕에 검은 가로무늬, 눈 밑에 검은 줄. 초지니(1, 한 살 안 된 매, 갈색 깃) → 재지니(4, 두 살, 다리에 붉은 끈) → 삼지니(6, 세 살) → 천리 해동청(8, 푸른 매) */
+/* 해동청: 등은 검푸른 회색, 배는 흰 바탕에 검은 가로무늬, 눈 밑에 검은 줄. 초지니(1, 난 지 한 해 안 된 매, 갈색 깃) → 재지니(4, 한두 해, 다리에 붉은 끈) → 삼지니(6, 두세 해) → 천리 해동청(8, 푸른 매) */
 // prettier-ignore
 (() => {
   const F = {o: '#6c788e', O: '#3e465c', L: '#9aa6ba', w: '#f6f0e2', b: '#4a4038', k: '#14121a', y: '#ffd23a', Y: '#e09a28', e: '#ffd23a', r: '#d83a2a', g: '#e8b030'};
@@ -30709,7 +30711,7 @@ nnnnnnnnnrrrrrrrrr
     c.g.d(12, 17, '#e8b878');
     legs(c, 29, 19, f ? 2 : 1, P);
     c.rows(28, 12, '.wwoooow.. wwoLooow.. sswooooo.. ssoLooooo. ..oDDDDDo ..ooooooo ..ooo.ooo', P);
-    pedHead(c, 27, 3 + (f ? 1 : 0) - (f ? 1 : 0), P);
+    pedHead(c, 27, 3, P);
     return '#15120c';
   });
 })();
@@ -34687,7 +34689,7 @@ function openPet() {
         return `<span><img src="${big(s, 2)}" alt="" style="width:${s.width * 2}px"><small>Lv ${l}</small></span>`;
       })
       .join('');
-    bt.innerHTML = `<span class="badge" style="background:${p.col}">${p.kind}</span><div class="top"><img src="${big(PSPR[id].n, 5)}" alt=""><b>${p.n}</b></div><p>${p.d}</p><div class="grow">${grow}</div><p><b>${_t('펫 레벨 4 · 6 · 8에 모습이 자란다')}</b></p>${row('a', _t('일반 공격'))}${row('h', _t('홀딩 기술'))}${row('u', _t('궁극기'))}`;
+    bt.innerHTML = `<span class="badge" style="background:${p.col}">${p.kind}</span><div class="top"><img src="${big(PSPR[id].n, 5)}" alt=""><b>${p.n}</b></div><p>${p.d}</p><div class="grow">${grow}<em>${_t('펫 레벨 4 · 6 · 8에 모습이 자란다')}</em></div>${row('a', _t('일반 공격'))}${row('h', _t('홀딩 기술'))}${row('u', _t('궁극기'))}`;
     const f = () => pickPet(id);
     bt.onclick = f;
     petPick.push(f);
@@ -40007,7 +40009,7 @@ function trFall(e, swept) {
     t: G.time,
     stay: !!(e.boss || e.elite), // 무리에 밀려나지 않고 제때까지 남는다
     life: e.boss ? Infinity : LOW ? TR_LIFE_LOW : e.elite ? TR_LIFE_EL : TR_LIFE,
-    flip: e.boss && bigBoss(e.kind) ? G.P.x < e.x : mobLook(e) ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0, // 살아 있을 때 보던 쪽
+    flip: e.boss && bigBoss(e.kind) ? G.P.x < e.x : mobLook(e) || e.clone ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0, // 살아 있을 때 보던 쪽
     e: lvRec(e, burn)
   });
   while (D.length > (LOW ? TR_CAP_LOW : TR_CAP)) {
@@ -47006,20 +47008,31 @@ const foeHalf = e =>
   e.boss && bigBoss(e.kind)
     ? bossPic(e.kind, e.pn || 0, 0).w * 0.34
     : Math.max(e.r, ESPR[e.kind] ? ESPR[e.kind].w * e.sc * entK(e) * 0.34 : 0);
-/* 설 자리(그림에만 쓴다: ox·oy 옮긴 만큼, fl 왼쪽을 봄). 규칙에서는 한 요괴를 쫓는 이들이 모두 요괴 한가운데의 한 점에 겹쳐 선다.
+/* 설 자리(그림에만 쓴다: ox·oy 옮긴 만큼, fl 왼쪽을 봄, sw 맞은편으로 옮겨 섬). 규칙에서는 한 요괴를 쫓는 이들이 모두 요괴 한가운데의 한 점에 겹쳐 선다.
    그대로 그리면 여덟이 한 사람으로 보이므로, k번째 사람을 번갈아 양옆으로 벌려 세운다. 맞는 자리와 피해는 s.x·s.y 그대로다 */
 function manPlace(s, k, tg, dx, d, dt) {
   const j = k >> 1,
     on = tg ? clamp((tg.r + 30 - d) / 24, 0, 1) : 0, // 다가갈수록 벌려 선다
     q = Math.min(1, 10 * dt),
     row = (j >> 2) % 3, // 한쪽에 넷이 넘으면 앞줄, 그다음은 뒷줄
-    x = on && on * (k % 2 ? 1 : -1) * (foeHalf(tg) + (7 + 9 * (j % 4) + 4 * (row % 2)) * allyK()),
-    y = on && on * ([0, 3, -2, 2][j % 4] + [0, 7, -6][row]) * allyK();
-  s.ox = (s.ox || 0) + (x - (s.ox || 0)) * q;
-  s.oy = (s.oy || 0) + (y - (s.oy || 0)) * q;
-  // 요괴 곁에서는 요괴를, 걸을 때는 가는 쪽을 본다. 한 자리에서 좌우로 떨지 않게 조금 움직인 것은 못 본 척한다
-  if (on > 0.5 && Math.abs(s.ox) > 1) s.fl = s.ox > 0;
-  else if (Math.abs(dx) > 2) s.fl = dx < 0;
+    u = allyK();
+  let x = 0,
+    y = 0;
+  if (on) {
+    x = (k % 2 ? 1 : -1) * (foeHalf(tg) + (7 + 9 * (j % 4) + 4 * (row % 2)) * u);
+    y = ([0, 3, -2, 2][j % 4] + [0, 7, -6][row]) * u;
+    // 퇴마사가 선 자리는 비운다: 겹칠 사람은 맞은편 짝의 앞줄로. 한번 옮기면 넉넉히 벌어질 때까지 돌아오지 않는다(이쪽저쪽으로 뛰지 않게)
+    const far = (s.sw ? 27 : 19) * u;
+    s.sw = Math.abs(tg.x + x - G.P.x) < far && Math.abs(tg.y + y + 4 - G.P.y) < far;
+    if (s.sw) (x = -x), (y += 11 * u);
+  }
+  s.ox = (s.ox || 0) + (on * x - (s.ox || 0)) * q;
+  s.oy = (s.oy || 0) + (on * y - (s.oy || 0)) * q;
+  // 요괴 곁에서는 보이는 자리에서 요괴를, 걸을 때는 가는 쪽을 본다. 한 자리에서 좌우로 떨지 않게 조금 움직인 것은 못 본 척한다
+  const off = tg ? s.x + s.ox - tg.x : 0;
+  if (on > 0.5) {
+    if (Math.abs(off) > 2) s.fl = off > 0;
+  } else if (Math.abs(dx) > (tg ? 2 : 10 * dt)) s.fl = dx < 0;
 }
 /* 걷기 두 장면, 치고 난 0.2초는 치는 장면. 발은 늘 땅에 닿는다 */
 function drawMan(s) {
@@ -47451,7 +47464,7 @@ function render() {
       b.ellipse(e.x, e.y + 1, s.w * 0.34, 3.6, 0, 0, TAU);
       b.fill();
     }
-    const flip = mob ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0;
+    const flip = mob || e.clone ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0;
     const bob = e.fly ? Math.sin(e.bob) * 1.5 - 2 : (mob ? fr === 1 : Math.sin(e.bob) > 0) ? -1 : 0;
     if (e.boss && e.act && BSK[e.act].mv === 0 && Math.floor(G.time * 10) % 2) {
       b.fillStyle = 'rgba(255,60,40,0.35)';

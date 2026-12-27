@@ -751,20 +751,31 @@ const foeHalf = e =>
   e.boss && bigBoss(e.kind)
     ? bossPic(e.kind, e.pn || 0, 0).w * 0.34
     : Math.max(e.r, ESPR[e.kind] ? ESPR[e.kind].w * e.sc * entK(e) * 0.34 : 0);
-/* 설 자리(그림에만 쓴다: ox·oy 옮긴 만큼, fl 왼쪽을 봄). 규칙에서는 한 요괴를 쫓는 이들이 모두 요괴 한가운데의 한 점에 겹쳐 선다.
+/* 설 자리(그림에만 쓴다: ox·oy 옮긴 만큼, fl 왼쪽을 봄, sw 맞은편으로 옮겨 섬). 규칙에서는 한 요괴를 쫓는 이들이 모두 요괴 한가운데의 한 점에 겹쳐 선다.
    그대로 그리면 여덟이 한 사람으로 보이므로, k번째 사람을 번갈아 양옆으로 벌려 세운다. 맞는 자리와 피해는 s.x·s.y 그대로다 */
 function manPlace(s, k, tg, dx, d, dt) {
   const j = k >> 1,
     on = tg ? clamp((tg.r + 30 - d) / 24, 0, 1) : 0, // 다가갈수록 벌려 선다
     q = Math.min(1, 10 * dt),
     row = (j >> 2) % 3, // 한쪽에 넷이 넘으면 앞줄, 그다음은 뒷줄
-    x = on && on * (k % 2 ? 1 : -1) * (foeHalf(tg) + (7 + 9 * (j % 4) + 4 * (row % 2)) * allyK()),
-    y = on && on * ([0, 3, -2, 2][j % 4] + [0, 7, -6][row]) * allyK();
-  s.ox = (s.ox || 0) + (x - (s.ox || 0)) * q;
-  s.oy = (s.oy || 0) + (y - (s.oy || 0)) * q;
-  // 요괴 곁에서는 요괴를, 걸을 때는 가는 쪽을 본다. 한 자리에서 좌우로 떨지 않게 조금 움직인 것은 못 본 척한다
-  if (on > 0.5 && Math.abs(s.ox) > 1) s.fl = s.ox > 0;
-  else if (Math.abs(dx) > 2) s.fl = dx < 0;
+    u = allyK();
+  let x = 0,
+    y = 0;
+  if (on) {
+    x = (k % 2 ? 1 : -1) * (foeHalf(tg) + (7 + 9 * (j % 4) + 4 * (row % 2)) * u);
+    y = ([0, 3, -2, 2][j % 4] + [0, 7, -6][row]) * u;
+    // 퇴마사가 선 자리는 비운다: 겹칠 사람은 맞은편 짝의 앞줄로. 한번 옮기면 넉넉히 벌어질 때까지 돌아오지 않는다(이쪽저쪽으로 뛰지 않게)
+    const far = (s.sw ? 27 : 19) * u;
+    s.sw = Math.abs(tg.x + x - G.P.x) < far && Math.abs(tg.y + y + 4 - G.P.y) < far;
+    if (s.sw) (x = -x), (y += 11 * u);
+  }
+  s.ox = (s.ox || 0) + (on * x - (s.ox || 0)) * q;
+  s.oy = (s.oy || 0) + (on * y - (s.oy || 0)) * q;
+  // 요괴 곁에서는 보이는 자리에서 요괴를, 걸을 때는 가는 쪽을 본다. 한 자리에서 좌우로 떨지 않게 조금 움직인 것은 못 본 척한다
+  const off = tg ? s.x + s.ox - tg.x : 0;
+  if (on > 0.5) {
+    if (Math.abs(off) > 2) s.fl = off > 0;
+  } else if (Math.abs(dx) > (tg ? 2 : 10 * dt)) s.fl = dx < 0;
 }
 /* 걷기 두 장면, 치고 난 0.2초는 치는 장면. 발은 늘 땅에 닿는다 */
 function drawMan(s) {
@@ -1196,7 +1207,7 @@ function render() {
       b.ellipse(e.x, e.y + 1, s.w * 0.34, 3.6, 0, 0, TAU);
       b.fill();
     }
-    const flip = mob ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0;
+    const flip = mob || e.clone ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0;
     const bob = e.fly ? Math.sin(e.bob) * 1.5 - 2 : (mob ? fr === 1 : Math.sin(e.bob) > 0) ? -1 : 0;
     if (e.boss && e.act && BSK[e.act].mv === 0 && Math.floor(G.time * 10) % 2) {
       b.fillStyle = 'rgba(255,60,40,0.35)';

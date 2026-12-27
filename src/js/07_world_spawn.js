@@ -464,7 +464,7 @@ function spawnEnemy(id, x, y, opt = {}) {
     dot: 0,
     dotT: 0,
     dotTick: 0,
-    left: LEFT_FACING.has(d.t) && !newElite(id) && (!newMob(id) || !!opt.spr) // 이름만 빌린 분신은 예전대로
+    left: LEFT_FACING.has(d.t) && !newElite(id) && !newMob(id) // 새 그림은 모두 오른쪽을 본다. 이름만 빌린 분신도(v23.12)
   };
   Object.assign(e, opt);
   G.enemies.push(e);
@@ -2781,7 +2781,7 @@ function artSpr(a) {
   if (k === 'en') return ESPR[v] ? ESPR[v].n : null;
   if (k === 'ch') return CHARS[v] ? charSpr(CHARS[v].look).n : null;
   if (k === 'prop') return PROP[v] || null;
-  if (k === 'npc') return npcArt(v, 0).n; // v22.0 판의금부사
+  if (k === 'npc') return ALLY_ART[v] ? allyPic(v, 0).n : null; // v22.0 판의금부사
   return null;
 }
 /* 이야기 장면 창: openScene(쪽 배열, 다 읽은 뒤 할 일) */

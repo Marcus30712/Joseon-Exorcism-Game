@@ -108,6 +108,7 @@ const ok = (c, m) => {
   /* 이야기 장면 창: 전갈의 판의금부사 · 『전우치전』의 전우치. 게임에 적힌 모든 장면의 그림이 있다 */
   ok(nameOf(artSpr('npc:pangeumbu').n || artSpr('npc:pangeumbu')) === 'pangeumbu0', '전갈의 판의금부사');
   ok(nameOf(artSpr('jw').n || artSpr('jw')) === 'jeonwoochi0', '설화의 전우치');
+  ok(artSpr('npc:없는이') === null && artSpr('en:없는것') === null, '없는 이름이면 그림만 비고 창은 열린다');
   {
     const arts = new Set(),
       walk = (v, d) => {
@@ -168,6 +169,17 @@ const ok = (c, m) => {
       BSK.clones.tick(e, 0.01);
       const n = calls(render).filter(q => q[0] === ESPR.jwclone_s).length;
       ok(n === 8 && ESPR.jwclone_s.hgt < own[0].hgt * 0.8, `분신술 ${n}명`);
+      // 둘러싼 여덟이 저마다 퇴마사를 본다. 그림이 모두 오른쪽을 보는데 예전에는 짐승(백여우)의 규칙으로 거꾸로 뒤집혔다
+      for (const k of ['jwclone', 'gumiho']) {
+        G.enemies = G.enemies.filter(q => !q.clone);
+        BSK.clones.start({kind: k});
+        BSK.clones.tick({kind: k, k: 2, kt: 0}, 0.01);
+        const D = G.enemies.filter(q => q.clone);
+        const wrong = calls(render).filter(
+          q => q[0] === ESPR[k + '_s'] && D.some(z => Math.abs(z.x - q[1]) < 0.01 && !!q[3] !== z.x > G.P.x)
+        ).length;
+        ok(D.length === 8 && !wrong, `${k} 분신이 반대쪽을 봄 ${wrong}/${D.length}`);
+      }
       ok(!!BOSS_FACE.jwclone && !!bossFace('jwclone'), '작은 칸에 쓰는 얼굴');
     }
     endGame(false);

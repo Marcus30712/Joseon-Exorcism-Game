@@ -1,6 +1,7 @@
 """조력자의 새 그림(v23.12, 실제 브라우저)
 사용: python3 tests/browser/allies.py [게임.html] [캡처 폴더]
 1. 창 셋(펫 고르는 창 · 본부 · 상태 창) × 휴대폰 390 · 320 · 눕힘 844 · PC 1440 · 간체 휴대폰: 옆으로 넘치지 않고, 그림이 제 칸 안에 있고, 글이 칸을 넘지 않는다
+   · PC에서는 고르는 창의 짐승 셋이 한 화면에 든다(1366×768 · 1440×900)
    · 본부의 두 장면이 0.6초마다 바뀌고, 「움직임 줄이기」 기기에서는 가만히 있다
 2. 열다섯 막의 땅: 부르는 사람 다섯 · 수레 · 펫 · 신령 · 안내인이 저마다 칠한 칸의 80% 이상 보이고(짙은 테두리는 캄캄한 제9막 땅에 묻히기도 한다), 둘레의 밝기가 땅과 24 이상 다르다
 3. 스물넷이 한 보스에게 몰린 화면: 퇴마사 둘레의 또렷함이 빈 땅의 80% 이상, 한 장면 8ms 이하(시험하는 컴퓨터가 느려진 때에는 아무도 없는 장면의 3배 이하)
@@ -73,6 +74,9 @@ with sync_playwright() as p:
         for w, n in (('pick', 15), ('hub', 6), ('stat', 1)):
             r = pg.evaluate(WIN, w); ok(not r[0] and r[1] >= n and r[2], f'{tag} {w}: {r}')
             if out: pg.screenshot(path=str(out / f'{tag}_{w}.png'))
+        if tag == 'pc':
+            for vw, vh in ((1366, 768), (1440, 900)):
+                pg.set_viewport_size({'width': vw, 'height': vh}); pg.evaluate(WIN, 'pick'); lo = pg.evaluate("()=>Math.round(Math.max(...[...document.querySelectorAll('#petCards .adv')].map(e=>e.getBoundingClientRect().bottom)))"); ok(lo <= vh, f'PC {vw}×{vh} 고르는 창이 한 화면을 넘음 {lo}')
         if tag == 'phone': pg.evaluate(WIN, 'hub'); m = pg.evaluate(MOVE); ok(len(m) == 2 and 0 in m, f'본부의 두 장면이 바뀌지 않음 {m}')
         ok(not errs, f'{tag} 창 화면 오류 {errs[:3]}'); ctx.close()
     ctx, pg, errs = page('phone', reduced_motion='reduce'); pg.evaluate(WIN, 'hub'); m = pg.evaluate(MOVE); ok(m == [0], f'「움직임 줄이기」에서도 움직임 {m}'); ctx.close()

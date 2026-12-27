@@ -262,8 +262,8 @@ const ok = (c, m) => {
     if (kind === 'dokchief') {
       spawnBoss(kind, false);
       e = G.boss;
-      Object.assign(e, {x: G.P.x + 50, y: G.P.y, hp: 1e9, maxHp: 1e9, inv: false});
-    } else e = foe(G.P.x + 50, G.P.y);
+      Object.assign(e, {x: G.P.x + 120, y: G.P.y, hp: 1e9, maxHp: 1e9, inv: false});
+    } else e = foe(G.P.x + 120, G.P.y);
     buildGrid();
     step(150);
     ok(
@@ -282,6 +282,10 @@ const ok = (c, m) => {
       at.every(a => a.l === a.x > 0),
       kind + ' 모두 요괴를 봄'
     );
+    ok(
+      Math.min(...xs.map(Math.abs)) > ESPR[kind].w * 0.4,
+      `${kind} 요괴의 몸을 덮지 않음 (가장 가까운 사람 ${Math.round(Math.min(...xs.map(Math.abs)))}, 요괴 너비 ${ESPR[kind].w})`
+    );
     ok(Math.max(...xs) < ESPR[kind].w / 2 + 40, `${kind} 너무 멀지 않음 (${Math.round(Math.max(...xs))})`);
     // 맞아 밀리는 요괴를 따라가도 좌우로 떨지 않는다
     let turn = 0;
@@ -297,6 +301,84 @@ const ok = (c, m) => {
     }
     ok(!turn, `${kind} 제자리에서 돌아섬 ${turn}번`);
   }
+  /* 보는 쪽: 쫓을 요괴가 없으면 가는 쪽을(뒷걸음치지 않게), 요괴 곁에서는 어느 쪽에서 다가오든 요괴를 본다 */
+  for (const [v, name] of [
+    [0, '서 있는 퇴마사를 돌 때'],
+    [1.2, '오른쪽으로 걷는 퇴마사를 따를 때'],
+    [-1.2, '왼쪽으로 걷는 퇴마사를 따를 때']
+  ]) {
+    start();
+    const L = men('porter', 4);
+    step(30);
+    let back = 0,
+      n = 0;
+    for (let i = 0; i < 360; i++) {
+      const was = L.map(s => s.x);
+      G.P.x += v;
+      step(1);
+      L.forEach((s, j) => {
+        const d = s.x - was[j];
+        if (Math.abs(d) < 0.3) return;
+        n++;
+        if (!!s.fl !== d < 0) back++;
+      });
+    }
+    ok(n > 300 && back / n < 0.03, `${name} 뒷걸음 ${back}/${n}`);
+  }
+  for (const from of [-60, 60]) {
+    start();
+    const e = foe(G.P.x, G.P.y),
+      L = men('navy', 6);
+    L.forEach((s, i) => Object.assign(s, {x: G.P.x + from + i * 3, y: G.P.y + i * 2 - 5}));
+    G.P.x += from * 1.5;
+    buildGrid();
+    let away = 0,
+      n = 0;
+    for (let i = 0; i < 120; i++) {
+      step(1);
+      for (const c of drawMen()) {
+        const off = c[1] - e.x;
+        if (Math.abs(off) < 3 || Math.abs(off) > 40) continue;
+        n++;
+        if (!!c[3] !== off > 0) away++;
+      }
+    }
+    ok(n > 300 && !away, `${from < 0 ? '왼쪽' : '오른쪽'}에서 다가갈 때 등을 돌림 ${away}/${n}`);
+  }
+  /* 퇴마사가 선 자리는 비운다: 보스 곁에 바짝 서 있어도 사람들이 몸을 둘러싸지 않는다 */
+  for (const [dx, dy] of [
+    [44, 0],
+    [-40, 6],
+    [56, -8]
+  ])
+    for (const v of [1, 2]) {
+      setEnt(v);
+      start();
+      spawnBoss('dokchief', false);
+      const e = G.boss;
+      Object.assign(e, {x: G.P.x - dx, y: G.P.y - dy, hp: 1e9, maxHp: 1e9, inv: false});
+      men('porter', 8);
+      men('peddler', 7);
+      buildGrid();
+      step(150);
+      const k = allyK(),
+        near = drawMen().filter(c => Math.abs(c[1] - G.P.x) < 15 * k && Math.abs(c[2] - G.P.y - 2) < 15 * k);
+      ok(!near.length, `보스에서 ${dx},${dy} 떨어진 퇴마사(크기 ${v})와 겹쳐 선 사람 ${near.length}명`);
+      // 퇴마사가 조금씩 움직여도 사람들이 이쪽저쪽으로 뛰어다니지 않는다
+      let jump = 0;
+      const L = G.spirits,
+        was = L.map(s => s.ox > 0);
+      for (let i = 0; i < 180; i++) {
+        G.P.x += Math.sin(i / 6) * 0.6;
+        step(1);
+        L.forEach((s, j) => {
+          if (s.ox > 0 !== was[j]) jump++;
+          was[j] = s.ox > 0;
+        });
+      }
+      ok(jump <= 4, `퇴마사가 조금 움직일 때 자리를 바꾼 사람 ${jump}번`);
+    }
+  setEnt(1);
   /* 아래에 선 사람이 앞: 나중에 그린다. 넋 · 칼 · 벌레 · 연은 예전 그대로 */
   {
     start();
@@ -379,10 +461,7 @@ const ok = (c, m) => {
       ok(fl === true && sc === allyK(), `${k} 크기 설정 ${v}: 퇴마사를 봄 ${fl}, 배율 ${sc}`);
       const ow = Math.min(x + (s.w * sc) / 2, G.P.x + hw) - Math.max(x - (s.w * sc) / 2, G.P.x - hw),
         oh = Math.min(y, G.P.y) - Math.max(y - s.hgt * sc, G.P.y - hh);
-      ok(
-        ow <= 0 || oh <= 0 || (ow * oh) / (4 * hw * hh) < 0.08,
-        `${k} 크기 설정 ${v}: 퇴마사와 겹침 ${Math.round(ow)}×${Math.round(oh)}`
-      );
+      ok(ow <= 0 || oh <= 0, `${k} 크기 설정 ${v}: 퇴마사와 겹침 ${Math.round(ow)}×${Math.round(oh)}`);
     }
     setEnt(1);
     ok(!SKY[k].look, k + ' 옛 차림이 표에 남음');
