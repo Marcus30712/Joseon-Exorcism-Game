@@ -5,7 +5,7 @@
 "<p class=\"gdone\">모든 과업을 이루었다.</p>": "<p class=\"gdone\">已达成全部功绩。</p>",
 "가까운 과업": "即将达成的功绩",
 "이번 출정으로 가까워진 과업": "本次出征推进的功绩",
-"<button class=\"btn ghost small\" id=\"goalsMore\" type=\"button\">퇴마록에서 모두 보기</button>": "<button class=\"btn ghost small\" id=\"goalsMore\" type=\"button\">在退魔录中查看全部</button>",
+"<button class=\"btn ghost small\" id=\"goalsMore\" type=\"button\">진혼록에서 모두 보기</button>": "<button class=\"btn ghost small\" id=\"goalsMore\" type=\"button\">在安魂录中查看全部</button>",
 "<b>가까운 과업</b> · ": "<b>即将达成的功绩</b> · ",
 "<img src=\"{p}\" alt=\"\"><div><small>과업 달성</small><b>{n}</b><span>{d}</span><em>{rwText}</em></div>": "<img src=\"{p}\" alt=\"\"><div><small>功绩达成</small><b>{n}</b><span>{d}</span><em>{rwText}</em></div>",
 "<span class=\"evo\"><span class=\"et\">진화 짝</span> {p} <i class=\"{p2}\">{p3}</i> → <b>{evoName}</b>{p4}</span>": "<span class=\"evo\"><span class=\"et\">进化搭配</span> {p} <i class=\"{p2}\">{p3}</i> → <b>{evoName}</b>{p4}</span>",

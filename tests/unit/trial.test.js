@@ -9,7 +9,7 @@ const pTitle=()=>$('#pickTitle').textContent,WRONG='코드가 맞지 않습니�
 ok(fullOn(),'시험 틀은 완전판으로 시작(다른 시험이 6막부터도 보게)');
 fullLock();ok(!fullOn(),'처음에는 무료 플레이');
 ok(/^[0-9a-f]{14}$/.test(FULL_HASH),'코드는 읽을 수 없는 꼴로만 들어 있음');
-for(const w of ['','   ','1234','JOSEON','조선퇴마록',FULL_HASH,null,undefined])ok(!tryCode(w)&&!fullOn(),'틀린 코드가 통과: '+w);
+for(const w of ['','   ','1234','JOSEON','조선퇴마록','조선 진혼록',FULL_HASH,null,undefined])ok(!tryCode(w)&&!fullOn(),'틀린 코드가 통과: '+w);
 ok(FULL_HASH!=='a6a76a2d3554ae','어둠 퇴마록의 값이 아님');
 const real=FULL_HASH;FULL_HASH=codeHash('TEST-ab12');
 ok(!tryCode('TEST-AB13'),'한 글자 다른 코드');

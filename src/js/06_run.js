@@ -1381,7 +1381,7 @@ const STORY = {
     '붓을 꺾고 길을 나선 날, 서책 사이에서 떨어진 부적 한 장이 시작이었다.',
     '과거 시험장에서 본 그림자는 사람의 것이 아니었다. 그날부터 글자가 칼이 되었다.',
     '스승은 말했다. 글은 마음을 담는 그릇이고, 요괴는 비어 있는 그릇에 깃든다고.',
-    '마지막 괴이를 적어 넣자 퇴마록이 저절로 덮였다. 이제 이 책은 다음 사람을 기다린다.'
+    '마지막 괴이를 적어 넣자 진혼록이 저절로 덮였다. 이제 이 책은 다음 사람을 기다린다.'
   ],
   uiwon: [
     '역병 도는 마을에서 살린 아이가 고맙다며 쥐여 준 것은 이름 모를 독초였다.',
@@ -1491,7 +1491,7 @@ function investigate(a) {
   setTimeout(() => snd(220, 0.4, 'triangle', 0.04), 150);
   const after = anomFound();
   for (const n of STORY_AT)
-    if (before < n && after >= n) setTimeout(() => toast(_t('퇴마록 · 이야기 조각이 열렸다')), 1600);
+    if (before < n && after >= n) setTimeout(() => toast(_t('진혼록 · 이야기 조각이 열렸다')), 1600);
 }
 function drawAnomBase(a) {
   const st = curStg(),
@@ -1565,7 +1565,7 @@ function drawAnomBase(a) {
   }
   emblem('anom:' + a.id, a.x, a.y - 30, 0.9);
 }
-/* ---- 설화록 (퇴마록 탭) ---- */
+/* ---- 설화록 (진혼록 탭) ---- */
 function taleCodexHTML() {
   const E = meta.ending,
     lock = _t('<small>??? · 이 퇴마사로 제10막을 평정하면 열린다.</small>');
@@ -1614,7 +1614,7 @@ function endingPages(cid) {
       title: _t('{name}의 새벽', {name: CHARS[cid].name}),
       t: ENDING.epi[cid],
       pic: 'end',
-      foot: E.seen && E.epi.length ? '' : _t('퇴마록 「설화록」에서 다시 읽을 수 있다.')
+      foot: E.seen && E.epi.length ? '' : _t('진혼록 「설화록」에서 다시 읽을 수 있다.')
     });
   return l;
 }
