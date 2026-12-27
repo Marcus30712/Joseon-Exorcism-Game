@@ -84,7 +84,7 @@
     body = idx(c => [...LV_IMG.values()].includes(c)),
     pool = idx(c => [...BL_IMG.values()].includes(c)),
     ground = idx(c => [...VFXS.chunks.values()].includes(c)),
-    alive = idx(c => c === ESPR.dokkaebi.n || c === ESPR.dokkaebi.f);
+    alive = idx(c => ESPR2.dokkaebi.some(q => c === q.n || c === q.f)); // v23.11 졸개도 장면이 여럿
   ok(
     ground >= 0 && ground < pool && pool < body && body < alive,
     `그리는 차례: 땅 ${ground} · 피 ${pool} · 몸 ${body} · 산 요괴 ${alive}`

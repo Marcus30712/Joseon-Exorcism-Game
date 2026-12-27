@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.10",
+ "version": "v23.11",
  "kinds": [
   {
    "kind": "char",
@@ -1368,8 +1368,8 @@ window.ASSETS = {
    "name": "귀화",
    "used": "제1막",
    "file": "img/enemy/gwihwa.png",
-   "w": 7,
-   "h": 8,
+   "w": 13,
+   "h": 16,
    "fileR": "img/enemy/gwihwa@r.png",
    "readme": [
     "docs/img/e_gwihwa.png"
@@ -1382,8 +1382,8 @@ window.ASSETS = {
    "name": "꺼먹살이",
    "used": "제1막",
    "file": "img/enemy/kkeomeok.png",
-   "w": 8,
-   "h": 7,
+   "w": 17,
+   "h": 11,
    "fileR": "img/enemy/kkeomeok@r.png",
    "readme": [
     "docs/img/e_kkeomeok.png"
@@ -1396,8 +1396,8 @@ window.ASSETS = {
    "name": "도깨비",
    "used": "제1막",
    "file": "img/enemy/dokkaebi.png",
-   "w": 10,
-   "h": 11,
+   "w": 19,
+   "h": 21,
    "fileR": "img/enemy/dokkaebi@r.png",
    "readme": [
     "docs/img/e_dokkaebi.png"
@@ -1410,8 +1410,8 @@ window.ASSETS = {
    "name": "둔갑한 쥐",
    "used": "제2막",
    "file": "img/enemy/dungap.png",
-   "w": 9,
-   "h": 5,
+   "w": 16,
+   "h": 15,
    "fileR": "img/enemy/dungap@r.png",
    "readme": [
     "docs/img/e_dungap.png"
@@ -1424,8 +1424,8 @@ window.ASSETS = {
    "name": "백여우",
    "used": "제2막",
    "file": "img/enemy/baekyeou.png",
-   "w": 12,
-   "h": 8,
+   "w": 23,
+   "h": 15,
    "fileR": "img/enemy/baekyeou@r.png",
    "readme": [
     "docs/img/e_baekyeou.png"
@@ -1438,8 +1438,8 @@ window.ASSETS = {
    "name": "승냥이",
    "used": "제3막",
    "file": "img/enemy/sikingyeon.png",
-   "w": 10,
-   "h": 8,
+   "w": 20,
+   "h": 14,
    "fileR": "img/enemy/sikingyeon@r.png",
    "readme": [
     "docs/img/e_sikingyeon.png"
@@ -1452,8 +1452,8 @@ window.ASSETS = {
    "name": "창귀",
    "used": "제3막",
    "file": "img/enemy/changgwi.png",
-   "w": 8,
-   "h": 12,
+   "w": 17,
+   "h": 20,
    "fileR": "img/enemy/changgwi@r.png",
    "readme": [
     "docs/img/e_changgwi.png"
@@ -1466,8 +1466,8 @@ window.ASSETS = {
    "name": "세눈박이",
    "used": "제3막",
    "file": "img/enemy/sammokgu.png",
-   "w": 10,
-   "h": 8,
+   "w": 22,
+   "h": 15,
    "fileR": "img/enemy/sammokgu@r.png",
    "readme": [
     "docs/img/e_sammokgu.png"
@@ -1480,8 +1480,8 @@ window.ASSETS = {
    "name": "갯도깨비",
    "used": "제4막",
    "file": "img/enemy/ieoin.png",
-   "w": 8,
-   "h": 11,
+   "w": 18,
+   "h": 20,
    "fileR": "img/enemy/ieoin@r.png",
    "readme": [
     "docs/img/e_ieoin.png"
@@ -1494,8 +1494,8 @@ window.ASSETS = {
    "name": "금비늘",
    "used": "제4막",
    "file": "img/enemy/geumhyeol.png",
-   "w": 10,
-   "h": 6,
+   "w": 18,
+   "h": 13,
    "fileR": "img/enemy/geumhyeol@r.png",
    "readme": [
     "docs/img/e_geumhyeol.png"
@@ -1508,8 +1508,8 @@ window.ASSETS = {
    "name": "인어",
    "used": "제4막",
    "file": "img/enemy/ineo.png",
-   "w": 8,
-   "h": 11,
+   "w": 18,
+   "h": 20,
    "fileR": "img/enemy/ineo@r.png",
    "readme": [
     "docs/img/e_ineo.png"
@@ -1522,8 +1522,8 @@ window.ASSETS = {
    "name": "손각시",
    "used": "제5막",
    "file": "img/enemy/songaksi.png",
-   "w": 8,
-   "h": 12,
+   "w": 17,
+   "h": 20,
    "fileR": "img/enemy/songaksi@r.png",
    "readme": [
     "docs/img/e_songaksi.png"
@@ -1536,8 +1536,8 @@ window.ASSETS = {
    "name": "달걀귀",
    "used": "제5막",
    "file": "img/enemy/dalgyal.png",
-   "w": 8,
-   "h": 10,
+   "w": 17,
+   "h": 18,
    "fileR": "img/enemy/dalgyal@r.png",
    "readme": [
     "docs/img/e_dalgyal.png"
@@ -1550,8 +1550,8 @@ window.ASSETS = {
    "name": "몽달귀",
    "used": "제5막",
    "file": "img/enemy/mongdal.png",
-   "w": 8,
-   "h": 12,
+   "w": 18,
+   "h": 20,
    "fileR": "img/enemy/mongdal@r.png",
    "readme": [
     "docs/img/e_mongdal.png"
@@ -1564,8 +1564,8 @@ window.ASSETS = {
    "name": "황충",
    "used": "제6막",
    "file": "img/enemy/hwangchung.png",
-   "w": 8,
-   "h": 5,
+   "w": 13,
+   "h": 10,
    "fileR": "img/enemy/hwangchung@r.png",
    "readme": [
     "docs/img/e_hwangchung.png"
@@ -1578,8 +1578,8 @@ window.ASSETS = {
    "name": "어미 황충",
    "used": "제6막",
    "file": "img/enemy/sikinchung.png",
-   "w": 8,
-   "h": 5,
+   "w": 22,
+   "h": 15,
    "fileR": "img/enemy/sikinchung@r.png",
    "readme": [
     "docs/img/e_sikinchung.png"
@@ -1592,8 +1592,8 @@ window.ASSETS = {
    "name": "독침벌레",
    "used": "제6막",
    "file": "img/enemy/golsaeng.png",
-   "w": 8,
-   "h": 5,
+   "w": 21,
+   "h": 16,
    "fileR": "img/enemy/golsaeng@r.png",
    "readme": [
     "docs/img/e_golsaeng.png"
@@ -1606,8 +1606,8 @@ window.ASSETS = {
    "name": "조마구",
    "used": "제7막",
    "file": "img/enemy/jomagu.png",
-   "w": 10,
-   "h": 11,
+   "w": 18,
+   "h": 12,
    "fileR": "img/enemy/jomagu@r.png",
    "readme": [
     "docs/img/e_jomagu.png"
@@ -1620,8 +1620,8 @@ window.ASSETS = {
    "name": "설산야차",
    "used": "제7막",
    "file": "img/enemy/baekduyacha.png",
-   "w": 10,
-   "h": 13,
+   "w": 22,
+   "h": 20,
    "fileR": "img/enemy/baekduyacha@r.png",
    "readme": [
     "docs/img/e_baekduyacha.png"
@@ -1634,8 +1634,8 @@ window.ASSETS = {
    "name": "금강야차",
    "used": "제7막",
    "file": "img/enemy/geumgang.png",
-   "w": 10,
-   "h": 13,
+   "w": 23,
+   "h": 20,
    "fileR": "img/enemy/geumgang@r.png",
    "readme": [
     "docs/img/e_geumgang.png"
@@ -1648,8 +1648,8 @@ window.ASSETS = {
    "name": "인면조",
    "used": "제8막",
    "file": "img/enemy/inmyeonjo.png",
-   "w": 10,
-   "h": 8,
+   "w": 20,
+   "h": 17,
    "fileR": "img/enemy/inmyeonjo@r.png",
    "readme": [
     "docs/img/e_inmyeonjo.png"
@@ -1662,8 +1662,8 @@ window.ASSETS = {
    "name": "검은 물수리",
    "used": "제8막",
    "file": "img/enemy/haejungjo.png",
-   "w": 10,
-   "h": 8,
+   "w": 22,
+   "h": 15,
    "fileR": "img/enemy/haejungjo@r.png",
    "readme": [
     "docs/img/e_haejungjo.png"
@@ -1676,8 +1676,8 @@ window.ASSETS = {
    "name": "밤울음새",
    "used": "제8막",
    "file": "img/enemy/mamyeongjo.png",
-   "w": 10,
-   "h": 8,
+   "w": 19,
+   "h": 15,
    "fileR": "img/enemy/mamyeongjo@r.png",
    "readme": [
     "docs/img/e_mamyeongjo.png"
@@ -1690,8 +1690,8 @@ window.ASSETS = {
    "name": "혼쥐",
    "used": "제9막",
    "file": "img/enemy/honjwi.png",
-   "w": 9,
-   "h": 5,
+   "w": 16,
+   "h": 9,
    "fileR": "img/enemy/honjwi@r.png",
    "readme": [
     "docs/img/e_honjwi.png"
@@ -1704,8 +1704,8 @@ window.ASSETS = {
    "name": "귀곡성",
    "used": "제9막",
    "file": "img/enemy/gwigok.png",
-   "w": 7,
-   "h": 8,
+   "w": 15,
+   "h": 17,
    "fileR": "img/enemy/gwigok@r.png",
    "readme": [
     "docs/img/e_gwigok.png"
@@ -1718,8 +1718,8 @@ window.ASSETS = {
    "name": "지박령",
    "used": "제9막",
    "file": "img/enemy/jibak.png",
-   "w": 8,
-   "h": 12,
+   "w": 21,
+   "h": 20,
    "fileR": "img/enemy/jibak@r.png",
    "readme": [
     "docs/img/e_jibak.png"
@@ -1732,8 +1732,8 @@ window.ASSETS = {
    "name": "그슨새",
    "used": "제10막",
    "file": "img/enemy/geuseunsae.png",
-   "w": 10,
-   "h": 8,
+   "w": 21,
+   "h": 16,
    "fileR": "img/enemy/geuseunsae@r.png",
    "readme": [
     "docs/img/e_geuseunsae.png"
@@ -1746,8 +1746,8 @@ window.ASSETS = {
    "name": "두두리",
    "used": "제10막",
    "file": "img/enemy/dudu.png",
-   "w": 10,
-   "h": 11,
+   "w": 20,
+   "h": 20,
    "fileR": "img/enemy/dudu@r.png",
    "readme": [
     "docs/img/e_dudu.png"
@@ -2626,8 +2626,8 @@ window.ASSETS = {
    "name": "대통 여인",
    "used": "제2막",
    "file": "img/enemy/juknyeo.png",
-   "w": 8,
-   "h": 12,
+   "w": 16,
+   "h": 19,
    "fileR": "img/enemy/juknyeo@r.png",
    "readme": [
     "docs/img/e_juknyeo.png"
@@ -2668,8 +2668,8 @@ window.ASSETS = {
    "name": "새끼 곰",
    "used": "제4막",
    "file": "img/enemy/gomsaekki.png",
-   "w": 8,
-   "h": 12,
+   "w": 18,
+   "h": 15,
    "fileR": "img/enemy/gomsaekki@r.png",
    "readme": [
     "docs/img/e_gomsaekki.png"
@@ -2766,8 +2766,8 @@ window.ASSETS = {
    "name": "필방",
    "used": "제11막",
    "file": "img/enemy/bifang.png",
-   "w": 10,
-   "h": 8,
+   "w": 19,
+   "h": 20,
    "fileR": "img/enemy/bifang@r.png",
    "readme": [
     "docs/img/e_bifang.png"
@@ -2780,8 +2780,8 @@ window.ASSETS = {
    "name": "쟁",
    "used": "제11막",
    "file": "img/enemy/jaeng.png",
-   "w": 12,
-   "h": 9,
+   "w": 23,
+   "h": 16,
    "fileR": "img/enemy/jaeng@r.png",
    "readme": [
     "docs/img/e_jaeng.png"
@@ -2794,8 +2794,8 @@ window.ASSETS = {
    "name": "고조",
    "used": "제11막",
    "file": "img/enemy/gojo.png",
-   "w": 10,
-   "h": 8,
+   "w": 22,
+   "h": 17,
    "fileR": "img/enemy/gojo@r.png",
    "readme": [
     "docs/img/e_gojo.png"
@@ -2808,8 +2808,8 @@ window.ASSETS = {
    "name": "문요어",
    "used": "제12막",
    "file": "img/enemy/munyo.png",
-   "w": 10,
-   "h": 8,
+   "w": 20,
+   "h": 15,
    "fileR": "img/enemy/munyo@r.png",
    "readme": [
     "docs/img/e_munyo.png"
@@ -2822,8 +2822,8 @@ window.ASSETS = {
    "name": "하라어",
    "used": "제12막",
    "file": "img/enemy/hara.png",
-   "w": 10,
-   "h": 6,
+   "w": 22,
+   "h": 19,
    "fileR": "img/enemy/hara@r.png",
    "readme": [
     "docs/img/e_hara.png"
@@ -2836,8 +2836,8 @@ window.ASSETS = {
    "name": "저여",
    "used": "제13막",
    "file": "img/enemy/jeoyeo.png",
-   "w": 9,
-   "h": 5,
+   "w": 22,
+   "h": 11,
    "fileR": "img/enemy/jeoyeo@r.png",
    "readme": [
     "docs/img/e_jeoyeo.png"
@@ -2850,8 +2850,8 @@ window.ASSETS = {
    "name": "흠원",
    "used": "제13막",
    "file": "img/enemy/heumwon.png",
-   "w": 8,
-   "h": 8,
+   "w": 17,
+   "h": 13,
    "fileR": "img/enemy/heumwon@r.png",
    "readme": [
     "docs/img/e_heumwon.png"
@@ -2864,8 +2864,8 @@ window.ASSETS = {
    "name": "서거",
    "used": "제14막",
    "file": "img/enemy/seogeo.png",
-   "w": 10,
-   "h": 8,
+   "w": 24,
+   "h": 16,
    "fileR": "img/enemy/seogeo@r.png",
    "readme": [
     "docs/img/e_seogeo.png"

@@ -620,7 +620,7 @@
       }
     start();
     meta.set.ent = 2;
-    ok(entK({kind: WOLF}) === 2 && size(() => put(WOLF, 60, 0)) === 1, '크기 2배에서는 보통 요괴의 피도 한 단계 크게');
+    ok(entK({kind: WOLF}) === 1.5 && size(() => put(WOLF, 60, 0)) === 1, '크기 2배에서는 보통 요괴의 피도 한 단계 크게');
     meta.set.ent = 1;
     // 그림의 모양: 부채꼴은 제 쪽으로 뻗고, 「진하게」에서는 더 멀리. 웅덩이는 번진다. 빈 그림은 없다
     for (const size of [0, 1, 2, 3]) {

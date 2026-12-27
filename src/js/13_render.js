@@ -424,6 +424,33 @@ function heroGlow(hk) {
   g.fill();
   return (glowCache[hk] = c);
 }
+/* v23.11 요괴를 그릴 차례: 졸개와 옹기는 위쪽부터 그려 아래쪽이 앞에 온다. 엘리트와 보스는 커진 졸개에 가리지 않게 그 위에, 있던 차례로.
+   싸움의 차례(G.enemies)는 건드리지 않는다 */
+const FOE_ROW = [],
+  FOE_TOP = [];
+function foesInOrder() {
+  FOE_ROW.length = FOE_TOP.length = 0;
+  for (const e of G.enemies)
+    (e.elite || e.boss || e.clone || (!e.prop && EN[e.kind].c !== 'n') ? FOE_TOP : FOE_ROW).push(e);
+  FOE_ROW.sort((a, c) => a.y - c.y);
+  for (const e of FOE_TOP) FOE_ROW.push(e);
+  return FOE_ROW;
+}
+/* 발밑의 고리: 언 것은 푸른 테, 변종은 제 빛깔의 점선 */
+function drawFoeRings(e) {
+  if (e.frz > 0) {
+    b.strokeStyle = 'rgba(143,211,255,0.8)';
+    b.lineWidth = 1;
+    b.beginPath();
+    b.ellipse(e.x, e.y, (e.r + 1) * entK(e), (e.r + 1) * 0.45 * entK(e), 0, 0, TAU);
+    b.stroke();
+  }
+  if (e.vr) {
+    b.globalAlpha = 0.9;
+    pxRing(e.x, e.y, (e.r + 2) * entK(e), (e.r + 2) * 0.45 * entK(e), VARIANTS[e.vr].col, G.time * 8, 3, 2);
+    b.globalAlpha = 1;
+  }
+}
 function drawHero() {
   drawHeroBody();
   drawHpBar();
@@ -1121,6 +1148,7 @@ function render() {
   b.imageSmoothingEnabled = false;
   if (!G) return drawTitleBg(); // v23.9 배경은 화면에 바로(12j_title_night.js)
   bossWarm(); // v23.2 이 막 보스의 그림을 한 장면에 한 장씩 미리
+  mobWarm(); // v23.11 졸개의 그림도
   const P = G.P;
   let cx = R(P.x - W / 2),
     cy = R(P.y - H / 2);
@@ -1157,16 +1185,11 @@ function render() {
       }
   });
   drawDeumeu(b);
-  // 밤이거나(테를 어둠 위에) 새로 그린 큰 보스가 있으면(테가 그림에 가리지 않게, v23.2) 바닥은 발밑에, 테는 요괴 위에 그린다
-  VFX_WARN_UP =
-    vfxNight() > 0.05 ||
-    G.eclipse > 0 ||
-    G.mods.gwimun ||
-    [G.boss, G.mid].some(q => q && bigBoss(q.kind));
+  // 바닥은 발밑에, 테는 요괴 위에 그린다: 밤의 어둠에도(v18.2), 큰 보스의 그림에도(v23.2), 커진 졸개의 떼에도(v23.11) 묻히지 않게
   drawRule(0); // v23.7 판의 규칙: 바닥
-  drawEZones(G.ezones, !VFX_WARN_UP);
+  drawEZones(G.ezones, false);
   const warns = zWarns();
-  for (const w of warns) drawWarn(w, VFX_WARN_UP ? 1 : 0);
+  for (const w of warns) drawWarn(w, 1);
   drawHaz(0); // v23.7
   if (G.shrine) drawShrine(G.shrine);
   if (G.anom) drawAnom(G.anom);
@@ -1211,12 +1234,23 @@ function render() {
     for (const e of G.enemies) {
       if (e.hidden || e.x < vx0 || e.x > vx1 || e.y < vy0 || e.y > vy1) continue;
       if (newElite(e.kind) || (e.boss && bigBoss(e.kind))) continue; // 그림자를 저마다 따로 그림
-      const r = e.prop ? 4 : e.r * entK(e);
+      const w = mobLook(e) ? mobPic(e.kind, 0).w * e.sc * 0.3 : 0, // v23.11 그림자를 몸 너비에 맞춤
+        r = e.prop ? 4 : Math.max(e.r, w) * entK(e);
       b.rect(R(e.x - r), R(e.y - 1), R(r * 2), 2);
     }
     b.fill();
   }
-  for (const e of G.enemies) {
+  const foes = foesInOrder(),
+    rings = () => {
+      // v23.11 졸개끼리는 앞줄의 몸이 뒷줄의 발을 덮는다. 변종을 알아보는 고리가 묻히지 않게, 졸개를 다 그린 뒤 한꺼번에
+      for (const e of foes) {
+        if (e === FOE_TOP[0]) break;
+        if (!e.hidden && !e.prop && e.x >= vx0 && e.x <= vx1 && e.y >= vy0 && e.y <= vy1) drawFoeRings(e);
+      }
+    };
+  let row = true; // 졸개를 그리는 동안
+  for (const e of foes) {
+    if (e === FOE_TOP[0]) rings(), (row = false);
     if (e.hidden) continue;
     if (!e.boss && (e.x < vx0 || e.x > vx1 || e.y < vy0 || e.y > vy1)) continue;
     if (e.prop) {
@@ -1227,7 +1261,10 @@ function render() {
       drawFoeSigns(e, drawBigBoss(e)); // v23.2
       continue;
     }
-    const s = ESPR2[e.spr2 || e.kind] ? ESPR2[e.spr2 || e.kind][eliteFrame(e)] : ESPR[e.spr] || ESPR[e.kind],
+    const fr = eliteFrame(e),
+      mob = mobLook(e), // v23.11 새로 그린 졸개
+      L2 = mob || !newMob(e.kind) ? ESPR2[e.spr2 || e.kind] : null,
+      s = L2 ? L2[fr] : ESPR[e.spr] || ESPR[e.kind],
       nel = newElite(e.kind), // v23.5 새로 그린 엘리트
       esc = e.sc * entK(e);
     if (nel) {
@@ -1236,8 +1273,8 @@ function render() {
       b.ellipse(e.x, e.y + 1, s.w * 0.34, 3.6, 0, 0, TAU);
       b.fill();
     }
-    const flip = e.left ? e.vx > 0 : e.vx < 0;
-    const bob = e.fly ? Math.sin(e.bob) * 1.5 - 2 : Math.sin(e.bob) > 0 ? -1 : 0;
+    const flip = mob ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0;
+    const bob = e.fly ? Math.sin(e.bob) * 1.5 - 2 : (mob ? fr === 1 : Math.sin(e.bob) > 0) ? -1 : 0;
     if (e.boss && e.act && BSK[e.act].mv === 0 && Math.floor(G.time * 10) % 2) {
       b.fillStyle = 'rgba(255,60,40,0.35)';
       b.beginPath();
@@ -1246,7 +1283,7 @@ function render() {
     }
     if (e.cs === 'wind' && Math.floor(G.time * 12) % 2) {
       b.fillStyle = 'rgba(255,90,60,0.5)';
-      b.fillRect(R(e.x - 1), R(e.y - e.r * 2 * esc - 5), 2, 3);
+      b.fillRect(R(e.x - 1), R(e.y - Math.max(e.r * 2, mob ? s.hgt : 0) * esc - 5), 2, 3);
     }
     drawSpr(
       s,
@@ -1258,23 +1295,13 @@ function render() {
       e.clone ? 0.55 : e.fly && !e.boss && EN[e.kind].t.startsWith('ghost') ? 0.85 : 1
     );
     if (e.frz > 0) {
-      b.strokeStyle = 'rgba(143,211,255,0.8)';
-      b.lineWidth = 1;
-      b.beginPath();
-      b.ellipse(e.x, e.y, (e.r + 1) * entK(e), (e.r + 1) * 0.45 * entK(e), 0, 0, TAU);
-      b.stroke();
       const tp = e.y - s.hgt * esc - 2;
       b.fillStyle = '#cfefff';
       b.fillRect(R(e.x - 3), R(tp), 1, 1);
       b.fillRect(R(e.x + 2), R(tp + 1), 1, 1);
       b.fillRect(R(e.x), R(tp - 1), 1, 1);
     }
-    if (e.vr) {
-      const V = VARIANTS[e.vr];
-      b.globalAlpha = 0.9;
-      pxRing(e.x, e.y, (e.r + 2) * entK(e), (e.r + 2) * 0.45 * entK(e), V.col, G.time * 8, 3, 2);
-      b.globalAlpha = 1;
-    }
+    if (!row) drawFoeRings(e);
     drawFoeSigns(e, e.y - s.hgt * esc);
     if (e.elite) {
       const w = nel ? 22 : 16,
@@ -1285,6 +1312,7 @@ function render() {
       b.fillRect(R(e.x - w / 2), y, R(w * Math.max(0, e.hp / e.maxHp)), 2);
     }
   }
+  if (row) rings();
   for (const s of G.spirits) drawSpirit(s);
   for (const m of G.movers) drawShip(m);
   drawBurrow(); // v23.5 금돼지의 굴과 명주실
@@ -1797,11 +1825,9 @@ function render() {
   if (G.mods.gwimun) drawGwimun(b, cx, cy); // v21.2 흉괘 귀문관살
   if (G.eclipse > 0) drawEclipse(b, cx, cy); // v19.5 흑룡 어둠은 밤 어둠 위, 경고·피해 숫자·요괴 탄 아래
   //  v18.2 분위기 층: 이 아래(피해 숫자·요괴 탄·체력 막대)는 어둠 위에 또렷하게
-  if (VFX_WARN_UP) {
-    // 밤에는 테와 선만 어둠 위에 그린다(vfx_read). 바닥은 위에서 퇴마사 밑에 이미 그렸다
-    drawEZoneRims();
-    for (const w of warns) drawWarn(w, 2);
-  }
+  // 테와 선만 어둠과 요괴 위에 그린다(vfx_read). 바닥은 위에서 퇴마사 밑에 이미 그렸다
+  drawEZoneRims();
+  for (const w of warns) drawWarn(w, 2);
   for (const f of G.fx) if (f.t === 'num') drawNum(f, f.max ? f.life / f.max : 1);
   /* v16.2 요괴 탄은 내 효과 위에, 언제나 또렷하게 */
   for (const q of G.ebul) {
@@ -1811,6 +1837,10 @@ function render() {
     }
     const x = R(q.x),
       y = R(q.y);
+    b.fillStyle = 'rgba(18,4,12,0.6)'; // v23.11 어두운 테: 커지고 빛깔이 또렷해진 졸개들 위에서도 탄이 묻히지 않게
+    b.fillRect(x - 3, y - 1, 6, 2);
+    b.fillRect(x - 1, y - 3, 2, 6);
+    b.fillRect(x - 2, y - 2, 4, 4);
     b.fillStyle = q.col || '#ff5a8a';
     b.fillRect(x - 2, y - 1, 4, 2);
     b.fillRect(x - 1, y - 2, 2, 4);

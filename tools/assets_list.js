@@ -89,7 +89,7 @@ function assetList() {
   }
   for (const id in EN) {
     const e = EN[id],
-      big = bigBoss(id) || newElite(id); // v23.2 새로 그린 막 보스: 세 모습, v23.5 중간 보스: 두 모습, 엘리트. 큰 그림이라 ×2
+      big = bigBoss(id) || newElite(id) || newMob(id); // v23.2 새로 그린 막 보스: 세 모습, v23.5 중간 보스: 두 모습, 엘리트, v23.11 졸개. 큰 그림이라 ×2(졸개도 ×2라야 도감에서 엘리트보다 작다)
     add('enemy', id, e.n, {t: 'spr', en: id}, {refine: true, used: e.st ? `제${e.st}막` : e.tale ? '설화' : '', ...(big ? {scale: 2} : {})});
     if (bigBoss(id))
       formsOf(BOSS[id]).forEach(([, F], i) =>

@@ -80,7 +80,6 @@ const LV_T = {
   mask: ['mask', TRB],
   egg: ['shell'],
   ghost: ['shroud'],
-  ghostHat: ['robe', 0, '#66625a'],
   tall: ['shroud'],
   child: ['light'],
   wisp: ['ash'],
@@ -91,7 +90,10 @@ const LV_T = {
 const LV_ID = {
   jwclone: ['none'],
   jwshade: ['none'],
-  jomagu: ['side', TRB],
+  dungap: ['side', TRB], // v23.11 갓과 두루마기를 걸치고 사람처럼 선다
+  jomagu: ['flat', TRB], // v23.11 옆을 보는 새 모습
+  heumwon: ['flat', TRB_GOO],
+  mongdal: ['suit', 0, '#6a7284', '#4a5266'], // v23.11 갓과 도포가 아니라 총각의 옷과 땋은 머리(LV_PLUS)
   dudu: ['pestle', TRB],
   yagwang: ['sieve', TRB],
   dokchief: ['broom', TRB],
@@ -333,6 +335,14 @@ const LV_THING = {
       for (let i = 0; i < r.length; i++) if (pal[r[i]]) g.r(x - 17 + i * 2, y - 8 + j * 2, 2, 2, pal[r[i]]);
     });
   },
+  /* v23.11 총각의 저고리와 바지. 푸른 배자의 두 자락 */
+  suit(g, x, y, big, c, s) {
+    g.blot(x - 3, y + 3, 11, 4.4, '#0e0c12', 3)
+      .cloth(x - 5, y, 13, 7, s, 7)
+      .cloth(x - 14, y - 5, 15, 8, c, 5)
+      .r(x - 10, y - 3, 2, 5, '#33486e')
+      .r(x - 6, y - 3, 2, 5, '#2a3c5e');
+  },
   /* 튄 먹물 */
   ink(g, x, y, big) {
     const r = big ? 30 : 7;
@@ -457,11 +467,25 @@ const LV_THING = {
 /* 요괴 하나에만 덧붙이는 것 */
 const LV_PLUS = {
   jigwi: (g, x, y) => g.o.o(x + 6, y + 2, 3, 2, '#c8a040'), // 여왕의 팔찌
-  changgwi: (g, x, y) =>
-    g
-      .r(x + 9, y + 2, 3, 2, '#7a6230')
-      .r(x + 9, y + 4, 3, 1, '#4a3a1c')
-      .d(x + 10, y + 1, '#7a6230'), // 방울
+  /* v23.11 머리에 쓰던 시루: 엎어진 채 금이 갔고, 떨어져 나온 조각과 꽂혀 있던 가락이 옆에 있다 */
+  changgwi: (g, x, y) => {
+    g.r(x + 7, y - 2, 6, 5, '#7a5236')
+      .r(x + 7, y - 2, 6, 1, '#a87a52')
+      .r(x + 6, y + 3, 8, 1, '#a87a52')
+      .d(x + 8, y, '#2a1a12')
+      .d(x + 11, y, '#2a1a12')
+      .r(x + 4, y + 5, 3, 2, '#6a4630')
+      .l(x + 9, y + 6, x + 14, y + 5, '#9aa0ac');
+    g.v.l(x + 10, y - 2, x + 9, y + 2, '#1c120c');
+  },
+  /* v23.11 땋은 머리 한 가닥과 검은 댕기 */
+  mongdal: (g, x, y) => {
+    for (let i = 0; i < 8; i++) g.r(x + 3 + i, y - 7 + Math.round(i * 0.8), 2, 2, i % 2 ? '#4c4468' : '#2e2842');
+    g.r(x + 11, y - 1, 3, 4, '#241e36')
+      .d(x + 11, y + 3, '#241e36')
+      .d(x + 13, y + 3, '#241e36')
+      .d(x + 12, y, '#6a60a0');
+  },
   geolgwi: (g, x, y) => g.bowl(x + 5, y + 2),
   gaekgwi: (g, x, y) => g.shoe(x - 13, y + 3).shoe(x - 8, y + 4),
   yeogwi: (g, x, y) =>
@@ -594,7 +618,16 @@ function lvBody(e, pool) {
   });
   const tn = tnKind(e);
   if (tn)
-    return tnImg(g.canvas(0.82), body, how === 'side' ? h : how === 'flat' ? w : Math.round(w * 1.3), tn, big, bl, sd); // 「진하게」
+    return tnImg(
+      g.canvas(0.82),
+      body,
+      how === 'side' ? h : how === 'flat' ? w : Math.round(w * 1.3),
+      tn,
+      big,
+      bl,
+      sd,
+      how !== 'side' && newMob(e.kind) // v23.11 졸개는 오른쪽을 본다
+    ); // 「진하게」
   const plus = LV_PLUS[e.kind] && new TrG(g.w, g.h);
   if (plus) LV_PLUS[e.kind](plus, cx, cy);
   return vfxCanvas(g.w, g.h, x => {
@@ -672,7 +705,7 @@ function trFall(e, swept) {
     t: G.time,
     stay: !!(e.boss || e.elite), // 무리에 밀려나지 않고 제때까지 남는다
     life: e.boss ? Infinity : LOW ? TR_LIFE_LOW : e.elite ? TR_LIFE_EL : TR_LIFE,
-    flip: e.boss && bigBoss(e.kind) ? G.P.x < e.x : e.left ? e.vx > 0 : e.vx < 0, // 살아 있을 때 보던 쪽
+    flip: e.boss && bigBoss(e.kind) ? G.P.x < e.x : mobLook(e) ? mobFlip(e) : e.left ? e.vx > 0 : e.vx < 0, // 살아 있을 때 보던 쪽
     e: lvRec(e, burn)
   });
   while (D.length > (LOW ? TR_CAP_LOW : TR_CAP)) {

@@ -194,7 +194,7 @@
       gumiho: 'foxrobe',
       geuseunde: 'screen',
       saja: 'robe',
-      mongdal: 'robe',
+      mongdal: 'suit', // v23.11 갓과 도포가 아니라 총각의 저고리와 바지, 땋은 머리와 댕기
       samdu: 'talis',
       beomnam: 'talis',
       yeongno: 'mask',
@@ -243,13 +243,15 @@
       'hwasa',
       'myeongsa',
       'biyu',
-      'heumwon',
       'bi',
       'gomnaru',
       'gildal',
-      'jomagu'
+      'dungap'
     ])
       ok(lvOf(id)[0] === 'side', `${EN[id].n}이(가) 서 있는 모습으로 남음(${lvOf(id)[0]})`);
+    // v23.11 새 그림은 옆을 본다. 돌려 눕히면 머리로 물구나무선 것처럼 보인다
+    for (const id of ['heumwon', 'jomagu', 'jeoyeo', 'honjwi', 'gojo'])
+      ok(lvOf(id)[0] === 'flat', `${EN[id].n}이(가) 거꾸로 선 모습으로 남음(${lvOf(id)[0]})`);
     {
       const r0 = b.rotate;
       let turned = 0;

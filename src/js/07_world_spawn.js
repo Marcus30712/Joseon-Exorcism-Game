@@ -177,7 +177,7 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
     }
   }
   if (meta.set.nums && G.fx.length < CAP.n) {
-    const [x, y] = e.boss && bigBoss(e.kind) ? bossNumAt(e) : [e.x + vrnd(-2, 2), e.y - e.r - 2];
+    const [x, y] = e.boss && bigBoss(e.kind) ? bossNumAt(e) : [e.x + vrnd(-2, 2), mobNumY(e)];
     G.fx.push({
       t: 'num',
       x,
@@ -459,12 +459,12 @@ function spawnEnemy(id, x, y, opt = {}) {
     frz: 0,
     vx: 0,
     bob: rand() * TAU,
-    sc: newElite(id) ? 1 : d.sc || 1, // v23.5 새 그림은 이미 크다
+    sc: newElite(id) || newMob(id) ? 1 : d.sc || 1, // v23.5·v23.11 새 그림은 이미 제 크기다
     spr: id,
     dot: 0,
     dotT: 0,
     dotTick: 0,
-    left: LEFT_FACING.has(d.t) && !newElite(id)
+    left: LEFT_FACING.has(d.t) && !newElite(id) && (!newMob(id) || !!opt.spr) // 이름만 빌린 분신은 예전대로
   };
   Object.assign(e, opt);
   G.enemies.push(e);

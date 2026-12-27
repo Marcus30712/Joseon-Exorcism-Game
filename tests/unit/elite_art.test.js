@@ -251,7 +251,7 @@ const ok = (c, m) => {
       ok(lvSrc(rec('gomnaru')) === elitePic('gomnaru', 2), '⑧ 곰나루 암곰은 새끼가 없는 장면으로');
       ok(lvSrc(rec('gildal')) === elitePic('gildal', 3) && !LV_PLUS.gildal, '⑧ 길달은 불 없는 여우로, 관모는 하나');
       ok(
-        lvOf('palcheok')[0] === lvOf('mongdal')[0] && lvOf('palcheok')[2] !== lvOf('mongdal')[2],
+        lvOf('palcheok')[0] === 'robe' && lvOf('palcheok')[2] !== lvOf('saja')[2], // v23.11 몽달귀는 이제 갓을 남기지 않는다
         '⑧ 키다리귀는 갓과 도포 (' + lvOf('palcheok') + ')'
       );
       for (const id of ['jangsan', 'geumdwaeji', 'geodaeha'])

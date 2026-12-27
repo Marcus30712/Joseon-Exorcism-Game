@@ -156,7 +156,6 @@ const VFX_LAMP = {
   snow: {float: 10, c: '220,235,255', r: 12},
   neokbul: {float: 12, c: '140,200,255', r: 16}
 };
-let VFX_WARN_UP = false; // 밤이면 보스 경고 장판을 어둠 위(요괴 위)에 그린다: 어둠에 묻히지 않게
 const VFXS = {
   chunks: new Map(),
   chunkSi: -1,
