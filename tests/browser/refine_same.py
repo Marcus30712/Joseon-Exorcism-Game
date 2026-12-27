@@ -4,7 +4,7 @@
    v23.11부터 졸개는 새 그림이고, 피해 숫자는 그 머리께에서 솟고, 요괴 탄에는 테가 있어, 그 셋을 뺀 화면(땅·물건·옹기·효과·글)을 견준다. 졸개의 「끔」은 4)가 본다
 2) 「켬」이면 퇴마사·요괴를 그리는 자리의 아래 가운데(발 자리)가 「끔」과 같고, 그림 둘레가 정확히 1칸×배율 넓다
 3) 화면 오류 0. 켬·끔 캡처를 tests/browser/out/refine/ 에 남긴다(10막 × PC·휴대폰)
-4) 새 졸개 서른여덟의 모든 장면이 「끔」이면 찍은 도트 그대로, 「켬」이면 다듬은 그림이다(v23.11)"""
+4) 새 졸개 서른아홉의 모든 장면이 「끔」이면 찍은 도트 그대로, 「켬」이면 다듬은 그림이다(v23.11 서른여덟 122장 · v23.12 설화의 전우치 그림자 3장을 더해 125장)"""
 import sys, pathlib, subprocess, tempfile
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageChops, ImageDraw
@@ -77,7 +77,7 @@ with sync_playwright() as p:
     print(f'다듬은 그림 {chk["n"]}장 · 테두리 있음 {chk["ring0"]} · 거의 검은 그림 {chk["dark"]} · 오류 {len(chk["err"])}')
     mob = pg.evaluate("""()=>{const bad=[];let n=0;for(const r of ['off','on']){meta.set.refine=r;for(const id in MOB_ART)ESPR2[id].forEach((s,f)=>{n++;
      if(!s.raw||['n','f','h','hf'].some(k=>(s[k]===s.raw[k])!==(r==='off')))bad.push(r+' '+id+' '+f);});}return [n,bad];}""")
-    if mob[0] != 244 or mob[1]: fails.append(f'새 졸개의 그림 {mob[0]}(122장 × 끔·켬), 도트 그대로가 아니거나 다듬지 않음: {mob[1][:6]}')
+    if mob[0] != 250 or mob[1]: fails.append(f'새 졸개의 그림 {mob[0]}(125장 × 끔·켬), 도트 그대로가 아니거나 다듬지 않음: {mob[1][:6]}')
     for st in (0, 4, 8):
         pg.evaluate(SCENE, {'st': st, 'v': 'on', 'n': 40, 'warm': 40})
         off = pg.evaluate(FEET, {'r': 'off'}); on = pg.evaluate(FEET, {'r': 'on'})
