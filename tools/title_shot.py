@@ -14,7 +14,7 @@ SHOTS = ("renderTitle();show('title')", "pickFace('jangsu')", "openSettings('tit
 PREP = ("for(const id in CARDS)if(!unlocked('card:'+id))meta.unl.push('card:'+id);meta.curseMax=6;meta.stats.clears=1;for(const id of ['jumo','jeonwoochi','daejang','halmeom'])meta.hub.aff[id]=3;for(const id of TALE_IDS){meta.tale.frag[id]=id==='bari'?2:3}"
         "meta.tale.done.woochi={best:1234,n:2};fullOn=()=>true;selChar='seonbi';Object.assign(prep,{diff:'hard',curse:4,cards:['gilil','samjae'],hyung:['gosin'],mode:'normal'});meta.hub.ks=ksOwned()[1]||null;openPrep()",
         "prepOpen('curse')", "prepOpen('ks')", "prepOpen('pae')", "prepOpen('skin')", "prep.mode='tale';prepOpen('tale')")
-# 막 이야기: 제1막 평정 뒤 · 제4막 평정 뒤 · 제12막 앞 / 제13막 앞 · 결말 · 퇴마록의 「이야기」 탭
+# 막 이야기: 제1막 평정 뒤 · 제4막 평정 뒤 · 제12막 앞 / 제13막 앞 · 결말 · 진혼록의 「이야기」 탭
 READ = "const rd=P=>{openBook(P,null);bookPaint();};"
 STORY = (READ + "rd([storyPage('1e')])", READ + "rd([storyPage('4e')])", READ + "rd([storyPage('12s')])", READ + "rd([storyPage('13s')])", READ + "rd(endingBook().slice(0,2))",
          "meta.story={};for(const k of ['1s','1e','2s','2e','3s'])meta.story[k]=1;show(null);openCodex('title');$('#tabStory').click()")

@@ -58,12 +58,12 @@ const R2=runGoals();
 ok(R2.done.some(t=>t.id==='k1000'),'1,000마리를 넘기면 「손에 익은 퇴마」가 이번에 이룬 과업에 있어야 함');
 ok(!R2.moved.some(x=>x.t.id==='k1000'),'이룬 과업은 움직인 목록에 겹쳐 나오면 안 됨');
 
-// 6) 결과 화면 글: 「지금 → 바뀐 뒤」와 보상, 퇴마록 바로가기
+// 6) 결과 화면 글: 「지금 → 바뀐 뒤」와 보상, 진혼록 바로가기
 const html=goalsHTML(R);
 ok(/1\/3 → 2\/3/.test(html),'결과 화면에 「1/3 → 2/3」이 보여야 함');
 ok(/950 → 990 \/ 1,000/.test(html),'큰 수는 쉼표와 함께 「950 → 990 / 1,000」');
 ok(html.includes('장수 해금')&&html.includes('의원 해금'),'보상 글이 보여야 함');
-ok(html.includes('goalsMore'),'퇴마록 바로가기가 있어야 함');
+ok(html.includes('goalsMore'),'진혼록 바로가기가 있어야 함');
 }
 console.log(fails.length?'FAIL | '+fails.join(' | '):'PASS next_goals');
 if(fails.length)process.exitCode=1;

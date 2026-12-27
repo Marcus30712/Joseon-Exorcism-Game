@@ -324,8 +324,8 @@ const ENDING = {
       t: '할머니 무릎에서 듣던 이야기, 장터 이야기꾼의 입담, 굿판의 무가. 더는 아무도 들려주지 않게 된 이야기들이 갈 곳을 잃고 밤마다 쌓였다. 그 밤이 그슨대였다.'
     },
     {
-      title: '퇴마록이 펼쳐지다',
-      t: '퇴마록이 저절로 펼쳐졌다. 지난밤 물리친 요괴의 이름이 한 줄씩 적혀 있었다. 이름이 적힌 그림자는 더는 사람을 덮치지 않고, 책장 속으로 돌아가 조용히 누웠다.'
+      title: '진혼록이 펼쳐지다',
+      t: '진혼록이 저절로 펼쳐졌다. 지난밤 물리친 요괴의 이름이 한 줄씩 적혀 있었다. 이름이 적힌 그림자는 더는 사람을 덮치지 않고, 책장 속으로 돌아가 조용히 누웠다.'
     },
     {
       title: '새벽',
@@ -561,7 +561,7 @@ function saveDecode(code) {
 /* v20.7 저장 파일: 내용은 저장 코드 그대로(메모 앱을 거쳐 앞뒤 글·줄바꿈·BOM이 붙어도 JTM1: 부터 읽음) */
 function saveFileName(d = new Date()) {
   const p = n => String(n).padStart(2, '0');
-  return `조선퇴마록-저장-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.txt`;
+  return `조선 진혼록-저장-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.txt`;
 }
 function saveFileText() {
   return saveCode() + '\n';
@@ -621,7 +621,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.13',
+const GAME_VER = 'v23.14',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
@@ -713,7 +713,7 @@ function diagDevice() {
 function diagText() {
   if (!DIAG.log.length) return '';
   return [
-    _t('조선퇴마록 {GAME_VER} 오류 기록 · {p}', {GAME_VER: GAME_VER, p: diagNow()}),
+    _t('조선 진혼록 {GAME_VER} 오류 기록 · {p}', {GAME_VER: GAME_VER, p: diagNow()}),
     _t('기기: {p}', {p: diagDevice()}),
     ...DIAG.log.map(
       (e, i) =>

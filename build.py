@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""조선퇴마록 빌드: src/ 를 합쳐 배포용 index.html 한 장을 만든다 (v18.0).
+"""조선 진혼록 빌드: src/ 를 합쳐 배포용 index.html 한 장을 만든다 (v18.0).
   python3 build.py           # index.html 을 새로 만든다
   python3 build.py --check   # 만들 결과가 지금 index.html·sw.js 와 같은지만 본다(다르면 실패)
 src/shell.html 의 <!--JS--> 자리에 src/i18n/*.js 와 src/js/*.js 를 이름 순서대로 이어 붙인다.

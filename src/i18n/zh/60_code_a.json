@@ -32,7 +32,7 @@
 "어명이오!": "御命到！",
 "{userAgent} · 화면 {innerWidth}×{innerHeight} · 화질 {p}": "{userAgent} · 屏幕 {innerWidth}×{innerHeight} · 画质 {p}",
 " · 기기 {width}×{height}": " · 设备 {width}×{height}",
-"조선퇴마록 {GAME_VER} 오류 기록 · {p}": "朝鲜退魔录 {GAME_VER} 错误记录 · {p}",
+"조선 진혼록 {GAME_VER} 오류 기록 · {p}": "朝鲜安魂录 {GAME_VER} 错误记录 · {p}",
 "기기: {p}": "设备：{p}",
 "기록 {n}건": "记录 {n} 条",
 "기록 없음": "无记录",

@@ -713,7 +713,7 @@ function renderHub(msg) {
     const gh = hubGoalsHTML(),
       el = $('#hubGoals');
     el.hidden = !gh;
-    el.innerHTML = gh ? gh + _t(' <button class="linkbtn" id="hubGoalsMore" type="button">퇴마록</button>') : '';
+    el.innerHTML = gh ? gh + _t(' <button class="linkbtn" id="hubGoalsMore" type="button">진혼록</button>') : '';
     const mb = $('#hubGoalsMore');
     if (mb) mb.onclick = () => openCodex('hub');
   }

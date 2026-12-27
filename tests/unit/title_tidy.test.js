@@ -46,7 +46,7 @@
   ok(/id="updBar"[^>]*hidden/.test(title), '새 판 알림은 숨긴 채 시작');
   ok(!/WASD/.test(title), '맨 아래 긴 설명이 남음');
   ok(/압록강까지, 열다섯 막/.test(title) && !/열 개의 막/.test(title), '소개 글에 2부가 없음');
-  ok(/朝鮮退魔錄/.test(title) && /Joseon Night Survivors/i.test(title), '한자 부제와, 간체 화면의 영문 부제');
+  ok(/朝鮮鎭魂錄/.test(title) && /Joseon Requiem/i.test(title), '한자 부제와, 간체 화면의 영문 부제');
   // 뺀 설명은 도움말 첫 장에 있다
   {
     helpTab = 'basic';
@@ -301,7 +301,7 @@
     renderTitle();
     for (const [id, k, n] of [
       ['#hubBtn', 'hub', '본부'],
-      ['#codexBtn', 'book', '퇴마록'],
+      ['#codexBtn', 'book', '진혼록'],
       ['#archBtn', 'arch', '기록관'],
       ['#shopBtn', 'dojo', '수련 도장']
     ])

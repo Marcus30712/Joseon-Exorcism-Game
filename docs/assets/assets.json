@@ -1,6 +1,6 @@
 {
  "game": "joseon-exorcism",
- "version": "v23.13",
+ "version": "v23.14",
  "kinds": [
   {
    "kind": "char",
@@ -11313,7 +11313,7 @@
   {
    "kind": "title",
    "id": "book",
-   "name": "퇴마록: 실로 꿰맨 옛 책",
+   "name": "진혼록: 실로 꿰맨 옛 책",
    "used": "시작 화면",
    "file": "img/title/book.png",
    "w": 16,

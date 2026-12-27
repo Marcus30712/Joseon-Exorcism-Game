@@ -6,12 +6,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="조선퇴마록">
+<meta name="apple-mobile-web-app-title" content="조선 진혼록">
 <link rel="apple-touch-icon" sizes="180x180" href="docs/app/icon-180.png?v=2">
 <link rel="apple-touch-icon" sizes="192x192" href="docs/app/icon-192.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="docs/app/icon-192.png?v=2">
-<title>조선퇴마록</title>
-<!-- 조선퇴마록 · Copyright (c) 2026 Arthur · v22.8부터 PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) · 상업적 이용 불가 · https://github.com/Fullcharge13/Joseon-Exorcism-Game/blob/main/NOTICE.md -->
+<title>조선 진혼록</title>
+<!-- 조선 진혼록 · Copyright (c) 2026 Arthur · v22.8부터 PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) · 상업적 이용 불가 · https://github.com/Fullcharge13/Joseon-Exorcism-Game/blob/main/NOTICE.md -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Dodum&family=Silkscreen&display=swap">
 <style>
@@ -679,7 +679,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
 @media (min-width:720px) and (min-height:521px){html:lang(zh-CN) .ptab b{font-size:18px}html:lang(zh-CN) .ptab u{font-size:14.5px;line-height:1.35}}
 @media (min-width:560px) and (max-height:520px){html:lang(zh-CN) .prbar h2{font-size:15.5px}}
 @media (min-width:560px) and (max-height:359px){html:lang(zh-CN) .ptab b{font-size:14px}}
-/* ── v23.13 막 앞뒤의 이야기: 옛 책 『퇴마록』의 책장(12o_story.js) ── 세운 화면은 한 쪽, 가로가 더 길면 펼친 두 쪽 */
+/* ── v23.13 막 앞뒤의 이야기: 옛 책 『진혼록』의 책장(12o_story.js) ── 세운 화면은 한 쪽, 가로가 더 길면 펼친 두 쪽 */
 #overlay:has(#story:not([hidden])){background:radial-gradient(120% 90% at 50% 40%,#2c2433,#0d0a11 78%);padding:calc(env(safe-area-inset-top,0px) + 10px) calc(env(safe-area-inset-right,0px) + 10px) calc(env(safe-area-inset-bottom,0px) + 10px) calc(env(safe-area-inset-left,0px) + 10px)}
 #story{--tw:min(100vw - 20px,440px);--tf:16.5px;max-width:none;height:100%;margin:0;padding:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .tbk{position:relative;width:100%;max-width:var(--tw);max-height:100%;display:flex;flex-direction:column;color:#2b211d;background:#ebe0c7 var(--hj);box-shadow:0 0 0 1px #2a1e1a,0 14px 40px #000c,inset 0 0 46px #b79a6a55}
@@ -712,7 +712,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
 /* 사파리의 막대까지 보이는 눕힌 휴대폰: 그림 쪽은 그림만 하게, 글 쪽을 넓게 */
 @media (min-aspect-ratio:1/1) and (max-height:385px){.tbk{aspect-ratio:auto;width:100%;max-width:min(100%,780px)}.tbk .l{flex:none;height:100%;aspect-ratio:.93}.tbk .r{flex:1 1 0}.tbk .wr{padding:16px 66px 0 32px}.tbk .tx{gap:6px}.tbk p{line-height:1.56}.tbk h3{font-size:18px}.tbk .go{padding:3px 66px 16px 32px}.tbk .btn{padding:9px 18px;font-size:16px}.tlab{right:20px}}
 @media (prefers-reduced-motion:reduce){.tbk canvas.ink{animation:none}}
-/* 퇴마록의 「이야기」 탭: 막마다 책장 두 쪽. 다섯 탭은 320 너비에서도 한 줄 */
+/* 진혼록의 「이야기」 탭: 막마다 책장 두 쪽. 다섯 탭은 320 너비에서도 한 줄 */
 #codex .tabs{flex-wrap:nowrap}#codex .tabs button{min-width:0;white-space:nowrap}#codexSum{word-break:keep-all;text-wrap:balance}
 @media (max-width:480px){#codex .tabs{gap:5px}#codex .tabs button{padding:8px 9px;font-size:15px}}
 @media (max-width:374px){#codex .tabs{gap:4px}#codex .tabs button{padding:8px 5px;font-size:14px}}
@@ -753,12 +753,12 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
       <div class="langsw" id="langSw" role="group" aria-label="Language" hidden></div>
       <div class="tlinks"><button class="tlink" id="helpBtn">도움말</button><button class="tlink" id="setBtn">설정</button></div>
     </div>
-    <h1>조선<em>퇴마</em>록</h1>
-    <div class="eyebrow"><span class="l-ko">朝鮮退魔錄</span><span class="l-zh">Joseon Night Survivors</span></div>
+    <h1>조선<span class="l-ko"> </span><em>진혼</em>록</h1>
+    <div class="eyebrow"><span class="l-ko">朝鮮鎭魂錄</span><span class="l-zh">Joseon Requiem</span></div>
     <div class="updbar" id="updBar" hidden><span id="updText"></span><button class="btn" id="updBtn">지금 받기</button></div>
     <p class="lede">해가 지면 요괴가 몰려온다.<br>한양 저잣거리에서 압록강까지, 열다섯 막을 버텨라.</p>
     <p class="hint gorenote" id="goreNote" hidden>잔인한 그림이 있습니다. 설정에서 끌 수 있습니다.</p>
-    <p class="hint mig" id="migNote" hidden>업데이트 안내: 이제 퇴마사는 퇴마록 과업을 이뤄야 열립니다. 예전 저장에서 저절로 열렸던 퇴마사는 다시 잠그고, 이미 이룬 과업으로 열린 퇴마사는 그대로 두었습니다. 완전히 새로 하려면 설정 → 「저장」의 「저장 지우기」.</p>
+    <p class="hint mig" id="migNote" hidden>업데이트 안내: 이제 퇴마사는 진혼록 과업을 이뤄야 열립니다. 예전 저장에서 저절로 열렸던 퇴마사는 다시 잠그고, 이미 이룬 과업으로 열린 퇴마사는 그대로 두었습니다. 완전히 새로 하려면 설정 → 「저장」의 「저장 지우기」.</p>
     <p class="hint mig" id="rescueBak" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없어, 마지막으로 제대로 저장된 진행으로 이어 갑니다.</p>
     <p class="hint mig" id="rescueNone" hidden>저장 안내: 이 브라우저의 저장을 읽을 수 없고 백업도 없어 처음부터 시작합니다. 저장 코드를 복사해 둔 것이 있다면 설정 → 「저장」의 「저장 코드」에서 불러오세요.</p>
     <div class="faces" id="chars" role="group" aria-label="퇴마사 고르기"></div>
@@ -965,7 +965,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
 
   <section class="screen" id="codex" hidden>
     <div class="eyebrow">RECORDS OF EXORCISM</div>
-    <h2>퇴마록</h2>
+    <h2>진혼록</h2>
     <div class="tabs" role="tablist">
       <button role="tab" id="tabTask" aria-selected="true">과업</button>
       <button role="tab" id="tabDogam" aria-selected="false">요괴 도감</button>
@@ -1042,7 +1042,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
       <h3>홈 화면에 추가</h3>
       <div id="a2hsBox">
         <div class="srow"><span class="nm"><small id="a2hsN"></small><small id="offlineN"></small></span><button class="sbtn" id="a2hsBtn" hidden>방법 보기</button></div>
-        <ol class="hint homesteps" id="a2hsSteps" hidden><li>사파리 아래(아이패드는 위)의 공유 단추(네모에 위 화살표)를 누릅니다.</li><li>목록을 내려 「홈 화면에 추가」를 고릅니다.</li><li>오른쪽 위 「추가」를 누르면 홈 화면에 조선퇴마록 아이콘이 생깁니다.</li><li>앞으로는 그 아이콘으로 여세요. 사파리와 홈 화면 앱은 저장이 따로라, 옮길 때는 「저장」 탭의 「저장 내보내기」를 쓰세요.</li></ol>
+        <ol class="hint homesteps" id="a2hsSteps" hidden><li>사파리 아래(아이패드는 위)의 공유 단추(네모에 위 화살표)를 누릅니다.</li><li>목록을 내려 「홈 화면에 추가」를 고릅니다.</li><li>오른쪽 위 「추가」를 누르면 홈 화면에 조선 진혼록 아이콘이 생깁니다.</li><li>앞으로는 그 아이콘으로 여세요. 사파리와 홈 화면 앱은 저장이 따로라, 옮길 때는 「저장」 탭의 「저장 내보내기」를 쓰세요.</li></ol>
       </div>
       <h3>오류 기록</h3>
       <div class="srow"><span class="nm"><span id="diagN">기록 없음</span><small>멈추거나 오류가 나면 이 기기에만 적어 둡니다. 바깥으로 보내지 않습니다</small></span></div>

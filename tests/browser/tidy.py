@@ -132,7 +132,7 @@ with sync_playwright() as p:
         c.close()
     # 다른 창의 종이 칸 뒤로 풍경(초롱 · 불 켜진 창)이 비쳐 글과 섞이지 않는다
     c, g = page(br, 'ko-KR', 390, 844)
-    for n, js in (('본부', 'openHub()'), ('출정 준비', 'openPrep()'), ('퇴마록', "openCodex('title')"), ('기록관', "openArch('title')"), ('수련 도장', "renderShop();show('shop')"), ('도움말', "openHelp('title')"), ('설정', "openSettings('title')")):
+    for n, js in (('본부', 'openHub()'), ('출정 준비', 'openPrep()'), ('진혼록', "openCodex('title')"), ('기록관', "openArch('title')"), ('수련 도장', "renderShop();show('shop')"), ('도움말', "openHelp('title')"), ('설정', "openSettings('title')")):
         g.evaluate("()=>{" + FIRST + "renderTitle();" + js + "}"); g.wait_for_timeout(60)
         for x in g.evaluate(SEEP): fails.append(f'{n}: 풍경이 비치는 칸 {x}')
     c.close()

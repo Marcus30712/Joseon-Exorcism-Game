@@ -2,7 +2,7 @@
 const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 {
 // ---- 저장 파일: 내용은 저장 코드 그대로, 이름에 날짜 ----
-ok(typeof saveFileName==='function'&&saveFileName(new Date(2026,10,6))==='조선퇴마록-저장-2026-11-06.txt','파일 이름 = 조선퇴마록-저장-YYYY-MM-DD.txt ('+(typeof saveFileName==='function'?saveFileName(new Date(2026,10,6)):'-')+')');
+ok(typeof saveFileName==='function'&&saveFileName(new Date(2026,10,6))==='조선 진혼록-저장-2026-11-06.txt','파일 이름 = 조선 진혼록-저장-YYYY-MM-DD.txt ('+(typeof saveFileName==='function'?saveFileName(new Date(2026,10,6)):'-')+')');
 meta.coins=4321;meta.stats.kills=55;
 const txt=typeof saveFileText==='function'?saveFileText():'';
 ok(txt.trim()===saveCode(),'파일 내용 = 지금 저장 코드');

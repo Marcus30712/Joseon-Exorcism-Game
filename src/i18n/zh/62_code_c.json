@@ -28,7 +28,7 @@
 "지난밤엔 {where}에서 실려 왔어요. 요괴 {p}마리를 잡았다니, 국밥 한 그릇 값은 했네요.": "昨晚你是从{where}被抬回来的。打了 {p} 只妖怪，算是挣回了一碗汤饭钱。",
 "그슨대의 그림자가 걷히는 게 여기서도 보였네. {cls}(이)라… 이름값을 했어.": "在这儿都看得见黑影巨人的影子散去了。{cls}啊……果然名不虚传。",
 "{where}이라. {lvl}레벨이면 나쁘지 않아. 다음엔 내가 조금 더 일찍 내려가 주지.": "{where}啊。{lvl} 级不算差。下回我早点下去帮你。",
-" <button class=\"linkbtn\" id=\"hubGoalsMore\" type=\"button\">퇴마록</button>": " <button class=\"linkbtn\" id=\"hubGoalsMore\" type=\"button\">退魔录</button>",
+" <button class=\"linkbtn\" id=\"hubGoalsMore\" type=\"button\">진혼록</button>": " <button class=\"linkbtn\" id=\"hubGoalsMore\" type=\"button\">安魂录</button>",
 "막걸리 {mak}병 · 정표 {length}/{length2}{p}": "米酒 {mak} 瓶 · 信物 {length}/{length2}{p}",
 " · 차고 나갈 정표: {n}": " · 随身信物：{n}",
 "쓰러질 때마다 이곳으로 돌아온다. 지금까지 출정 {runs}번. 식구들과 이야기하고, 막걸리를 건네 정을 쌓으면 정표를 준다.": "每次倒下都会回到这里。至今出征 {runs} 次。与伙伴们聊聊天、送上米酒积累情谊，就能得到信物。",

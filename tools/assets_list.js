@@ -42,7 +42,7 @@ const ASSET_KINDS = [
 /* v23.9 시작 화면의 그림. 단추 그림의 이름표는 MENU_ART의 열쇠 */
 const TITLE_NAMES = {
   night: '한양의 밤(휴대폰)', wide: '한양의 밤(넓은 화면)', moon: '보름달과 방아 찧는 토끼', lamp: '청사초롱',
-  hub: '본부: 초롱을 건 대문', book: '퇴마록: 실로 꿰맨 옛 책', arch: '기록관: 책가도의 서가', dojo: '수련 도장: 활 과녁', home: '도움말의 기와집'
+  hub: '본부: 초롱을 건 대문', book: '진혼록: 실로 꿰맨 옛 책', arch: '기록관: 책가도의 서가', dojo: '수련 도장: 활 과녁', home: '도움말의 기와집'
 };
 /* v23.10 출정 준비의 칸 그림. 이름표는 PREP_ART의 열쇠 */
 const PREP_NAMES = {

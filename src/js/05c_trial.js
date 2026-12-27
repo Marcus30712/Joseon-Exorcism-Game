@@ -54,7 +54,7 @@ const rushEnd = () => (fullOn() ? ACT1_END : TRIAL_END);
 const trialStop = () => !fullOn() && G.stage >= TRIAL_END && (G.mode === 'normal' || G.mode === 'rush');
 /* 6막 뒤의 장소가 하나라도 나오는 설화는 완전판에서만 */
 const taleFull = id => !fullOn() && TALES[id].acts.some(a => a.st > TRIAL_END);
-/* 무료로는 이룰 수 없는 과업: 결과 화면·본부의 「가까운 과업」에서만 뺀다(퇴마록 목록에는 그대로) */
+/* 무료로는 이룰 수 없는 과업: 결과 화면·본부의 「가까운 과업」에서만 뺀다(진혼록 목록에는 그대로) */
 const FULL_TASK =
   /^(clears|clear_\w+|curseClear|hyungClear|hyungKinds|bestLoop|rushClear|ending|north\w+|boss_(bulgasari|jiha|samdu|saja|geuseunde))$/;
 const needFull = t =>

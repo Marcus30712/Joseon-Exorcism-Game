@@ -1,4 +1,4 @@
-// v23.13 퇴마록의 「이야기」 탭: 열다섯 막 서른 쪽, 읽은 쪽만 열리고, 다시 읽어도 판과 기록을 건드리지 않는다
+// v23.13 진혼록의 「이야기」 탭: 열다섯 막 서른 쪽, 읽은 쪽만 열리고, 다시 읽어도 판과 기록을 건드리지 않는다
 const fails = [];
 const ok = (c, m) => {
   if (!c) fails.push(m);
@@ -118,7 +118,7 @@ const ok = (c, m) => {
             [...ENDING.common, ...ENDING.north, ...ENDING.dispatch, ...ENDING.apprentice]
               .map(p => [p.title, p.t])
               .concat(Object.entries(ENDING.epi))
-          )
+          ).replace(/진혼록/g, '퇴마록') // v23.14 책 이름만 바뀌었다
         )
         .digest('hex');
     ok(sum === '373005a461f0ae312a3302067082963d', '⑨ 옛 글이 바뀜 ' + sum);

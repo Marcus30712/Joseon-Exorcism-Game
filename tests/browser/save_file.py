@@ -1,6 +1,6 @@
 """저장 파일 · 홈 화면에 추가 시험 (실제 브라우저, v20.7)
 사용: python3 tests/browser/save_file.py [게임.html]
- 1) 설정 → 「저장 내보내기」를 누르면 조선퇴마록-저장-날짜.txt가 내려받아지고, 내용이 저장 코드와 같다
+ 1) 설정 → 「저장 내보내기」를 누르면 조선 진혼록-저장-날짜.txt가 내려받아지고, 내용이 저장 코드와 같다
  2) 엽전을 바꾼 뒤 「저장 가져오기」로 그 파일을 고르면 확인 창 → 다시 시작 → 내보낼 때의 진행(엽전)으로 돌아오고 「불러오기 전으로」가 보인다
  3) 저장 파일이 아닌 파일은 안내만 뜨고 진행은 그대로
  4) 휴대폰(390×844)·PC에서 설정 화면이 옆으로 넘치지 않음 · 아이폰 사파리 흉내에서 「추가 방법」이 세 단계 안내를 펼침 · 화면 오류 0
@@ -28,7 +28,7 @@ with sync_playwright() as p:
             pg.click('#saveFileOut')
         d = dl.value; path = os.path.join(tmp, f'{tag}.txt'); d.save_as(path)
         txt = open(path, encoding='utf-8').read()
-        ok(d.suggested_filename.startswith('조선퇴마록-저장-') and d.suggested_filename.endswith('.txt'), f'{tag}: 파일 이름 {d.suggested_filename}')
+        ok(d.suggested_filename.startswith('조선 진혼록-저장-') and d.suggested_filename.endswith('.txt'), f'{tag}: 파일 이름 {d.suggested_filename}')
         ok(txt.strip() == pg.evaluate('()=>saveCode()'), f'{tag}: 파일 내용 = 저장 코드')
         ok('내보냈습니다' in pg.inner_text('#saveFileN'), f'{tag}: 내보낸 안내 ({pg.inner_text("#saveFileN")})')
         # 넘침
