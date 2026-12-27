@@ -21097,12 +21097,13 @@ function pickPet(type) {
   toast(_t('{n}이(가) 따라나섰다', {n: PETS[type].n}), 'big');
   refreshSlots();
 }
-/* 펫의 pose(덤비는 자세의 남은 시간)·go(걷는 중)·vx(보는 쪽)는 그림에만 쓴다(v23.12). 규칙은 이 칸들을 읽지 않는다 */
+/* 펫의 pose(덤비는 자세의 남은 시간)·go(걷는 중)·vx(보는 쪽)·ox·oy(그림을 비켜 세운 만큼)는 그림에만 쓴다(v23.12). 규칙은 이 칸들을 읽지 않는다 */
 const petAct = (pt, t) => (pt.pose = Math.max(pt.pose || 0, t));
 function petJump(pt, x, y) {
   particle(pt.x, pt.y - 4, PETS[pt.type].col, 4, 30, 0.3);
   pt.vx = x - pt.x || pt.vx;
   petAct(pt, 0.35);
+  pt.ox = pt.oy = 0;
   pt.x = x;
   pt.y = y;
   pt.hold = 0.4;
@@ -21350,6 +21351,7 @@ function petUpd(dt) {
     pt.x += (tx - pt.x) * Math.min(1, 4 * dt);
     pt.y += (ty - pt.y) * Math.min(1, 4 * dt);
   }
+  petPlace(pt, dt);
   pt.cdA -= dt;
   pt.cdH -= dt;
   pt.cdU -= dt;
@@ -21358,6 +21360,18 @@ function petUpd(dt) {
   if (pt.lv >= 2 && pt.cdH <= 0) pt.cdH = SK.h(pt) ? PET_CD.h : 1;
   if (pt.lv >= 4 && pt.cdU <= 0) pt.cdU = SK.u(pt) ? PET_CD.u : 1;
 }
+/* 커진 펫이 퇴마사 뒤에 가리지 않게, 곁에 있는 동안 그림만 비켜 세운다: 짐승은 옆으로, 매는 머리 위로. 덮친 동안에는 덮친 자리에 그대로 */
+function petPlace(pt, dt) {
+  const near = !(pt.hold > 0),
+    fy = pt.type === 'falcon',
+    dx = pt.x - G.P.x,
+    gap = 11 * heroK() + petPic(pt.type, pt.lv, 0).w * 0.5 * allyK() - Math.abs(dx),
+    x = near && !fy && gap > 0 && Math.abs(pt.y - G.P.y) < 24 ? (dx < 0 ? -gap : gap) : 0,
+    y = near && fy ? -10 * heroK() : 0,
+    q = Math.min(1, 9 * dt);
+  pt.ox = (pt.ox || 0) + (x - (pt.ox || 0)) * q;
+  pt.oy = (pt.oy || 0) + (y - (pt.oy || 0)) * q;
+}
 /* 펫(v23.12): 레벨 1·4·6·8의 모습. 덤비는 동안 장면 2, 걷는 동안 0·1, 서 있으면 0. 매는 늘 날갯짓한다. 백호 현신 동안에는 하얗게 깜빡인다 */
 function drawPet() {
   const pt = G.pet;
@@ -21365,11 +21379,13 @@ function drawPet() {
   const fy = pt.type === 'falcon',
     f = pt.pose > 0 ? 2 : fy || pt.go ? allyStep(pt.ph) : 0,
     s = petPic(pt.type, pt.lv, f),
-    pk = allyK();
-  if (fy) shadow(pt.x, pt.y + 14, s.w * 0.2 * pk);
-  else shadow(pt.x, pt.y, s.w * 0.36 * pk);
+    pk = allyK(),
+    x = pt.x + (pt.ox || 0),
+    y = pt.y + (pt.oy || 0);
+  if (fy) shadow(x, pt.y + 14, s.w * 0.2 * pk);
+  else shadow(x, y, s.w * 0.36 * pk);
   const white = pt.white > 0 && meta.set.flash && Math.floor(pt.white * 10) % 2 === 0;
-  drawSpr(s, pt.x, pt.y, (pt.vx || 0) < 0, white, pk);
+  drawSpr(s, x, y, (pt.vx || 0) < 0, white, pk);
   if (G.petGuard > 0) {
     const hk = heroU();
     b.strokeStyle = 'rgba(176,112,46,0.7)';

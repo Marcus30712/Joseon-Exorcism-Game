@@ -135,6 +135,40 @@ const ok = (c, m) => {
       }
       ok(t >= min, `${type} ${k === 'h' ? '홀딩 기술' : '궁극기'} 자세 ${t.toFixed(2)}초 (${min} 넘게)`);
     }
+    // 곁에 서 있을 때 커진 몸이 퇴마사 뒤에 가리지 않고(매는 머리 위로 난다), 덮칠 때는 덮친 자리에 그린다
+    for (const v of [1, 2])
+      for (const lv of [1, 4, 6, 8])
+        for (const face of [1, -1]) {
+          setEnt(v);
+          G.enemies.length = 0;
+          Object.assign(pt, {lv, pose: 0, hold: 0, white: 0, cdA: 1e9, cdH: 1e9, cdU: 1e9});
+          G.P.face = face;
+          for (let i = 0; i < 240; i++) petUpd(1 / 60);
+          const hero = heroFrames(playerLook()).stand,
+            hw = (hero.w * heroK()) / 2,
+            hh = hero.hgt * heroK();
+          let over = 0;
+          for (let i = 0; i < 130; i++) {
+            petUpd(1 / 60);
+            const [s2, x, y, , , k] = calls(drawPet)[0],
+              ow = Math.min(x + (s2.w * k) / 2, G.P.x + hw) - Math.max(x - (s2.w * k) / 2, G.P.x - hw),
+              oh = Math.min(y, G.P.y) - Math.max(y - s2.hgt * k, G.P.y - hh);
+            if (ow > 0 && oh > 0) over = Math.max(over, type === 'falcon' ? oh / hh : ow / (s2.w * k));
+          }
+          ok(
+            over < (type === 'falcon' ? 0.45 : 0.12),
+            `${type} 레벨 ${lv} 크기 ${v} 얼굴 ${face}: 퇴마사에게 가린 몫 ${over.toFixed(2)}`
+          );
+          petJump(pt, G.P.x + 60, G.P.y - 20);
+          petUpd(1 / 60);
+          const q = calls(drawPet)[0];
+          ok(
+            Math.abs(q[1] - pt.x) < 0.01 && Math.abs(q[2] - pt.y) < 0.01,
+            `${type} 덮친 자리에 그림 (${q[1] - pt.x}, ${q[2] - pt.y})`
+          );
+        }
+    G.P.face = 1;
+    setEnt(1);
     // 크기 설정 「2배」에서도 1.5배까지
     for (const [v, k] of [
       [1, 1],
