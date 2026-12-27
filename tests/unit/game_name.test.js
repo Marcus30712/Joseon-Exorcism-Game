@@ -16,6 +16,8 @@
     ok(!/镇魂/.test(read(f)), '간체에서 피하기로 한 「镇魂」');
     ok(!/조선진혼록/.test(read(f)), '붙여 쓴 이름');
   }
+  for (const f of ['README.md', 'docs/assets/index.html', 'docs/assets/assets.js', 'docs/assets/assets.json'])
+    ok(!/퇴마록|退魔錄|退魔录/.test(read(f).replace(/어둠 퇴마록/g, '')), `${f}: 옛 이름`);
   // 2. 이름이 보이는 자리
   const html0 = read('index.html');
   ok(html0.includes('<title>조선 진혼록</title>'), '브라우저 탭');

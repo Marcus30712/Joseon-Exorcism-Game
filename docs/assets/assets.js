@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.13",
+ "version": "v23.14",
  "kinds": [
   {
    "kind": "char",
@@ -11314,7 +11314,7 @@ window.ASSETS = {
   {
    "kind": "title",
    "id": "book",
-   "name": "퇴마록: 실로 꿰맨 옛 책",
+   "name": "진혼록: 실로 꿰맨 옛 책",
    "used": "시작 화면",
    "file": "img/title/book.png",
    "w": 16,
