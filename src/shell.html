@@ -43,6 +43,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #slots{display:flex;flex-wrap:wrap;gap:3px;max-width:45%}
 .slot{position:relative;width:24px;height:24px;background:rgba(10,8,14,.7);border:1px solid var(--line);display:grid;place-items:center}
 .slot img{width:16px;height:16px;image-rendering:pixelated}
+.slot.pet img{width:20px;height:20px;object-fit:contain}
 .slot b{position:absolute;right:1px;bottom:-1px;font:8px var(--f-pix);color:var(--gold)}
 .slot.evo{border-color:var(--gold)}
 .slot.cls{border-color:var(--red)}
@@ -156,6 +157,10 @@ button.adv:hover{background:#fff6e2}
 .adv .top{display:flex;gap:14px;align-items:center}
 .adv .top img{width:96px;height:auto;image-rendering:pixelated;background:#2a2228;padding:6px}
 .adv b{font:32px var(--f-disp);font-weight:400}
+.adv .grow{display:flex;justify-content:space-around;align-items:flex-end;gap:6px;background:#2a2228;padding:8px 6px 5px}
+.adv .grow span{display:grid;justify-items:center;gap:3px;min-width:0}
+.adv .grow img{max-width:100%;height:auto;image-rendering:pixelated}
+.adv .grow small{color:#cbb894;font-size:12px;line-height:1}
 .adv .sk{display:flex;gap:10px;align-items:center;font-size:15px;color:#7a2a1e}
 .adv .sk .seal{width:32px;height:32px;font-size:22px}
 .adv p{margin:0;font-size:14px;line-height:1.5;color:#4a3f38}
@@ -210,6 +215,7 @@ button.adv:hover{background:#fff6e2}
 .buildlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .buildlist .slot{width:34px;height:34px}
 .buildlist .slot img{width:24px;height:24px}
+.buildlist .slot.pet img{width:28px;height:28px}
 .buildlist .slot .si{width:26px;height:26px;line-height:26px;font-size:18px}
 .tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .tabs button{padding:8px 18px;background:var(--panel);border:1px solid var(--line);font:16px var(--f-disp)}
@@ -288,7 +294,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .sthead .bar.xp i{background:#5ab0d0}
 .strow{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:start;border-top:1px dashed #c9b998;padding-top:8px;min-width:0}
 .strow .ic{width:40px;height:40px;display:grid;place-items:center;background:#2a2228}
-.strow .ic img{width:32px;height:32px;image-rendering:pixelated}
+.strow .ic img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
 .strow .ic .seal{width:32px;height:32px;font-size:16px}
 .strow p{margin:0;font-size:12.5px;line-height:1.5;color:#3a302a}
 .strow b{font:17px var(--f-disp);font-weight:400}

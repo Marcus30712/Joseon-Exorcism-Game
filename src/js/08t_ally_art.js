@@ -28,6 +28,7 @@ function ally(id, {n = 3, w, h, dy = 0, cx = 0}, fn) {
 }
 const allyPic = (id, f) => ALLY_PICS[id + f] || (ALLY_PICS[id + f] = ALLY_ART[id].pic(f)); // 처음 쓸 때 만들어 기억한다
 const allyK = () => Math.min(1.5, entK()); // 「요괴와 물건 크기 2배」에서는 새 졸개처럼 1.5배까지
+const allyStep = t => (Math.sin(t * 14) > 0 ? 1 : 0); // 걸음의 두 장면: 0.22초마다 번갈아
 /* 산짐승 동무는 레벨 1·4·6·8에 모습이 자란다 */
 const petForm = lv => (lv >= 8 ? 4 : lv >= 6 ? 3 : lv >= 4 ? 2 : 1);
 const petPic = (type, lv, f) => allyPic(type + petForm(lv), f);

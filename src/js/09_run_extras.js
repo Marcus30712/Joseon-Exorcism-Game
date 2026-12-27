@@ -1378,7 +1378,7 @@ function renderStatus() {
         _t(
           '<div class="strow"><span class="ic"><img src="{p}" alt=""></span><div><p><b>{n}</b> <small>펫 Lv {lv}/10</small></p><p>{p2}</p></div>{p3}</div>',
           {
-            p: big(PSPR[pt.type].n, 2),
+            p: big(petPic(pt.type, pt.lv, 0).n, 2),
             n: Pp.n,
             lv: pt.lv,
             p2:

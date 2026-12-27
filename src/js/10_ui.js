@@ -1031,7 +1031,14 @@ function openPet() {
         p: PET_CD[k],
         p2: p.sk[k].map(s => `Lv ${s.lv} 「${s.n}」 ${s.d}`).join(' → ')
       });
-    bt.innerHTML = `<span class="badge" style="background:${p.col}">${p.kind}</span><div class="top"><img src="${big(PSPR[id].n, 5)}" alt=""><b>${p.n}</b></div><p>${p.d}</p>${row('a', _t('일반 공격'))}${row('h', _t('홀딩 기술'))}${row('u', _t('궁극기'))}`;
+    // 자라는 네 모습(v23.12): 점 하나를 2픽셀로, 넷 모두 같은 배율로 늘어놓아 커지는 것이 보이게
+    const grow = [1, 4, 6, 8]
+      .map(l => {
+        const s = petPic(id, l, 0).n;
+        return `<span><img src="${big(s, 2)}" alt="" style="width:${s.width * 2}px"><small>Lv ${l}</small></span>`;
+      })
+      .join('');
+    bt.innerHTML = `<span class="badge" style="background:${p.col}">${p.kind}</span><div class="top"><img src="${big(PSPR[id].n, 5)}" alt=""><b>${p.n}</b></div><p>${p.d}</p><div class="grow">${grow}</div><p><b>${_t('펫 레벨 4 · 6 · 8에 모습이 자란다')}</b></p>${row('a', _t('일반 공격'))}${row('h', _t('홀딩 기술'))}${row('u', _t('궁극기'))}`;
     const f = () => pickPet(id);
     bt.onclick = f;
     petPick.push(f);
@@ -1544,7 +1551,7 @@ function buildHTML() {
   return (
     apSlotsHTML() + // v22.1 견습 칸
     (G.pet
-      ? `<div class="slot pet" title="${PETS[G.pet.type].n}"><img src="${big(PSPR[G.pet.type].n, 2)}" alt="${PETS[G.pet.type].n}"><b>${G.pet.lv}</b></div>`
+      ? `<div class="slot pet" title="${PETS[G.pet.type].n}"><img src="${big(petPic(G.pet.type, G.pet.lv, 0).n, 2)}" alt="${PETS[G.pet.type].n}"><b>${G.pet.lv}</b></div>`
       : '') +
     G.weapons
       .map(w => {

@@ -2950,8 +2950,12 @@ function pickPet(type) {
   toast(_t('{n}이(가) 따라나섰다', {n: PETS[type].n}), 'big');
   refreshSlots();
 }
+/* 펫의 pose(덤비는 자세의 남은 시간)·go(걷는 중)·vx(보는 쪽)는 그림에만 쓴다(v23.12). 규칙은 이 칸들을 읽지 않는다 */
+const petAct = (pt, t) => (pt.pose = Math.max(pt.pose || 0, t));
 function petJump(pt, x, y) {
   particle(pt.x, pt.y - 4, PETS[pt.type].col, 4, 30, 0.3);
+  pt.vx = x - pt.x || pt.vx;
+  petAct(pt, 0.35);
   pt.x = x;
   pt.y = y;
   pt.hold = 0.4;
@@ -3001,6 +3005,7 @@ const PETSK = {
       }
       snd(110, 0.3, 'sawtooth', 0.05);
       if (meta.set.shake) G.shake = Math.max(G.shake, 2);
+      petAct(pt, 0.6);
       return true;
     },
     u(pt) {
@@ -3065,6 +3070,7 @@ const PETSK = {
       if (!any) return false;
       G.fx.push({t: 'ring', x: pt.x, y: pt.y, r: R0, maxR: 6, col: '#efe6d2', life: 0.4, max: 0.4});
       snd(140, 0.3, 'triangle', 0.05);
+      petAct(pt, 0.6);
       return true;
     },
     u(pt) {
@@ -3072,6 +3078,7 @@ const PETSK = {
         k = big ? 4 : 3;
       toast(big ? _t('반달곰 · 대지진') : _t('반달곰 · 산 무너뜨리기'));
       if (big) G.petGuard = 5;
+      petAct(pt, k * 0.35 + 0.2);
       for (let i = 0; i < k; i++)
         qpush({
           t: i * 0.35,
@@ -3185,12 +3192,14 @@ function petUpd(dt) {
   const P = G.P;
   pt.ph += dt;
   pt.white = Math.max(0, pt.white - dt);
+  pt.pose = Math.max(0, (pt.pose || 0) - dt);
   const fy = pt.type === 'falcon';
   if (pt.hold > 0) pt.hold -= dt;
   else {
     const tx = P.x + (fy ? Math.cos(pt.ph * 1.5) * 22 : -14 * P.face),
       ty = P.y + (fy ? -18 + Math.sin(pt.ph * 1.5) * 8 : -1);
     pt.vx = tx - pt.x;
+    pt.go = Math.hypot(tx - pt.x, ty - pt.y) > 2;
     pt.x += (tx - pt.x) * Math.min(1, 4 * dt);
     pt.y += (ty - pt.y) * Math.min(1, 4 * dt);
   }
@@ -3202,18 +3211,18 @@ function petUpd(dt) {
   if (pt.lv >= 2 && pt.cdH <= 0) pt.cdH = SK.h(pt) ? PET_CD.h : 1;
   if (pt.lv >= 4 && pt.cdU <= 0) pt.cdU = SK.u(pt) ? PET_CD.u : 1;
 }
+/* 펫(v23.12): 레벨 1·4·6·8의 모습. 덤비는 동안 장면 2, 걷는 동안 0·1, 서 있으면 0. 매는 늘 날갯짓한다. 백호 현신 동안에는 하얗게 깜빡인다 */
 function drawPet() {
   const pt = G.pet;
   if (!pt) return;
-  const s = PSPR[pt.type],
-    fy = pt.type === 'falcon';
-  const pk = entK();
-  if (fy) {
-    shadow(pt.x, pt.y + 14, 3 * pk);
-  } else shadow(pt.x, pt.y, 5 * pk);
-  const bob = fy ? Math.sin(pt.ph * 8) * 1.5 : Math.sin(pt.ph * 10) > 0 ? -1 : 0;
-  const flip = (pt.vx || 0) > 0;
-  drawSpr(s, pt.x, pt.y + bob, flip, pt.white > 0, pk);
+  const fy = pt.type === 'falcon',
+    f = pt.pose > 0 ? 2 : fy || pt.go ? allyStep(pt.ph) : 0,
+    s = petPic(pt.type, pt.lv, f),
+    pk = allyK();
+  if (fy) shadow(pt.x, pt.y + 14, s.w * 0.2 * pk);
+  else shadow(pt.x, pt.y, s.w * 0.36 * pk);
+  const white = pt.white > 0 && meta.set.flash && Math.floor(pt.white * 10) % 2 === 0;
+  drawSpr(s, pt.x, pt.y, (pt.vx || 0) < 0, white, pk);
   if (G.petGuard > 0) {
     const hk = heroU();
     b.strokeStyle = 'rgba(176,112,46,0.7)';

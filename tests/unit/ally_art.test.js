@@ -18,7 +18,11 @@ const ok = (c, m) => {
     for (const id of [...HUB, 'cart']) WANT[id] = 2;
     ok(
       Object.keys(ALLY_ART).sort().join() === Object.keys(WANT).sort().join(),
-      '① 이름표: ' + Object.keys(ALLY_ART).filter(k => !WANT[k]).concat(Object.keys(WANT).filter(k => !ALLY_ART[k])).join()
+      '① 이름표: ' +
+        Object.keys(ALLY_ART)
+          .filter(k => !WANT[k])
+          .concat(Object.keys(WANT).filter(k => !ALLY_ART[k]))
+          .join()
     );
     /* 그림 한 장의 점: 붓이 캔버스로 굳히기 바로 전의 칸을 읽는다(화면 없는 시험에는 진짜 캔버스가 없다) */
     let last = null;
@@ -37,7 +41,10 @@ const ok = (c, m) => {
     for (const id in WANT) for (let f = 0; f < WANT[id]; f++) LIST.push([id + f, id, () => ALLY_ART[id].pic(f)]);
     for (let f = 0; f < 2; f++) LIST.push(['jwclone' + f, 'jwclone', () => BOSS_ART.jwclone[0](f)]);
     for (let f = 0; f < 3; f++) LIST.push(['jwshade' + f, 'jwshade', () => MOB_ART.jwshade(f)]);
-    ok(LIST.filter(q => q[1] !== 'cart').length === 86, '② 수레를 뺀 그림 ' + LIST.filter(q => q[1] !== 'cart').length + '장(86)');
+    ok(
+      LIST.filter(q => q[1] !== 'cart').length === 86,
+      '② 수레를 뺀 그림 ' + LIST.filter(q => q[1] !== 'cart').length + '장(86)'
+    );
     const FLY = new Set([...SKYS, 'falcon1', 'falcon2', 'falcon3', 'falcon4', 'jwclone', 'jwshade']),
       area = {};
     for (const [k, id, mk] of LIST) {
@@ -81,12 +88,26 @@ const ok = (c, m) => {
       if (GUIDES.includes(id)) ok(y1 - y0 + 1 <= 23, k + ' 키 ' + (y1 - y0 + 1));
     }
     pxCanvas = pc;
-    for (const t of PET) for (const n of [1, 2, 3]) ok(area[t + (n + 1) + 0] > area[t + n + 0], `③ ${t} ${n} → ${n + 1} 자라지 않음 ${area[t + n + 0]} → ${area[t + (n + 1) + 0]}`);
-    ok([1, 3, 4, 5, 6, 7, 8, 10].map(petForm).join() === '1,1,2,2,3,3,4,4', '④ petForm ' + [1, 3, 4, 5, 6, 7, 8, 10].map(petForm));
+    for (const t of PET)
+      for (const n of [1, 2, 3])
+        ok(
+          area[t + (n + 1) + 0] > area[t + n + 0],
+          `③ ${t} ${n} → ${n + 1} 자라지 않음 ${area[t + n + 0]} → ${area[t + (n + 1) + 0]}`
+        );
+    ok(
+      [1, 3, 4, 5, 6, 7, 8, 10].map(petForm).join() === '1,1,2,2,3,3,4,4',
+      '④ petForm ' + [1, 3, 4, 5, 6, 7, 8, 10].map(petForm)
+    );
     ok(petPic('tiger', 7, 1) === allyPic('tiger3', 1), '④ petPic');
     ok(allyPic('usa', 1) === allyPic('usa', 1), '⑤ 한 번 만들어 기억');
-    ok(PSPR.bear === allyPic('bear2', 0) && Object.keys(PSPR).join() === 'tiger,bear,falcon', '⑥ PSPR = 레벨 4의 첫 장');
-    ok(GNPC.pojol === allyPic('pojol', 0) && GNPC.dokkaebi === allyPic('dokkaebiG', 0) && Object.keys(GNPC).length === 3, '⑥ GNPC = 첫 장');
+    ok(
+      PSPR.bear === allyPic('bear2', 0) && Object.keys(PSPR).join() === 'tiger,bear,falcon',
+      '⑥ PSPR = 레벨 4의 첫 장'
+    );
+    ok(
+      GNPC.pojol === allyPic('pojol', 0) && GNPC.dokkaebi === allyPic('dokkaebiG', 0) && Object.keys(GNPC).length === 3,
+      '⑥ GNPC = 첫 장'
+    );
     ok(npcArt('jumo', 1) === allyPic('jumo', 1) && npcArt('dokkaebi', 0) === allyPic('dokkaebiG', 0), '⑥ npcArt');
     /* 「다듬기」를 켜고 꺼도 크기와 자리가 같다. 밝은 테두리는 두르지 않는다 */
     const q = allyPic('yeokjol', 0),
@@ -96,7 +117,10 @@ const ok = (c, m) => {
     meta.set.refine = 'on';
     const b2 = [q.w, q.hgt, q.pad, q.n.width];
     meta.set.refine = keep;
-    ok(a[0] === b2[0] && a[1] === b2[1] && a[2] === 0 && b2[2] === 1 && a[3] === a[0] && b2[3] === b2[0] + 2, '⑦ 다듬기 끔·켬 ' + a + ' / ' + b2);
+    ok(
+      a[0] === b2[0] && a[1] === b2[1] && a[2] === 0 && b2[2] === 1 && a[3] === a[0] && b2[3] === b2[0] + 2,
+      '⑦ 다듬기 끔·켬 ' + a + ' / ' + b2
+    );
     ok(allyK() === Math.min(1.5, entK()), '⑧ allyK');
   }
 }
