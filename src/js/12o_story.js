@@ -56,6 +56,33 @@ function storyPage(id, again) {
   };
 }
 
+/* ── 언제 뜨나 ──
+   본편 첫 바퀴에서만. 설정 「막 이야기」가 on이면 늘, once면 아직 읽지 않은 쪽만. 그 밖의 값(옛 시험의 false까지)은 끔.
+   읽은 쪽은 meta.story에 남아 퇴마록의 「이야기」에 쌓인다. 10e · 15e는 결말을 본 것과 같다 */
+function storyNorm() {
+  const S = plainObj(meta.story);
+  meta.story = {};
+  for (const id in ACT_STORY) if (S[id]) meta.story[id] = 1;
+  if (meta.ending.seen) meta.story['10e'] = 1;
+  if (meta.north.ending) meta.story['15e'] = 1;
+}
+storyNorm();
+function storyDue(id) {
+  if (!G || G.mode !== 'normal' || G.loop || G.lab || LAB || !ACT_STORY[id]) return false;
+  return meta.set.story === 'on' || (meta.set.story === 'once' && !meta.story[id]);
+}
+function storyRead(id) {
+  if (meta.story[id]) return;
+  meta.story[id] = 1;
+  saveMeta();
+}
+/* 뜰 때면 책장을 펴고 닫힌 뒤에 다음 일을, 아니면 곧바로 다음 일을 한다 */
+function storyGo(id, done) {
+  if (!storyDue(id)) return void done();
+  storyRead(id);
+  openBook([storyPage(id)], done);
+}
+
 /* ── 삽화 ── */
 /* 그림 속에 설 퇴마사의 차림: 출정 중이면 지금 차림, 아니면 고른 퇴마사의 처음 차림(설화에서 얻은 옷 빛깔까지) */
 function storyLook() {

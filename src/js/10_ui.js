@@ -1968,6 +1968,7 @@ function openSettings(from) {
   $('#setScale').value = s.scale;
   $('#setVfx').value = s.vfx;
   $('#setGore').value = s.gore;
+  $('#setStory').value = s.story;
   {
     const r = $('#setRefine');
     if (r) r.value = s.refine;
@@ -2065,6 +2066,10 @@ function bindSettings() {
     s.vfx = ['on', 'soft', 'off'].includes(v) ? v : 'on';
     VFXS.dk.key = '';
     trReset(); // v23.4 끄고 켜는 사이의 피
+    save();
+  };
+  $('#setStory').onchange = e => {
+    s.story = ['on', 'once', 'off'].includes(e.target.value) ? e.target.value : 'on'; // v23.13 막 이야기
     save();
   };
   $('#setGore').onchange = e => {
@@ -3082,6 +3087,11 @@ function begin() {
     return;
   }
   newGame(selChar, prep.cards.concat(prep.hyung || []), prep.curse, prep.diff, prep.mode || 'normal');
+  storyStart();
+}
+/* v23.13 출정하면 첫 이야기부터. 막 알림은 책장 뒤에서 사라지므로 닫힌 뒤에 다시 띄운다 */
+function storyStart() {
+  if (storyDue('1s')) storyGo('1s', stageToast);
 }
 function goHome() {
   G = null;
@@ -3168,6 +3178,7 @@ $('#againBtn').onclick = () => {
     return;
   }
   newGame(G.cid, G.cards.concat(G.hyung || []), G.curse, G.diff, G.mode);
+  storyStart();
 };
 $('#homeBtn').onclick = () => {
   $('#toast').innerHTML = '';

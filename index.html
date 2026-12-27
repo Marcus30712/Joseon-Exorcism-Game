@@ -988,6 +988,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
       <label class="srow"><span class="nm">배경음 크기</span><span class="rg"><input type="range" id="setBgm" min="0" max="100" step="5"><output id="setBgmN"></output></span></label>
       <h3>놀이</h3>
       <div class="srow" id="setLangRow" hidden><span class="nm">언어 · Language</span><select id="setLang"></select></div>
+      <div class="srow"><span class="nm">막 이야기<small>막 앞뒤에 그림과 짧은 글</small></span><select id="setStory"><option value="on">늘</option><option value="once">처음 한 번</option><option value="off">끔</option></select></div>
       <label class="srow"><span class="nm">피해 숫자 표시</span><input type="checkbox" id="setNums"></label>
       <label class="srow"><span class="nm">견습 말풍선</span><input type="checkbox" id="setApTalk"></label>
       <label class="srow"><span class="nm">터치 조이스틱 표시</span><input type="checkbox" id="setJoy"></label>
@@ -10258,8 +10259,9 @@ const PATHS = {
   temper: {s: '담금질', n: '대장간', g: '鍛', d: '다음 막을 평정하면 명장의 담금질로 무기 하나의 움직임을 바꾼다.'}
 };
 function openPath() {
+  const before = G.stage + 2 + 's'; // v23.13 막 이야기 「길을 나서며」를 읽고 떠난다
   if (G.stage + 1 >= stageEnd()) {
-    nextStage();
+    storyGo(before, nextStage);
     return;
   }
   let ids = Object.keys(PATHS)
@@ -10288,8 +10290,10 @@ function openPath() {
           (hard ? _t(' 요괴 체력 +30% · 수 +15%.') : ''),
         f: () => {
           G.path = {id, hard};
-          nextStage();
-          toast(_t('갈림길 · {n}{p}', {n: pth.n, p: hard ? _t(' (험로)') : ''}));
+          storyGo(before, () => {
+            nextStage();
+            toast(_t('갈림길 · {n}{p}', {n: pth.n, p: hard ? _t(' (험로)') : ''}));
+          });
         }
       };
     })
@@ -15232,6 +15236,7 @@ function metaSetDefaults(set) {
       fxA: 1,
       vfx: 'on',
       gore: 'on', // v23.4 시체와 핏자국
+      story: 'on', // v23.13 막 이야기: on 늘 · once 처음 한 번 · off 끔
       refine: 'on',
       apTalk: true // v22.5 견습 말풍선
     },
@@ -15260,6 +15265,7 @@ function normSet() {
   const t = meta.set;
   if (!['on', 'soft', 'off'].includes(t.vfx)) t.vfx = 'on'; // v18.2 분위기 효과
   if (!['off', 'on', 'max'].includes(t.gore)) t.gore = 'on'; // v23.4 시체와 핏자국
+  if (!['on', 'once', 'off'].includes(t.story)) t.story = 'on'; // v23.13 막 이야기
   if (!['on', 'off'].includes(t.refine)) t.refine = 'on'; // v18.6 그림 다듬기
   if (![1, 0.7, 0.4].includes(t.fxA)) t.fxA = 1;
   if (![1, 2].includes(t.ent)) t.ent = 1;
@@ -19890,7 +19896,11 @@ function update(dt) {
       G.clearT = undefined;
       if (G.mode === 'rush') rushReward();
       else if (G.mode === 'tale') taleCleared();
-      else claimDk(() => claimPath(() => openChest(STAGE_CHEST + (G.mods.chestPlus || 0), () => openTavern())));
+      // v23.13 막 이야기 「평정 뒤」가 먼저, 그다음 도깨비 보물 · 갈림길 보상 · 상자 · 주막
+      else
+        storyGo(G.stage + 1 + 'e', () =>
+          claimDk(() => claimPath(() => openChest(STAGE_CHEST + (G.mods.chestPlus || 0), () => openTavern())))
+        );
       if (modal) return;
     }
   } // 막을 끝맺는 창이 열렸으면 이번 걸음은 여기서 멈춘다(같은 걸음에 주운 상자 창이 덮어쓰지 않게)
@@ -35662,6 +35672,7 @@ function openSettings(from) {
   $('#setScale').value = s.scale;
   $('#setVfx').value = s.vfx;
   $('#setGore').value = s.gore;
+  $('#setStory').value = s.story;
   {
     const r = $('#setRefine');
     if (r) r.value = s.refine;
@@ -35759,6 +35770,10 @@ function bindSettings() {
     s.vfx = ['on', 'soft', 'off'].includes(v) ? v : 'on';
     VFXS.dk.key = '';
     trReset(); // v23.4 끄고 켜는 사이의 피
+    save();
+  };
+  $('#setStory').onchange = e => {
+    s.story = ['on', 'once', 'off'].includes(e.target.value) ? e.target.value : 'on'; // v23.13 막 이야기
     save();
   };
   $('#setGore').onchange = e => {
@@ -36776,6 +36791,11 @@ function begin() {
     return;
   }
   newGame(selChar, prep.cards.concat(prep.hyung || []), prep.curse, prep.diff, prep.mode || 'normal');
+  storyStart();
+}
+/* v23.13 출정하면 첫 이야기부터. 막 알림은 책장 뒤에서 사라지므로 닫힌 뒤에 다시 띄운다 */
+function storyStart() {
+  if (storyDue('1s')) storyGo('1s', stageToast);
 }
 function goHome() {
   G = null;
@@ -36862,6 +36882,7 @@ $('#againBtn').onclick = () => {
     return;
   }
   newGame(G.cid, G.cards.concat(G.hyung || []), G.curse, G.diff, G.mode);
+  storyStart();
 };
 $('#homeBtn').onclick = () => {
   $('#toast').innerHTML = '';
@@ -48108,6 +48129,33 @@ function storyPage(id, again) {
     pic: id,
     go: again ? _t('책을 덮는다') : e ? _t('책장을 넘긴다') : _t('길을 나선다')
   };
+}
+
+/* ── 언제 뜨나 ──
+   본편 첫 바퀴에서만. 설정 「막 이야기」가 on이면 늘, once면 아직 읽지 않은 쪽만. 그 밖의 값(옛 시험의 false까지)은 끔.
+   읽은 쪽은 meta.story에 남아 퇴마록의 「이야기」에 쌓인다. 10e · 15e는 결말을 본 것과 같다 */
+function storyNorm() {
+  const S = plainObj(meta.story);
+  meta.story = {};
+  for (const id in ACT_STORY) if (S[id]) meta.story[id] = 1;
+  if (meta.ending.seen) meta.story['10e'] = 1;
+  if (meta.north.ending) meta.story['15e'] = 1;
+}
+storyNorm();
+function storyDue(id) {
+  if (!G || G.mode !== 'normal' || G.loop || G.lab || LAB || !ACT_STORY[id]) return false;
+  return meta.set.story === 'on' || (meta.set.story === 'once' && !meta.story[id]);
+}
+function storyRead(id) {
+  if (meta.story[id]) return;
+  meta.story[id] = 1;
+  saveMeta();
+}
+/* 뜰 때면 책장을 펴고 닫힌 뒤에 다음 일을, 아니면 곧바로 다음 일을 한다 */
+function storyGo(id, done) {
+  if (!storyDue(id)) return void done();
+  storyRead(id);
+  openBook([storyPage(id)], done);
 }
 
 /* ── 삽화 ── */

@@ -18,7 +18,7 @@ ctxP.fillText=(s)=>rec('canvas',String(s));
 setLang('zh',false);meta.set.nums=false;meta.coins=0;
 meta.unl=[...new Set([...(meta.unl||[]),...Object.keys(CHARS).map(c=>'char:'+c)])];
 function pick(){armUntil=0;
- if(modal==='scene')return sceneNext(),1;if(modal==='levelup')return pickOpt(0),1;if(modal==='adv'&&advPick.length)return advPick[0](),1;
+ if(modal==='scene')return sceneNext(),1;if(modal==='story')return bookNext(),1; /* v23.13 막 이야기 */if(modal==='levelup')return pickOpt(0),1;if(modal==='adv'&&advPick.length)return advPick[0](),1;
  if(modal==='bless'&&blessPick.length)return blessPick[0](),1;if(modal==='petpick'&&petPick.length)return petPick[0](),1;
  if(modal==='pick'&&pickFns.length)return pickFns[0](),1;if(modal==='chest')return $('#chestOk').onclick(),1;if(modal==='tavern')return $('#tavGo').onclick(),1;return 0;}
 let t=100000,errs=0;const cw=console.warn;console.warn=(...a)=>{errs++;if(errs<4)cw(...a);};
