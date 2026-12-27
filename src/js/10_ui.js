@@ -313,9 +313,27 @@ function taskBadge(t) {
   }
   return (badgeCache[t.id] = big(c, 2));
 }
-function taskToast(t) {
+/* 오른쪽 위의 알림 하나를 ms 동안. 막 이야기를 읽는 동안에는 글을 가리지 않게 기다린다(v23.13) */
+const achWait = [];
+function achPut(d, ms) {
   const box = $('#ach');
   if (!box) return;
+  if (modal === 'story') return void achWait.push(d);
+  box.appendChild(d);
+  while (box.children && box.children.length > 4) box.firstChild.remove();
+  setTimeout(() => d.remove(), ms);
+}
+/* 책장을 펴면 떠 있던 알림을 거두고(본을 떠 두어 앞서 걸린 시계와 끊는다), 덮으면 처음부터 다시 */
+function achHold() {
+  for (const d of [...$('#ach').children]) {
+    achWait.push(d.cloneNode(true));
+    d.remove();
+  }
+}
+function achFree() {
+  for (const d of achWait.splice(0)) achPut(d, 5000);
+}
+function taskToast(t) {
   const d = document.createElement('div');
   d.className = 'achv';
   d.setAttribute('role', 'status');
@@ -323,9 +341,7 @@ function taskToast(t) {
     '<img src="{p}" alt=""><div><small>과업 달성</small><b>{n}</b><span>{d}</span><em>{rwText}</em></div>',
     {p: taskBadge(t), n: t.n, d: t.d, rwText: t.rwText}
   );
-  box.appendChild(d);
-  while (box.children && box.children.length > 4) box.firstChild.remove();
-  setTimeout(() => d.remove(), 5000);
+  achPut(d, 5000);
   snd(880, 0.12, 'triangle', 0.04);
   setTimeout(() => snd(1320, 0.18, 'triangle', 0.035), 110);
 }

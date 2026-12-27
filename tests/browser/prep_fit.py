@@ -148,7 +148,7 @@ def main():
             # 「출정」을 빠르게 두 번: 둘째 누름이 막 시작한 판의 단추(소리 · 상태 · 정지)를 누르면 안 된다. 어느 자리를 눌러도
             for f in (.1, .3, .5, .63, .8, .93):
                 g.evaluate("()=>{G=null;muted=false;document.querySelector('#hud').hidden=document.querySelector('#hudbtns').hidden=true;show('title')}"); g.evaluate(FREE); g.wait_for_timeout(450); b = g.locator('#goBtn').bounding_box(); x, y = b['x'] + b['width'] * f, b['y'] + b['height'] / 2; hit = lambda: g.touchscreen.tap(x, y) if mob else g.mouse.click(x, y)
-                hit(); g.wait_for_timeout(110); hit(); g.wait_for_timeout(120); v = g.evaluate("()=>[!!G,modal||'',muted].join()"); ok(v == 'true,,false', f'{at}: 「출정」의 {f} 자리를 빠르게 두 번 → 판 · 열린 창 · 소리 끔 {v}')
+                hit(); g.wait_for_timeout(110); hit(); g.wait_for_timeout(120); v = g.evaluate("()=>[!!G,modal||'',muted].join()"); ok(v == 'true,story,false', f'{at}: 「출정」의 {f} 자리를 빠르게 두 번 → 판 · 열린 창 · 소리 끔 {v}')   # v23.13 첫 이야기가 떠 있어야 한다: 둘째 누름이 책장을 넘기지 않고, 정지나 소리 단추도 누르지 않음
             g.evaluate("()=>{G=null;document.querySelector('#hud').hidden=document.querySelector('#hudbtns').hidden=true}")
             # 설화 출정에서 나올 때 빠르게 두 번: 칸이 한 줄에서 두 줄이 되며 카드가 내려와도 고른 것이 그대로
             for m, f in (('rush', .3), ('rush', .5), ('normal', .3), ('normal', .7)):

@@ -2028,14 +2028,11 @@ function updTrace(dt) {
   } else a.prog = Math.max(0, a.prog - dt * 0.5);
 }
 function achNote(small, title, text) {
-  const box = $('#ach');
-  if (!box) return;
   const d = document.createElement('div');
   d.className = 'achv';
   d.setAttribute('role', 'status');
   d.innerHTML = `<img src="${big(PROP.scroll, 3)}" alt=""><div><small>${small}</small><b>${title}</b><span>${text}</span></div>`;
-  box.appendChild(d);
-  setTimeout(() => d.remove && d.remove(), 6000);
+  achPut(d, 6000);
 }
 function takeFrag(id) {
   const T = TALES[id];

@@ -91,10 +91,52 @@ const ok = (c, m) => {
     const t0 = G.time;
     for (let i = 0; i < 30; i++) frame((T += 16));
     ok(G.time === t0, '⑦ 창이 떠 있는데 시간이 흐름 ' + (G.time - t0));
+    T += 700;
+    bookNext();
+    /* 과업 알림은 글을 가리지 않게: 떠 있던 것은 거두고, 읽는 동안 온 것도 기다렸다가 덮은 뒤에 다섯 초씩 */
+    const box = $('#ach'),
+      timers = [],
+      st0 = setTimeout,
+      ce0 = document.createElement,
+      names = () => box.children.map(d => (/<b>([^<]*)/.exec(d.innerHTML) || [])[1]).join(),
+      wrap = d => {
+        d.remove = () => (box.children = box.children.filter(x => x !== d));
+        d.cloneNode = () => wrap(Object.assign(ce0(), {innerHTML: d.innerHTML}));
+        return d;
+      };
+    box.children = [];
+    box.appendChild = d => box.children.push(d);
+    document.createElement = () => wrap(ce0());
+    setTimeout = (f, ms) => timers.push([f, ms]);
+    const [a, b] = TASKS;
+    taskToast(a);
+    ok(names() === a.n, '⑧ 평소의 알림 ' + names());
+    openBook([PG[0], PG[1]], end);
+    ok(names() === '', '⑧ 떠 있던 알림이 책장을 가림 ' + names());
+    taskToast(b);
+    ok(names() === '', '⑧ 읽는 동안 온 알림이 책장을 가림 ' + names());
+    for (const [f] of timers.splice(0)) f(); // 앞서 걸어 둔 시계가 다 되어도
+    T += 700;
+    bookNext();
+    ok(names() === '', '⑧ 책장을 넘겼을 뿐인데 알림이 뜸');
+    T += 700;
+    bookNext();
+    ok(names() === a.n + ',' + b.n, '⑧ 덮은 뒤에 알림이 돌아오지 않음 ' + names());
+    ok(timers.filter(x => x[1] === 5000).length === 2, '⑧ 다섯 초씩 ' + timers.map(x => x[1]));
+    for (const [f] of timers.splice(0)) f();
+    ok(names() === '', '⑧ 때가 지나도 알림이 남음');
+    openBook([PG[0]], end);
+    T += 700;
+    bookNext();
+    ok(names() === '', '⑧ 지난 알림이 다시 뜸');
+    setTimeout = st0;
+    document.createElement = ce0;
   }
 }
 if (fails.length) {
   console.log('FAIL story_window (' + fails.length + ')\n  ' + fails.slice(0, 20).join('\n  '));
   process.exit(1);
 }
-console.log('PASS story_window (글 · 단추 · 쪽 넘기기 · 0.6초 · 글쇠 · 정지 창에 덮이지 않음 · 시간 멈춤)');
+console.log(
+  'PASS story_window (글 · 단추 · 쪽 넘기기 · 0.6초 · 글쇠 · 정지 창에 덮이지 않음 · 시간 멈춤 · 알림은 덮은 뒤에)'
+);

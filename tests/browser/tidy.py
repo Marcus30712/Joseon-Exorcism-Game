@@ -4,7 +4,7 @@
   1) 시작 화면: 여러 크기 × 두 언어 × 여러 상황에서 「출정 준비」가 첫 화면 안, 알림이 없으면 한 장에 다 들어감, 넘침과 잘린 글 없음, 누르는 것 높이 30 이상 · 이웃과 6 이상,
      퇴마사를 바꿔도 카드 높이 그대로, 달이 제목과 단추를 가리지 않음, 풍경 위의 글이 또렷함(밝기 견줌 4.5 이상)
   2) 잠긴 얼굴을 본 채로 다른 창에 갔다 와도 고른 퇴마사로, 두 번 누르면 출정 준비로, 글쇠로 고른 자리를 잃지 않음. 빠르게 두 번 눌러도 새 창의 단추가 눌리지 않음. 다른 창의 종이 칸 뒤로 풍경이 비치지 않음
-  3) 설정: 열여섯을 하나씩 눌러 값이 저장되고, 다시 켜도 눌린 모습이 그대로, 끝까지 내려도 「돌아가기」가 보임, 정지에서 열면 정지로
+  3) 설정: 열일곱을 하나씩 눌러 값이 저장되고, 다시 켜도 눌린 모습이 그대로, 끝까지 내려도 「돌아가기」가 보임, 정지에서 열면 정지로
   4) 배경의 빠르기: 네 배 느린 휴대폰 흉내"""
 import sys, pathlib, io, time
 from playwright.sync_api import sync_playwright
@@ -52,7 +52,7 @@ SEE = """()=>{const v=e=>{if(!e.offsetParent)return false;const r=e.getBoundingC
  if(X0-R*.2>innerWidth)bad.push('달이 화면 밖 '+Math.round(X0-R)+' '+innerWidth);
  const b=document.getElementById('startBtn').getBoundingClientRect();
  return {bad:[...new Set(bad)],lede:v(T.querySelector('.lede')),desc:v(T.querySelector('.diffdesc')),start:Math.round(b.bottom),h:innerHeight,more:o.scrollHeight-o.clientHeight,card:Math.round(document.getElementById('charCard').getBoundingClientRect().height)}}"""
-SET = {'setVol': 'vol', 'setBgm': 'bgm', 'setLang': 'lang', 'setNums': 'nums', 'setApTalk': 'apTalk', 'setJoy': 'joy', 'setScale': 'scale', 'setEnt': 'ent', 'setGore': 'gore', 'setVfx': 'vfx',
+SET = {'setVol': 'vol', 'setBgm': 'bgm', 'setLang': 'lang', 'setStory': 'story', 'setNums': 'nums', 'setApTalk': 'apTalk', 'setJoy': 'joy', 'setScale': 'scale', 'setEnt': 'ent', 'setGore': 'gore', 'setVfx': 'vfx',
        'setFxA': 'fxA', 'setShake': 'shake', 'setFlash': 'flash', 'setPerf': 'perf', 'setRefine': 'refine', 'setFps': 'fps'}
 fails, errs = [], []
 def ok(c, m):
@@ -160,7 +160,7 @@ with sync_playwright() as p:
             c.close()
     c, g = page(br, 'ko-KR', 390, 844); g.click('#setBtn')
     ids = g.evaluate("()=>[...document.querySelectorAll('#settings select,#settings input:not([type=file])')].filter(e=>!e.closest('label[hidden]')).map(e=>e.id)")
-    ok(set(ids) == set(SET), f'설정 열여섯이 다름 {sorted(set(ids) ^ set(SET))}')
+    ok(set(ids) == set(SET), f'설정 열일곱이 다름 {sorted(set(ids) ^ set(SET))}')
     val = lambda i: g.evaluate("i=>{const e=document.getElementById(i);return e.type==='checkbox'?e.checked:e.value}", i)
     kept = lambda k: g.evaluate("k=>JSON.parse(localStorage.getItem(SAVE_KEY)).set[k]", k)
     def tab_of(i): g.click('#tab-' + g.evaluate("i=>document.getElementById(i).closest('.setpane').id.slice(5)", i))

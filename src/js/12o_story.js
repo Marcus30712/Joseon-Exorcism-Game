@@ -208,6 +208,7 @@ function openBook(pages, done) {
   bookDone = done || null;
   bookArt = null;
   bookPaper();
+  achHold();
   show('story');
   renderBook();
   bookSnd();
@@ -224,6 +225,7 @@ function bookNext() {
   const cb = bookDone;
   bookPages = bookDone = null;
   show(null);
+  achFree();
   if (cb) cb();
 }
 
