@@ -461,7 +461,7 @@ ULT.baekjeong = {
 };
 function baekUlt(P, D) {
   const got = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < (psBig() ? 8 : 5); i++) {
     let tg = null;
     for (const e of G.enemies) if (!e.dead && !e.prop && inView(e) && !got.includes(e) && (!tg || e.hp > tg.hp)) tg = e;
     if (!tg) break;

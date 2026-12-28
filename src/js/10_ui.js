@@ -2028,10 +2028,19 @@ function fillForms() {
   im.removeAttribute('data-form');
   requestAnimationFrame(fillForms);
 }
+let shopTab = 'c'; // 수련 도장의 탭: c 공통 수련 · p 개별 수련(v23.17)
 function renderShop() {
+  const box = $('#shopList'),
+    own = shopTab === 'p';
   $('#shopCoins').textContent = _t('보유 엽전 {coins}닢', {coins: meta.coins});
-  const box = $('#shopList');
+  $('#tabShopC').setAttribute('aria-selected', !own);
+  $('#tabShopP').setAttribute('aria-selected', own);
+  $('#shopLedeC').hidden = own;
+  $('#shopLedeP').hidden = !own;
+  $('#psWho').hidden = !own;
+  box.classList.toggle('own', own);
   box.innerHTML = '';
+  if (own) return renderOwn(box);
   for (const u of UPG) {
     const l = meta.up[u.id] || 0,
       mx = l >= u.max,
@@ -2985,14 +2994,17 @@ function renderHelp() {
     h += hcard(
       _t('수련 도장'),
       _t(
-        '<p>엽전으로 사는 영구 수련. 수련마다 <b>갑</b>·<b>을</b> 두 길이 있고, 쌓은 단계는 그대로 둔 채 언제든 공짜로 바꿀 수 있다.</p>'
+        '<p>엽전으로 사는 영구 수련. <b>공통 수련</b>은 누구로 출정하든 힘을 낸다. 수련마다 <b>갑</b>·<b>을</b> 두 길이 있고, 쌓은 단계는 그대로 둔 채 언제든 공짜로 바꿀 수 있다.</p>'
       ) +
         UPG.map(u =>
           _t(
             '<div class="hrow"><span class="ic"><span class="seal" style="width:32px;height:32px;font-size:14px;background:#3a5f9e">修</span></span><div><p><b>갑 {name}</b> {desc} ↔ <b>을 {name2}</b> {desc2} <small>(최대 {max}단계)</small></p></div></div>',
             {name: u.name, desc: u.desc, name2: u.b.name, desc2: u.b.desc, max: u.max}
           )
-        ).join('')
+        ).join('') +
+        _t(
+          '<p><b>개별 수련</b>: 퇴마사마다 다른 세 줄이고, 그 퇴마사로 출정할 때만 힘을 낸다. 손에 익은 무기와 몸에 밴 솜씨를 끝까지 익히면 비전이 열린다. 비전을 배우면 레벨 74 전에도 60초마다 궁극 오의를 쓴다.</p>'
+        )
     );
     h += hcard(
       _t('기록관'),
@@ -3292,7 +3304,17 @@ $('#tabDogam').onclick = () => {
   codexTab = 'dogam';
   renderCodex();
 };
+for (const [id, k] of [
+  ['#tabShopC', 'c'],
+  ['#tabShopP', 'p']
+])
+  $(id).onclick = () => {
+    shopTab = k;
+    renderShop();
+    snd(600, 0.06, 'triangle');
+  };
 $('#shopBtn').onclick = () => {
+  psSel = selChar;
   renderShop();
   show('shop');
 };

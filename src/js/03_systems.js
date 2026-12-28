@@ -117,7 +117,7 @@ const ULT = {
 function castUlt() {
   const P = G.P,
     s = G.stage,
-    D = (60 + 45 * s) * P.might,
+    D = (G.ult || s ? 60 + 45 * s : 36) * P.might, // v23.17 비전으로 제1막에 쓰는 것은 60% 세기(초반이 너무 쉬워지지 않게)
     u = ULT[G.cid];
   const pv = CUR_SRC;
   CUR_SRC = 'ult';
@@ -126,7 +126,7 @@ function castUlt() {
   flash('255,230,160', 0.25);
   snd(220, 0.5, 'sawtooth', 0.05);
   if (G.cid === 'seonbi') {
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < (psBig() ? 14 : 9); i++) {
       const tg = randomEnemy();
       warn({
         x: tg ? tg.x : P.x + rnd(-W / 2, W / 2),
@@ -139,7 +139,7 @@ function castUlt() {
       });
     }
   } else if (G.cid === 'uiwon') {
-    heal((P.maxHp * 0.35) / P.healM);
+    heal((P.maxHp * (psBig() ? 0.5 : 0.35)) / P.healM);
     for (const e of G.enemies)
       if (!e.dead && !e.prop && inView(e)) {
         hurt(e, D * 1.2, 0, 0, 0, true);
@@ -149,7 +149,7 @@ function castUlt() {
       }
     particle(P.x, P.y - 6, '#9af0b0', 30, 90, 0.8);
   } else if (G.cid === 'mudang') {
-    for (let i = 0; i < 14; i++)
+    for (let i = 0; i < (psBig() ? 20 : 14); i++)
       qpush({
         t: i * 0.12,
         f: () => {
@@ -158,9 +158,10 @@ function castUlt() {
         }
       });
   } else if (G.cid === 'jangsu') {
-    for (let i = 0; i < 3; i++) {
+    const n = psBig() ? 5 : 3; // v23.17 거북선단
+    for (let i = 0; i < n; i++) {
       const dir = i % 2 ? -1 : 1,
-        y = P.y + (i - 1) * 40;
+        y = P.y + (i - (n - 1) / 2) * 40;
       G.movers.push({
         x: P.x - dir * (W / 2 + 40),
         y,
@@ -175,14 +176,14 @@ function castUlt() {
     }
     snd(60, 0.6, 'sawtooth', 0.06);
   } else if (G.cid === 'sangin') {
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < (psBig() ? 32 : 16); i++) {
       const tg = randomEnemy();
       warn({
         x: tg ? tg.x : P.x + rnd(-W / 2, W / 2),
         y: tg ? tg.y : P.y + rnd(-H / 2, H / 2),
         r: 28 * P.area,
         t: 0.4 + i * 0.07,
-        dmg: D * 2.2,
+        dmg: D * (i < 16 ? 2.2 : 1.1), // v23.17 넉넉한 덤은 절반 세기
         friendly: 1,
         col: '#e0b048',
         fx: 'gold'
@@ -194,8 +195,9 @@ function castUlt() {
   } else if (G.cid === 'gisaeng') {
     for (const e of G.enemies)
       if (!e.dead && !e.prop && inView(e)) {
-        if (e.boss) e.slow = 3;
-        else e.frz = Math.max(e.frz, 3);
+        const st = psBig() ? 4.5 : 3; // v23.17 만장의 박수
+        if (e.boss) e.slow = st;
+        else e.frz = Math.max(e.frz, st);
       }
     G.fx.push({
       t: 'wave',
@@ -211,6 +213,7 @@ function castUlt() {
     });
   }
   CUR_SRC = pv;
+  if (G.ps) psEncore();
 }
 function awkOptions() {
   const c = [];
@@ -456,6 +459,7 @@ function castCall() {
       break;
   }
   CUR_SRC = pv;
+  if (G.ps) psEncore();
 }
 function updCall(dt) {
   const P = G.P;
@@ -469,13 +473,21 @@ function updCall(dt) {
       recompute();
     }
   }
+  if (G.psEnc > 0) {
+    // v23.17 기생의 재청
+    G.psEnc -= dt;
+    if (G.psEnc <= 0) {
+      G.psEnc = 0;
+      recompute();
+    }
+  }
   if (G.ult) {
     G.ult.t -= dt;
     if (G.ult.t <= 0 && G.clearT === undefined && !G.bossDone) {
       G.ult.t = 24;
       castUlt();
     }
-  }
+  } else if (G.psUlt) psEarly(dt); // v23.17 비전
 }
 
 /* ---- 쌍신 축복 ---- */

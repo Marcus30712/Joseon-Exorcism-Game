@@ -1344,15 +1344,30 @@ function renderStatus() {
       cs.length ? cs.map(stWeaponRow).join('') : _t('<p>1차 전직(Lv 10)에서 첫 기술을 얻는다.</p>')
     );
     const ex = [];
-    if (G.ult) {
+    const ul = G.ult || G.psUlt; // v23.17 비전: 깨치기 전에 60초마다 쓰는 궁극 오의
+    if (ul) {
       const u = ULT[G.cid];
       ex.push(
         _t(
           '<div class="strow"><span class="ic"><span class="seal" style="background:#7a2018">{g}</span></span><div><p><b>{n}</b> <small>궁극 오의</small></p><p>{d}</p><p><small>다음 펼침까지 {p}초</small></p></div>{p2}</div>',
-          {g: u.g, n: u.n, d: u.d, p: Math.max(0, Math.ceil(G.ult.t)), p2: stDmgBox('ult')}
+          {
+            g: u.g,
+            n: u.n,
+            d: G.ult ? u.d : psText(G.cid, 'c', 1),
+            p: Math.max(0, Math.ceil(ul.t)),
+            p2: stDmgBox('ult')
+          }
         )
       );
     }
+    for (const k of ['a', 'b', 'c'])
+      if (G.ps && G.ps[k])
+        ex.push(
+          _t(
+            '<div class="strow"><span class="ic"><span class="seal" style="background:#3a5f9e">修</span></span><div><p><b>{n}</b> <small>개별 수련 {l}/{m}</small></p><p>{d}</p></div></div>',
+            {n: PS[G.cid][k].n, l: G.ps[k], m: psMax(k), d: psText(G.cid, k, G.ps[k])}
+          )
+        );
     {
       const k = callGod(),
         c = CALL[k];

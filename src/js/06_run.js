@@ -256,6 +256,7 @@ function newGame(cid, card, curse, diff = 'normal', mode = 'normal', seed) {
   refreshSlots();
   show(null);
   stageToast();
+  psStart(); // v23.17 개별 수련
   ksOnce();
   questPlan();
   dkPlan();
@@ -317,6 +318,7 @@ function recompute() {
   }
   P.shieldCd = g('hyeonmu') ? 15 - 3 * g('hyeonmu') : 0;
   if (G.callBuff > 0) P.cd *= 0.5;
+  if (G.psEnc > 0) P.cd *= 0.8; // v23.17 기생의 재청
   if (duoOn('suhwa') && P.shieldCd) P.shieldCd = Math.max(4, P.shieldCd - 3);
   if (G.sky && G.sky.t > 0) {
     const f = G.sky.fx;
@@ -1847,6 +1849,7 @@ function taleStart(id) {
   G.rs.maxLevel = S.lvl;
   grantTier(S.branch);
   G.queue.length = 0;
+  psStudy(); // v23.17 줄을 비운 뒤 다시(검토에서 찾음)
   recompute();
   P.hp = P.maxHp;
   refreshSlots();
