@@ -257,7 +257,12 @@
       [3, 0]
     ]) {
       start('mudang', 0, lv, 0);
-      G.ebul = [40, 100, 150].map(x => ({x: G.P.x + (x > 120 ? 100 : x), y: G.P.y + (x > 120 ? 70 : 0), r: 3, life: 2}));
+      G.ebul = [40, 100, 150].map(x => ({
+        x: G.P.x + (x > 120 ? 100 : x),
+        y: G.P.y + (x > 120 ? 70 : 0),
+        r: 3,
+        life: 2
+      }));
       kill(foe(30, 0));
       ok(G.ebul.filter(q => q.life > 0).length === 3, '무당: 졸개로는 사라지지 않음');
       kill(foe(30, 0, {elite: true}));
@@ -344,6 +349,56 @@
       HSRC = G.weapons.find(w => w.kids).id;
       ok(psOwn(false), `합공 「${fu.n}」에 든 시작 무기`);
       HSRC = null;
+    }
+    // 검토에서 찾은 것: 설화 출정에서도 밤샘 공부가 듣는다
+    meta.ps = {seonbi: {a: 0, b: 3, c: 1}};
+    meta.tale.frag.woochi = 3;
+    taleStart('woochi');
+    ok(G.queue.filter(q => q === 'lvl').length === 3 && G.psUlt, '설화 출정: 밤샘 공부 ' + G.queue.join());
+    // 표시(×1.5)가 붙은 요괴에게 배수가 두 번 곱해지지 않는다. 합공이면 그 무기의 이름으로 셈한다
+    start('uiwon', 3, 0, 0);
+    {
+      const e = foe(60, 0);
+      e.mark = 1e9;
+      HSRC = W0('uiwon');
+      hurt(e, 1000);
+      HSRC = null;
+      const d = 1e6 - e.hp;
+      for (let i = 0; i < 150; i++) if (e.psBn > 0) psBleed(e, 1 / 60);
+      near2((1e6 - e.hp - d) / d, PS.uiwon.a.v[2] / 100, '의원: 표시가 붙은 요괴', 0.12);
+      const f = FUSE.find(q => q.a === W0('uiwon') || q.b === W0('uiwon')).id;
+      G.rs.dmg = {};
+      const o = foe(80, 0);
+      HSRC = f;
+      hurt(o, 1000);
+      HSRC = null;
+      for (let i = 0; i < 40; i++) if (o.psBn > 0) psBleed(o, 1 / 60);
+      ok(
+        !G.rs.dmg[W0('uiwon')] && G.rs.dmg[f] > 1050,
+        '의원: 합공의 깊은 침은 합공의 피해로 ' + JSON.stringify(G.rs.dmg)
+      );
+    }
+    // 비전: 제1막은 60% 세기, 보스가 쓰러진 뒤에는 쉼
+    {
+      const dm = st => {
+        start('baekjeong', 3, 3, 1);
+        for (let i = 0; i < 6; i++) foe(20 + i * 8, 0);
+        G.stage = st;
+        G.warns.length = 0;
+        castUlt();
+        return G.warns[0].dmg / G.P.might;
+      };
+      near2(dm(0), 36 * 3, '비전: 제1막 60%');
+      near2(dm(1), 105 * 3, '비전: 제2막은 본디 세기');
+      start('jangsu', 3, 3, 1);
+      const cu2 = castUlt;
+      let m = 0;
+      castUlt = () => m++;
+      G.bossDone = true;
+      for (let i = 0; i < 60 * 30; i++) updCall(1 / 60);
+      ok(m === 0, '비전: 보스가 쓰러진 뒤에는 쉼');
+      castUlt = cu2;
+      G.bossDone = false;
     }
     // ⑦ 사지 않은 판: 고리가 모두 닫혀 있다. 다른 퇴마사의 수련은 힘을 내지 않는다
     meta.ps = {seonbi: {a: 3, b: 3, c: 1}};

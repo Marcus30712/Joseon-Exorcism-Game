@@ -11,7 +11,7 @@ const PS = {
     c: {n: '만 권의 글', d: '출정부터 60초마다 천지개벽 필법을 쓴다. 레벨 74부터는 24초마다, 글자 9 → 14'}
   },
   uiwon: {
-    a: {n: '깊은 침', d: '은침에 맞은 요괴가 2초 동안 피해를 {v}% 더 입는다', v: [20, 40, 60]},
+    a: {n: '깊은 침', d: '은침에 맞은 요괴가 2초에 걸쳐 그 피해의 {v}%를 더 입는다', v: [20, 40, 60]},
     b: {n: '비상약', d: '체력이 30% 아래로 떨어지면 {v}%를 되찾는다(막마다 한 번)', v: [15, 20, 25]},
     c: {n: '두 첩의 약', d: '출정부터 60초마다 만병회춘을 쓴다. 레벨 74부터는 24초마다, 회복 35 → 50%'}
   },
@@ -92,8 +92,12 @@ function psStart() {
   const c = G.cid,
     l = {a: psLv(c, 'a'), b: psLv(c, 'b'), c: psLv(c, 'c')};
   G.ps = PS[c] && l.a + l.b + l.c > 0 ? l : null;
-  if (c === 'seonbi') for (let i = 0; i < psV('b'); i++) G.queue.push('lvl'); // 밤샘 공부
+  psStudy();
   if (l.c) G.psUlt = {t: PS_ULT0};
+}
+/* 선비의 밤샘 공부. 설화 출정은 시작하며 줄을 비우므로 taleStart가 한 번 더 부른다 */
+function psStudy() {
+  if (G.cid === 'seonbi') for (let i = 0; i < psV('b'); i++) G.queue.push('lvl');
 }
 /* updCall: 깨치기 전에도 60초마다 */
 function psEarly(dt) {
@@ -118,8 +122,10 @@ function psMine(src) {
 }
 /* 지금 때리는 것이 시작 무기의 직접 타격인가(지속 피해 · 번진 피해는 아님) */
 const psOwn = noCrit => !noCrit && !G._dg && G.ps.a > 0 && psMine(HSRC || CUR_SRC);
-/* 1보다 작은 피해도 기댓값대로(hurt는 1 아래를 모두 1로 올린다) */
+/* 이미 들어간 피해의 몇 %를 더 입힌다. hurt가 다시 곱할 배수(표시 · 산천정기)는 미리 나누고, 1보다 작은 피해도 기댓값대로(hurt는 1 아래를 모두 1로 올린다) */
 function psHurt(e, v) {
+  if (e.mark > G.time) v /= 1.5;
+  if (duoOn('sancheon') && G.P.hp >= G.P.maxHp * 0.8) v /= 1.25;
   const n = Math.floor(v) + (rand() < v % 1 ? 1 : 0);
   if (n > 0) hurt(e, n, 0, 0, 0, true);
 }
@@ -158,6 +164,7 @@ function psHit(e, dmg) {
     }
     e.psBn = 4; // 0.5초마다 네 번 = 2초
     e.psBl = Math.max(e.psBl, (dmg * v) / 100);
+    e.psBs = HSRC || CUR_SRC; // 피해의 이름(합공이면 합공)
   } else if (c === 'mudang' && !e.boss) e.slow = Math.max(e.slow || 0, 0.5);
 }
 /* updEnemies: 깊은 침 */
@@ -167,7 +174,7 @@ function psBleed(e, dt) {
   e.psBk += 0.5;
   e.psBn--;
   const pv = HSRC;
-  HSRC = CHARS.uiwon.start;
+  HSRC = e.psBs;
   psHurt(e, e.psBl / 4);
   HSRC = pv;
   if (vrand() < 0.6) particle(e.x, e.y - 3, '#9adfb8', 1, 18);

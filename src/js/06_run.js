@@ -1849,6 +1849,7 @@ function taleStart(id) {
   G.rs.maxLevel = S.lvl;
   grantTier(S.branch);
   G.queue.length = 0;
+  psStudy(); // v23.17 줄을 비운 뒤 다시(검토에서 찾음)
   recompute();
   P.hp = P.maxHp;
   refreshSlots();

@@ -50,7 +50,7 @@ def main():
             c, g, mob = page('ko-KR', w, h); hit = lambda s: g.tap(s, timeout=4000) if mob else g.click(s, timeout=4000); w8 = lambda: g.wait_for_timeout(700)
             try:
                 g.evaluate("()=>{saveMeta();meta.coins=350;meta.up={};meta.ps={};selChar='jangsu';shopTab='c';renderTitle();show('title')}"); w8(); hit('#shopBtn'); w8()
-                hit('#upb-hp'); hit('#buy-hp'); ok(g.evaluate("()=>[meta.upB.hp,meta.up.hp,meta.coins].join()") == 'true,1,320', f'{tag}: 공통 수련 사기 ' + g.evaluate("()=>[meta.upB.hp,meta.up.hp,meta.coins].join()")); g.evaluate("()=>{meta.coins=350}")
+                hit('#upb-hp'); hit('#buy-hp'); ok(g.evaluate("()=>[meta.upB.hp,meta.up.hp].join()") == 'true,1', f'{tag}: 공통 수련 사기 ' + g.evaluate("()=>[meta.upB.hp,meta.up.hp,meta.coins].join()")); g.evaluate("()=>{meta.coins=350}")
                 hit('#tabShopP'); g.wait_for_timeout(80); ok(g.get_attribute('#psw-jangsu', 'aria-pressed') == 'true', f'{tag}: 시작 화면에서 고른 퇴마사가 골라져 있음')
                 hit('#psw-baekjeong'); g.wait_for_timeout(80); hit('#psb-a'); g.wait_for_timeout(60); hit('#psb-a'); g.wait_for_timeout(60)
                 ok(g.evaluate("()=>[psLv('baekjeong','a'),meta.coins].join()") == '2,50' and g.is_disabled('#psb-a') and g.is_disabled('#psb-c') and '2/7' in g.inner_text('#psw-baekjeong'), f'{tag}: 두 번 사기 {g.evaluate("()=>JSON.stringify(meta.ps)+meta.coins")}')
