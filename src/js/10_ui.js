@@ -1302,6 +1302,7 @@ function doSwapW(drop, id) {
     i = G.weapons.indexOf(drop);
   G.weapons.splice(i, 1, {id, lv: Math.min(lv, WD[id].max), evo: false, t: 0.2, on: false, pos: []});
   G.rs.swaps = (G.rs.swaps || 0) + 1;
+  G.tavOffer = {};
   recompute();
 }
 function swapOutP() {
@@ -1319,6 +1320,7 @@ function doSwapP(dropId, id) {
   delete G.passives[dropId];
   G.passives[id] = Math.min(lv, PD[id].max);
   G.rs.swaps = (G.rs.swaps || 0) + 1;
+  G.tavOffer = {};
   recompute();
 }
 /* ---- v23.15 바꾸는 창의 진화 짝: 무엇을 내려놓아도 되고, 무엇이 지금 가진 것과 맞는지(설계 docs/superpowers/specs/2026-12-28-trade-pairs-design.md) ----
@@ -1337,7 +1339,7 @@ function swapSure(isW, out, rest) {
 const evoBox = (kind, tag, rows, end) =>
   `<span class="evo${kind && ' ' + kind}"><span class="et">${tag}</span>${rows.map(r => `<span class="er">${r}</span>`).join('')}${end ? `<em>${end}</em>` : ''}</span>`;
 const doneRow = w => `${epH(w.id, WD[w.id].name, true)} — ${_t('이미 진화했다')}`;
-/* 내려놓을 것에 붙는 표시. need 붉음 = 내려놓으면 진화를 잃는다 · free 초록 = 잃는 것이 없다 · 그 사이(짝은 없지만 인장 같은 것이 사라짐)는 빛깔 없이. 뜻은 색이 아니라 글로도 적는다 */
+/* 내려놓을 것에 붙는 표시. need 붉음 = 내려놓으면 진화를 잃는다 · free 초록 = 잃는 것이 없다 · 그 사이(아직 짝을 기다리는 무기, 짝은 없지만 인장 같은 것이 사라짐)는 빛깔 없이. 뜻은 색이 아니라 글로도 적는다 */
 function swapMark(isW, x) {
   const mark = (kind, ...a) => ({need: kind === 'need', evo: evoBox(kind, ...a)}),
     free = _t('내려놓아도 됨');
@@ -1350,7 +1352,9 @@ function swapMark(isW, x) {
       row = `${epH(d.evo, PD[d.evo].name, own)} <i class="${own ? 'y' : 'n'}">${own ? _t('보유') : _t('없음')}</i> → <b>${d.evoName}</b>`;
     return own
       ? mark('need', _t('진화할 수 있음'), [row], gone)
-      : mark(gone ? '' : 'free', gone ? _t('짝 없음') : free, [row], gone);
+      : G.banned.has(d.evo)
+        ? mark(gone ? '' : 'free', gone ? _t('짝 없음') : free, [row], gone)
+        : mark('', _t('짝을 기다림'), [row], gone); // v23.16 아직 구할 수 있는 짝: 보패상 창의 「짝을 기다리는 무기」와 같은 말
   }
   const L = mateWs(x),
     wait = L.filter(w => !w.evo);
@@ -1406,6 +1410,12 @@ function swapWait(isW) {
     ])
     .filter(r => r[1]);
 }
+/* 받을 셋(v23.16): 한 주막에서 같은 것을 내려놓으면 늘 같은 셋이다. 그만두고 다시 열어 엽전 없이 새로 뽑지 못한다. 값을 내고 바꾸거나(doSwap) 다음 주막에 가면(openTavern) 비운다 */
+function swapOffer(isW, drop) {
+  const O = (G.tavOffer = G.tavOffer || {}),
+    k = isW ? 'w:' + drop.id : 'p:' + drop;
+  return (O[k] = O[k] || (isW ? swapInW(drop) : swapInP(drop)));
+}
 /* 주막에서 고르기 두 번 — 마지막에 고르면 값을 내고(tavBuy), 「그만두기」면 엽전 그대로 back() */
 function openSwap(it, back) {
   const isW = it.swap === 'w',
@@ -1420,7 +1430,7 @@ function openSwap(it, back) {
     },
     price = tavPrice(it);
   const second = drop => {
-    const ins = isW ? swapInW(drop) : swapInP(drop),
+    const ins = swapOffer(isW, drop),
       lv = isW ? swapLvW(drop) : Math.max(1, G.passives[drop] - 1);
     openPick(
       eye,
@@ -1508,6 +1518,7 @@ function openTavern() {
     return;
   }
   G.tavBuy = {};
+  G.tavOffer = {};
   G.stageMight = 0;
   recompute();
   $('#tavEye').textContent = `${s.sub} CLEAR`;
@@ -2601,7 +2612,7 @@ function renderHelp() {
       r(
         I.gukbap,
         _t(
-          '막 사이 주막에서 이번 출정의 엽전으로 국밥(회복), {p}막걸리(다음 막 공격력 +20%), {p2}산통·봉인 부적·물리기 패, {p3}보부상 보따리(무작위 강화), 정화수(신령 축복)를 산다. 대장장이는 무기를, 보패상은 보패를 바꿔 준다. 짝이 될 것이 남아 있으면 셋 가운데 하나는 꼭 그것이다. 같은 물건은 살수록 비싸진다.',
+          '막 사이 주막에서 이번 출정의 엽전으로 국밥(회복), {p}막걸리(다음 막 공격력 +20%), {p2}산통·봉인 부적·물리기 패, {p3}보부상 보따리(무작위 강화), 정화수(신령 축복)를 산다. 대장장이는 무기를, 보패상은 보패를 바꿔 준다. 짝이 될 것이 남아 있으면 셋 가운데 하나는 꼭 그것이고, 한 주막에서는 다시 열어도 같은 셋이다. 같은 물건은 살수록 비싸진다.',
           {p: inl(I.makgeolli), p2: inl(I.santong), p3: inl(I.bottari)}
         )
       ) +

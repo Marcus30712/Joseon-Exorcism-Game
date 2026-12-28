@@ -174,14 +174,32 @@
     ok(k.need && t.includes('진화할 수 있음') && t.includes(PN(E(c))), `짝 보패가 있는 무기 「${t}」`);
     k = card(A, wName(G.weapons[3]));
     t = txt(k.evo);
-    ok(!k.need && t.includes('내려놓아도 됨') && t.includes(PN(E(d))), `짝 보패가 없는 무기 「${t}」`);
+    ok(
+      !k.need &&
+        t.includes('짝을 기다림') &&
+        !t.includes('내려놓아도 됨') &&
+        !/evo free/.test(k.evo) &&
+        t.includes(PN(E(d))),
+      `짝 보패를 아직 못 구한 무기는 색 없는 「짝을 기다림」 「${t}」` // v23.16
+    );
+    // 그 짝을 봉인했으면 기다려도 나오지 않는다
+    G.banned.add(E(d));
+    [A] = see(() => openSwap(S, back));
+    t = txt(card(A, wName(G.weapons[3])).evo);
+    ok(t.includes('내려놓아도 됨') && !t.includes('기다림'), `짝을 봉인한 무기 「${t}」`);
+    G.banned.delete(E(d));
     G.weapons[3].lb = 7;
+    [A] = see(() => openSwap(S, back));
+    t = txt(card(A, wName(G.weapons[3])).evo);
+    ok(t.includes('짝을 기다림') && t.includes('한계 돌파 +7'), `한계 돌파가 있는 무기 「${t}」`);
+    G.banned.add(E(d));
     [A] = see(() => openSwap(S, back));
     t = txt(card(A, wName(G.weapons[3])).evo);
     ok(
       !t.includes('내려놓아도 됨') && t.includes('짝 없음') && t.includes('한계 돌파 +7'),
-      `한계 돌파가 있는 무기 「${t}」`
+      `짝을 봉인했고 한계 돌파가 있는 무기 「${t}」`
     );
+    G.banned.delete(E(d));
     ok(
       /레벨업에는 새 무기가 나오지 않는다/.test(A.lede) && /시작 무기/.test(A.lede),
       `무기 칸이 다 찼다는 글 「${A.lede}」`
@@ -276,6 +294,41 @@
       at.every(q => q > sum * 0.25),
       `짝이 놓이는 자리가 쏠림 ${at}`
     );
+    // ⑧ v23.16 같은 주막에서는 셋이 바뀌지 않는다: 그만두고 다시 열어도, 다른 것을 보고 와도. 값을 내고 바꾸거나 다음 주막에 가면 새로 뽑는다
+    const FAR = [
+        [E(a), 3],
+        [x, 2],
+        [y, 1]
+      ],
+      open2 = (it, i) => {
+        openSwap(it, back);
+        pickFns[i]();
+      },
+      three = (it, i) =>
+        see(() => open2(it, i))[1]
+          .cards.slice(0, 3)
+          .map(q => q.name)
+          .join();
+    for (const it of [M, S]) {
+      state(CID, FULL, FAR);
+      const got = new Set([three(it, 1)]);
+      for (let n = 0; n < 12; n++) {
+        three(it, 2);
+        got.add(three(it, 1));
+      }
+      ok(got.size === 1, `${it.n}: 다시 여니 셋이 바뀜 ${got.size}가지`);
+      const coins = G.coins;
+      open2(it, 1);
+      pickFns[0]();
+      ok(G.coins < coins && !Object.keys(G.tavOffer || {a: 1}).length, `${it.n}: 바꾼 뒤에도 앞의 셋이 남음`);
+      state(CID, FULL, FAR);
+      const next = new Set();
+      for (let n = 0; n < 12; n++) {
+        next.add(three(it, 1));
+        openTavern();
+      }
+      ok(next.size > 2, `${it.n}: 다음 주막에서도 같은 셋 ${next.size}가지`);
+    }
     // ⑦ 도움말
     const t0 = helpTab;
     let h = '';
@@ -289,6 +342,7 @@
       /남아 있으면 셋 가운데 하나는/.test(h) && /새 보패는 나오지 않는다/.test(h),
       '도움말에 짝 보장과 「칸이 차면 나오지 않음」이 없음'
     );
+    ok(/다시 열어도 같은 셋/.test(h), '도움말에 「다시 열어도 같은 셋」이 없음');
     show(null);
     meta.unl = lock0;
   }
