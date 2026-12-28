@@ -18,6 +18,7 @@
   }  function autoPick(br) {
     armUntil = 0;
     if (modal === 'scene') return sceneNext(), true;
+    if (modal === 'story') return bookNext(), true; // v23.13 이야기 책장: 그냥 닫으면 다음 막으로 가는 일이 사라져 제1막 뒤에 멈춘다
     if (modal === 'levelup') return pickOpt(0), true;
     if (modal === 'adv' && advPick.length) return advPick[G.P.tier === 0 ? Math.min(br, advPick.length - 1) : 0](), true;
     if (modal === 'bless' && blessPick.length) return blessPick[0](), true;

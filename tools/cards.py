@@ -1,15 +1,17 @@
-"""README 카드뉴스(docs/img/card-01~05-<판>.png, 1620×1000) 만들기 (v22.2, 판 번호 이름 v22.3)
+"""README 카드뉴스(docs/img/card-01~07-<판>.png, 1620×1000) 만들기 (v22.2, 판 번호 이름 v22.3, 다섯 장 → 일곱 장 v23.17)
 
 1) 빌드된 index.html을 휴대폰 크기(390×844, 2배)로 열어 무적으로 빨리 감으며 실제 게임 화면을 찍고
-   (제4막 보스의 세 번째 모습 · 제11막 레벨업 창의 견습 카드), 2) 게임의 그리기 함수로 퇴마사·견습·막 보스 그림을 뽑아
-   3) 카드 다섯 장을 HTML로 그려 찍는다. 숫자(퇴마사 7·갈래 14·막 15 등)는 카드 글에 적혀 있으니 게임이 바뀌면 함께 고친다.
-  python3 tools/cards.py      # 3분 남짓. 판이 매번 조금씩 달라 게임 화면은 찍을 때마다 다를 수 있다
+   (제4막 보스의 세 번째 모습 · 제11막 레벨업 창의 견습 카드 · 이야기 책장 · 수련 도장의 개별 수련), 2) 게임의 그리기 함수로 퇴마사·견습·막 보스 그림을 뽑아
+   3) 카드 일곱 장을 HTML로 그려 찍는다. 숫자(퇴마사 7·갈래 14·막 15 등)는 카드 글에 적혀 있으니 게임이 바뀌면 함께 고친다.
+  python3 tools/cards.py [글꼴 도우미 realfont.py가 있는 곳]   # 1분 남짓. 도우미를 주면 게임 글꼴 그대로 찍는다. 판이 매번 조금씩 달라 게임 화면은 찍을 때마다 다를 수 있다
 글꼴은 이 컴퓨터의 Noto Sans CJK KR, 제목 글씨는 docs/img/banner_title.png.
 """
 import pathlib,base64,tempfile,sys
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'tools')); import readme_img as RI
+REAL=None
+if len(sys.argv)>1: sys.path.insert(0,sys.argv[1]); import realfont; REAL=realfont.real
 b64=lambda p:'data:image/png;base64,'+base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 RUN="""([cond,maxs])=>{const R=window.__ff;let dec=0;const t0=performance.now();const c=new Function('return ('+cond+')');
   while(performance.now()-t0<maxs*1000){ if(c())return 'ok';
@@ -23,10 +25,10 @@ HERO="()=>{G.P.iframe=0;if(G.boss)G.boss.flash=G.boss.wt=-9;window.render();}"
 def take_shots(p, D):
     b=p.chromium.launch()
     ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2); ctx.add_init_script('window.requestAnimationFrame=()=>0')
-    pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg=ctx.new_page(); REAL and REAL(pg); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto((ROOT/'index.html').as_uri()+'?seed=11'); pg.wait_for_timeout(800)
     pg.add_script_tag(content=(ROOT/'tools'/'cards_ff.js').read_text())
-    pg.add_style_tag(content='#ach,#toast{display:none!important}')
+    pg.add_style_tag(content='#ach,#toast{display:none!important}*{animation:none!important;transition:none!important}')
     pg.evaluate("()=>{fullOn=()=>true;meta.up={hp:3,might:3,spd:2,xp:3};meta.set.nums=true;show(null);newGame('jangsu',[],0,'normal','normal');show(null);}")
     print('combat',pg.evaluate(RUN,["G.stage===3&&G.boss&&G.boss.pn===2&&!G.morph",120]))
     pg.evaluate("()=>{joy=null;show(null);}"); render(pg,4); pg.evaluate(HERO); pg.screenshot(path=str(D/'shot_combat.png'))
@@ -35,6 +37,7 @@ def take_shots(p, D):
         st=pg.evaluate("()=>{armUntil=0;return modal+'|'+(document.getElementById('pickEye')||{}).textContent}")
         m,eye=st.split('|',1)
         if m=='scene': pg.evaluate("()=>{armUntil=0;sceneNext();}"); continue
+        if m=='story': pg.evaluate("()=>{armUntil=0;bookNext();}"); continue
         if m=='pick' and eye=='APPRENTICE':
             render(pg,2); pg.screenshot(path=str(D/'shot_kid.png')); pg.evaluate("()=>{armUntil=0;pickFns[0]();}"); continue
         if m=='pick' and eye=='APPRENTICE WEAPON':
@@ -44,11 +47,12 @@ def take_shots(p, D):
     pg.evaluate("()=>{show(null);nextStage();show(null);}")
     print('a11',pg.evaluate(RUN,["G.stage===10&&G.time>0&&G.enemies.length>60",60]))
     pg.evaluate("()=>{joy=null;G.ap.p={id:'daenggi',lv:2};G.queue.length=0;gainXp(G.P.next-G.P.xp+1);for(let i=0;i<5&&!modal;i++){update(STEP);window.__ff.dispatchQueue();}}")
-    render(pg,2); pg.screenshot(path=str(D/'shot_levelup.png'))
+    render(pg,2); pg.wait_for_timeout(1200); pg.screenshot(path=str(D/'shot_levelup.png'))   # 창이 막 열린 동안은 카드가 흐리다
     print('modal',pg.evaluate("()=>modal"))
-    pg.evaluate("()=>{show(null);}")
-    print('a11b',pg.evaluate(RUN,["G.stage===10&&G.boss&&G.boss.hp<G.boss.maxHp*0.7",120]))
-    pg.evaluate("()=>{joy=null;show(null);}"); render(pg,4); pg.evaluate(HERO); pg.screenshot(path=str(D/'shot_boss11.png'))
+    pg.reload(); pg.wait_for_timeout(1200); pg.add_style_tag(content='#ach,#toast{display:none!important}')   # 두 창은 출정 밖에서 연다(뒤에 출정 글자가 비치지 않게)
+    pg.evaluate("()=>{fullOn=()=>true;meta.sel='seonbi';openBook([storyPage('4e')],null);}"); pg.wait_for_timeout(1500); pg.screenshot(path=str(D/'shot_story.png'))
+    pg.evaluate("""()=>{show(null);for(const c in CHARS)if(!meta.unl.includes('char:'+c))meta.unl.push('char:'+c);
+      meta.coins=1840;meta.ps={uiwon:{a:3,b:2,c:0}};shopTab='p';psSel='uiwon';renderShop();show('shop');}"""); pg.wait_for_timeout(1500); pg.screenshot(path=str(D/'shot_shop.png'))
     print('errs',errs[:3]); b.close()
 
 CSS="""
@@ -82,7 +86,7 @@ body{width:1620px;height:1000px;overflow:hidden;font-family:'Noto Sans CJK KR',s
 .url{margin-top:30px;font:700 34px 'Noto Sans Mono CJK KR',monospace;color:#e0b048}
 """
 def page(n,body):
-    return f"<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body><div class=stars></div><img class=brand src='{TITLE}'><div class=no>0{n} / 05</div>{body}</body></html>"
+    return f"<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body><div class=stars></div><img class=brand src='{TITLE}'><div class=no>0{n} / 07</div>{body}</body></html>"
 TITLE=b64(ROOT/'docs/img/banner_title.png')
 with sync_playwright() as p:
     D=pathlib.Path(tempfile.mkdtemp())
@@ -91,7 +95,7 @@ with sync_playwright() as p:
     g=br.new_page(); g.goto((ROOT/'index.html').as_uri()); g.wait_for_timeout(800)
     S=g.evaluate("""()=>{const o={};const U=l=>big(charSpr(l).n,1);
       for(const id in CHARS){o[id]=U(CHARS[id].look);o[id+'6']=U(CHARS[id].branches[0].tiers[5].look);o[id+'6b']=U(CHARS[id].branches[1].tiers[5].look);}
-      o.boy=U(AP_KIDS.boy.look);o.girl=U(AP_KIDS.girl.look);o.bosses=STAGES.map(s=>[big(ESPR[s.boss].n,4),s.sub,EN[s.boss].n,ESPR[s.boss].n.width,ESPR[s.boss].n.height]);
+      o.up=UPG.length;o.ps=Object.keys(PS).length*3;o.boy=U(AP_KIDS.boy.look);o.girl=U(AP_KIDS.girl.look);o.bosses=STAGES.map(s=>[big(ESPR[s.boss].n,4),s.sub,EN[s.boss].n,ESPR[s.boss].n.width,ESPR[s.boss].n.height]);
       o.names=Object.fromEntries(Object.keys(CHARS).map(k=>[k,CHARS[k].name]));return o;}""")
     (HW,HH),(KW,KH)=g.evaluate("()=>[CHARS.seonbi,AP_KIDS.boy].map(o=>{const c=charSpr(o.look).n;return [c.width,c.height];})")   # 그림 크기: 퇴마사 · 견습
     g.close()
@@ -138,7 +142,23 @@ with sync_playwright() as p:
       <div class=phone style='left:1120px;top:130px;height:820px'><img src='{b64(D/"shot_levelup.png")}' style='object-position:top'></div>
       {spr(S['boy'],930,510,9,KW,KH)}{spr(S['girl'],950,700,9,KW,KH)}"""
     cards.append(page(4,body))
-    # 5 시작
+    # 5 막 이야기(v23.13)와 길가의 장면(v23.8)
+    body=f"""<div class=left><div class=kick>옛 책 『진혼록』</div>
+      <div class=h>한 막이 다음 막을<br>부르는 <em>까닭</em></div>
+      <div class=sub>막을 떠날 때와 평정한 뒤에 책장이 떠요<br>읽은 쪽은 「진혼록」에 쌓여 다시 볼 수 있어요</div></div>
+      <div class=tiles><div class=tile><b>28</b><span>막 이야기</span></div><div class=tile><b>32</b><span>도트 삽화</span></div><div class=tile><b>90</b><span>길가의 장면</span></div></div>
+      <div class=phone style='left:1120px;top:120px;height:844px'><img src='{b64(D/"shot_story.png")}'></div>
+      {spr(S['seonbi'],948,640,6)}"""
+    cards.append(page(5,body))
+    # 6 수련 도장(v23.17)
+    body=f"""<div class=left><div class=kick>수련 도장 · 엽전으로 영구 강화</div>
+      <div class=h>쓰러져도 남는 힘,<br>저마다의 <em>수련</em></div>
+      <div class=sub>공통 수련은 누구로 나서든 힘을 내고<br>개별 수련은 그 퇴마사만의 무기·솜씨·비전을 키워요</div></div>
+      <div class=tiles><div class=tile><b>{S['up']}</b><span>공통 수련</span></div><div class=tile><b>{S['ps']}</b><span>개별 수련</span></div><div class=tile><b>7</b><span>비전</span></div></div>
+      <div class=phone style='left:1120px;top:120px;height:844px'><img src='{b64(D/"shot_shop.png")}'></div>
+      {spr(S['uiwon'],948,640,6)}"""
+    cards.append(page(6,body))
+    # 7 시작
     body=f"""<div class=left><div class=kick>지금 바로 시작</div>
       <div class=h>휴대폰 하나면<br>바로 출정</div>
       <div class=url>marcus30712.github.io/Joseon-Exorcism-Game</div>
@@ -149,9 +169,9 @@ with sync_playwright() as p:
       </div></div>
       <div class=qr style='left:1100px;top:250px'><img src='{b64(ROOT/"docs/img/qr_play.png")}'><p>찍으면 바로 열려요</p></div>
       {spr(S['boy'],1100,712,7,KW,KH)}{spr(S['seonbi'],1215,672,6)}{spr(S['girl'],1370,712,7,KW,KH)}"""
-    cards.append(page(5,body))
+    cards.append(page(7,body))
     pg=br.new_page(viewport={'width':1620,'height':1000})
     for i,h in enumerate(cards,1):
         pg.set_content(h); pg.wait_for_timeout(300); pg.screenshot(path=str(RI.out_path(f'card-{i:02d}'))); RI.point_readme(f'card-{i:02d}',[f'card-{i:02d}.png'])
     br.close()
-print('카드뉴스 5장 →',RI.out_path('card-01').name,'…'); print('README가 더는 가리키지 않는 옛 카드:',RI.stale(['card-']))
+print('카드뉴스 7장 →',RI.out_path('card-01').name,'…'); print('README가 더는 가리키지 않는 옛 카드:',RI.stale(['card-']))
