@@ -120,8 +120,13 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
     kill(e);
     return;
   }
+  if (G.ps) {
+    // v23.17 개별 수련
+    dmg = psDmg(e, dmg, noCrit);
+    kb *= psKb(noCrit);
+  }
   if (duoOn('sancheon') && P.hp >= P.maxHp * 0.8) dmg *= 1.25;
-  if (!noCrit && (rand() < P.crit || (e.frz > 0 && duoOn('chilyong')))) {
+  if (!noCrit && (rand() < P.crit + (G.ps ? psCrit(e) : 0) || (e.frz > 0 && duoOn('chilyong')))) {
     dmg *= P.critDmg;
     crit = true;
   }
@@ -176,6 +181,7 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
       e.hotT = G.time + 2.6; // v23.4 화상으로 쓰러지면 숯(그림만)
     }
   }
+  if (G.ps && psOwn(noCrit)) psHit(e, dmg);
   if (meta.set.nums && G.fx.length < CAP.n) {
     const [x, y] = e.boss && bigBoss(e.kind) ? bossNumAt(e) : [e.x + vrnd(-2, 2), mobNumY(e)];
     G.fx.push({
@@ -287,6 +293,7 @@ function kill(e) {
     }
     if (e.vr === 'venom') G.ezones.push({x: e.x, y: e.y, r: 14, life: 3, max: 3, dmg: 4 + G.stage * 2, col: '#7fe07f'});
   }
+  if (G.ps && (e.boss || e.elite)) psWard(); // v23.17 무당의 액막이
   if (e.boss) {
     bossDown(e);
     return;
@@ -2292,7 +2299,9 @@ function updProjs(dt, P) {
         break;
       }
       p.hit.add(e);
+      if (G.ps) psBack = !!(p.ret && p.cleaver); // v23.17 백정의 되돌아오는 칼
       hurt(e, p.dmg, p.kb, p.x - p.vx * 0.05, p.y - p.vy * 0.05);
+      psBack = false;
       if (p.dot) {
         (e.dotSrc = HSRC || CUR_SRC || e.dotSrc), (e.dot = Math.max(e.dot || 0, p.dot));
         e.dotT = p.dotT;
@@ -2340,6 +2349,7 @@ function updProjs(dt, P) {
         } else p.dead = true;
         break;
       }
+      if (G.ps) psRoll(p); // v23.17 기생의 오르는 흥
       if (--p.pierce <= 0) {
         if (p.bnc > 0 && retarget(p)) {
           p.bnc--;
@@ -2382,6 +2392,10 @@ function updEnemies(dt, P) {
         if (e.dead) continue;
       }
     } else e.dot = 0;
+    if (e.psBn > 0) {
+      psBleed(e, dt); // v23.17 의원의 깊은 침
+      if (e.dead) continue;
+    }
     if (e.clone) {
       e.mt -= dt;
       if (e.mode === 'tele') {
@@ -3272,10 +3286,12 @@ function damagePlayer(dmg) {
         (1 - P.dmgRed) *
         (jb ? 0.7 : 1) *
         (G.petGuard > 0 ? 0.7 : 1) *
+        (G.ps ? psGuard() : 1) *
         (G.seongT > 0 ? 0.3 : 1)
     )
   );
   P.hp -= d;
+  if (G.ps) psAid(); // v23.17 의원의 비상약
   if (DMG_FROM && G.rs) {
     const T = G.rs.eTake || (G.rs.eTake = {});
     T[DMG_FROM] = (T[DMG_FROM] || 0) + d;
