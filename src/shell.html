@@ -724,6 +724,92 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
 .stl canvas{display:block;width:100%;height:auto}@media (min-resolution:2dppx){.stl canvas{image-rendering:pixelated}}
 .stl .lf>i{width:100%;aspect-ratio:160/176;border:1px dashed #8a7048;display:grid;place-items:center;font:normal 15px var(--f-disp);color:#7a6240}
 @media (hover:hover){.stl button.lf:hover canvas{filter:brightness(1.12)}.stl button.lf:hover span{color:#a4302a}}
+/* ── v23.15 대장장이 · 보패상의 바꾸는 창(#pick.trade, 어둠 퇴마록 v0.75에서 배움) ──
+   카드: 그림 | 이름과 레벨 / 효과 / 꼬리표와 까닭. 「그만두기」는 늘 맨 끝의 납작한 카드. 붉은 꼬리표(.need)는 내려놓으면 진화를 잃음, 초록(.free)은 내려놓아도 됨, 금색(.pair)은 지금 가진 것과 짝 */
+#pick.trade .nb{grid-area:nb;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1px 8px}
+#pick.trade .card .nm{font-size:20px;line-height:1.2}
+#pick.trade .card .evo{grid-area:evo;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 7px;align-items:baseline;margin-top:5px;padding:5px 0 0;border:0;border-top:1px dashed #b9a98a;background:none;font-size:12.5px;line-height:1.45;color:#4a3f38}
+#pick.trade .evo .et{margin:0;font-size:11.5px;color:#80766b}
+#pick.trade .card.pair .et{padding:0 6px;background:#9a6a10;color:#fff3c8;font-size:11px;line-height:18px}
+#pick.trade .card .evo em{grid-column:2}
+@media (min-width:720px) and (min-height:521px){
+#pick.trade .nb{flex-flow:column-reverse;align-items:flex-start;justify-content:flex-end;gap:3px;min-height:46px}
+#pick.trade .card .nm{font-size:22px}
+#pick.trade .card .evo{grid-template-columns:minmax(0,1fr);margin-top:9px;padding-top:8px;font-size:13px;line-height:1.55}
+#pick.trade .evo .et{justify-self:start}
+#pick.trade .card .evo em{grid-column:1}
+}
+#overlay:has(#pick.trade:not([hidden])){background:linear-gradient(rgba(10,8,14,.97) calc(130px + env(safe-area-inset-top,0px)),rgba(10,8,14,.9) calc(220px + env(safe-area-inset-top,0px)))}
+#pick .pknote{margin:0;color:var(--gold);font-size:14px;line-height:1.5;text-align:center;text-wrap:balance}
+#pick.trade .evo.need .et,#pick.trade .evo.free .et{padding:0 6px;background:#9c1f26;color:#fff;font-size:11px;line-height:18px;white-space:nowrap}
+#pick.trade .evo.free .et{background:#2f6b5a}
+#pick.trade .evo.need em{color:#8a1a1a}
+#pick.trade .card.need{box-shadow:inset 0 0 0 3px #9c1f26,4px 4px 0 #00000055}
+#overlay:has(#pick.trade:not([hidden])){padding-block:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px));padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+#pick.trade{gap:7px;padding-block:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#pick.trade h2{font-size:25px;line-height:1.2}
+#pick.trade .lede{font-size:14px}
+#pick.trade .cards{grid-template-columns:minmax(0,1fr);gap:7px;margin-top:3px}
+#pick.trade .card{display:grid;grid-template:"ic nb" auto "ic desc" auto "evo evo" auto/40px minmax(0,1fr);gap:2px 10px;align-items:start;align-content:start;padding:10px 12px}
+#pick.trade .ic{grid-area:ic}
+#pick.trade .badge{align-self:auto}
+#pick.trade .card p{grid-area:desc;font-size:13.5px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+#pick.trade .stop{padding-block:8px}
+#pick.trade kbd{display:none}
+#pick.trade .evo .et{grid-row:1/4}/* 짝은 많아야 세 줄이다(레벨업의 1/9는 빈 줄 틈이 아래에 남는다) */
+@media (min-width:720px) and (min-height:521px){/* PC와 태블릿: 바꿀 것을 나란히, 그만두기는 아래 가운데 */
+#pick.trade{gap:12px;max-width:980px}
+#pick.trade h2{font-size:32px}
+#pick.trade :is(.lede,.pknote){font-size:15px}
+#pick.trade .cards{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:center;gap:12px;margin-top:6px}
+#pick.trade .n1{grid-template-columns:minmax(0,330px)}
+#pick.trade .n2{grid-template-columns:repeat(2,minmax(0,330px))}
+#pick.trade .n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pick.trade .card{grid-template:"ic nb" auto "desc desc" auto "evo evo" auto/44px minmax(0,1fr);gap:0 11px;padding:15px 16px 30px}
+#pick.trade .card p{margin-top:9px;font-size:14px}
+#pick.trade .stop{grid-column:1/-1;justify-self:center;width:min(360px,100%);grid-template:"ic nb" auto "ic desc" auto/40px minmax(0,1fr);gap:0 11px;padding:10px 40px 10px 14px}
+#pick.trade .stop .nb{min-height:0}
+#pick.trade .stop p{margin-top:1px;font-size:13px}
+#pick.trade .evo .et{grid-row:auto}
+#pick.trade kbd{display:block}
+}
+@media (min-width:900px) and (min-height:521px){#pick.trade .n4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:560px) and (max-height:520px){/* 눕힌 휴대폰: 제목은 왼쪽, 그만두기는 그 오른쪽 위. 바꿀 것은 둘씩(셋이면 넓을 때 셋) */
+#pick.trade{position:relative;gap:2px}
+#pick.trade .eyebrow{display:none}
+#pick.trade :is(h2,.lede,.pknote){margin-right:180px;text-align:left}
+#pick.trade h2{font-size:21px}
+#pick.trade .lede,#pick.trade .pknote{font-size:13px;line-height:1.35}
+#pick.trade .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:4px}
+#pick.trade .card{padding:6px 11px}
+#pick.trade .stop{position:absolute;top:0;right:0;width:170px;align-items:center;grid-template:"ic nb" auto/26px minmax(0,1fr);padding:6px 10px}/* 제목 줄보다 낮아야 아래 카드의 이름을 가리지 않는다 */
+#pick.trade .stop .nm{font-size:18px}
+#pick.trade .stop .ic{width:26px;height:26px;font-size:15px}
+#pick.trade .stop .seal{width:22px;height:22px;font-size:14px}
+#pick.trade .stop p{display:none}
+#pick.trade .n1{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:800px) and (max-height:520px){#pick.trade .n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#pick.trade :is(.lede,.pknote,p,.evo){word-break:keep-all;overflow-wrap:anywhere}
+html:lang(zh-CN) #pick.trade :is(.lede,.pknote,p,.evo){word-break:normal}/* 중국어는 낱말 사이를 띄지 않는다 */
+/* 넘칠 때만(fitTrade): f1 꼬리표 줄을 빼고 촘촘히 · f2 「그만두기」의 설명도 빼고 글을 조금 작게 · f3 한 번 더 */
+#pick.trade.f1 .eyebrow{display:none}
+#pick.trade.f1{gap:3px}
+#pick.trade.f1 h2{font-size:21px;line-height:1.12}
+#pick.trade.f1 :is(.lede,.pknote){font-size:13px;line-height:1.35}
+#pick.trade.f1 .cards{gap:5px;margin-top:2px}
+#pick.trade.f1 .card{padding-top:6px;padding-bottom:6px}
+#pick.trade.f1 .evo{margin-top:3px;padding-top:3px;line-height:1.36}
+#pick.trade.f2 .stop p{display:none}
+#pick.trade.f2 .stop{align-items:center;grid-template:"ic nb" auto/26px minmax(0,1fr);padding-block:7px}
+#pick.trade.f2 .stop .ic{width:26px;height:26px;font-size:15px}
+#pick.trade.f2 .stop .seal{width:22px;height:22px;font-size:14px}
+#pick.trade.f2 .card p{font-size:12.5px;line-height:1.28}
+#pick.trade.f2 .card .nm{font-size:18px;line-height:1.12}
+#pick.trade.f3 .card{padding-top:4px;padding-bottom:4px;row-gap:0}
+#pick.trade.f3 .card p{font-size:12px;line-height:1.22}
+#pick.trade.f3 .card .evo{margin-top:2px;padding-top:2px;font-size:11.5px;line-height:1.28}
+#pick.trade.f3 .card:not(.stop) .ic{width:32px;height:32px}
 </style>
 
 <canvas id="game" aria-label="게임 화면"></canvas>
@@ -830,6 +916,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
     <div class="eyebrow" id="pickEye"></div>
     <h2 id="pickTitle"></h2>
     <p class="lede" id="pickLede"></p>
+    <p class="pknote" id="pickNote" hidden></p>
     <div class="cards" id="pickCards"></div>
   </section>
 
