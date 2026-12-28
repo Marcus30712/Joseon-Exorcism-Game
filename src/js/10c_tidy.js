@@ -88,8 +88,19 @@ function fitTitle() {
     titleRight = Math.max(end($('#title h1')), end($('#title .eyebrow'))); // 간체 화면은 부제가 제목보다 길다
   }
 }
-addEventListener('resize', () => fitTitle());
-if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => fitTitle()); // 글꼴이 늦게 오면 글 높이가 바뀐다
+/* 주막의 바꾸는 창(v23.15)도 넘칠 때만 줄인다: f1 꼬리표 줄을 빼고 촘촘히 → f2 「그만두기」의 설명도 뺌 → f3 글을 한 단계 작게 */
+function fitTrade() {
+  const T = $('#pick'),
+    o = $('#overlay');
+  if (T.hidden || o.hidden || !T.classList.contains('trade')) return;
+  for (let k = 0; k <= 3; k++) {
+    for (let i = 1; i <= 3; i++) T.classList.toggle('f' + i, i <= k);
+    if (o.scrollHeight <= o.clientHeight) break;
+  }
+}
+const refit = () => (fitTitle(), fitTrade());
+addEventListener('resize', refit);
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); // 글꼴이 늦게 오면 글 높이가 바뀐다
 
 /* 그림 단추의 도트(16×16). r(x, y, 가로, 세로, 색) */
 // prettier-ignore

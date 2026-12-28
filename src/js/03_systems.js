@@ -595,23 +595,37 @@ function claimPath(cb) {
 
 /* ---- 공용 선택 화면 ---- */
 let pickFns = [];
-function openPick(eye, title, lede, cards) {
+/* trade(글, 빈 글도 됨)를 주면 주막의 바꾸는 창: 제목 아래에 그 글을 적고, 카드에 꼬리표와 까닭(evo)을 단다(v23.15) */
+function openPick(eye, title, lede, cards, trade) {
+  const sw = trade != null;
   $('#pickEye').textContent = eye;
   $('#pickTitle').textContent = title;
   $('#pickLede').textContent = lede;
+  $('#pickNote').textContent = trade || '';
+  $('#pickNote').hidden = !trade;
+  $('#pick').classList.toggle('trade', sw);
   const box = $('#pickCards');
+  box.className = 'cards' + (sw ? ' n' + (cards.length - 1) : '');
   box.innerHTML = '';
   pickFns = [];
   cards.forEach((c, i) => {
     const bt = document.createElement('button');
-    bt.className = 'card';
+    bt.className =
+      'card' +
+      ['pair', 'need', 'stop']
+        .filter(k => c[k])
+        .map(k => ' ' + k)
+        .join('');
     bt.id = 'pick' + i;
-    bt.innerHTML = `<span class="ic">${c.ic}</span><div class="cm"><span class="badge ${c.bc || ''}">${c.badge}</span><b>${c.name}</b><p>${c.desc}</p></div><kbd>${i + 1}</kbd>`;
+    bt.innerHTML = sw
+      ? `<span class="ic">${c.ic}</span><span class="nb"><b class="nm">${c.name}</b>${c.badge ? `<span class="badge ${c.bc || ''}">${c.badge}</span>` : ''}</span><p>${c.desc}</p>${c.evo || ''}<kbd>${i + 1}</kbd>`
+      : `<span class="ic">${c.ic}</span><div class="cm"><span class="badge ${c.bc || ''}">${c.badge}</span><b>${c.name}</b><p>${c.desc}</p></div><kbd>${i + 1}</kbd>`;
     bt.onclick = c.f;
     pickFns.push(c.f);
     box.appendChild(bt);
   });
   show('pick');
+  fitTrade();
 }
 
 function qpush(o) {
