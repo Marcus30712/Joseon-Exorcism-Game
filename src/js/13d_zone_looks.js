@@ -71,7 +71,7 @@ function zPaint(r, sd, k, px, {pad = 2, th = 1, flat = false, split = false, don
   const m = Math.ceil(r + pad),
     n = 2 * m,
     end = r + 1, // 칠하는 것은 둘레까지. 그 밖의 pad는 새길 물건이 삐져나올 자리다
-    c = document.createElement('canvas');
+    c = keepCanvas();
   c.width = c.height = n;
   const t = c.getContext('2d'),
     im = t.createImageData(n, n);
@@ -139,6 +139,7 @@ function zPaint(r, sd, k, px, {pad = 2, th = 1, flat = false, split = false, don
     Z_LEFT -= area(end) - area(r0);
     c.todo = false;
     if (done) done(c);
+    keepPic(c);
     return true;
   };
   c.todo = true;
@@ -218,7 +219,7 @@ function zRimDots({P, top, h}, r, o, put) {
 /* 테 한 장. N = 겹친 장판들 [가운데까지 가로, 세로, 반지름]: 그 안에 든 점은 뺀다 */
 const Z_HIDE = 1.25; // 도트로 맞추느라 어긋나는 최대치(0.5 + 0.71). 이보다 깊이 든 점만 숨겨야 테가 끊기지 않는다
 function zRingArt(r, col, o, up, N = []) {
-  const c = document.createElement('canvas'),
+  const c = keepCanvas(),
     m = r + 3;
   c.width = c.height = 2 * m;
   const t = c.getContext('2d');

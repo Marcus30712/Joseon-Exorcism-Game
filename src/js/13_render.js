@@ -12,7 +12,7 @@ function resize() {
   buf.height = H * hk;
   cvs.width = Math.max(1, Math.round(cw * DPR));
   cvs.height = Math.max(1, Math.round(ch * DPR));
-  vig = document.createElement('canvas');
+  vig = keepCanvas();
   vig.width = W;
   vig.height = H;
   const v = vig.getContext('2d');
@@ -271,7 +271,7 @@ function lite(c) {
 function dith(c, dense) {
   const k = c + (dense ? 1 : 0);
   if (DITH[k]) return DITH[k];
-  const cv = document.createElement('canvas');
+  const cv = keepCanvas();
   cv.width = cv.height = 4;
   const x = cv.getContext('2d');
   x.fillStyle = c;
@@ -410,7 +410,7 @@ function heroGlow(hk) {
   if (glowCache[hk]) return glowCache[hk];
   const w = 52 * hk,
     h = 32 * hk,
-    c = document.createElement('canvas');
+    c = keepCanvas();
   c.width = Math.ceil(w * GLOW_RES);
   c.height = Math.ceil(h * GLOW_RES);
   const g = c.getContext('2d');
@@ -715,7 +715,7 @@ const guideCache = (w, h, fn) => {
   let c = null;
   return () => {
     if (c) return c;
-    c = document.createElement('canvas');
+    c = keepCanvas();
     c.width = w;
     c.height = h;
     const g = c.getContext('2d');
@@ -2058,6 +2058,10 @@ function frame(now) {
   const raw = now - last;
   const dt = Math.min(FRAME_MAX, raw / 1000);
   last = now;
+  if (gfxLost()) {
+    requestAnimationFrame(frame);
+    return;
+  }
   try {
     stepAcc += dt * feClock(dt); // v23.18 멈춤과 느린 시간은 여기서만. update()의 걸음은 그대로
     for (let k = 0; k < 16 && stepAcc + 1e-9 >= STEP && G && !G.over && !modal; k++) {

@@ -665,7 +665,7 @@ for (const f of FUSE) {
       }
     }
   };
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = c.height = 8;
   const x = c.getContext('2d');
   x.drawImage(ICS[f.a], 0, 0);

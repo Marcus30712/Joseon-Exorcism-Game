@@ -72,7 +72,7 @@ function pxMix(a, b, t) {
 }
 /* 색이 담긴 칸 배열 → 캔버스 */
 function pxCanvas(cells, w, h) {
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = w;
   c.height = h;
   const x = c.getContext('2d');

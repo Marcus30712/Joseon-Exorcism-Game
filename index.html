@@ -910,7 +910,7 @@ html:lang(zh-CN) #shop .own .it p{word-break:normal}
       </div>
     </div>
     <div class="oneline" id="fullBox" hidden><div class="ol"><span>완전판 · 제1막~제15막</span><em>코드가 확인되었습니다</em></div></div>
-    <div class="tfoot"><p class="coinline" id="titleCoins"></p><p class="ver" id="verTag">v23.19</p></div>
+    <div class="tfoot"><p class="coinline" id="titleCoins"></p><p class="ver" id="verTag">v23.19.1</p></div>
   </section>
 
   <section class="screen" id="prep" hidden>
@@ -1216,6 +1216,28 @@ const cvs = $('#game'),
   ctx = cvs.getContext('2d');
 const buf = document.createElement('canvas'),
   b = buf.getContext('2d');
+/* v23.19.1 두고 쓰는 그림(요괴·땅·빛·표)은 모두 keepCanvas로 만든다.
+   크롬은 그래픽 장치가 다시 시작되면(드라이버 오류·절전·기억 부족) 캔버스의 그림을 말없이 지운다. 보통 메모리에 두라고 한 캔버스도 지워진다(크롬 159에서 확인).
+   그래서 다 그린 뒤 점의 사본을 들고 있다가, 되살아났다는 신호(contextrestored)가 오면 그 자리에 다시 채운다.
+   willReadFrequently는 사본을 뜰 때 그래픽 장치를 기다리지 않게 한다. 매 장면 새로 그리는 것(buf·cvs·밤 배경)과 잠깐 쓰는 것(feSnap)은 사본이 필요 없다.
+   크롬 계열에서만 한다: 사파리(아이폰)와 파이어폭스에서는 이 증상을 확인하지 못했고 그리는 방식도 다르다 */
+const KEEP = typeof navigator !== 'undefined' && !!navigator.userAgentData;
+const keepCtx = c => c.getContext('2d', KEEP ? {willReadFrequently: true} : undefined); // 처음 부를 때의 뜻이 끝까지 간다
+/* 지금 하던 일이 끝나면 c의 사본을 뜬다. 나중에 덧그린 그림은 다시 부른다 */
+function keepPic(c) {
+  if (!KEEP) return c;
+  const x = keepCtx(c);
+  if (!c.keepOn) {
+    c.keepOn = true;
+    c.addEventListener('contextrestored', () => c.kept && x.putImageData(c.kept, 0, 0));
+  }
+  queueMicrotask(() => {
+    if (c.width && c.height && !x.isContextLost()) c.kept = x.getImageData(0, 0, c.width, c.height);
+  });
+  return c;
+}
+const keepCanvas = () => keepPic(document.createElement('canvas'));
+const gfxLost = () => KEEP && (b.isContextLost() || ctx.isContextLost()); // 장치가 돌아올 때까지 싸움을 멈춘다(frame)
 let S = 3,
   W = 320,
   H = 180,
@@ -1331,7 +1353,7 @@ const PAL = {
 function mk(rows, pal = PAL) {
   const h = rows.length,
     w = Math.max(...rows.map(r => r.length));
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = w;
   c.height = h;
   const x = c.getContext('2d');
@@ -1519,7 +1541,7 @@ function refinePix(src, w, h, rim = true) {
 }
 const REFINE_ERR = []; // 실제 브라우저에서 다듬기가 실패하면 숨기지 않고 모아 둔다(브라우저 시험이 비어 있는지 본다)
 function refineCanvas(c, rim = true) {
-  const o = document.createElement('canvas');
+  const o = keepCanvas();
   o.width = c.width + 2;
   o.height = c.height + 2;
   const x = o.getContext('2d'),
@@ -1546,7 +1568,7 @@ function refineOn() {
 }
 /* 좌우를 뒤집은 그림 */
 function flipCanvas(c) {
-  const f = document.createElement('canvas');
+  const f = keepCanvas();
   f.width = c.width;
   f.height = c.height;
   const fx = f.getContext('2d');
@@ -1557,7 +1579,7 @@ function flipCanvas(c) {
 }
 function variants(c, rim = true) {
   const wh = c2 => {
-    const h = document.createElement('canvas');
+    const h = keepCanvas();
     h.width = c2.width;
     h.height = c2.height;
     const hx = h.getContext('2d');
@@ -1593,7 +1615,7 @@ function variants(c, rim = true) {
   );
 }
 function big(c, s) {
-  const o = document.createElement('canvas');
+  const o = keepCanvas();
   o.width = c.width * s;
   o.height = c.height * s;
   const x = o.getContext('2d');
@@ -2325,7 +2347,7 @@ function wIcon(w) {
   const sp = shieldSpr(w.lv, w.evo),
     k = w.evo ? 5 : Math.max(0, Math.min(4, (Math.floor(+w.lv) || 1) - 1));
   if (SHIELD_ICON[k]) return SHIELD_ICON[k];
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = c.height = 17;
   const x = c.getContext('2d');
   x.drawImage(sp, Math.floor((17 - sp.width) / 2), Math.floor((17 - sp.height) / 2));
@@ -2405,7 +2427,7 @@ function pxMix(a, b, t) {
 }
 /* 색이 담긴 칸 배열 → 캔버스 */
 function pxCanvas(cells, w, h) {
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = w;
   c.height = h;
   const x = c.getContext('2d');
@@ -5630,7 +5652,7 @@ regBossArt(Object.keys(BOSS_ART));
 /* 과업 배지·도움말처럼 작은 칸에는 1단계 얼굴만 28×28칸 오려 쓴다: [왼쪽, 위] */
 const BOSS_FACE = {dokchief: [11, 2], gumiho: [17, 1], gangcheol: [45, 3], imugi: [39, 4], eoduk: [15, 16]};
 function bossFace(id) {
-  const c = document.createElement('canvas'),
+  const c = keepCanvas(),
     [x, y] = BOSS_FACE[id];
   c.width = c.height = 28;
   c.getContext('2d').drawImage(bossPic(id, 0, 0).n, x, y, 28, 28, 0, 0, 28, 28);
@@ -15571,7 +15593,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.19',
+const GAME_VER = 'v23.19.1',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
@@ -17233,7 +17255,7 @@ for (const f of FUSE) {
       }
     }
   };
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = c.height = 8;
   const x = c.getContext('2d');
   x.drawImage(ICS[f.a], 0, 0);
@@ -33347,7 +33369,7 @@ function openHub() {
 /* 본부 식구 그림(v23.12): 두 장면을 옆으로 이은 한 장. 0.6초마다 바꾸는 것은 shell의 .duo가 맡는다. 점 하나가 2픽셀 */
 function npcPic(id) {
   const [a, c] = [0, 1].map(f => npcArt(id, f).n),
-    o = document.createElement('canvas');
+    o = keepCanvas();
   o.width = a.width * 2;
   o.height = a.height;
   const x = o.getContext('2d');
@@ -34465,7 +34487,7 @@ function taskBadge(t) {
   if (badgeCache[t.id]) return badgeCache[t.id];
   const sp = taskSpec(t),
     S = 36,
-    c = document.createElement('canvas');
+    c = keepCanvas();
   c.width = c.height = S;
   const x = c.getContext('2d');
   x.imageSmoothingEnabled = false;
@@ -36533,7 +36555,7 @@ function hpix(c, box = 32, sq = true) {
   const w = c.width,
     h = c.height,
     k = Math.max(1, Math.floor(box / Math.max(w, h)));
-  const o = document.createElement('canvas');
+  const o = keepCanvas();
   o.width = sq ? box : w * k;
   o.height = sq ? box : h * k;
   const x = o.getContext('2d');
@@ -36559,7 +36581,7 @@ function hsnap(w, h, fn) {
     b.fillRect(0, 0, w, h);
     fn();
     b.restore();
-    const c = document.createElement('canvas');
+    const c = keepCanvas();
     c.width = w;
     c.height = h;
     const x = c.getContext('2d');
@@ -36599,7 +36621,7 @@ function hrowI(img, t, wide) {
   return `<div class="hrow${wide ? ' wide' : ''}"><span class="ic">${img ? `<img src="${img}" alt="">` : ''}</span><div><p>${t}</p></div></div>`;
 }
 function hseal(g, bg) {
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = c.height = 32;
   const x = c.getContext('2d');
   x.fillStyle = '#0a080c';
@@ -39255,6 +39277,7 @@ const VFXS = {
   sky: null,
   tuft: {}
 };
+buf.addEventListener('contextrestored', () => VFXS.chunks.clear()); // v23.19.1 구워 둔 땅은 핏자국이 계속 스미므로 사본 대신 새로 굽는다
 function vfxRnd() {
   VFXS.rs = (VFXS.rs * 1103515245 + 12345) % 2147483648;
   return VFXS.rs / 2147483648;
@@ -39282,7 +39305,7 @@ function vfxDawn() {
   return V.dawn && G.dawnT != null ? clamp((G.time - G.dawnT) / 3, 0, 1) : 0;
 }
 const vfxCanvas = (w, h, f) => {
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = w;
   c.height = h;
   const x = c.getContext('2d');
@@ -40083,7 +40106,7 @@ class TrG {
   /* 캔버스로 굳힌다. dim은 물건의 밝기(산 것보다 어둡게) */
   canvas(dim = 0.86) {
     const {w, h} = this,
-      c = document.createElement('canvas');
+      c = keepCanvas();
     c.width = w;
     c.height = h;
     const x = c.getContext('2d'),
@@ -46664,7 +46687,7 @@ const NTC = {
 
 /* ── 그리는 연장 ── */
 function ntPix(w, h, f) {
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = Math.max(1, Math.round(w));
   c.height = Math.max(1, Math.round(h));
   const g = c.getContext('2d');
@@ -47286,7 +47309,7 @@ class StoryPx extends PX {
   }
   /* 종이 위의 그림(캔버스) */
   leaf(seed) {
-    const c = document.createElement('canvas');
+    const c = keepCanvas();
     c.width = STW;
     c.height = STH;
     const g = c.getContext('2d'),
@@ -48947,7 +48970,7 @@ let bookPages = null,
 function bookPaper() {
   if (bookPaper.on) return;
   bookPaper.on = true;
-  const c = document.createElement('canvas'),
+  const c = keepCanvas(),
     g = c.getContext('2d');
   c.width = c.height = 160;
   g.lineWidth = 0.6;
@@ -48997,7 +49020,8 @@ function bookPaint() {
   try {
     const im = storyPic(pg.pic);
     if (!im) return;
-    c.getContext('2d').drawImage(im, 0, 0);
+    keepCtx(c).drawImage(im, 0, 0);
+    keepPic(c);
     c.classList.add('ink');
     bookArt = pg.pic;
   } catch (e) {
@@ -49019,7 +49043,8 @@ function renderBook() {
   c.setAttribute('aria-label', pg.title || '');
   $('#storyBody').scrollTop = 0;
   if (bookArt === pg.pic) return;
-  c.getContext('2d').clearRect(0, 0, STW, STH);
+  keepCtx(c).clearRect(0, 0, STW, STH);
+  keepPic(c);
   c.classList.remove('ink');
   setTimeout(bookPaint, 40);
 }
@@ -49093,7 +49118,8 @@ function storyTabDraw() {
       const id = c.dataset.pic;
       c.removeAttribute('data-pic');
       try {
-        c.getContext('2d').drawImage(storyPic(id), 0, 0);
+        keepCtx(c).drawImage(storyPic(id), 0, 0);
+        keepPic(c);
       } catch (e) {
         diagNote('이야기 그림', id + ' ' + e.message);
       }
@@ -49126,7 +49152,7 @@ function resize() {
   buf.height = H * hk;
   cvs.width = Math.max(1, Math.round(cw * DPR));
   cvs.height = Math.max(1, Math.round(ch * DPR));
-  vig = document.createElement('canvas');
+  vig = keepCanvas();
   vig.width = W;
   vig.height = H;
   const v = vig.getContext('2d');
@@ -49385,7 +49411,7 @@ function lite(c) {
 function dith(c, dense) {
   const k = c + (dense ? 1 : 0);
   if (DITH[k]) return DITH[k];
-  const cv = document.createElement('canvas');
+  const cv = keepCanvas();
   cv.width = cv.height = 4;
   const x = cv.getContext('2d');
   x.fillStyle = c;
@@ -49524,7 +49550,7 @@ function heroGlow(hk) {
   if (glowCache[hk]) return glowCache[hk];
   const w = 52 * hk,
     h = 32 * hk,
-    c = document.createElement('canvas');
+    c = keepCanvas();
   c.width = Math.ceil(w * GLOW_RES);
   c.height = Math.ceil(h * GLOW_RES);
   const g = c.getContext('2d');
@@ -49829,7 +49855,7 @@ const guideCache = (w, h, fn) => {
   let c = null;
   return () => {
     if (c) return c;
-    c = document.createElement('canvas');
+    c = keepCanvas();
     c.width = w;
     c.height = h;
     const g = c.getContext('2d');
@@ -51172,6 +51198,10 @@ function frame(now) {
   const raw = now - last;
   const dt = Math.min(FRAME_MAX, raw / 1000);
   last = now;
+  if (gfxLost()) {
+    requestAnimationFrame(frame);
+    return;
+  }
   try {
     stepAcc += dt * feClock(dt); // v23.18 멈춤과 느린 시간은 여기서만. update()의 걸음은 그대로
     for (let k = 0; k < 16 && stepAcc + 1e-9 >= STEP && G && !G.over && !modal; k++) {
@@ -51962,7 +51992,7 @@ function zPaint(r, sd, k, px, {pad = 2, th = 1, flat = false, split = false, don
   const m = Math.ceil(r + pad),
     n = 2 * m,
     end = r + 1, // 칠하는 것은 둘레까지. 그 밖의 pad는 새길 물건이 삐져나올 자리다
-    c = document.createElement('canvas');
+    c = keepCanvas();
   c.width = c.height = n;
   const t = c.getContext('2d'),
     im = t.createImageData(n, n);
@@ -52030,6 +52060,7 @@ function zPaint(r, sd, k, px, {pad = 2, th = 1, flat = false, split = false, don
     Z_LEFT -= area(end) - area(r0);
     c.todo = false;
     if (done) done(c);
+    keepPic(c);
     return true;
   };
   c.todo = true;
@@ -52109,7 +52140,7 @@ function zRimDots({P, top, h}, r, o, put) {
 /* 테 한 장. N = 겹친 장판들 [가운데까지 가로, 세로, 반지름]: 그 안에 든 점은 뺀다 */
 const Z_HIDE = 1.25; // 도트로 맞추느라 어긋나는 최대치(0.5 + 0.71). 이보다 깊이 든 점만 숨겨야 테가 끊기지 않는다
 function zRingArt(r, col, o, up, N = []) {
-  const c = document.createElement('canvas'),
+  const c = keepCanvas(),
     m = r + 3;
   c.width = c.height = 2 * m;
   const t = c.getContext('2d');

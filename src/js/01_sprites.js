@@ -20,7 +20,7 @@ const PAL = {
 function mk(rows, pal = PAL) {
   const h = rows.length,
     w = Math.max(...rows.map(r => r.length));
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = w;
   c.height = h;
   const x = c.getContext('2d');
@@ -208,7 +208,7 @@ function refinePix(src, w, h, rim = true) {
 }
 const REFINE_ERR = []; // 실제 브라우저에서 다듬기가 실패하면 숨기지 않고 모아 둔다(브라우저 시험이 비어 있는지 본다)
 function refineCanvas(c, rim = true) {
-  const o = document.createElement('canvas');
+  const o = keepCanvas();
   o.width = c.width + 2;
   o.height = c.height + 2;
   const x = o.getContext('2d'),
@@ -235,7 +235,7 @@ function refineOn() {
 }
 /* 좌우를 뒤집은 그림 */
 function flipCanvas(c) {
-  const f = document.createElement('canvas');
+  const f = keepCanvas();
   f.width = c.width;
   f.height = c.height;
   const fx = f.getContext('2d');
@@ -246,7 +246,7 @@ function flipCanvas(c) {
 }
 function variants(c, rim = true) {
   const wh = c2 => {
-    const h = document.createElement('canvas');
+    const h = keepCanvas();
     h.width = c2.width;
     h.height = c2.height;
     const hx = h.getContext('2d');
@@ -282,7 +282,7 @@ function variants(c, rim = true) {
   );
 }
 function big(c, s) {
-  const o = document.createElement('canvas');
+  const o = keepCanvas();
   o.width = c.width * s;
   o.height = c.height * s;
   const x = o.getContext('2d');
@@ -1014,7 +1014,7 @@ function wIcon(w) {
   const sp = shieldSpr(w.lv, w.evo),
     k = w.evo ? 5 : Math.max(0, Math.min(4, (Math.floor(+w.lv) || 1) - 1));
   if (SHIELD_ICON[k]) return SHIELD_ICON[k];
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = c.height = 17;
   const x = c.getContext('2d');
   x.drawImage(sp, Math.floor((17 - sp.width) / 2), Math.floor((17 - sp.height) / 2));
