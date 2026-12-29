@@ -19,7 +19,7 @@ if not old:
 OUT = ROOT / 'tests' / 'browser' / 'out' / 'refine'; OUT.mkdir(parents=True, exist_ok=True)
 HIDE = "()=>{document.querySelectorAll('#toast,#task,.taskpop,#taskPops,#ach').forEach(e=>e.style.visibility='hidden');}"   # 과업 달성 알림은 CSS 애니메이션 시각에 따라 흔들려 숨김
 # 퇴마사·요괴 그림을 그리는 drawImage 호출을 모아 (원래 크기, 그린 자리)를 돌려준다
-FEET = """(o)=>{meta.set.refine=o.r;const seen=new Map(),add=s=>{if(s&&s.raw){for(const k of ['n','f','h','hf']){seen.set(s.raw[k],s);seen.set(s.ref[k],s);}}};
+FEET = """(o)=>{if(typeof feFree==='function'){feFree();render();}/* v23.18 두 번 그려 견주므로 흔들림을 거두고, 방금 쓰러진 엘리트의 모습은 미리 찍어 둔다(첫 장면에만 한 장 더 그림) */meta.set.refine=o.r;const seen=new Map(),add=s=>{if(s&&s.raw){for(const k of ['n','f','h','hf']){seen.set(s.raw[k],s);seen.set(s.ref[k],s);}}};
  add(charSpr(playerLook()));for(const id in ESPR)add(ESPR[id]);for(const id in MOB_ART)ESPR2[id].forEach(add);const out=[];const dI=b.drawImage;
  b.drawImage=function(img,...a){const s=seen.get(img);if(s&&a.length===4)out.push([Math.round((a[0]+a[2]/2)*4)/4,Math.round((a[1]+a[3])*4)/4,a[2],a[3],s.w,s.hgt,s.ref.n===img||s.ref.f===img||s.ref.h===img||s.ref.hf===img]);return dI.call(this,img,...a);};
  try{render();}finally{b.drawImage=dI;}return out;}"""
@@ -42,7 +42,7 @@ def shots(path, refine):
             pg.evaluate(SAME_RNG)
             pg.evaluate("()=>{if(typeof EN!=='undefined'&&EN.songaksi)delete EN.songaksi.ai;}")   # v19.7 손각시가 쏘게 되어 장면 속 자리·탄이 달라짐 → 그림 비교만 하도록 옛 행동으로(옛 판에는 원래 없음)
             for st in range(10):
-                pg.evaluate(f"()=>{{meta.set.refine='{refine}';meta.set.gore='off';}}"); pg.evaluate(SCENE, {'st': st, 'v': 'on', 'n': 40, 'warm': 40}); pg.evaluate(HIDE)
+                pg.evaluate(f"()=>{{meta.set.refine='{refine}';meta.set.gore='off';meta.set.feel='off';}}"); pg.evaluate(SCENE, {'st': st, 'v': 'on', 'n': 40, 'warm': 40}); pg.evaluate(HIDE)
                 f = OUT / f'{pathlib.Path(path).stem}_{refine}_{vname}_{st+1:02d}.png'; pg.screenshot(path=str(f)); res[(vname, st)] = f
                 if refine == 'off':
                     pg.evaluate(BARE); g = f.with_name(f.stem + '_bare.png'); pg.screenshot(path=str(g)); res[(vname, st)] = g

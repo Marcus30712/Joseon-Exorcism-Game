@@ -55,7 +55,7 @@ with sync_playwright() as p:
         # ④ 설정: 끔은 예전 그림
         r = pg.evaluate("()=>{begin('jangsu',0);meta.set.feel='off';const e=spawnEnemy(curStg().early[0],G.P.x+20,G.P.y);e.hp=1e5;go(90);return [!!e.fe,FE.spark.length,G.fx.some(f=>f.fe)]}")
         ok(not r[0] and not r[1] and not r[2], f'{name} 끔 {r}')
-        pg.evaluate("()=>{G=null;meta.set.feel='soft';openSettings('title')}"); pg.evaluate("()=>document.querySelector('#tab-view').click()"); pg.wait_for_timeout(300)
+        pg.evaluate("()=>{G=null;meta.set.feel='soft';openSettings('title')}"); pg.evaluate("()=>document.querySelector('#tab-base').click()"); pg.wait_for_timeout(300)
         v = pg.evaluate("()=>{const e=document.querySelector('#setFeel'),t=e.closest('.srow').getBoundingClientRect(),r=[...e.closest('.srow').children].pop().getBoundingClientRect();return [r.width>40,r.right<=innerWidth,t.height<90,e.value==='soft',document.documentElement.scrollWidth<=innerWidth]}")
         ok(all(v), f'{name} 설정 줄 {v}'); shot('settings')
         ok(not errs, f'{name} 오류 {errs[:3]}')

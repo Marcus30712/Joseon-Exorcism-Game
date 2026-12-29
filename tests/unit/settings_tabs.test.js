@@ -9,11 +9,10 @@
     count = id => html.split(`id="${id}"`).length - 1;
   // 1. 묶음마다 들어 있는 것(설계서의 표)
   const WANT = {
-    base: ['setVol', 'setBgm', 'setLang', 'setStory', 'setNums', 'setApTalk', 'setJoy'], // v23.13 막 이야기
+    base: ['setVol', 'setBgm', 'setLang', 'setStory', 'setFeel', 'setNums', 'setApTalk', 'setJoy'], // v23.13 막 이야기 · v23.18 타격감
     view: [
       'setScale',
       'setEnt',
-      'setFeel', // v23.18 타격감
       'setGore',
       'setVfx',
       'setFxA',
