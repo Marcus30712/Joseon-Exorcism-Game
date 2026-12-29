@@ -74,7 +74,7 @@ function drawBigBoss(e) {
     // 큰 기술을 준비하는 표시. 치맛자락이나 발에 가려지지 않게 그림자보다 조금 넓다
     if (e.act && BSK[e.act].mv === 0 && Math.floor(G.time * 10) % 2)
       foot(s.w * 0.36 * grow + 7, 9, 'rgba(255,60,40,0.42)');
-    bossBody(e, s);
+    feBody(e, () => bossBody(e, s)); // v23.18
   }
   const top = e.y + 5 + s.foot - (e.hop || 0) - s.hgt * grow,
     say = e.sayT > G.time && phaseDef(e);

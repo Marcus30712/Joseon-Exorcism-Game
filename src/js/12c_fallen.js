@@ -728,6 +728,7 @@ function drawFallen(cx, cy) {
   const room = (LOW ? TR_CAP_LOW : TR_CAP) - D.length;
   let n = 0; // 밀려날 차례
   for (const q of D) {
+    if (q.fe && q.fe.on) continue; // v23.18 갈라지는 몸이 사라진 뒤에
     const fade = q.stay ? 1 : Math.min(1, (++n + room) / TR_DIM),
       im = lvImg(q),
       k = lvScale(q.e),

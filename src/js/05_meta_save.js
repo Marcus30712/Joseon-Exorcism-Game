@@ -464,6 +464,7 @@ function metaSetDefaults(set) {
       fxA: 1,
       vfx: 'on',
       gore: 'on', // v23.4 시체와 핏자국
+      feel: 'full', // v23.18 타격감: full 세게 · soft 약하게 · off 끔
       story: 'on', // v23.13 막 이야기: on 늘 · once 처음 한 번 · off 끔
       refine: 'on',
       apTalk: true // v22.5 견습 말풍선
@@ -493,6 +494,7 @@ function normSet() {
   const t = meta.set;
   if (!['on', 'soft', 'off'].includes(t.vfx)) t.vfx = 'on'; // v18.2 분위기 효과
   if (!['off', 'on', 'max'].includes(t.gore)) t.gore = 'on'; // v23.4 시체와 핏자국
+  if (!['full', 'soft', 'off'].includes(t.feel)) t.feel = 'full'; // v23.18 타격감
   if (!['on', 'once', 'off'].includes(t.story)) t.story = 'on'; // v23.13 막 이야기
   if (!['on', 'off'].includes(t.refine)) t.refine = 'on'; // v18.6 그림 다듬기
   if (![1, 0.7, 0.4].includes(t.fxA)) t.fxA = 1;
@@ -621,7 +623,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.17',
+const GAME_VER = 'v23.18',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
