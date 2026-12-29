@@ -82,6 +82,13 @@
       return o.join('/');
     };
     ok(run(3) === run(3) && run(3) !== run(4), '같은 씨앗이면 같은 물건');
+    // 뽑기가 판의 난수 차례를 건드리지 않는다(주막 뒤의 판이 앞 판 번호와 같게)
+    start(5);
+    const next = RNG();
+    start(5);
+    G.stage = 0;
+    openTavern();
+    ok(RNG() === next, '주막이 판의 난수를 씀');
     // ⑤ 글: 조사
     start();
     G.stage = 0;

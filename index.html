@@ -35455,18 +35455,19 @@ const TAV_SLOT = [
 function tavPick() {
   const miss = (G.tavMiss = G.tavMiss || {}),
     can = id => !tavWhy(TAVERN.find(t => t.id === id)),
+    dice = mulberry32((G.seed ^ Math.imul(G.stage + 1 + 100 * (G.loop || 0), 0x9e3779b1)) >>> 0), // 판의 난수 차례를 건드리지 않게 따로
     rest = [],
     L = ['gukbap'];
   for (const s of TAV_SLOT) {
     const c = s.ids
       .filter(can)
-      .map(id => ({id, k: ((miss[id] || 0) >= s.late ? miss[id] : 0) + rand()}))
+      .map(id => ({id, k: ((miss[id] || 0) >= s.late ? miss[id] : 0) + dice()}))
       .sort((a, b) => b.k - a.k)
       .map(o => o.id);
     L.push(...c.slice(0, s.n));
     rest.push(...c.slice(s.n));
   }
-  while (L.length < 5 && rest.length) L.push(rest.splice((rand() * rest.length) | 0, 1)[0]);
+  while (L.length < 5 && rest.length) L.push(rest.splice((dice() * rest.length) | 0, 1)[0]);
   for (const it of TAVERN) miss[it.id] = L.includes(it.id) ? 0 : (miss[it.id] || 0) + 1;
   return TAVERN.map(t => t.id).filter(id => L.includes(id)); // 늘 같은 차례로 늘어놓는다
 }

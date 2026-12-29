@@ -12,7 +12,7 @@ CAP = {(568, 320): 16}  # 옛 아이폰 SE를 눕혔을 때
 READY = """()=>{fullOn=()=>true;meta.set.story='off';meta.unl=[...new Set([...meta.unl,...Object.keys(WD).map(k=>'w:'+k)])];const s=document.createElement('style');s.textContent='#ach{display:none!important}';document.head.append(s);
  const inP=swapInP,inW=swapInW,desc=d=>Array.isArray(d.desc)?d.desc[0]:d.desc,len=(D,k)=>desc(D[k]).length+D[k].name.length*2,by=(a,D)=>a.slice().sort((x,y)=>len(D,y)-len(D,x));
  window.__t=(cid,W,P,kind,drop,long)=>{newGame(cid,[],0,'normal','normal');G.queue.length=0;show(null);G.weapons=[];G.passives={};for(const [id,lv,ev,more] of W){addWeapon(id);const w=G.weapons[G.weapons.length-1];w.lv=lv;if(ev)Object.assign(w,{lv:WD[id].max,evo:true,ev2:ev});Object.assign(w,more||{})}
-  for(const [id,lv] of P)G.passives[id]=lv;G.stage=8;G.coins=9999;G.tavBuy={};recompute();
+  for(const [id,lv] of P)G.passives[id]=lv;G.stage=8;G.coins=9999;G.tavBuy={};G.tavShow=TAVERN.map(t=>t.id);recompute();
   const p3=(D,a,own)=>by(a.filter(k=>!own(k)),D).slice(0,3),J=__job(cid);swapInP=long?()=>p3(PD,J.p,k=>G.passives[k]>0):inP;swapInW=long?()=>p3(WD,J.w,k=>G.weapons.some(w=>w.id===k)):inW;
   openSwap(TAVERN.find(t=>t.id===(kind==='w'?'smith':'pmerch')),()=>{renderTavern();show('tavern')});if(drop!=null)pickFns[drop]()};
  window.__job=c=>{const ok=d=>!d.job||d.job===c||(d.also||[]).includes(c);return {w:Object.keys(WD).filter(k=>WD[k].type==='w'&&!WD[k].fuse&&ok(WD[k])),p:Object.keys(PD).filter(k=>ok(PD[k]))}};
