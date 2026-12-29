@@ -12,7 +12,7 @@ CAP = {(568, 320): 16}  # 옛 아이폰 SE를 눕혔을 때
 READY = """()=>{fullOn=()=>true;meta.set.story='off';meta.unl=[...new Set([...meta.unl,...Object.keys(WD).map(k=>'w:'+k)])];const s=document.createElement('style');s.textContent='#ach{display:none!important}';document.head.append(s);
  const inP=swapInP,inW=swapInW,desc=d=>Array.isArray(d.desc)?d.desc[0]:d.desc,len=(D,k)=>desc(D[k]).length+D[k].name.length*2,by=(a,D)=>a.slice().sort((x,y)=>len(D,y)-len(D,x));
  window.__t=(cid,W,P,kind,drop,long)=>{newGame(cid,[],0,'normal','normal');G.queue.length=0;show(null);G.weapons=[];G.passives={};for(const [id,lv,ev,more] of W){addWeapon(id);const w=G.weapons[G.weapons.length-1];w.lv=lv;if(ev)Object.assign(w,{lv:WD[id].max,evo:true,ev2:ev});Object.assign(w,more||{})}
-  for(const [id,lv] of P)G.passives[id]=lv;G.stage=8;G.coins=9999;G.tavBuy={};recompute();
+  for(const [id,lv] of P)G.passives[id]=lv;G.stage=8;G.coins=9999;G.tavBuy={};G.tavShow=TAVERN.map(t=>t.id);recompute();
   const p3=(D,a,own)=>by(a.filter(k=>!own(k)),D).slice(0,3),J=__job(cid);swapInP=long?()=>p3(PD,J.p,k=>G.passives[k]>0):inP;swapInW=long?()=>p3(WD,J.w,k=>G.weapons.some(w=>w.id===k)):inW;
   openSwap(TAVERN.find(t=>t.id===(kind==='w'?'smith':'pmerch')),()=>{renderTavern();show('tavern')});if(drop!=null)pickFns[drop]()};
  window.__job=c=>{const ok=d=>!d.job||d.job===c||(d.also||[]).includes(c);return {w:Object.keys(WD).filter(k=>WD[k].type==='w'&&!WD[k].fuse&&ok(WD[k])),p:Object.keys(PD).filter(k=>ok(PD[k]))}};
@@ -64,7 +64,7 @@ def main():
             OPEN = "()=>{const a=CHARS.seonbi.start,w=__job('seonbi').w.filter(k=>k!==a&&WD[k].evo!==WD[a].evo),b=w[0],d=w.find(k=>WD[k].evo!==WD[b].evo),far=__job('seonbi').p.filter(p=>![a,b,d].some(k=>WD[k].evo===p));__t('seonbi',[[a,3],[b,3],[d,3]],[[WD[a].evo,3],[far[0],3],[far[1],2]],'p')}"
             st = lambda: g.evaluate("()=>[modal,G.coins,JSON.stringify(G.passives)]")
             try:
-                g.evaluate(OPEN); g.evaluate("()=>{renderTavern();show('tavern')}"); w8(); a = st(); cost = g.evaluate("tavPrice(TAVERN.find(t=>t.id==='pmerch'))"); hit('#tav-pmerch'); w8()
+                g.evaluate(OPEN); g.evaluate("()=>{G.tavShow=TAVERN.map(t=>t.id);renderTavern();show('tavern')}"); w8(); a = st(); cost = g.evaluate("tavPrice(TAVERN.find(t=>t.id==='pmerch'))"); hit('#tav-pmerch'); w8()
                 ok(g.locator('#pick .card').count() == 4 and g.locator('#pick .card.need').count() == 1, f'{tag}: 보패상 창의 카드'); name = g.inner_text('#pick1 .nm'); hit('#pick1'); w8(); ok(name in g.inner_text('#pickTitle'), f'{tag}: 「{name}」 다음 창')
                 ok(g.locator('#pick .card.pair').count() >= 1, f'{tag}: 짝 보장'); hit('#pick .card.pair >> nth=0'); g.wait_for_timeout(80); b = st(); ok(b[0] == 'tavern' and b[1] == a[1] - cost and b[2] != a[2], f'{tag}: 고른 뒤 {b} (앞 {a}, 값 {cost})')
                 for deep in (False, True):

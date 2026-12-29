@@ -20,7 +20,7 @@ SETUP = """(mode)=>{const full=mode==='full';newGame('seonbi',[],0,'normal');G.q
  for(const id of WW.slice(0,mode==='empty'?0:full?4:1)){const w={id,lv:WD[id].max,evo:true,ev2:full?EV2_MAX:0,t:0.2,on:false,pos:[],seals:[]};
    if(full)w.seals=Array(sealSlots(w)).fill(Object.keys(SEALS).find(k=>sealOk(w,k)));G.weapons.push(w);}
  if(full){for(const id in BLESS)G.bless[id]=3;for(const d in DUO)G.duo[d]=1;}
- refreshSlots();openTavern();}"""
+ refreshSlots();openTavern();G.tavShow=TAVERN.map(t=>t.id);renderTavern(); /* v23.19 다섯만 나오므로 열 가지를 모두 늘어놓고 본다. 뽑는 규칙은 tavern_five */}"""
 STATE = """()=>{const r={};for(const id of ['gukbap','makgeolli','santong','bujeok','mul','bottari','jeonghwa','injang']){const b=document.getElementById('tav-'+id);
  const it=b.closest('.it');r[id]={dis:b.disabled,no:(it.querySelector('.tav-no')||{}).textContent||''};}return r;}"""
 with sync_playwright() as p:

@@ -59,7 +59,6 @@
 "<div><span class=\"ic\"><span class=\"seal\" style=\"background:#7a2018\">印</span></span><b>인장 하나</b>&nbsp;상자를 닫으면 새긴다</div>": "<div><span class=\"ic\"><span class=\"seal\" style=\"background:#7a2018\">印</span></span><b>一枚印章</b>&nbsp;关闭宝箱后刻下</div>",
 "{name} 강화": "强化{name}",
 "{name} 평정 · 주막": "平定{name} · 酒馆",
-"처치 {kills}. 주막에서 엽전을 쓰고 {sub} {name}(으)로 떠난다. 떠나면 체력을 30% 회복하고, 남은 엽전은 출정이 끝난 뒤 수련 도장에서 쓰는 엽전이 된다.": "击杀 {kills}。在酒馆花掉铜钱后，启程前往{sub}{name}。出发时回复 30% 体力，剩余铜钱在出征结束后可在修炼道场使用。",
 "가진 엽전 {coins}닢": "持有铜钱 {coins} 枚",
 "<span class=\"ic\"><span class=\"seal\" style=\"background:{p}\">{p2}</span></span><div class=\"cm\"><b>정표 바꾸기</b><p>{p3}</p></div><button id=\"tav-ks\">바꾸기</button>": "<span class=\"ic\"><span class=\"seal\" style=\"background:{p}\">{p2}</span></span><div class=\"cm\"><b>更换信物</b><p>{p3}</p></div><button id=\"tav-ks\">更换</button>",
 "지금 「{n}」 — {d}": "当前「{n}」— {d}",

@@ -1225,6 +1225,32 @@ const TAVERN = [
     }
   }
 ];
+/* 막마다 내놓는 다섯(v23.19): 국밥은 늘, 나머지는 자리마다 무작위. 지금 사도 효과가 없는 것은 뽑지 않고,
+   late번 내리 빠진 것부터 먼저 뽑아 어느 물건도 세 막 내리 빠지지 않는다(소모품은 셋 가운데 하나뿐이라 한 번만 빠져도) */
+const TAV_SLOT = [
+  {n: 1, late: 1, ids: ['santong', 'bujeok', 'mul']},
+  {n: 2, late: 2, ids: ['makgeolli', 'bottari', 'jeonghwa', 'injang']},
+  {n: 1, late: 2, ids: ['smith', 'pmerch']}
+];
+function tavPick() {
+  const miss = (G.tavMiss = G.tavMiss || {}),
+    can = id => !tavWhy(TAVERN.find(t => t.id === id)),
+    dice = mulberry32((G.seed ^ Math.imul(G.stage + 1 + 100 * (G.loop || 0), 0x9e3779b1)) >>> 0), // 판의 난수 차례를 건드리지 않게 따로
+    rest = [],
+    L = ['gukbap'];
+  for (const s of TAV_SLOT) {
+    const c = s.ids
+      .filter(can)
+      .map(id => ({id, k: ((miss[id] || 0) >= s.late ? miss[id] : 0) + dice()}))
+      .sort((a, b) => b.k - a.k)
+      .map(o => o.id);
+    L.push(...c.slice(0, s.n));
+    rest.push(...c.slice(s.n));
+  }
+  while (L.length < 5 && rest.length) L.push(rest.splice((dice() * rest.length) | 0, 1)[0]);
+  for (const it of TAVERN) miss[it.id] = L.includes(it.id) ? 0 : (miss[it.id] || 0) + 1;
+  return TAVERN.map(t => t.id).filter(id => L.includes(id)); // 늘 같은 차례로 늘어놓는다
+}
 /* 보부상 보따리가 키울 수 있는 것 — 상자와 같은 규칙(Lv 5 전 → 진화 Lv·숙련 → 다 키운 무기 한계 돌파) */
 function bottariOpts() {
   const c = [];
@@ -1519,14 +1545,15 @@ function openTavern() {
   }
   G.tavBuy = {};
   G.tavOffer = {};
+  G.tavShow = tavPick();
   G.stageMight = 0;
   recompute();
   $('#tavEye').textContent = `${s.sub} CLEAR`;
   $('#tavTitle').textContent = _t('{name} 평정 · 주막', {name: s.name});
   const n = STAGES[G.stage + 1];
   $('#tavLede').textContent = _t(
-    '처치 {kills}. 주막에서 엽전을 쓰고 {sub} {name}(으)로 떠난다. 떠나면 체력을 30% 회복하고, 남은 엽전은 출정이 끝난 뒤 수련 도장에서 쓰는 엽전이 된다.',
-    {kills: G.kills, sub: n.sub, name: n.name}
+    '{sub} {name:으로} 떠나기 전에 엽전을 쓴다. 떠나면 체력을 30% 회복하고, 남은 엽전은 수련 도장에서 쓴다.',
+    {sub: n.sub, name: n.name}
   );
   renderTavern();
   show('tavern');
@@ -1555,6 +1582,7 @@ function renderTavern() {
     box.appendChild(d);
   }
   for (const it of TAVERN) {
+    if (!G.tavShow.includes(it.id)) continue;
     const p = tavPrice(it),
       no = tavWhy(it);
     const d = document.createElement('div');
@@ -2633,7 +2661,7 @@ function renderHelp() {
       r(
         I.gukbap,
         _t(
-          '막 사이 주막에서 이번 출정의 엽전으로 국밥(회복), {p}막걸리(다음 막 공격력 +20%), {p2}산통·봉인 부적·물리기 패, {p3}보부상 보따리(무작위 강화), 정화수(신령 축복)를 산다. 대장장이는 무기를, 보패상은 보패를 바꿔 준다. 짝이 될 것이 남아 있으면 셋 가운데 하나는 꼭 그것이고, 한 주막에서는 다시 열어도 같은 셋이다. 같은 물건은 살수록 비싸진다.',
+          '막 사이 주막에서 이번 출정의 엽전을 쓴다. 국밥(회복)은 늘 있고, 나머지는 <b>막마다 네 가지만</b> 바뀌어 나온다. {p}막걸리(다음 막 공격력 +20%), {p2}산통·봉인 부적·물리기 패, {p3}보부상 보따리(무작위 강화), 정화수(신령 축복), 무기에 새기는 인장이 있다. 대장장이는 무기를, 보패상은 보패를 바꿔 준다. 짝이 될 것이 남아 있으면 셋 가운데 하나는 꼭 그것이고, 한 주막에서는 다시 열어도 같은 셋이다. 같은 물건은 살수록 비싸진다.',
           {p: inl(I.makgeolli), p2: inl(I.santong), p3: inl(I.bottari)}
         )
       ) +
