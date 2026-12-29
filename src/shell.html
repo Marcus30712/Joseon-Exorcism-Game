@@ -817,6 +817,14 @@ html:lang(zh-CN) #pick.trade :is(.lede,.pknote,p,.evo){word-break:normal}/* 중�
 #shop .shead>*{margin:0;white-space:nowrap}
 #shop .shead h2{font-size:26px;text-align:left}
 #shop .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* v23.19 주막 다섯: 휴대폰 한 장에 「길 떠나기」까지. 뒤의 출정 글자는 어둡게 가린다 */
+#overlay:has(#tavern:not([hidden])){background:linear-gradient(rgba(10,8,14,.97) calc(130px + env(safe-area-inset-top,0px)),rgba(10,8,14,.88) calc(240px + env(safe-area-inset-top,0px)))}
+#tavern .lede{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}#tavern .it p{word-break:keep-all;overflow-wrap:anywhere;font-size:13px;line-height:1.4}
+html:lang(zh-CN) #tavern :is(.lede,.it p){word-break:normal}
+#tavern .it button{flex:none;min-height:44px}
+@media (max-height:740px){#overlay:has(#tavern:not([hidden])){padding-block:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px))}#tavern{gap:8px}#tavern h2{font-size:22px}#tavern .lede{font-size:13.5px;line-height:1.4}#tavern .shop{gap:6px}#tavern .it{padding:6px 10px}#tavern .it b{font-size:17px}#tavern .it p{font-size:12px;line-height:1.35}}
+@media (max-height:650px){#tavern{gap:5px}#tavern h2{font-size:20px}#tavern .shop{gap:4px}#tavern .it{padding:4px 10px}#tavern .btn{padding-block:9px}}
+@media (max-height:480px) and (min-width:560px){#tavern{width:min(100%,820px)}#tavern .shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 #shop .lede{margin:0;font-size:13.5px;line-height:1.4}
 .psg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .psg[hidden]{display:none}

@@ -64,7 +64,7 @@ def main():
             OPEN = "()=>{const a=CHARS.seonbi.start,w=__job('seonbi').w.filter(k=>k!==a&&WD[k].evo!==WD[a].evo),b=w[0],d=w.find(k=>WD[k].evo!==WD[b].evo),far=__job('seonbi').p.filter(p=>![a,b,d].some(k=>WD[k].evo===p));__t('seonbi',[[a,3],[b,3],[d,3]],[[WD[a].evo,3],[far[0],3],[far[1],2]],'p')}"
             st = lambda: g.evaluate("()=>[modal,G.coins,JSON.stringify(G.passives)]")
             try:
-                g.evaluate(OPEN); g.evaluate("()=>{renderTavern();show('tavern')}"); w8(); a = st(); cost = g.evaluate("tavPrice(TAVERN.find(t=>t.id==='pmerch'))"); hit('#tav-pmerch'); w8()
+                g.evaluate(OPEN); g.evaluate("()=>{G.tavShow=TAVERN.map(t=>t.id);renderTavern();show('tavern')}"); w8(); a = st(); cost = g.evaluate("tavPrice(TAVERN.find(t=>t.id==='pmerch'))"); hit('#tav-pmerch'); w8()
                 ok(g.locator('#pick .card').count() == 4 and g.locator('#pick .card.need').count() == 1, f'{tag}: 보패상 창의 카드'); name = g.inner_text('#pick1 .nm'); hit('#pick1'); w8(); ok(name in g.inner_text('#pickTitle'), f'{tag}: 「{name}」 다음 창')
                 ok(g.locator('#pick .card.pair').count() >= 1, f'{tag}: 짝 보장'); hit('#pick .card.pair >> nth=0'); g.wait_for_timeout(80); b = st(); ok(b[0] == 'tavern' and b[1] == a[1] - cost and b[2] != a[2], f'{tag}: 고른 뒤 {b} (앞 {a}, 값 {cost})')
                 for deep in (False, True):
