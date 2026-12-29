@@ -10294,7 +10294,8 @@ function castCall() {
             max: 0.2,
             delay: 0,
             half: 0.8,
-            col: '#efe6d2'
+            col: '#efe6d2',
+            fe: feOn() ? 1 : 0
           });
       }
       break;
@@ -11275,7 +11276,7 @@ const WD = {
           for (const e of G.enemies.slice())
             if (!e.dead && !e.prop && inView(e)) {
               e.slow = 0.6;
-              hurt(e, L5(w, [6, 8, 8, 9, 12]) * P.might, 0, 0, 0, true);
+              feTick(() => hurt(e, L5(w, [6, 8, 8, 9, 12]) * P.might, 0, 0, 0, true));
             }
         }
         return;
@@ -16395,7 +16396,7 @@ function psHurt(e, v) {
   if (e.mark > G.time) v /= 1.5;
   if (duoOn('sancheon') && G.P.hp >= G.P.maxHp * 0.8) v /= 1.25;
   const n = Math.floor(v) + (rand() < v % 1 ? 1 : 0);
-  if (n > 0) hurt(e, n, 0, 0, 0, true);
+  if (n > 0) feTick(() => hurt(e, n, 0, 0, 0, true));
 }
 /* hurt: 때리기 전에 피해 고치기 */
 function psDmg(e, dmg, noCrit) {
@@ -18885,8 +18886,8 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
   feHit(e, crit, kb, fx, fy, noCrit); // v23.18 타격감
   const now = performance.now();
   if (now - lastHit > 45) {
-    if (!feSound(e, crit, kb, noCrit)) snd(520 + vrand() * 200, 0.03, 'square', 0.015);
-    if (!feOn() || !feDot(kb, noCrit)) lastHit = now;
+    if (!feSound(crit, noCrit)) snd(520 + vrand() * 200, 0.03, 'square', 0.015);
+    if (!feOn() || FE.in !== 'tick') lastHit = now;
   }
   if (!noCrit && !G._dg && duoOn('yongho') && rand() < 0.08) {
     G._dg = 1;
@@ -20625,7 +20626,7 @@ function update(dt) {
       z.tt = z.tick;
       HSRC = z.src || null;
       for (const e of near(z.x, z.y, z.r, TMP).slice()) {
-        hurt(e, z.dmg, 0, 0, 0, true);
+        feTick(() => hurt(e, z.dmg, 0, 0, 0, true)); // v23.18 저절로 닳는 피해는 몸을 떨지 않게
         if (z.slow) e.slow = 0.45;
         if (z.hold && !e.boss) e.frz = Math.max(e.frz, 0.35);
         if (z.vtx && !e.boss) {
@@ -21075,8 +21076,8 @@ function updEnemies(dt, P) {
         const d = e.dot * 0.4;
         if (e.drain) heal(d * e.drain * 0.15);
         HSRC = e.dotSrc || null;
-        if (e.hotT >= G.time) trHot(() => hurt(e, d, 0, 0, 0, true));
-        else hurt(e, d, 0, 0, 0, true);
+        if (e.hotT >= G.time) trHot(() => feTick(() => hurt(e, d, 0, 0, 0, true)));
+        else feTick(() => hurt(e, d, 0, 0, 0, true));
         HSRC = null;
         if (rand() < 0.5) particle(e.x, e.y - 4, e.drain ? '#ff5a5a' : '#b07fd0', 1, 15);
         if (e.dead) continue;
@@ -21680,7 +21681,8 @@ const PETSK = {
               max: 0.15,
               delay: 0,
               half: 0.7,
-              col: '#ffd08a'
+              col: '#ffd08a',
+              fe: feOn() ? 1 : 0
             });
             snd(400, 0.05, 'triangle', 0.03);
           }
@@ -37636,6 +37638,7 @@ $('#callBtn').onclick = e => {
 };
 $('#muteBtn').onclick = () => {
   muted = !muted;
+  if (muted && FE.out) FE.out.gain.value = 0; // v23.18 울리던 징 소리도 바로 멎게
   $('#muteBtn').textContent = muted ? _t('소리 끔') : _t('소리');
 };
 $('#rrBtn').onclick = reroll;
@@ -55824,15 +55827,25 @@ function feStep(dt, dh) {
 }
 
 /* ───────── 맞는 순간 ───────── */
-const feDot = (kb, noCrit) => noCrit && !kb; // 독·화상·출혈·장판처럼 저절로 닳는 피해
+/* 독·화상·출혈·장판처럼 저절로 닳는 피해를 줄 때 감싼다: 숫자와 짧은 번쩍임만 */
+function feTick(f) {
+  const pv = FE.in;
+  FE.in = 'tick';
+  try {
+    f();
+  } finally {
+    FE.in = pv;
+  }
+}
 function feLight(noCrit) {
   const s = HSRC || CUR_SRC;
   return noCrit || !!G._dg || (!!s && (s.startsWith('ap:') || s.startsWith('pet:')));
 }
 const feChest = e => e.y - (e.boss ? (bigBoss(e.kind) ? 26 : 14) : e.elite ? 13 : 7);
 function feHit(e, crit, kb, fx, fy, noCrit) {
-  if (!feOn() || feDot(kb, noCrit)) return;
+  if (!feOn() || FE.in === 'tick') return;
   if (FE.g !== G) feReset();
+  if (!fx && !fy) (fx = G.P.x), (fy = G.P.y); // 때린 자리를 넘기지 않는 기술은 퇴마사 쪽에서
   const hard = feFull() && !feLight(noCrit) && (crit || e.boss || e.elite),
     p = hard ? (crit ? 1 : 0.75) : 0.45,
     a = Math.atan2(e.y - fy, e.x - fx),
@@ -55886,9 +55899,13 @@ function feHalve(e, m) {
   while (FE.half.length >= FE_MAX.half) FE.half.shift().on = false;
   const h = {e, x: e.x, y: e.y, t: 0, m, on: true, cut: meta.set.gore !== 'off', img: null};
   FE.half.push(h);
-  const D = G.fallen,
-    q = D && D[D.length - 1];
-  if (q && q.x === e.x && q.y === e.y) q.fe = h;
+  for (let i = G.fallen.length - 1; i >= 0; i--) {
+    const q = G.fallen[i];
+    if (q.stay && q.x === e.x && q.y === e.y) {
+      q.fe = h;
+      break;
+    }
+  }
   return h;
 }
 /* 3단계: 엘리트와 중간 보스. kill()이 되살아남(eliteRevive)을 거른 뒤에 부른다 */
@@ -55979,8 +55996,10 @@ function feSnap(hk) {
   FE.room = LOW ? 20 : 60; // 한 장면에 떨리는 졸개의 수(떼를 통째로 때려도 느려지지 않게)
   for (const h of FE.half) {
     if (h.img) continue;
-    const e = h.e,
-      ox = R(e.x - W / 2),
+    const e = h.e;
+    e.flash = 0; // 맞아서 하얘진 채로 찍히지 않게
+    e.wt = -9;
+    const ox = R(e.x - W / 2),
       oy = R(e.y - H * 0.7);
     b.save();
     b.clearRect(0, 0, W, H);
@@ -56243,9 +56262,9 @@ function feHiss(f0, f1, q, d, v, type = 'bandpass') {
   s.start(t, vrand() * 0.5, d + 0.03);
 }
 /* 참이면 예전 소리를 내지 않는다. 저절로 닳는 피해는 소리 없이 */
-function feSound(e, crit, kb, noCrit) {
+function feSound(crit, noCrit) {
   if (!feOn()) return false;
-  if (feDot(kb, noCrit)) return true;
+  if (FE.in === 'tick') return true;
   try {
     if (!feBus()) return true;
     FE.dens++;

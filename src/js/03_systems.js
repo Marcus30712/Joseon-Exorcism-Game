@@ -395,7 +395,8 @@ function castCall() {
             max: 0.2,
             delay: 0,
             half: 0.8,
-            col: '#efe6d2'
+            col: '#efe6d2',
+            fe: feOn() ? 1 : 0
           });
       }
       break;
@@ -1376,7 +1377,7 @@ const WD = {
           for (const e of G.enemies.slice())
             if (!e.dead && !e.prop && inView(e)) {
               e.slow = 0.6;
-              hurt(e, L5(w, [6, 8, 8, 9, 12]) * P.might, 0, 0, 0, true);
+              feTick(() => hurt(e, L5(w, [6, 8, 8, 9, 12]) * P.might, 0, 0, 0, true));
             }
         }
         return;

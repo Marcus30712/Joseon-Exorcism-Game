@@ -1,4 +1,4 @@
-// v23.9 설정을 네 묶음으로: 열일곱 설정(v23.13 막 이야기를 더함)이 저마다 한 탭에, 돌아가기는 늘 위에, 저장 지우기는 떼어 놓음, 나란한 단추
+// v23.9 설정을 네 묶음으로: 열여덟 설정(v23.13 막 이야기를 더함)이 저마다 한 탭에, 돌아가기는 늘 위에, 저장 지우기는 떼어 놓음, 나란한 단추
 {
   const fails = [];
   const ok = (c, m) => {
@@ -13,6 +13,7 @@
     view: [
       'setScale',
       'setEnt',
+      'setFeel', // v23.18 타격감
       'setGore',
       'setVfx',
       'setFxA',
@@ -56,9 +57,9 @@
       ok(count(id) === 1, `${id}가 ${count(id)}개`);
       ok(pane[k] && pane[k].includes(`id="${id}"`), `${id}가 ${k} 탭에 없음`);
     }
-  // 화면 틀의 설정(고르기·체크·막대)이 표와 똑같이 열일곱: 새로 더하면 이 표에도 적는다
+  // 화면 틀의 설정(고르기·체크·막대)이 표와 똑같이 열여덟: 새로 더하면 이 표에도 적는다
   const have = [...html.matchAll(/<(?:select|input)[^>]*id="(set\w+)"/g)].map(m => m[1]).sort();
-  ok(have.join() === WANT.base.concat(WANT.view).sort().join(), '설정 열일곱과 다름 ' + have.join());
+  ok(have.join() === WANT.base.concat(WANT.view).sort().join(), '설정 열여덟과 다름 ' + have.join());
   for (const id of ['setEntNote', 'perfNote', 'setVolN', 'setBgmN', 'diagMore']) ok(count(id) === 1, id + ' 없음');
   // 2. 돌아가기는 탭보다 위, 저장 지우기는 저장 탭의 맨 끝에 따로
   ok(

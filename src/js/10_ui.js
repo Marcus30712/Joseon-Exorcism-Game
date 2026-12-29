@@ -3427,6 +3427,7 @@ $('#callBtn').onclick = e => {
 };
 $('#muteBtn').onclick = () => {
   muted = !muted;
+  if (muted && FE.out) FE.out.gain.value = 0; // v23.18 울리던 징 소리도 바로 멎게
   $('#muteBtn').textContent = muted ? _t('소리 끔') : _t('소리');
 };
 $('#rrBtn').onclick = reroll;

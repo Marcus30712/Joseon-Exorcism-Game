@@ -1,4 +1,5 @@
 // v19.0 6차 기술 시험 도우미: 기술 하나만 쥔 퇴마사 둘레에 요괴 30·엘리트 1을 두고 sec초 돌린다(같은 씨앗).
+meta.set.feel='off'; // v23.18 실제 장면 수로 판의 시간을 세는 시험이라, 순간 멈춤이 없는 「끔」에서 규칙을 잰다. 켠 때의 판이 같은 것은 hit_feel이 본다
 // opt: {none:true(기술 없이 같은 장면 — 비교용), cid, seed, w:{awk,lb}(무기 칸에 덧붙일 값), setup:()=>{}(요괴를 직접 놓을 때), tale:true(설화 「회복 없음」)}
 function skillCid(id){for(const c in CHARS)for(const b of CHARS[c].branches)if(b.tiers.some(t=>t.skill===id))return c;return 'seonbi';}
 function skillRun(id,lv,sec,opt={}){let s=opt.seed||5;const r0=Math.random;Math.random=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};

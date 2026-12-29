@@ -205,8 +205,8 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
   feHit(e, crit, kb, fx, fy, noCrit); // v23.18 타격감
   const now = performance.now();
   if (now - lastHit > 45) {
-    if (!feSound(e, crit, kb, noCrit)) snd(520 + vrand() * 200, 0.03, 'square', 0.015);
-    if (!feOn() || !feDot(kb, noCrit)) lastHit = now;
+    if (!feSound(crit, noCrit)) snd(520 + vrand() * 200, 0.03, 'square', 0.015);
+    if (!feOn() || FE.in !== 'tick') lastHit = now;
   }
   if (!noCrit && !G._dg && duoOn('yongho') && rand() < 0.08) {
     G._dg = 1;
@@ -1945,7 +1945,7 @@ function update(dt) {
       z.tt = z.tick;
       HSRC = z.src || null;
       for (const e of near(z.x, z.y, z.r, TMP).slice()) {
-        hurt(e, z.dmg, 0, 0, 0, true);
+        feTick(() => hurt(e, z.dmg, 0, 0, 0, true)); // v23.18 저절로 닳는 피해는 몸을 떨지 않게
         if (z.slow) e.slow = 0.45;
         if (z.hold && !e.boss) e.frz = Math.max(e.frz, 0.35);
         if (z.vtx && !e.boss) {
@@ -2395,8 +2395,8 @@ function updEnemies(dt, P) {
         const d = e.dot * 0.4;
         if (e.drain) heal(d * e.drain * 0.15);
         HSRC = e.dotSrc || null;
-        if (e.hotT >= G.time) trHot(() => hurt(e, d, 0, 0, 0, true));
-        else hurt(e, d, 0, 0, 0, true);
+        if (e.hotT >= G.time) trHot(() => feTick(() => hurt(e, d, 0, 0, 0, true)));
+        else feTick(() => hurt(e, d, 0, 0, 0, true));
         HSRC = null;
         if (rand() < 0.5) particle(e.x, e.y - 4, e.drain ? '#ff5a5a' : '#b07fd0', 1, 15);
         if (e.dead) continue;
@@ -3000,7 +3000,8 @@ const PETSK = {
               max: 0.15,
               delay: 0,
               half: 0.7,
-              col: '#ffd08a'
+              col: '#ffd08a',
+              fe: feOn() ? 1 : 0
             });
             snd(400, 0.05, 'triangle', 0.03);
           }

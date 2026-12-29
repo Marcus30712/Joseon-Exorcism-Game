@@ -48,8 +48,20 @@
     start();
     e = mob();
     G.P.crit = 1;
+    G.weapons.length = 0;
+    e.dot = 30;
+    e.dotT = 1;
+    for (let i = 0; i < 40; i++) update(1 / 60);
+    ok(e.hp < 1e5 && !e.fe && !FE.spark.length && !FE.stop, '저절로 닳는 피해는 몸을 떨지 않음 ' + e.hp);
+    // 검토: 미는 힘이 없는 큰 한 방(궁극 오의·부름·반달곰)은 닳는 피해가 아니다. 때린 자리를 안 넘기면 퇴마사 쪽에서 맞은 것으로
+    start();
+    G.P.x = G.P.y = 500;
+    e = mob({x: 480, y: 500});
     hurt(e, 5, 0, 0, 0, true);
-    ok(!e.fe && !FE.spark.length && !FE.stop, '저절로 닳는 피해는 몸을 떨지 않음');
+    ok(
+      e.fe && FE.spark.length > 0 && !FE.stop && Math.abs(Math.cos(e.fe.a) + 1) < 0.01,
+      '큰 한 방의 방향 ' + (e.fe && e.fe.a)
+    );
     start();
     e = mob({elite: true});
     HSRC = 'ap:x';
@@ -97,6 +109,27 @@
     modal = 'pause';
     ok(feClock(1 / 60) === 1 && !FE.stop && !FE.slow && !FE.bw, '창이 열리면 멈춤을 거둠');
     modal = null;
+    // 검토: 맞아서 하얘진 채로 쓰러져도 제 빛깔로 갈라진다. 불붙은 보스가 졸개와 함께 쓰러져도 보스의 시체를 감춘다
+    start();
+    {
+      spawnBoss(curStg().boss, false);
+      const q = G.boss,
+        duo = duoOn;
+      Object.assign(q, {inv: false, dotT: 1, dot: 1, flash: 0.08, wt: -9});
+      mob({x: q.x + 5, y: q.y, hp: 1, maxHp: 1});
+      duoOn = k => k === 'maenghwa' || duo(k);
+      try {
+        kill(q);
+      } finally {
+        duoOn = duo;
+      }
+      feSnap(1);
+      ok(!bossFlash(q), '하얀 채로 찍히지 않음');
+      const c = G.fallen.find(f => f.stay && f.x === q.x && f.y === q.y);
+      ok(c && c.fe === FE.half[0], '졸개와 함께 쓰러져도 보스의 시체를 감춤');
+      run(4);
+      ok(c && !c.fe.on, '갈라진 몸이 사라지면 시체가 보임');
+    }
     // ⑥ 중간 보스는 3단계
     start();
     spawnBoss(curStg().mid, true);

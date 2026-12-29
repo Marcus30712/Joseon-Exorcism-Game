@@ -109,15 +109,25 @@ function feStep(dt, dh) {
 }
 
 /* ───────── 맞는 순간 ───────── */
-const feDot = (kb, noCrit) => noCrit && !kb; // 독·화상·출혈·장판처럼 저절로 닳는 피해
+/* 독·화상·출혈·장판처럼 저절로 닳는 피해를 줄 때 감싼다: 숫자와 짧은 번쩍임만 */
+function feTick(f) {
+  const pv = FE.in;
+  FE.in = 'tick';
+  try {
+    f();
+  } finally {
+    FE.in = pv;
+  }
+}
 function feLight(noCrit) {
   const s = HSRC || CUR_SRC;
   return noCrit || !!G._dg || (!!s && (s.startsWith('ap:') || s.startsWith('pet:')));
 }
 const feChest = e => e.y - (e.boss ? (bigBoss(e.kind) ? 26 : 14) : e.elite ? 13 : 7);
 function feHit(e, crit, kb, fx, fy, noCrit) {
-  if (!feOn() || feDot(kb, noCrit)) return;
+  if (!feOn() || FE.in === 'tick') return;
   if (FE.g !== G) feReset();
+  if (!fx && !fy) (fx = G.P.x), (fy = G.P.y); // 때린 자리를 넘기지 않는 기술은 퇴마사 쪽에서
   const hard = feFull() && !feLight(noCrit) && (crit || e.boss || e.elite),
     p = hard ? (crit ? 1 : 0.75) : 0.45,
     a = Math.atan2(e.y - fy, e.x - fx),
@@ -171,9 +181,13 @@ function feHalve(e, m) {
   while (FE.half.length >= FE_MAX.half) FE.half.shift().on = false;
   const h = {e, x: e.x, y: e.y, t: 0, m, on: true, cut: meta.set.gore !== 'off', img: null};
   FE.half.push(h);
-  const D = G.fallen,
-    q = D && D[D.length - 1];
-  if (q && q.x === e.x && q.y === e.y) q.fe = h;
+  for (let i = G.fallen.length - 1; i >= 0; i--) {
+    const q = G.fallen[i];
+    if (q.stay && q.x === e.x && q.y === e.y) {
+      q.fe = h;
+      break;
+    }
+  }
   return h;
 }
 /* 3단계: 엘리트와 중간 보스. kill()이 되살아남(eliteRevive)을 거른 뒤에 부른다 */
@@ -264,8 +278,10 @@ function feSnap(hk) {
   FE.room = LOW ? 20 : 60; // 한 장면에 떨리는 졸개의 수(떼를 통째로 때려도 느려지지 않게)
   for (const h of FE.half) {
     if (h.img) continue;
-    const e = h.e,
-      ox = R(e.x - W / 2),
+    const e = h.e;
+    e.flash = 0; // 맞아서 하얘진 채로 찍히지 않게
+    e.wt = -9;
+    const ox = R(e.x - W / 2),
       oy = R(e.y - H * 0.7);
     b.save();
     b.clearRect(0, 0, W, H);
@@ -528,9 +544,9 @@ function feHiss(f0, f1, q, d, v, type = 'bandpass') {
   s.start(t, vrand() * 0.5, d + 0.03);
 }
 /* 참이면 예전 소리를 내지 않는다. 저절로 닳는 피해는 소리 없이 */
-function feSound(e, crit, kb, noCrit) {
+function feSound(crit, noCrit) {
   if (!feOn()) return false;
-  if (feDot(kb, noCrit)) return true;
+  if (FE.in === 'tick') return true;
   try {
     if (!feBus()) return true;
     FE.dens++;

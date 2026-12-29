@@ -14,6 +14,7 @@
     LOW = false;
     meta.set.gore = 'on';
     meta.set.vfx = 'on';
+    meta.set.feel = 'off'; // v23.18 갈라지는 몸이 사라질 때까지 시체를 감추는 것은 hit_feel이 본다
   };
   const put = (k, dx, dy, o = {}) => Object.assign(spawnEnemy(k, G.P.x + dx, G.P.y + dy, {novr: 1}), {elite: false}, o);
   if (typeof trFall !== 'function' || typeof lvOf !== 'function') fails.push('남기는 trFall·lvOf가 없음');
