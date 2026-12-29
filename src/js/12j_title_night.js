@@ -16,7 +16,7 @@ const NTC = {
 
 /* ── 그리는 연장 ── */
 function ntPix(w, h, f) {
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = Math.max(1, Math.round(w));
   c.height = Math.max(1, Math.round(h));
   const g = c.getContext('2d');

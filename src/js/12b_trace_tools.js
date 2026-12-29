@@ -158,7 +158,7 @@ class TrG {
   /* 캔버스로 굳힌다. dim은 물건의 밝기(산 것보다 어둡게) */
   canvas(dim = 0.86) {
     const {w, h} = this,
-      c = document.createElement('canvas');
+      c = keepCanvas();
     c.width = w;
     c.height = h;
     const x = c.getContext('2d'),

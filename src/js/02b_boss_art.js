@@ -957,7 +957,7 @@ regBossArt(Object.keys(BOSS_ART));
 /* 과업 배지·도움말처럼 작은 칸에는 1단계 얼굴만 28×28칸 오려 쓴다: [왼쪽, 위] */
 const BOSS_FACE = {dokchief: [11, 2], gumiho: [17, 1], gangcheol: [45, 3], imugi: [39, 4], eoduk: [15, 16]};
 function bossFace(id) {
-  const c = document.createElement('canvas'),
+  const c = keepCanvas(),
     [x, y] = BOSS_FACE[id];
   c.width = c.height = 28;
   c.getContext('2d').drawImage(bossPic(id, 0, 0).n, x, y, 28, 28, 0, 0, 28, 28);

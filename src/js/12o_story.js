@@ -126,7 +126,7 @@ let bookPages = null,
 function bookPaper() {
   if (bookPaper.on) return;
   bookPaper.on = true;
-  const c = document.createElement('canvas'),
+  const c = keepCanvas(),
     g = c.getContext('2d');
   c.width = c.height = 160;
   g.lineWidth = 0.6;
@@ -176,7 +176,8 @@ function bookPaint() {
   try {
     const im = storyPic(pg.pic);
     if (!im) return;
-    c.getContext('2d').drawImage(im, 0, 0);
+    keepCtx(c).drawImage(im, 0, 0);
+    keepPic(c);
     c.classList.add('ink');
     bookArt = pg.pic;
   } catch (e) {
@@ -198,7 +199,8 @@ function renderBook() {
   c.setAttribute('aria-label', pg.title || '');
   $('#storyBody').scrollTop = 0;
   if (bookArt === pg.pic) return;
-  c.getContext('2d').clearRect(0, 0, STW, STH);
+  keepCtx(c).clearRect(0, 0, STW, STH);
+  keepPic(c);
   c.classList.remove('ink');
   setTimeout(bookPaint, 40);
 }
@@ -272,7 +274,8 @@ function storyTabDraw() {
       const id = c.dataset.pic;
       c.removeAttribute('data-pic');
       try {
-        c.getContext('2d').drawImage(storyPic(id), 0, 0);
+        keepCtx(c).drawImage(storyPic(id), 0, 0);
+        keepPic(c);
       } catch (e) {
         diagNote('이야기 그림', id + ' ' + e.message);
       }

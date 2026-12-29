@@ -216,7 +216,7 @@ class StoryPx extends PX {
   }
   /* 종이 위의 그림(캔버스) */
   leaf(seed) {
-    const c = document.createElement('canvas');
+    const c = keepCanvas();
     c.width = STW;
     c.height = STH;
     const g = c.getContext('2d'),

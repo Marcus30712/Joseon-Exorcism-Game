@@ -24,6 +24,28 @@ const cvs = $('#game'),
   ctx = cvs.getContext('2d');
 const buf = document.createElement('canvas'),
   b = buf.getContext('2d');
+/* v23.19.1 두고 쓰는 그림(요괴·땅·빛·표)은 모두 keepCanvas로 만든다.
+   크롬은 그래픽 장치가 다시 시작되면(드라이버 오류·절전·기억 부족) 캔버스의 그림을 말없이 지운다. 보통 메모리에 두라고 한 캔버스도 지워진다(크롬 159에서 확인).
+   그래서 다 그린 뒤 점의 사본을 들고 있다가, 되살아났다는 신호(contextrestored)가 오면 그 자리에 다시 채운다.
+   willReadFrequently는 사본을 뜰 때 그래픽 장치를 기다리지 않게 한다. 매 장면 새로 그리는 것(buf·cvs·밤 배경)과 잠깐 쓰는 것(feSnap)은 사본이 필요 없다.
+   크롬 계열에서만 한다: 사파리(아이폰)와 파이어폭스에서는 이 증상을 확인하지 못했고 그리는 방식도 다르다 */
+const KEEP = typeof navigator !== 'undefined' && !!navigator.userAgentData;
+const keepCtx = c => c.getContext('2d', KEEP ? {willReadFrequently: true} : undefined); // 처음 부를 때의 뜻이 끝까지 간다
+/* 지금 하던 일이 끝나면 c의 사본을 뜬다. 나중에 덧그린 그림은 다시 부른다 */
+function keepPic(c) {
+  if (!KEEP) return c;
+  const x = keepCtx(c);
+  if (!c.keepOn) {
+    c.keepOn = true;
+    c.addEventListener('contextrestored', () => c.kept && x.putImageData(c.kept, 0, 0));
+  }
+  queueMicrotask(() => {
+    if (c.width && c.height && !x.isContextLost()) c.kept = x.getImageData(0, 0, c.width, c.height);
+  });
+  return c;
+}
+const keepCanvas = () => keepPic(document.createElement('canvas'));
+const gfxLost = () => KEEP && (b.isContextLost() || ctx.isContextLost()); // 장치가 돌아올 때까지 싸움을 멈춘다(frame)
 let S = 3,
   W = 320,
   H = 180,

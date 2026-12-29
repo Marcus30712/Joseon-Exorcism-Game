@@ -697,7 +697,7 @@ function openHub() {
 /* 본부 식구 그림(v23.12): 두 장면을 옆으로 이은 한 장. 0.6초마다 바꾸는 것은 shell의 .duo가 맡는다. 점 하나가 2픽셀 */
 function npcPic(id) {
   const [a, c] = [0, 1].map(f => npcArt(id, f).n),
-    o = document.createElement('canvas');
+    o = keepCanvas();
   o.width = a.width * 2;
   o.height = a.height;
   const x = o.getContext('2d');

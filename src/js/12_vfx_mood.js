@@ -169,6 +169,7 @@ const VFXS = {
   sky: null,
   tuft: {}
 };
+buf.addEventListener('contextrestored', () => VFXS.chunks.clear()); // v23.19.1 구워 둔 땅은 핏자국이 계속 스미므로 사본 대신 새로 굽는다
 function vfxRnd() {
   VFXS.rs = (VFXS.rs * 1103515245 + 12345) % 2147483648;
   return VFXS.rs / 2147483648;
@@ -196,7 +197,7 @@ function vfxDawn() {
   return V.dawn && G.dawnT != null ? clamp((G.time - G.dawnT) / 3, 0, 1) : 0;
 }
 const vfxCanvas = (w, h, f) => {
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = w;
   c.height = h;
   const x = c.getContext('2d');

@@ -245,7 +245,7 @@ function taskBadge(t) {
   if (badgeCache[t.id]) return badgeCache[t.id];
   const sp = taskSpec(t),
     S = 36,
-    c = document.createElement('canvas');
+    c = keepCanvas();
   c.width = c.height = S;
   const x = c.getContext('2d');
   x.imageSmoothingEnabled = false;
@@ -2313,7 +2313,7 @@ function hpix(c, box = 32, sq = true) {
   const w = c.width,
     h = c.height,
     k = Math.max(1, Math.floor(box / Math.max(w, h)));
-  const o = document.createElement('canvas');
+  const o = keepCanvas();
   o.width = sq ? box : w * k;
   o.height = sq ? box : h * k;
   const x = o.getContext('2d');
@@ -2339,7 +2339,7 @@ function hsnap(w, h, fn) {
     b.fillRect(0, 0, w, h);
     fn();
     b.restore();
-    const c = document.createElement('canvas');
+    const c = keepCanvas();
     c.width = w;
     c.height = h;
     const x = c.getContext('2d');
@@ -2379,7 +2379,7 @@ function hrowI(img, t, wide) {
   return `<div class="hrow${wide ? ' wide' : ''}"><span class="ic">${img ? `<img src="${img}" alt="">` : ''}</span><div><p>${t}</p></div></div>`;
 }
 function hseal(g, bg) {
-  const c = document.createElement('canvas');
+  const c = keepCanvas();
   c.width = c.height = 32;
   const x = c.getContext('2d');
   x.fillStyle = '#0a080c';
