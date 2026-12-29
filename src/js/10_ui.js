@@ -2114,6 +2114,7 @@ function openSettings(from) {
   $('#setScale').value = s.scale;
   $('#setVfx').value = s.vfx;
   $('#setGore').value = s.gore;
+  $('#setFeel').value = s.feel;
   $('#setStory').value = s.story;
   {
     const r = $('#setRefine');
@@ -2212,6 +2213,11 @@ function bindSettings() {
     s.vfx = ['on', 'soft', 'off'].includes(v) ? v : 'on';
     VFXS.dk.key = '';
     trReset(); // v23.4 끄고 켜는 사이의 피
+    save();
+  };
+  $('#setFeel').onchange = e => {
+    s.feel = ['full', 'soft', 'off'].includes(e.target.value) ? e.target.value : 'full'; // v23.18 타격감
+    feReset();
     save();
   };
   $('#setStory').onchange = e => {
@@ -2588,6 +2594,12 @@ function renderHelp() {
           meta.set.gore === 'off' ? I.fallenOff : I.fallen,
           _t(
             '쓰러진 요괴는 <b>몸이나 물건</b>을 남기고 피를 흘린다. 보이기만 하는 그림이라 밟아도 아무 일이 없다. 보고 싶지 않으면 설정 → 「화면」에서 <b>「시체와 핏자국」</b>을 끈다.'
+          )
+        ) +
+        r(
+          I.elite,
+          _t(
+            '맞는 순간의 느낌은 <b>타격의 세기</b>에 따라 다르다. 치명타에는 화면이 잠깐 멈추고, 막 보스가 쓰러질 때는 흑백 장면이 스친다. 보이기만 하는 것이라 피해와 난이도는 같다. 설정 → 「기본」의 <b>「타격감」</b>에서 약하게 하거나 끈다.'
           )
         ) +
         r(
@@ -3415,6 +3427,7 @@ $('#callBtn').onclick = e => {
 };
 $('#muteBtn').onclick = () => {
   muted = !muted;
+  if (muted && FE.out) FE.out.gain.value = 0; // v23.18 울리던 징 소리도 바로 멎게
   $('#muteBtn').textContent = muted ? _t('소리 끔') : _t('소리');
 };
 $('#rrBtn').onclick = reroll;

@@ -127,7 +127,7 @@ function psHurt(e, v) {
   if (e.mark > G.time) v /= 1.5;
   if (duoOn('sancheon') && G.P.hp >= G.P.maxHp * 0.8) v /= 1.25;
   const n = Math.floor(v) + (rand() < v % 1 ? 1 : 0);
-  if (n > 0) hurt(e, n, 0, 0, 0, true);
+  if (n > 0) feTick(() => hurt(e, n, 0, 0, 0, true));
 }
 /* hurt: 때리기 전에 피해 고치기 */
 function psDmg(e, dmg, noCrit) {

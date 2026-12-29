@@ -1065,7 +1065,8 @@ function fxLayer(draw) {
 }
 function drawNum(f, k) {
   b.globalAlpha = clamp(k * 2, 0, 1);
-  b.font = (f.big ? '10px' : '8px') + ' Silkscreen, monospace';
+  const u = f.fe ? (1 - k) * f.max : 1; // v23.18 튀어 올랐다가 제 크기로
+  b.font = (f.big ? 10 : 8) + (u < 0.035 ? 6 : u < 0.075 ? 3 : 0) + (f.fe && f.crit ? 2 : 0) + 'px Silkscreen, monospace';
   b.textAlign = 'center';
   b.fillStyle = '#000';
   b.fillText(f.v, R(f.x) + 1, R(f.y) + 1);
@@ -1084,11 +1085,13 @@ function render() {
   bossWarm(); // v23.2 이 막 보스의 그림을 한 장면에 한 장씩 미리
   mobWarm(); // v23.11 졸개의 그림도
   const P = G.P;
+  feSnap(buf.width > W ? 2 : 1); // v23.18 방금 쓰러진 엘리트와 보스
   let cx = R(P.x - W / 2),
     cy = R(P.y - H / 2);
-  if (G.shake > 0 && meta.set.shake) {
-    cx += R(vrnd(-G.shake, G.shake));
-    cy += R(vrnd(-G.shake, G.shake));
+  const shk = Math.max(G.shake, FE.shake); // v23.18
+  if (shk > 0 && meta.set.shake) {
+    cx += R(vrnd(-shk, shk));
+    cy += R(vrnd(-shk, shk));
   }
   RCX = cx;
   RCY = cy;
@@ -1219,15 +1222,18 @@ function render() {
       b.fillStyle = 'rgba(255,90,60,0.5)';
       b.fillRect(R(e.x - 1), R(e.y - Math.max(e.r * 2, mob ? s.hgt : 0) * esc - 5), 2, 3);
     }
-    drawSpr(
-      s,
-      e.x,
-      e.y + bob + (nel ? 3 + s.foot : 0),
-      flip,
-      e.flash > 0,
-      esc,
-      e.clone ? 0.55 : e.fly && !e.boss && EN[e.kind].t.startsWith('ghost') ? 0.85 : 1
-    );
+    const body = () =>
+      drawSpr(
+        s,
+        e.x,
+        e.y + bob + (nel ? 3 + s.foot : 0),
+        flip,
+        e.flash > 0,
+        esc,
+        e.clone ? 0.55 : e.fly && !e.boss && EN[e.kind].t.startsWith('ghost') ? 0.85 : 1
+      );
+    if (e.fe) feBody(e, body); // v23.18 눌림과 밀려남
+    else body();
     if (e.frz > 0) {
       const tp = e.y - s.hgt * esc - 2;
       b.fillStyle = '#cfefff';
@@ -1247,6 +1253,7 @@ function render() {
     }
   }
   if (row) rings();
+  feHalves(); // v23.18 갈라지는 몸
   drawSpirits();
   for (const m of G.movers) drawShip(m);
   drawBurrow(); // v23.5 금돼지의 굴과 명주실
@@ -1620,6 +1627,10 @@ function render() {
       } else if (f.t === 'num') drawNum(f, k);
       else if (f.t === 'slash') {
         if (f.life > f.max) continue;
+        if (f.fe) {
+          feSlash(f, k); // v23.18
+          continue;
+        }
         b.globalAlpha = clamp(k, 0, 1);
         b.strokeStyle = f.col || '#efe6d2';
         b.lineWidth = 3;
@@ -1762,6 +1773,7 @@ function render() {
   // 테와 선만 어둠과 요괴 위에 그린다(vfx_read). 바닥은 위에서 퇴마사 밑에 이미 그렸다
   drawEZoneRims();
   for (const w of warns) drawWarn(w, 2);
+  feDraw(); // v23.18 불똥 · 파편 · 충격파
   for (const f of G.fx) if (f.t === 'num') drawNum(f, f.max ? f.life / f.max : 1);
   /* v16.2 요괴 탄은 내 효과 위에, 언제나 또렷하게 */
   for (const q of G.ebul) {
@@ -1825,9 +1837,13 @@ function render() {
         : 'rgba(255,120,80,0.10)'; // v23.6 지남철: 당김은 푸르게, 밀어냄은 붉게
     b.fillRect(0, 0, W, H);
   }
+  feInk(cx, cy); // v23.18 흑백 한 장면
   blit();
-  drawEmblems();
-  drawGuideUI();
+  if (!feBusy()) {
+    drawEmblems();
+    drawGuideUI();
+  }
+  feStamp();
   if (joy && joy.active && !modal && meta.set.joy) {
     ctx.save();
     ctx.scale(DPR, DPR);
@@ -1851,7 +1867,9 @@ function blit() {
   if (!buf.width || !buf.height || !cvs.width || !cvs.height) return;
   ctx.imageSmoothingEnabled = false;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.drawImage(buf, 0, 0, buf.width, buf.height, 0, 0, W * S * DPR, H * S * DPR);
+  const v = feView(); // v23.18 마무리에서 당겨 보기
+  if (v) ctx.drawImage(buf, v[0], v[1], v[2], v[3], 0, 0, W * S * DPR, H * S * DPR);
+  else ctx.drawImage(buf, 0, 0, buf.width, buf.height, 0, 0, W * S * DPR, H * S * DPR);
 }
 
 function hud() {
@@ -2041,7 +2059,7 @@ function frame(now) {
   const dt = Math.min(FRAME_MAX, raw / 1000);
   last = now;
   try {
-    stepAcc += dt;
+    stepAcc += dt * feClock(dt); // v23.18 멈춤과 느린 시간은 여기서만. update()의 걸음은 그대로
     for (let k = 0; k < 16 && stepAcc + 1e-9 >= STEP && G && !G.over && !modal; k++) {
       stepAcc -= STEP;
       update(STEP);

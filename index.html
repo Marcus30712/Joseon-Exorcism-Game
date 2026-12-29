@@ -902,7 +902,7 @@ html:lang(zh-CN) #shop .own .it p{word-break:normal}
       </div>
     </div>
     <div class="oneline" id="fullBox" hidden><div class="ol"><span>완전판 · 제1막~제15막</span><em>코드가 확인되었습니다</em></div></div>
-    <div class="tfoot"><p class="coinline" id="titleCoins"></p><p class="ver" id="verTag">v23.17</p></div>
+    <div class="tfoot"><p class="coinline" id="titleCoins"></p><p class="ver" id="verTag">v23.18</p></div>
   </section>
 
   <section class="screen" id="prep" hidden>
@@ -1129,6 +1129,7 @@ html:lang(zh-CN) #shop .own .it p{word-break:normal}
       <h3>놀이</h3>
       <div class="srow" id="setLangRow" hidden><span class="nm">언어 · Language</span><select id="setLang"></select></div>
       <div class="srow"><span class="nm">막 이야기<small>막 앞뒤에 그림과 짧은 글</small></span><select id="setStory"><option value="on">늘</option><option value="once">처음 한 번</option><option value="off">끔</option></select></div>
+      <div class="srow"><span class="nm">타격감<small>맞는 순간의 불똥·멈춤·마무리</small></span><select id="setFeel"><option value="off">끔</option><option value="soft">약하게</option><option value="full">세게</option></select></div>
       <label class="srow"><span class="nm">피해 숫자 표시</span><input type="checkbox" id="setNums"></label>
       <label class="srow"><span class="nm">견습 말풍선</span><input type="checkbox" id="setApTalk"></label>
       <label class="srow"><span class="nm">터치 조이스틱 표시</span><input type="checkbox" id="setJoy"></label>
@@ -1298,6 +1299,7 @@ Object.assign(I18N.zh,{"액운이 없는 평범한 밤":"没有厄运的普通�
 Object.assign(I18N.zh,{"펫 레벨 4 · 6 · 8에 모습이 자란다":"灵兽 4、6、8 级时会长大变样"});   // 91_allies.json
 Object.assign(I18N.zh,{"해가 지자 저잣거리의 등이 하나씩 꺼졌다. 사흘째 장이 서지 않았고, 포도청은 문을 걸어 잠갔다. 주막 문간에 누가 책 한 권을 두고 갔다. 겉에는 『진혼록』이라 적혔는데, 속은 모두 빈 종이였다.":"太阳落山，集市的灯一盏接一盏灭了。已经三天没有开市，捕盗厅也锁紧了大门。不知是谁，在酒馆门口留下了一本书。封面上写着《安魂录》，里面却全是白纸。","대장 도깨비가 쓰러지자 빈 종이에 먹이 배어 나와 이름 하나가 적혔다. 그런데 도깨비의 그림자는 사라지지 않았다. 저 혼자 일어나 대숲 쪽으로 걸어갔다. 지게 진 아이가 물었다. 「저 그림자는 어디로 가요?」":"鬼怪头领倒下了，白纸上渗出墨迹，写成一个名字。可是鬼怪的影子没有消失。它独自站起身来，朝竹林走去。背着背架的孩子问道：「那个影子要去哪儿呀？」","그림자를 따라 대숲에 들었다. 바람도 없는데 대나무가 운다. 앞서간 길손들은 모두 아는 목소리를 듣고 길을 벗어났다고 한다. 누군가 내 이름을 부른다.":"我跟着影子走进竹林。没有风，竹子却在呜咽。听说先前的过路人，都是听见了熟悉的声音，才离开了正路。有谁在叫我的名字。","구미호는 구슬을 떨어뜨리고 작은 여우로 돌아갔다. 「옛날에는 할미들이 내 이야기를 해 주었지. 이제는 아무도 하지 않아.」 꼬리 아홉의 그림자는 몸을 떠나, 범이 나온다는 고개로 뛰어올랐다.":"九尾狐丢下珠子，变回了一只小狐狸。「从前，老奶奶们总讲我的故事。如今，再也没有人讲了。」九条尾巴的影子离开它的身体，跃上了那座据说有老虎出没的山岭。","고개 아래 주막에 방이 붙었다. 열 사람이 모여야 고개를 넘는다는 것이다. 모인 사람은 나 하나다. 밤인데도 고개 너머 하늘이 붉다. 강철이가 지나간 자리는 가을도 봄 같다고 했다.":"岭下的酒馆贴出告示：凑足十人，方可过岭。来的只有我一个。明明是夜里，岭那边的天空却一片通红。人们说，罡铁经过的地方，秋天也荒得像早春。","강철이가 떨어진 자리에 석 달 만의 비가 내렸다. 갈라진 땅에서 싹이 돋았다. 바위틈을 빠져나온 그림자는 빗물을 따라 내려갔다. 물은 모두 나루로 모인다.":"罡铁坠落的地方，下起了三个月来的第一场雨。龟裂的土地里冒出了新芽。影子从石缝间溜出来，随着雨水往低处流去。所有的水，都汇向渡口。","나루에 배는 한 척, 사공은 없다. 밤마다 물 밑에서 누가 운다고 했다. 나루 주막집 딸아이가 등불을 들고 나왔다. 「용이 못 된 것이 물 밑에 있어요.」":"渡口有一条船，却没有船夫。听说每到夜里，水底就有谁在哭。渡口酒馆家的女儿提着灯走了出来。「水底下，有个没能变成龙的东西。」","이무기가 울었다. 하늘로 오르던 밤, 길이 어두워 보이지 않았다고 했다. 길을 가린 것은 구름이 아니라 그림자였다. 그림자는 물을 건너 벼랑 위 산사의 종루로 올라갔다.":"蛟哭了。它说，往天上飞的那一夜，路太黑，什么也看不见。挡住路的不是云，而是影子。影子渡过水面，爬上了悬崖上那座山寺的钟楼。","종이 없는 종루에서 밤마다 종이 운다. 마당에는 그림자가 여럿인데 임자는 하나도 없다. 문설주에 누가 적어 놓았다. 「쳐다볼수록 커지는 것이 있으니 눈을 낮출 것.」":"没有钟的钟楼，夜夜传出钟声。院子里有好几个影子，却一个主人也没有。门框上不知是谁写了一行字：「此处有物，越看越大，务必垂下目光。」","등불을 들이대자 어둑시니는 손바닥만 해졌다. 빈 불단 뒤로 벽이 뚫려 있었다. 그림자들은 그리로 빠져나가 북쪽으로 가고 있었다. 그들이 지나간 마을마다 병이 돌기 시작했다.":"灯火一凑近，暗影怪就缩得只有巴掌大。空荡荡的佛坛后面，墙上破了一个洞。影子们从那里溜了出去，正往北走。它们经过的村子，一个接一个闹起了病。","마을 어귀에 금줄이 걸리고 문마다 붉은 글씨가 붙었다. 어디선가 쇠 씹는 소리가 난다. 솥까지 먹어 치워 약을 달일 그릇이 없다고 한다. 대장장이 하나가 빈 대장간 앞에 앉아 있었다.":"村口拉起了禁绳，家家门上都贴着红字。不知从哪里传来嚼铁的声音。听说连锅都被吃光了，想熬药也找不到器具。一个铁匠坐在空空的铁匠铺前。","불가사리의 배 속에서 솥과 호미가 쏟아졌다. 집집이 약 달이는 연기가 올랐다. 솥 하나에 낯선 무늬가 새겨져 있었다. 백두산 땅 밑에 나라가 하나 있다는 이야기를, 어릴 적에 들은 것도 같다.":"锅和锄头从不可杀的肚子里哗啦啦地倒了出来。家家户户都升起了熬药的烟。有一口锅上，刻着从没见过的花纹。白头山的地底下有一个国家——这样的故事，小时候好像听过。","눈 덮인 골짜기에 바위문이 열려 있다. 잡혀갔다 돌아온 사람은 제 이름을 모른다. 이름도 이야기도 그 안에 두고 왔다고 한다. 문 안에서 더운 바람이 분다.":"积雪的山谷里，一扇石门敞开着。被抓走后又回来的人，不知道自己叫什么。他们说，名字也好，故事也好，都留在了里面。门里吹出一阵热风。","아홉 머리가 떨어지자 곳간이 열렸다. 금은보화는 없고 두루마리만 산처럼 쌓여 있었다. 사람들이 잃어버린 옛이야기였다. 그림자들이 그것을 메고 동쪽 바다로 나가고 있었다.":"九颗头颅落地，库房的门开了。里面没有金银财宝，只有堆积如山的卷轴。那是人们遗失的老故事。影子们正扛着它们，往东边的大海走去。","해가 뜨지 않는 바닷가다. 불개가 해를 물어 갔다고도 하고, 머리 셋 달린 매가 해를 가렸다고도 한다. 그림자에게는 해가 없는 편이 좋을 것이다.":"这片海边，太阳不再升起。有人说，太阳被火犬叼走了；也有人说，是一只长着三个脑袋的鹰遮住了太阳。对影子来说，没有太阳才好吧。","바다 끝이 잠깐 붉어지자 그림자들이 놀라 땅속으로 숨었다. 그들이 들어간 구멍 앞에 지전이 흩어져 있었다. 산 사람이 다니는 길이 아니었다.":"海的尽头红了一瞬，影子们吓得躲进了地底。它们钻进去的洞口前，散落着纸钱。那不是活人走的路。","저승 문이 비뚤어져 있다. 전우치가 문설주를 두드려 보더니 혀를 찼다. 「누가 일부러 틀어 놓은 게지. 문을 지키는 이부터 이상하네.」":"冥界之门歪了。田禹治敲了敲门框，啧了一声。「是有人故意弄歪的。首先，那守门的就不对劲。」","정신을 차린 저승사자가 먹이 번진 명부를 펴 보였다. 「이야기가 끊긴 자는 데려갈 곳이 없다. 그들이 모여 밤이 되었다.」 명부의 마지막 장에는 궁궐이 그려져 있었다.":"清醒过来的阴间使者，摊开了墨迹洇染的冥簿。「故事断了的人，无处可带。他们聚在一起，就成了夜。」冥簿的最后一页，画着一座宫殿。","궁궐 뜰에 달빛 대신 그림자가 고여 있다. 저잣거리의 도깨비, 대숲의 여우, 고개의 강철이. 놓친 그림자가 모두 여기 있었다. 그것들이 하나로 일어선다.":"宫殿的庭院里，积着的不是月光，而是影子。集市的鬼怪，竹林的狐狸，山岭的罡铁。逃走的影子，全都在这里。它们合为一体，站了起来。","파발이 끊긴 지 이레째다. 역참의 벽에 불에 그을린 새 발자국이 남아 있다. 고개 너머에서 아기 울음소리가 난다. 이런 데에 아기가 있을 리 없다.":"驿传已经断了七天。驿站的墙上，留着被火燎过的鸟爪印。岭的那边传来婴儿的哭声。这种地方，不可能有婴儿。","상류가 지나간 땅은 쓴 물이 고인 못이 되었다. 쓰러진 뱀의 아홉 얼굴은 모두 북쪽을 돌아보고 있었다. 무엇인가에 쫓겨 내려온 것이다.":"相柳经过的土地，变成了积满苦水的沼泽。倒下的蛇，九张脸全都回头望着北方。它是被什么东西追赶着，才一路南下的。","나루의 반은 말라붙고 반은 넘친다. 우는 뱀이 있는 쪽은 가물고, 사람 얼굴을 한 뱀이 있는 쪽은 큰물이 진다. 건널 길은 그 사이 한 줄뿐이다.":"渡口一半干涸，一半泛滥。鸣叫的蛇所在的一边闹旱灾，长着人脸的蛇所在的一边发大水。能走的路，只有中间窄窄的一条。","사공이 말했다. 「강을 건너오는 짐승마다 등에 서리가 앉아 있었소. 서리 내릴 철도 아닌데.」 뱃전에 얼음 조각이 와서 부딪쳤다.":"船夫说：「渡江过来的野兽，背上个个结着霜。明明还不到下霜的时节。」一块碎冰漂过来，撞在了船舷上。","개성 거리에 밤낮으로 풍악이 울린다. 사람들은 쓰러질 때까지 춤을 춘다. 춤판 한가운데에 얼굴 없는 것이 있었다.":"开城的街上，日日夜夜奏着鼓乐。人们跳着舞，直到倒下为止。人群的正中央，有一个没有脸的东西。","제강은 신이라 벨 수 없었다. 노래가 멎자 날개를 접고 잠들었다. 잠들기 전에 한마디 했다. 「시끄러워서 깼다.」 북쪽에서 북소리와 총소리가 그치지 않았다.":"帝江是神，斩不得。歌声一停，它就收起翅膀睡着了。睡着之前，它说了一句话：「太吵了，才醒的。」北方的鼓声和枪声，一直没有停。","평양성의 문은 안에서 잠겨 있다. 옳은 말을 하는 사람부터 사라진다고 한다. 궁기는 곧은 이를 먹고, 굽은 이에게는 선물을 준다.":"平壤城的城门从里面锁着。据说，最先消失的是敢说公道话的人。穷奇吃掉正直的人，却给奸邪的人送礼。","성문이 열리자 사람들이 못 한 말을 쏟아 냈다. 가장 많은 말은 춥다는 말이었다. 압록강이 얼었고, 강 위의 큰 눈이 감기면 밤이 되고 뜨이면 낮이 된다고 했다.":"城门一开，人们把没能说出口的话全都倒了出来。说得最多的，是「冷」。他们说，鸭绿江冻住了；江上有一只巨大的眼睛，闭上就是黑夜，睁开就是白天。","강은 물결째 얼어붙었다. 산만 한 뱀이 강을 막고 누워, 눈을 부릅뜬 채 밤을 허락하지 않는다. 잠들지 못한 것은 사람만이 아니었다.":"江水连着波浪一起冻住了。一条大如山岳的蛇横卧江心，瞪着双眼，不许黑夜降临。睡不着的，不只是人。","길을 나서며":"启程","평정 뒤":"平定之后","길을 나선다":"出发","책장을 넘긴다":"翻到下一页","책을 덮는다":"合上书","결말":"结局","2부 결말":"第2部结局","빈 종이":"白纸","이야기|탭":"故事","막 이야기 {n} / {m} · 책장을 누르면 다시 읽습니다":"幕间故事 {n} / {m} · 点按书页即可重读","막 이야기 {n} / {m} · 막을 넘을 때마다 빈 종이가 채워집니다":"幕间故事 {n} / {m} · 每过一幕，白纸就会添上一页","막 이야기 {n} / {m} · 설정에서 「막 이야기」를 켜면 채워집니다":"幕间故事 {n} / {m} · 在设置中开启「幕间故事」后，书页就会逐渐填满","막 이야기":"幕间故事","막 앞뒤에 그림과 짧은 글":"每幕前后的插图与短文","늘":"每次","처음 한 번":"仅第一次","막을 떠날 때와 평정한 뒤에는 옛 책의 <b>책장</b>이 떠서 이야기를 보여 준다. 읽는 동안 싸움은 멈춘다. 읽은 쪽은 진혼록의 「이야기」에서 다시 읽는다. 처음 한 번만 보거나 끄려면 설정 → 「기본」의 <b>「막 이야기」</b>를 바꾼다.":"启程前往下一幕时，以及平定一幕之后，会翻开一页<b>古书</b>，讲述这里的故事。阅读期间战斗会暂停。读过的书页可在安魂录的「故事」中重读。如果只想看第一次，或想关闭，请更改设置 →「常规」中的<b>「幕间故事」</b>。"});   // 92_story.json
 Object.assign(I18N.zh,{"번지는 먹":"晕散之墨","먹이 튀어 곁의 요괴도 피해의 {v}%를 입는다":"墨汁飞溅，旁边的妖怪也受到伤害的 {v}%","밤샘 공부":"彻夜苦读","출정하자마자 레벨업을 {v}번 한다":"出征后立即升级 {v} 次","만 권의 글":"万卷文章","출정부터 60초마다 천지개벽 필법을 쓴다. 레벨 74부터는 24초마다, 글자 9 → 14":"出征起每 60 秒施展一次天地开辟笔法。等级 74 起改为每 24 秒一次，文字 9 → 14","깊은 침":"深刺之针","은침에 맞은 요괴가 2초에 걸쳐 그 피해의 {v}%를 더 입는다":"被银针击中的妖怪在 2 秒内再受到该次伤害的 {v}%","비상약":"应急之药","체력이 30% 아래로 떨어지면 {v}%를 되찾는다(막마다 한 번)":"体力降至 30% 以下时恢复 {v}%（每幕一次）","두 첩의 약":"两帖良药","출정부터 60초마다 만병회춘을 쓴다. 레벨 74부터는 24초마다, 회복 35 → 50%":"出征起每 60 秒施展一次万病回春。等级 74 起改为每 24 秒一次，恢复 35 → 50%","주사 부적":"朱砂符咒","부적 피해 +{v}%, 맞은 요괴가 잠깐 느려진다":"符咒伤害 +{v}%，被击中的妖怪会短暂减速","액막이":"驱厄","엘리트나 보스를 쓰러뜨리면 둘레의 요괴 탄이 사라진다":"击倒精英或头目时，周围的妖怪弹幕消失","엘리트나 보스를 쓰러뜨리면 넓은 둘레의 요괴 탄이 사라진다":"击倒精英或头目时，大范围内的妖怪弹幕消失","엘리트나 보스를 쓰러뜨리면 화면의 요괴 탄이 모두 사라진다":"击倒精英或头目时，画面内的妖怪弹幕全部消失","열두 거리":"十二段巫祭","출정부터 60초마다 천신강림을 부른다. 레벨 74부터는 24초마다, 벼락 14 → 20":"出征起每 60 秒施展一次天神降临。等级 74 起改为每 24 秒一次，落雷 14 → 20","무거운 칼":"沉重之刀","환도 피해 +{v}%, 요괴를 더 멀리 밀어낸다":"环刀伤害 +{v}%，把妖怪击退得更远","배수진":"背水一战","체력이 절반 아래면 받는 피해 −{v}%":"体力低于一半时，受到的伤害 −{v}%","거북선단":"龟船船队","출정부터 60초마다 만군돌격을 부른다. 레벨 74부터는 24초마다, 거북선 3 → 5척":"出征起每 60 秒施展一次万军突击。等级 74 起改为每 24 秒一次，龟船 3 → 5 艘","오르는 흥":"渐浓之兴","가락이 요괴를 꿰뚫을 때마다 피해 +{v}%(다섯 번까지)":"曲调每贯穿一只妖怪，伤害 +{v}%（最多五次）","재청":"再来一曲","신내림이나 궁극 오의 뒤 {v}초 동안 재사용 대기 −20%":"施展神降或终极奥义后的 {v} 秒内，冷却时间 −20%","만장의 박수":"满堂喝彩","출정부터 60초마다 경국지색을 펼친다. 레벨 74부터는 24초마다, 멈춤 3 → 4.5초":"出征起每 60 秒施展一次倾国之色。等级 74 起改为每 24 秒一次，定身 3 → 4.5 秒","코앞의 셈":"近身算计","바로 앞의 요괴에게 주판 피해 +{v}%":"对近在眼前的妖怪，算盘伤害 +{v}%","값 매기기":"估价","엘리트와 보스에게 주는 피해 +{v}%":"对精英和头目造成的伤害 +{v}%","넉넉한 덤":"慷慨添头","출정부터 60초마다 천하 거상을 펼친다. 레벨 74부터는 24초마다, 절반 세기로 한 번 더":"出征起每 60 秒施展一次天下巨商。等级 74 起改为每 24 秒一次，并以一半威力再来一次","되돌아오는 칼":"回旋之刀","되돌아오는 넓적칼의 피해 +{v}%":"飞回的宽刃刀伤害 +{v}%","결을 보는 눈":"识纹之眼","체력이 30% 아래인 요괴에게 치명타 확률 +{v}%":"对体力低于 30% 的妖怪，暴击率 +{v}%","공평한 저울":"公平之秤","출정부터 60초마다 형평을 단다. 레벨 74부터는 24초마다, 칼자국 5 → 8":"出征起每 60 秒施展一次衡平。等级 74 起改为每 24 秒一次，刀痕 5 → 8","손에 익은 무기 · {n}":"趁手的武器 · {n}","몸에 밴 솜씨":"练熟的本领","비전 · {n}":"秘传 · {n}","앞의 둘을<br>마치면":"练满<br>前两项","지금: {d}":"当前：{d}","다음: {d}":"下一阶：{d}","<p>엽전으로 사는 영구 수련. <b>공통 수련</b>은 누구로 출정하든 힘을 낸다. 수련마다 <b>갑</b>·<b>을</b> 두 길이 있고, 쌓은 단계는 그대로 둔 채 언제든 공짜로 바꿀 수 있다.</p>":"<p>用铜钱购买的永久修炼。<b>共通修炼</b>无论由谁出征都会生效。每项修炼都有<b>甲</b>·<b>乙</b>两条路线，已累积的阶数保持不变，可随时免费切换。</p>","<p><b>개별 수련</b>: 퇴마사마다 다른 세 줄이고, 그 퇴마사로 출정할 때만 힘을 낸다. 손에 익은 무기와 몸에 밴 솜씨를 끝까지 익히면 비전이 열린다. 비전을 배우면 레벨 74 전에도 60초마다 궁극 오의를 쓴다.</p>":"<p><b>个别修炼</b>：每位退魔师各有不同的三项，只有由该退魔师出征时才会生效。把趁手的武器和练熟的本领都练满后，秘传便会开启。学会秘传后，即使未到等级 74，也会每 60 秒施展一次终极奥义。</p>","<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#3a5f9e\">修</span></span><div><p><b>{n}</b> <small>개별 수련 {l}/{m}</small></p><p>{d}</p></div></div>":"<div class=\"strow\"><span class=\"ic\"><span class=\"seal\" style=\"background:#3a5f9e\">修</span></span><div><p><b>{n}</b> <small>个别修炼 {l}/{m}</small></p><p>{d}</p></div></div>","공통 수련":"共通修炼","개별 수련":"个别修炼","누구로 출정하든 힘을 낸다. 갑·을은 언제든 바꾼다.":"无论由谁出征都会生效。甲·乙可随时切换。","고른 퇴마사로 출정할 때만 힘을 낸다.":"只有由所选的退魔师出征时才会生效。"});   // 93_own_training.json
+Object.assign(I18N.zh,{"타격감":"打击感","맞는 순간의 불똥·멈춤·마무리":"命中时的火花、停顿与终结画面","세게":"强","맞는 순간의 느낌은 <b>타격의 세기</b>에 따라 다르다. 치명타에는 화면이 잠깐 멈추고, 막 보스가 쓰러질 때는 흑백 장면이 스친다. 보이기만 하는 것이라 피해와 난이도는 같다. 설정 → 「기본」의 <b>「타격감」</b>에서 약하게 하거나 끈다.":"命中时的感觉随<b>打击的轻重</b>而不同。暴击时画面会短暂停顿，幕头目倒下时会闪过黑白画面。这只是画面表现，伤害和难度都不变。可在设置 → 「常规」的<b>「打击感」</b>中减弱或关闭。"});   // 94_hit_feel.json
 /* ======================= pixel sprite toolkit ======================= */
 const PAL = {
   k: '#1a1418',
@@ -10292,7 +10294,8 @@ function castCall() {
             max: 0.2,
             delay: 0,
             half: 0.8,
-            col: '#efe6d2'
+            col: '#efe6d2',
+            fe: feOn() ? 1 : 0
           });
       }
       break;
@@ -11273,7 +11276,7 @@ const WD = {
           for (const e of G.enemies.slice())
             if (!e.dead && !e.prop && inView(e)) {
               e.slow = 0.6;
-              hurt(e, L5(w, [6, 8, 8, 9, 12]) * P.might, 0, 0, 0, true);
+              feTick(() => hurt(e, L5(w, [6, 8, 8, 9, 12]) * P.might, 0, 0, 0, true));
             }
         }
         return;
@@ -15400,6 +15403,7 @@ function metaSetDefaults(set) {
       fxA: 1,
       vfx: 'on',
       gore: 'on', // v23.4 시체와 핏자국
+      feel: 'full', // v23.18 타격감: full 세게 · soft 약하게 · off 끔
       story: 'on', // v23.13 막 이야기: on 늘 · once 처음 한 번 · off 끔
       refine: 'on',
       apTalk: true // v22.5 견습 말풍선
@@ -15429,6 +15433,7 @@ function normSet() {
   const t = meta.set;
   if (!['on', 'soft', 'off'].includes(t.vfx)) t.vfx = 'on'; // v18.2 분위기 효과
   if (!['off', 'on', 'max'].includes(t.gore)) t.gore = 'on'; // v23.4 시체와 핏자국
+  if (!['full', 'soft', 'off'].includes(t.feel)) t.feel = 'full'; // v23.18 타격감
   if (!['on', 'once', 'off'].includes(t.story)) t.story = 'on'; // v23.13 막 이야기
   if (!['on', 'off'].includes(t.refine)) t.refine = 'on'; // v18.6 그림 다듬기
   if (![1, 0.7, 0.4].includes(t.fxA)) t.fxA = 1;
@@ -15557,7 +15562,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v23.17',
+const GAME_VER = 'v23.18',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
@@ -16391,7 +16396,7 @@ function psHurt(e, v) {
   if (e.mark > G.time) v /= 1.5;
   if (duoOn('sancheon') && G.P.hp >= G.P.maxHp * 0.8) v /= 1.25;
   const n = Math.floor(v) + (rand() < v % 1 ? 1 : 0);
-  if (n > 0) hurt(e, n, 0, 0, 0, true);
+  if (n > 0) feTick(() => hurt(e, n, 0, 0, 0, true));
 }
 /* hurt: 때리기 전에 피해 고치기 */
 function psDmg(e, dmg, noCrit) {
@@ -18776,15 +18781,21 @@ function particle(x, y, c, n = 1, sp = 40, life = 0.4) {
   }
 }
 function aoe(x, y, r, dmg, kb) {
+  const pv = FE.in;
+  FE.in = 'burst'; // v23.18 맞는 소리의 갈래
   for (const e of near(x, y, r, TMP2).slice()) hurt(e, dmg, kb, x, y);
+  FE.in = pv;
 }
 function slash(x, y, a, rng, dmg, half, delay, c) {
-  G.fx.push({t: 'slash', x, y, a, r: rng, life: 0.18 + delay, max: 0.18, delay, half, col: c});
+  G.fx.push({t: 'slash', x, y, a, r: rng, life: 0.18 + delay, max: 0.18, delay, half, col: c, fe: feOn() ? (FE.swing = -FE.swing) : 0});
+  const pv = FE.in;
+  FE.in = 'cut'; // v23.18
   for (const e of near(x, y, rng, TMP2).slice()) {
     let da = Math.atan2(e.y - y, e.x - x) - a;
     da = Math.atan2(Math.sin(da), Math.cos(da));
     if (Math.abs(da) < half + 0.2) hurt(e, dmg, 40, x, y);
   }
+  FE.in = pv;
   snd(320, 0.05, 'triangle', 0.03);
 }
 function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
@@ -18868,13 +18879,15 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
       life: 0.5,
       max: 0.5,
       big: crit || dmg >= 80,
-      crit
+      crit,
+      fe: feOn()
     });
   }
+  feHit(e, crit, kb, fx, fy, noCrit); // v23.18 타격감
   const now = performance.now();
   if (now - lastHit > 45) {
-    lastHit = now;
-    snd(520 + vrand() * 200, 0.03, 'square', 0.015);
+    if (!feSound(crit, noCrit)) snd(520 + vrand() * 200, 0.03, 'square', 0.015);
+    if (!feOn() || FE.in !== 'tick') lastHit = now;
   }
   if (!noCrit && !G._dg && duoOn('yongho') && rand() < 0.08) {
     G._dg = 1;
@@ -18910,6 +18923,7 @@ function kill(e) {
   vfxDebris(e);
   trFall(e); // v23.4
   e.dead = true;
+  feKill(e); // v23.18 엘리트와 중간 보스의 마무리
   if (G.tide && G.tide.src === e) G.tide = null;
   if (G.deumeu) G.deumeu = G.deumeu.filter(d => d.owner !== e);
   if (e.clT > 0) G.P.clingT = 0;
@@ -20331,6 +20345,7 @@ function bossDown(e) {
     setTimeout(() => toast(_t('마을에서 막걸리 한 병을 보내왔다')), 900);
   }
   flash('255,255,255', 0.5);
+  if (feBoss(e)) G.flash = null; // v23.18 마무리 장면이 하얀 번쩍임을 대신한다
   G.dark = 0;
   G.wind = null;
   for (const g of G.gems) g.mag = true;
@@ -20611,7 +20626,7 @@ function update(dt) {
       z.tt = z.tick;
       HSRC = z.src || null;
       for (const e of near(z.x, z.y, z.r, TMP).slice()) {
-        hurt(e, z.dmg, 0, 0, 0, true);
+        feTick(() => hurt(e, z.dmg, 0, 0, 0, true)); // v23.18 저절로 닳는 피해는 몸을 떨지 않게
         if (z.slow) e.slow = 0.45;
         if (z.hold && !e.boss) e.frz = Math.max(e.frz, 0.35);
         if (z.vtx && !e.boss) {
@@ -21061,8 +21076,8 @@ function updEnemies(dt, P) {
         const d = e.dot * 0.4;
         if (e.drain) heal(d * e.drain * 0.15);
         HSRC = e.dotSrc || null;
-        if (e.hotT >= G.time) trHot(() => hurt(e, d, 0, 0, 0, true));
-        else hurt(e, d, 0, 0, 0, true);
+        if (e.hotT >= G.time) trHot(() => feTick(() => hurt(e, d, 0, 0, 0, true)));
+        else feTick(() => hurt(e, d, 0, 0, 0, true));
         HSRC = null;
         if (rand() < 0.5) particle(e.x, e.y - 4, e.drain ? '#ff5a5a' : '#b07fd0', 1, 15);
         if (e.dead) continue;
@@ -21666,7 +21681,8 @@ const PETSK = {
               max: 0.15,
               delay: 0,
               half: 0.7,
-              col: '#ffd08a'
+              col: '#ffd08a',
+              fe: feOn() ? 1 : 0
             });
             snd(400, 0.05, 'triangle', 0.03);
           }
@@ -36309,6 +36325,7 @@ function openSettings(from) {
   $('#setScale').value = s.scale;
   $('#setVfx').value = s.vfx;
   $('#setGore').value = s.gore;
+  $('#setFeel').value = s.feel;
   $('#setStory').value = s.story;
   {
     const r = $('#setRefine');
@@ -36407,6 +36424,11 @@ function bindSettings() {
     s.vfx = ['on', 'soft', 'off'].includes(v) ? v : 'on';
     VFXS.dk.key = '';
     trReset(); // v23.4 끄고 켜는 사이의 피
+    save();
+  };
+  $('#setFeel').onchange = e => {
+    s.feel = ['full', 'soft', 'off'].includes(e.target.value) ? e.target.value : 'full'; // v23.18 타격감
+    feReset();
     save();
   };
   $('#setStory').onchange = e => {
@@ -36783,6 +36805,12 @@ function renderHelp() {
           meta.set.gore === 'off' ? I.fallenOff : I.fallen,
           _t(
             '쓰러진 요괴는 <b>몸이나 물건</b>을 남기고 피를 흘린다. 보이기만 하는 그림이라 밟아도 아무 일이 없다. 보고 싶지 않으면 설정 → 「화면」에서 <b>「시체와 핏자국」</b>을 끈다.'
+          )
+        ) +
+        r(
+          I.elite,
+          _t(
+            '맞는 순간의 느낌은 <b>타격의 세기</b>에 따라 다르다. 치명타에는 화면이 잠깐 멈추고, 막 보스가 쓰러질 때는 흑백 장면이 스친다. 보이기만 하는 것이라 피해와 난이도는 같다. 설정 → 「기본」의 <b>「타격감」</b>에서 약하게 하거나 끈다.'
           )
         ) +
         r(
@@ -37610,6 +37638,7 @@ $('#callBtn').onclick = e => {
 };
 $('#muteBtn').onclick = () => {
   muted = !muted;
+  if (muted && FE.out) FE.out.gain.value = 0; // v23.18 울리던 징 소리도 바로 멎게
   $('#muteBtn').textContent = muted ? _t('소리 끔') : _t('소리');
 };
 $('#rrBtn').onclick = reroll;
@@ -40778,6 +40807,7 @@ function drawFallen(cx, cy) {
   const room = (LOW ? TR_CAP_LOW : TR_CAP) - D.length;
   let n = 0; // 밀려날 차례
   for (const q of D) {
+    if (q.fe && q.fe.on) continue; // v23.18 갈라지는 몸이 사라진 뒤에
     const fade = q.stay ? 1 : Math.min(1, (++n + room) / TR_DIM),
       im = lvImg(q),
       k = lvScale(q.e),
@@ -50112,7 +50142,8 @@ function fxLayer(draw) {
 }
 function drawNum(f, k) {
   b.globalAlpha = clamp(k * 2, 0, 1);
-  b.font = (f.big ? '10px' : '8px') + ' Silkscreen, monospace';
+  const u = f.fe ? (1 - k) * f.max : 1; // v23.18 튀어 올랐다가 제 크기로
+  b.font = (f.big ? 10 : 8) + (u < 0.035 ? 6 : u < 0.075 ? 3 : 0) + (f.fe && f.crit ? 2 : 0) + 'px Silkscreen, monospace';
   b.textAlign = 'center';
   b.fillStyle = '#000';
   b.fillText(f.v, R(f.x) + 1, R(f.y) + 1);
@@ -50131,11 +50162,13 @@ function render() {
   bossWarm(); // v23.2 이 막 보스의 그림을 한 장면에 한 장씩 미리
   mobWarm(); // v23.11 졸개의 그림도
   const P = G.P;
+  feSnap(buf.width > W ? 2 : 1); // v23.18 방금 쓰러진 엘리트와 보스
   let cx = R(P.x - W / 2),
     cy = R(P.y - H / 2);
-  if (G.shake > 0 && meta.set.shake) {
-    cx += R(vrnd(-G.shake, G.shake));
-    cy += R(vrnd(-G.shake, G.shake));
+  const shk = Math.max(G.shake, FE.shake); // v23.18
+  if (shk > 0 && meta.set.shake) {
+    cx += R(vrnd(-shk, shk));
+    cy += R(vrnd(-shk, shk));
   }
   RCX = cx;
   RCY = cy;
@@ -50266,15 +50299,18 @@ function render() {
       b.fillStyle = 'rgba(255,90,60,0.5)';
       b.fillRect(R(e.x - 1), R(e.y - Math.max(e.r * 2, mob ? s.hgt : 0) * esc - 5), 2, 3);
     }
-    drawSpr(
-      s,
-      e.x,
-      e.y + bob + (nel ? 3 + s.foot : 0),
-      flip,
-      e.flash > 0,
-      esc,
-      e.clone ? 0.55 : e.fly && !e.boss && EN[e.kind].t.startsWith('ghost') ? 0.85 : 1
-    );
+    const body = () =>
+      drawSpr(
+        s,
+        e.x,
+        e.y + bob + (nel ? 3 + s.foot : 0),
+        flip,
+        e.flash > 0,
+        esc,
+        e.clone ? 0.55 : e.fly && !e.boss && EN[e.kind].t.startsWith('ghost') ? 0.85 : 1
+      );
+    if (e.fe) feBody(e, body); // v23.18 눌림과 밀려남
+    else body();
     if (e.frz > 0) {
       const tp = e.y - s.hgt * esc - 2;
       b.fillStyle = '#cfefff';
@@ -50294,6 +50330,7 @@ function render() {
     }
   }
   if (row) rings();
+  feHalves(); // v23.18 갈라지는 몸
   drawSpirits();
   for (const m of G.movers) drawShip(m);
   drawBurrow(); // v23.5 금돼지의 굴과 명주실
@@ -50667,6 +50704,10 @@ function render() {
       } else if (f.t === 'num') drawNum(f, k);
       else if (f.t === 'slash') {
         if (f.life > f.max) continue;
+        if (f.fe) {
+          feSlash(f, k); // v23.18
+          continue;
+        }
         b.globalAlpha = clamp(k, 0, 1);
         b.strokeStyle = f.col || '#efe6d2';
         b.lineWidth = 3;
@@ -50809,6 +50850,7 @@ function render() {
   // 테와 선만 어둠과 요괴 위에 그린다(vfx_read). 바닥은 위에서 퇴마사 밑에 이미 그렸다
   drawEZoneRims();
   for (const w of warns) drawWarn(w, 2);
+  feDraw(); // v23.18 불똥 · 파편 · 충격파
   for (const f of G.fx) if (f.t === 'num') drawNum(f, f.max ? f.life / f.max : 1);
   /* v16.2 요괴 탄은 내 효과 위에, 언제나 또렷하게 */
   for (const q of G.ebul) {
@@ -50872,9 +50914,13 @@ function render() {
         : 'rgba(255,120,80,0.10)'; // v23.6 지남철: 당김은 푸르게, 밀어냄은 붉게
     b.fillRect(0, 0, W, H);
   }
+  feInk(cx, cy); // v23.18 흑백 한 장면
   blit();
-  drawEmblems();
-  drawGuideUI();
+  if (!feBusy()) {
+    drawEmblems();
+    drawGuideUI();
+  }
+  feStamp();
   if (joy && joy.active && !modal && meta.set.joy) {
     ctx.save();
     ctx.scale(DPR, DPR);
@@ -50898,7 +50944,9 @@ function blit() {
   if (!buf.width || !buf.height || !cvs.width || !cvs.height) return;
   ctx.imageSmoothingEnabled = false;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.drawImage(buf, 0, 0, buf.width, buf.height, 0, 0, W * S * DPR, H * S * DPR);
+  const v = feView(); // v23.18 마무리에서 당겨 보기
+  if (v) ctx.drawImage(buf, v[0], v[1], v[2], v[3], 0, 0, W * S * DPR, H * S * DPR);
+  else ctx.drawImage(buf, 0, 0, buf.width, buf.height, 0, 0, W * S * DPR, H * S * DPR);
 }
 
 function hud() {
@@ -51088,7 +51136,7 @@ function frame(now) {
   const dt = Math.min(FRAME_MAX, raw / 1000);
   last = now;
   try {
-    stepAcc += dt;
+    stepAcc += dt * feClock(dt); // v23.18 멈춤과 느린 시간은 여기서만. update()의 걸음은 그대로
     for (let k = 0; k < 16 && stepAcc + 1e-9 >= STEP && G && !G.over && !modal; k++) {
       stepAcc -= STEP;
       update(STEP);
@@ -53999,7 +54047,7 @@ function drawBigBoss(e) {
     // 큰 기술을 준비하는 표시. 치맛자락이나 발에 가려지지 않게 그림자보다 조금 넓다
     if (e.act && BSK[e.act].mv === 0 && Math.floor(G.time * 10) % 2)
       foot(s.w * 0.36 * grow + 7, 9, 'rgba(255,60,40,0.42)');
-    bossBody(e, s);
+    feBody(e, () => bossBody(e, s)); // v23.18
   }
   const top = e.y + 5 + s.foot - (e.hop || 0) - s.hgt * grow,
     say = e.sayT > G.time && phaseDef(e);
@@ -55667,5 +55715,592 @@ function drawRibbon(w, pass) {
   }
   const m = pt(N >> 1, 0);
   if (w.src === 'boss' && n0 < N >> 1) emblem('boss', m[0], m[1] - h - 6, 0.9);
+}
+/* v23.18 타격감 (설계 docs/superpowers/specs/2026-12-29-hit-feel-design.md)
+   맞는 순간을 네 단계로: 1 보통 타격 · 2 치명타와 엘리트·보스를 때림 · 3 엘리트·중간 보스가 쓰러짐 · 4 막 보스가 쓰러짐
+   - 엔진이 부르는 곳: hurt → feHit·feSound / kill → feKill / bossDown → feBoss / frame → feClock / render → feSnap·feHalves·feDraw·feInk / blit → feView·feStamp
+   - 그림과 소리와 「화면에 보이는 시간」만 다룬다. 판의 규칙(update)·난수(rand)·G는 건드리지 않는다. 상태는 FE 하나, 요괴마다의 떨림은 e.fe */
+const FE_CALM = typeof matchMedia === 'function' && !!matchMedia('(prefers-reduced-motion: reduce)').matches, // 기기의 「동작 줄이기」
+  FE_GAP = 0.5, // 멈춤과 흔들림은 0.5초에 한 번까지(후반의 치명타가 쉴 새 없어도 싸움이 끊기지 않게)
+  FE_MAX = {spark: 200, chip: 160, wave: 12, half: 5},
+  FE_CUT = -0.62, // 갈라지는 금의 기울기
+  FE_COL = {
+    seonbi: ['#f1f3ff', '#97a6ea', '#454b8c'], // 먹빛
+    uiwon: ['#f4fffb', '#8fe0c4', '#3f8f7c'], // 옥빛 침
+    mudang: ['#fff3c4', '#ff9a4a', '#d8402a'], // 부적의 불씨
+    jangsu: ['#fffbe0', '#ffc65a', '#f0702c'], // 쇳불
+    gisaeng: ['#fff2f6', '#ffa6c4', '#d2527e'], // 꽃잎
+    sangin: ['#fffbd8', '#ffd45a', '#b8862c'], // 엽전
+    baekjeong: ['#ffffff', '#d5dde6', '#8f6a5a'] // 뼛빛
+  },
+  FE_CHIP = ['#5f4632', '#937754', '#c4a878', '#3c2b22'];
+const FE = {spark: [], chip: [], wave: [], half: [], g: null, in: '', swing: 1, out: null, noise: null};
+const feOn = () => meta.set.feel !== 'off',
+  feFull = () => meta.set.feel === 'full',
+  feMove = () => meta.set.shake && !FE_CALM;
+/* 멈춤·느린 시간처럼 판의 흐름을 붙드는 것만 거둔다 */
+function feFree() {
+  FE.stop = FE.slow = FE.shake = FE.bw = FE.zoom = FE.stamp = 0;
+}
+function feReset() {
+  feFree();
+  for (const h of FE.half) h.on = false;
+  FE.spark.length = FE.chip.length = FE.wave.length = FE.half.length = 0;
+  FE.now = FE.real = 0;
+  FE.gate = FE.gate3 = -9;
+  FE.room = 60;
+  FE.bud = 24; // 한 장면에 새로 튀는 불똥
+  FE.dens = 0; // 요즘 얼마나 자주 때리나(소리를 줄이는 데)
+  FE.at = null;
+  FE.in = '';
+  FE.g = G;
+}
+feReset();
+
+/* ───────── 시간: 화면에 흐르는 시간 dt 가운데 판에 줄 몫(0~1) ───────── */
+function feClock(dt) {
+  if (FE.g !== G) feReset();
+  if (!G || modal || G.over) {
+    feFree();
+    return 1;
+  }
+  FE.real += dt;
+  FE.bud = 24;
+  FE.dens *= Math.exp(-dt * 1.5);
+  FE.shake = Math.max(0, FE.shake - dt * 9);
+  FE.bw = Math.max(0, FE.bw - dt);
+  FE.stamp = Math.max(0, FE.stamp - dt);
+  let k = 1;
+  if (FE.stop > 0) {
+    k = clamp(1 - FE.stop / dt, 0, 1);
+    FE.stop = Math.max(0, FE.stop - dt);
+  } else {
+    if (FE.slow > 0) {
+      k = FE.slow > 0.25 ? 0.22 : 1 - 0.78 * (FE.slow / 0.25); // 끝의 0.25초 동안 제 빠르기로
+      FE.slow = Math.max(0, FE.slow - dt);
+    }
+    FE.zoom = Math.max(0, FE.zoom - dt * 1.4);
+  }
+  feStep(dt * k, k ? dt * Math.max(k, 0.55) : 0);
+  return k;
+}
+function feStep(dt, dh) {
+  FE.now += dt;
+  const age = (L, f, d = dt) => {
+    let n = 0;
+    for (const o of L) {
+      o.t += d;
+      if (o.t < o.m) {
+        if (f) f(o);
+        L[n++] = o;
+      }
+    }
+    L.length = n;
+  };
+  const q = Math.exp(-dt * 5);
+  age(FE.spark, o => {
+    o.x += o.vx * dt;
+    o.y += o.vy * dt;
+    o.vx *= q;
+    o.vy = o.vy * q + 120 * dt;
+  });
+  age(FE.chip, o => {
+    o.x += o.vx * dt;
+    o.y += o.vy * dt;
+    o.z += o.vz * dt;
+    o.vz -= 330 * dt;
+    if (o.z < 0) {
+      o.z = 0;
+      o.vz *= -0.42;
+      o.vx *= 0.55;
+      o.vy *= 0.55;
+    }
+  });
+  age(FE.wave, null, dh); // 충격파와 갈라진 몸은 느린 시간에도 너무 오래 머물지 않게
+  for (let i = FE.half.length - 1; i >= 0; i--) {
+    const h = FE.half[i];
+    if ((h.t += dh) > h.m) {
+      h.on = false;
+      FE.half.splice(i, 1);
+    }
+  }
+}
+
+/* ───────── 맞는 순간 ───────── */
+/* 독·화상·출혈·장판처럼 저절로 닳는 피해를 줄 때 감싼다: 숫자와 짧은 번쩍임만 */
+function feTick(f) {
+  const pv = FE.in;
+  FE.in = 'tick';
+  try {
+    f();
+  } finally {
+    FE.in = pv;
+  }
+}
+function feLight(noCrit) {
+  const s = HSRC || CUR_SRC;
+  return noCrit || !!G._dg || (!!s && (s.startsWith('ap:') || s.startsWith('pet:')));
+}
+const feChest = e => e.y - (e.boss ? (bigBoss(e.kind) ? 26 : 14) : e.elite ? 13 : 7);
+function feHit(e, crit, kb, fx, fy, noCrit) {
+  if (!feOn() || FE.in === 'tick') return;
+  if (FE.g !== G) feReset();
+  if (!fx && !fy) (fx = G.P.x), (fy = G.P.y); // 때린 자리를 넘기지 않는 기술은 퇴마사 쪽에서
+  const hard = feFull() && !feLight(noCrit) && (crit || e.boss || e.elite),
+    p = hard ? (crit ? 1 : 0.75) : 0.45,
+    a = Math.atan2(e.y - fy, e.x - fx),
+    was = e.fe;
+  // 연달아 맞는 요괴가 납작한 채로 굳지 않게, 조금 전에 맞았으면 약하게
+  const again = was && FE.now - was.t < 0.12 ? 0.45 : 1;
+  e.fe = {
+    t: FE.now,
+    p: p * again * (e.boss ? 0.4 : e.elite ? 0.7 : 1),
+    a,
+    kb: Math.min(6, 1.5 + kb * 0.05) * again * (e.boss ? 0.25 : e.heavy || e.elite ? 0.5 : 1)
+  };
+  feSparks(e.x - Math.cos(a) * 4, feChest(e), a, hard ? 7 : 3, p);
+  if (!hard || FE.real - FE.gate < FE_GAP) return;
+  FE.gate = FE.real;
+  FE.stop = Math.max(FE.stop, 0.045);
+  if (feMove()) FE.shake = Math.max(FE.shake, 1.3);
+}
+function feSparks(x, y, a, n, p) {
+  const C = FE_COL[G.cid] || FE_COL.jangsu;
+  for (let i = 0; i < n; i++) {
+    if (FE.spark.length >= FE_MAX.spark || FE.bud <= 0) return;
+    if (LOW && vrand() > 0.34) continue;
+    FE.bud--;
+    const d = a + vrnd(-0.8, 0.8),
+      v = vrnd(70, 190) * (0.6 + p * 0.6);
+    FE.spark.push({x, y, vx: Math.cos(d) * v, vy: Math.sin(d) * v - 18, t: 0, m: vrnd(0.12, 0.28), C});
+  }
+}
+function feChips(e, n, v0) {
+  if (LOW) return;
+  for (let i = 0; i < n && FE.chip.length < FE_MAX.chip; i++) {
+    const a = vrand() * TAU,
+      v = vrnd(0.25, 1) * v0;
+    FE.chip.push({
+      x: e.x,
+      y: e.y + vrnd(-2, 3),
+      z: vrnd(4, e.boss ? 34 : 14),
+      vz: vrnd(30, 110),
+      vx: Math.cos(a) * v,
+      vy: Math.sin(a) * v * 0.6,
+      s: vrand() < 0.32 ? 2 : 1,
+      c: i % 5 ? FE_CHIP[i % 4] : '#e0b048',
+      t: 0,
+      m: vrnd(0.6, 1.2)
+    });
+  }
+}
+/* 쓰러진 몸을 다음 장면에 한 번 찍어 두 쪽으로 나눈다. 「시체와 핏자국」을 끄면 나누지 않고 옅어진다. 땅에 남는 몸은 갈라진 몸이 사라진 뒤에 보인다 */
+function feHalve(e, m) {
+  while (FE.half.length >= FE_MAX.half) FE.half.shift().on = false;
+  const h = {e, x: e.x, y: e.y, t: 0, m, on: true, cut: meta.set.gore !== 'off', img: null};
+  FE.half.push(h);
+  for (let i = G.fallen.length - 1; i >= 0; i--) {
+    const q = G.fallen[i];
+    if (q.stay && q.x === e.x && q.y === e.y) {
+      q.fe = h;
+      break;
+    }
+  }
+  return h;
+}
+/* 3단계: 엘리트와 중간 보스. kill()이 되살아남(eliteRevive)을 거른 뒤에 부른다 */
+function feKill(e) {
+  if (!feFull() || e.clone || !(e.elite || (e.boss && e.mid))) return;
+  if (FE.g !== G) feReset();
+  const big = !!e.boss;
+  feHalve(e, big ? 0.9 : 0.7);
+  feChips(e, big ? 26 : 16, big ? 85 : 65);
+  if (FE.wave.length < FE_MAX.wave)
+    FE.wave.push({x: e.x, y: e.y - 3, R: big ? 74 : 54, t: 0, m: 0.38, w: big ? 1.3 : 1});
+  if (FE.real - FE.gate3 < 0.3) return;
+  FE.gate = FE.gate3 = FE.real;
+  FE.stop = Math.max(FE.stop, 0.075);
+  if (feMove()) FE.shake = Math.max(FE.shake, 2.2);
+  feBoom(0);
+}
+/* 4단계: 막 보스의 마무리. bossDown()이 부른다. 하얀 번쩍임을 대신하면 참 */
+function feBoss(e) {
+  if (!feFull() || e.mid) return false;
+  if (FE.g !== G) feReset();
+  const ink = meta.set.flash && !FE_CALM;
+  feHalve(e, 1.1);
+  feChips(e, 40, 95);
+  if (FE.wave.length < FE_MAX.wave) FE.wave.push({x: e.x, y: e.y - 3, R: 100, t: 0, m: 0.5, w: 1.6});
+  FE.at = [e.x, feChest(e)];
+  FE.stop = 0.2;
+  FE.slow = 0.9;
+  FE.stamp = 1.5;
+  FE.bw = ink ? 0.17 : 0;
+  FE.rays = Array.from({length: 46}, (_, i) => [(i / 46) * TAU + vrnd(-0.05, 0.05), vrnd(44, 84), vrnd(0.004, 0.022)]);
+  if (feMove()) {
+    FE.shake = 3.2;
+    FE.zoom = 1;
+  }
+  feBoom(1);
+  return true;
+}
+
+/* ───────── 그리기 ───────── */
+/* 맞은 몸: 뒤로 튕겼다 돌아오고, 눌렸다가 늘어난다. 자리(e.x·e.y)는 그대로라 판정이 바뀌지 않는다 */
+function feBody(e, draw) {
+  const f = e.fe,
+    u = f ? FE.now - f.t : 9;
+  if (!f || u > 0.36 || u < 0 || !feOn() || (!e.boss && !e.elite && --FE.room < 0)) return draw();
+  const k = f.p * Math.exp(-10 * u) * Math.cos(26 * u),
+    m = f.kb * Math.min(1, 0.4 + u * 26) * Math.exp(-11 * u);
+  b.save();
+  b.translate(e.x + Math.cos(f.a) * m, e.y + Math.sin(f.a) * m * 0.7);
+  b.scale(1 + 0.4 * k, 1 - 0.34 * k);
+  b.translate(-e.x, -e.y);
+  draw();
+  b.restore();
+}
+/* 휘두른 자국: 앞이 두껍고 뒤가 가는 초승달. 무기의 색은 그대로 쓴다 */
+function feSlash(f, k) {
+  const q = 1 - clamp(k, 0, 1),
+    head = Math.min(1, q / 0.35),
+    fade = q < 0.35 ? 1 : 1 - (q - 0.35) / 0.65,
+    tail = Math.max(0, (q - 0.25) / 0.75) * 0.8,
+    hf = Math.min(f.half * 1.15, Math.PI),
+    a0 = f.a - hf * f.fe,
+    r = f.r * 0.98,
+    N = 16;
+  for (const [c, th, al] of [
+    ['#7a1f12', 0.32, 0.5],
+    [f.col || '#efe6d2', 0.25, 0.85],
+    ['#fffdf2', 0.12, 1]
+  ]) {
+    b.globalAlpha = fade * al;
+    b.fillStyle = c;
+    b.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const a = a0 + 2 * hf * f.fe * (tail + ((head - tail) * i) / N);
+      b.lineTo(f.x + Math.cos(a) * r, f.y - 3 + Math.sin(a) * r * 0.9);
+    }
+    for (let i = N; i >= 0; i--) {
+      const a = a0 + 2 * hf * f.fe * (tail + ((head - tail) * i) / N),
+        z = r * (1 - th * Math.sin(Math.pow(i / N, 1.5) * Math.PI));
+      b.lineTo(f.x + Math.cos(a) * z, f.y - 3 + Math.sin(a) * z * 0.9);
+    }
+    b.fill();
+  }
+  b.globalAlpha = 1;
+}
+/* 쓰러진 몸 찍기: 판을 그리기 전의 빈 붓(b)에 혼자 그려 떠 온다. 꼬리가 긴 이무기도 통째로 */
+function feSnap(hk) {
+  FE.room = LOW ? 20 : 60; // 한 장면에 떨리는 졸개의 수(떼를 통째로 때려도 느려지지 않게)
+  for (const h of FE.half) {
+    if (h.img) continue;
+    const e = h.e;
+    e.flash = 0; // 맞아서 하얘진 채로 찍히지 않게
+    e.wt = -9;
+    const ox = R(e.x - W / 2),
+      oy = R(e.y - H * 0.7);
+    b.save();
+    b.clearRect(0, 0, W, H);
+    b.translate(-ox, -oy);
+    if (e.boss && bigBoss(e.kind)) {
+      if (e.segs) drawImugi(e);
+      else bossBody(e, bossNow(e));
+    } else {
+      const L2 = !newMob(e.kind) ? ESPR2[e.spr2 || e.kind] : null,
+        s = L2 ? L2[eliteFrame(e)] : ESPR[e.spr] || ESPR[e.kind];
+      drawSpr(
+        s,
+        e.x,
+        e.y + (newElite(e.kind) ? 3 + s.foot : 0),
+        e.left ? e.vx > 0 : e.vx < 0,
+        false,
+        e.sc * entK(e),
+        1
+      );
+    }
+    b.restore();
+    const w = Math.min(W, 240),
+      t = Math.min(R(H * 0.7), 150),
+      d = Math.min(R(H * 0.3), 50),
+      c = document.createElement('canvas');
+    c.width = w * hk;
+    c.height = (t + d) * hk;
+    const x0 = R(W / 2 - w / 2),
+      y0 = R(H * 0.7) - t;
+    c.getContext('2d').drawImage(buf, x0 * hk, y0 * hk, w * hk, (t + d) * hk, 0, 0, w * hk, (t + d) * hk);
+    h.img = c;
+    h.w = w;
+    h.h = t + d;
+    h.ox = ox + x0 - e.x;
+    h.oy = oy + y0 - e.y;
+    h.my = feChest(e) - e.y;
+  }
+}
+/* 요괴들 위, 퇴마사 아래 */
+function feHalves() {
+  for (const h of FE.half) {
+    if (!h.img) continue;
+    const q0 = h.t / h.m,
+      q = 1 - (1 - q0) * (1 - q0);
+    if (!h.cut || !h.t) {
+      b.globalAlpha = 1 - q0;
+      b.drawImage(h.img, h.x + h.ox, h.y + h.oy, h.w, h.h);
+      b.globalAlpha = 1;
+      continue;
+    }
+    const c = Math.cos(FE_CUT) * 260,
+      s = Math.sin(FE_CUT) * 260,
+      far = h.e.boss ? 13 : 7;
+    for (const d of [-1, 1]) {
+      b.save();
+      b.globalAlpha = Math.max(0, 1 - q0 * q0);
+      b.translate(h.x + d * q * far, h.y + d * q * far * 0.9);
+      b.rotate(d * q * 0.2);
+      b.beginPath();
+      b.moveTo(-c, h.my - s);
+      b.lineTo(c, h.my + s);
+      b.lineTo(c, h.my + s + d * 400);
+      b.lineTo(-c, h.my - s + d * 400);
+      b.closePath();
+      b.clip();
+      b.drawImage(h.img, h.ox, h.oy, h.w, h.h);
+      b.restore();
+    }
+  }
+}
+/* 어둠 위, 피해 숫자와 요괴 탄 아래 */
+function feDraw() {
+  if (!FE.spark.length && !FE.chip.length && !FE.wave.length) return;
+  b.save();
+  for (const o of FE.chip) {
+    const k = 1 - o.t / o.m;
+    b.globalAlpha = 0.35 * k;
+    b.fillStyle = '#000';
+    b.fillRect(R(o.x), R(o.y), o.s, 1);
+    b.globalAlpha = Math.min(1, k * 2);
+    b.fillStyle = o.c;
+    b.fillRect(R(o.x), R(o.y - o.z), o.s, o.s);
+  }
+  b.globalAlpha = 1;
+  fxLayer(() => {
+    if (!LOW && meta.set.flash) {
+      b.globalCompositeOperation = 'lighter';
+      for (const o of FE.wave) {
+        const k = 1 - o.t / (o.m * 0.7);
+        if (k <= 0) continue;
+        const r = o.R * 1.1,
+          g = b.createRadialGradient(o.x, o.y, 0, o.x, o.y, r);
+        g.addColorStop(0, `rgba(255,214,140,${0.6 * k})`);
+        g.addColorStop(0.4, `rgba(255,140,60,${0.24 * k})`);
+        g.addColorStop(1, 'rgba(255,90,30,0)');
+        b.fillStyle = g;
+        b.fillRect(o.x - r, o.y - r, r * 2, r * 2);
+      }
+      b.globalCompositeOperation = 'source-over';
+    }
+    for (const o of FE.wave) {
+      const q = o.t / o.m,
+        r = o.R * (1 - Math.pow(1 - q, 3));
+      for (const [c, w] of [
+        ['rgba(60,20,8,0.5)', 6],
+        ['#ffcf86', 3.4],
+        ['#fffbe8', 1.2]
+      ]) {
+        b.globalAlpha = 1 - q;
+        b.strokeStyle = c;
+        b.lineWidth = Math.max(0.4, w * (1 - q) * o.w);
+        b.beginPath();
+        b.ellipse(o.x, o.y, r, r * 0.62, 0, 0, TAU);
+        b.stroke();
+      }
+    }
+    b.globalAlpha = 1;
+    b.lineCap = 'round';
+    // 밝기 셋으로 묶어 한 번에 긋는다
+    for (let n = 0; n < 3; n++) {
+      let C = null;
+      b.beginPath();
+      for (const o of FE.spark) {
+        const k = 1 - o.t / o.m;
+        if ((k > 0.6 ? 0 : k > 0.3 ? 1 : 2) !== n) continue;
+        C = o.C;
+        b.moveTo(o.x, o.y);
+        b.lineTo(o.x - o.vx * 0.035, o.y - o.vy * 0.035);
+      }
+      if (!C) continue;
+      b.strokeStyle = C[n];
+      b.lineWidth = [1.3, 1, 0.75][n];
+      b.stroke();
+    }
+  });
+  b.restore();
+}
+/* 흑백 한 장면: 퇴마사와 쓰러진 보스의 모습만 먹빛으로. 다 그린 판(buf)을 화면에 옮기기 직전에 갈아 그린다 */
+function feInk(cx, cy) {
+  if (!(FE.bw > 0) || !FE.at) return;
+  const h = FE.half.find(q => q.e.boss && !q.e.mid),
+    light = FE.bw < 0.085,
+    ink = light ? '#0b080c' : '#f4ecd9',
+    x = FE.at[0] - cx,
+    y = FE.at[1] - cy;
+  b.save();
+  b.clearRect(0, 0, W, H);
+  b.save();
+  b.translate(-cx, -cy);
+  drawHero();
+  if (h && h.img) b.drawImage(h.img, h.x + h.ox, h.y + h.oy, h.w, h.h);
+  b.restore();
+  b.globalAlpha = 1;
+  b.globalCompositeOperation = 'source-in';
+  b.fillStyle = ink;
+  b.fillRect(0, 0, W, H);
+  b.globalCompositeOperation = 'source-over';
+  b.beginPath();
+  for (const [a, r, w] of FE.rays) {
+    b.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+    b.lineTo(x + Math.cos(a - w) * 900, y + Math.sin(a - w) * 900);
+    b.lineTo(x + Math.cos(a + w) * 900, y + Math.sin(a + w) * 900);
+  }
+  b.fill();
+  b.globalCompositeOperation = 'destination-over';
+  b.fillStyle = light ? '#f4ecd9' : '#0b080c';
+  b.fillRect(0, 0, W, H);
+  b.globalCompositeOperation = 'source-over';
+  b.translate(x, y);
+  b.rotate(FE_CUT);
+  b.fillStyle = '#d8301f';
+  b.beginPath();
+  b.moveTo(-150, 0);
+  b.lineTo(0, -2.6);
+  b.lineTo(150, 0);
+  b.lineTo(0, 2.6);
+  b.fill();
+  b.restore();
+}
+/* 화면에 옮길 때 당겨 볼 자리 [x, y, 너비, 높이](buf 픽셀). 당기지 않으면 null */
+function feView() {
+  if (!(FE.zoom > 0) || !FE.at) return null;
+  const z = 1 + 0.24 * FE.zoom * FE.zoom * (3 - 2 * FE.zoom),
+    bw = buf.width,
+    bh = buf.height,
+    u = clamp((FE.at[0] - RCX) / W, 0, 1),
+    v = clamp((FE.at[1] - RCY) / H, 0, 1);
+  return [u * bw * (1 - 1 / z), v * bh * (1 - 1 / z), bw / z, bh / z];
+}
+const feBusy = () => FE.bw > 0 || FE.zoom > 0.02; // 화면 글자(무기의 글자·말풍선)를 잠깐 거둔다
+function feStamp() {
+  if (!(FE.stamp > 0)) return;
+  const dw = W * S * DPR,
+    dh = H * S * DPR,
+    q = 1.5 - FE.stamp,
+    k = q < 0.12 ? 2 - q / 0.12 : 1,
+    s = Math.min(dw, dh) * 0.17;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = Math.min(1, FE.stamp / 0.35) * Math.min(1, q / 0.06);
+  ctx.translate(Math.max(s * 0.6, dw * 0.2), dh * 0.36);
+  ctx.rotate(-0.07);
+  ctx.scale(k, k);
+  ctx.fillStyle = '#c8322a';
+  ctx.fillRect(-s * 0.36, -s * 0.66, s * 0.72, s * 1.32);
+  ctx.strokeStyle = '#f6e9d2';
+  ctx.lineWidth = s * 0.025;
+  ctx.strokeRect(-s * 0.3, -s * 0.6, s * 0.6, s * 1.2);
+  ctx.fillStyle = '#f6e9d2';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `${s * 0.5}px "Song Myung", "Noto Serif KR", serif`;
+  ctx.fillText('鎭', 0, -s * 0.28);
+  ctx.fillText('魂', 0, s * 0.29);
+  ctx.restore();
+}
+
+/* ───────── 소리: 베기 · 꽂힘 · 터짐, 센 타격은 쿵 소리를 겹친다 ───────── */
+function feBus() {
+  if (!AC || muted || !meta.set.vol) return false;
+  if (!FE.out || FE.out.context !== AC) {
+    const c = AC.createDynamicsCompressor();
+    FE.out = AC.createGain();
+    FE.out.connect(c);
+    c.connect(AC.destination);
+    const n = AC.createBuffer(1, AC.sampleRate, AC.sampleRate),
+      d = n.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = vrand() * 2 - 1;
+    FE.noise = n;
+  }
+  FE.out.gain.value = (0.2 * meta.set.vol) / 70;
+  return true;
+}
+function feTone(f0, f1, d, type, v) {
+  const t = AC.currentTime,
+    o = AC.createOscillator(),
+    g = AC.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d);
+  g.gain.setValueAtTime(v, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(FE.out);
+  o.start(t);
+  o.stop(t + d + 0.02);
+}
+function feHiss(f0, f1, q, d, v, type = 'bandpass') {
+  const t = AC.currentTime,
+    s = AC.createBufferSource(),
+    f = AC.createBiquadFilter(),
+    g = AC.createGain();
+  s.buffer = FE.noise;
+  f.type = type;
+  f.Q.value = q;
+  f.frequency.setValueAtTime(f0, t);
+  f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + d);
+  g.gain.setValueAtTime(v, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  s.connect(f).connect(g).connect(FE.out);
+  s.start(t, vrand() * 0.5, d + 0.03);
+}
+/* 참이면 예전 소리를 내지 않는다. 저절로 닳는 피해는 소리 없이 */
+function feSound(crit, noCrit) {
+  if (!feOn()) return false;
+  if (FE.in === 'tick') return true;
+  try {
+    if (!feBus()) return true;
+    FE.dens++;
+    const hard = feFull() && crit && !feLight(noCrit),
+      v = (hard ? 0.85 : 0.72) / (1 + FE.dens / 22), // 쉴 새 없이 때리면 한 번 한 번은 작게
+      k = vrnd(0.86, 1.16);
+    if (FE.in === 'cut') {
+      feHiss(2600 * k, 900 * k, 0.9, 0.08, 0.5 * v);
+      feTone(210 * k, 70, 0.09, 'triangle', 0.5 * v);
+      if (hard) feTone(2350 * k, 2280 * k, 0.24, 'sine', 0.07); // 쇳소리
+    } else if (FE.in === 'burst') {
+      feHiss(900 * k, 160, 0.6, 0.14, 0.55 * v, 'lowpass');
+      feTone(140 * k, 45, 0.14, 'triangle', 0.55 * v);
+    } else {
+      feHiss(1700 * k, 1200 * k, 1.4, 0.045, 0.5 * v);
+      feTone(260 * k, 90, 0.07, 'triangle', 0.5 * v);
+    }
+    if (hard) feTone(92, 38, 0.24, 'sine', 0.8 * v);
+  } catch (_) {}
+  return true;
+}
+function feBoom(boss) {
+  try {
+    if (!feBus()) return;
+    feHiss(3000, 700, 0.6, 0.12, boss ? 0.8 : 0.5);
+    feTone(150, 34, boss ? 0.55 : 0.32, 'sine', boss ? 1 : 0.75);
+    if (!boss) return;
+    feHiss(900, 90, 0.4, 1.1, 0.35, 'lowpass');
+    for (const [f, v] of [
+      [118, 0.32],
+      [177, 0.17],
+      [241, 0.12],
+      [318, 0.07],
+      [467, 0.05]
+    ])
+      feTone(f, f * 0.985, 2.4, 'sine', v); // 징
+  } catch (_) {}
 }
 </script>

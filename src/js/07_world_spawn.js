@@ -100,15 +100,21 @@ function particle(x, y, c, n = 1, sp = 40, life = 0.4) {
   }
 }
 function aoe(x, y, r, dmg, kb) {
+  const pv = FE.in;
+  FE.in = 'burst'; // v23.18 맞는 소리의 갈래
   for (const e of near(x, y, r, TMP2).slice()) hurt(e, dmg, kb, x, y);
+  FE.in = pv;
 }
 function slash(x, y, a, rng, dmg, half, delay, c) {
-  G.fx.push({t: 'slash', x, y, a, r: rng, life: 0.18 + delay, max: 0.18, delay, half, col: c});
+  G.fx.push({t: 'slash', x, y, a, r: rng, life: 0.18 + delay, max: 0.18, delay, half, col: c, fe: feOn() ? (FE.swing = -FE.swing) : 0});
+  const pv = FE.in;
+  FE.in = 'cut'; // v23.18
   for (const e of near(x, y, rng, TMP2).slice()) {
     let da = Math.atan2(e.y - y, e.x - x) - a;
     da = Math.atan2(Math.sin(da), Math.cos(da));
     if (Math.abs(da) < half + 0.2) hurt(e, dmg, 40, x, y);
   }
+  FE.in = pv;
   snd(320, 0.05, 'triangle', 0.03);
 }
 function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
@@ -192,13 +198,15 @@ function hurt(e, dmg, kb = 0, fx = 0, fy = 0, noCrit) {
       life: 0.5,
       max: 0.5,
       big: crit || dmg >= 80,
-      crit
+      crit,
+      fe: feOn()
     });
   }
+  feHit(e, crit, kb, fx, fy, noCrit); // v23.18 타격감
   const now = performance.now();
   if (now - lastHit > 45) {
-    lastHit = now;
-    snd(520 + vrand() * 200, 0.03, 'square', 0.015);
+    if (!feSound(crit, noCrit)) snd(520 + vrand() * 200, 0.03, 'square', 0.015);
+    if (!feOn() || FE.in !== 'tick') lastHit = now;
   }
   if (!noCrit && !G._dg && duoOn('yongho') && rand() < 0.08) {
     G._dg = 1;
@@ -234,6 +242,7 @@ function kill(e) {
   vfxDebris(e);
   trFall(e); // v23.4
   e.dead = true;
+  feKill(e); // v23.18 엘리트와 중간 보스의 마무리
   if (G.tide && G.tide.src === e) G.tide = null;
   if (G.deumeu) G.deumeu = G.deumeu.filter(d => d.owner !== e);
   if (e.clT > 0) G.P.clingT = 0;
@@ -1655,6 +1664,7 @@ function bossDown(e) {
     setTimeout(() => toast(_t('마을에서 막걸리 한 병을 보내왔다')), 900);
   }
   flash('255,255,255', 0.5);
+  if (feBoss(e)) G.flash = null; // v23.18 마무리 장면이 하얀 번쩍임을 대신한다
   G.dark = 0;
   G.wind = null;
   for (const g of G.gems) g.mag = true;
@@ -1935,7 +1945,7 @@ function update(dt) {
       z.tt = z.tick;
       HSRC = z.src || null;
       for (const e of near(z.x, z.y, z.r, TMP).slice()) {
-        hurt(e, z.dmg, 0, 0, 0, true);
+        feTick(() => hurt(e, z.dmg, 0, 0, 0, true)); // v23.18 저절로 닳는 피해는 몸을 떨지 않게
         if (z.slow) e.slow = 0.45;
         if (z.hold && !e.boss) e.frz = Math.max(e.frz, 0.35);
         if (z.vtx && !e.boss) {
@@ -2385,8 +2395,8 @@ function updEnemies(dt, P) {
         const d = e.dot * 0.4;
         if (e.drain) heal(d * e.drain * 0.15);
         HSRC = e.dotSrc || null;
-        if (e.hotT >= G.time) trHot(() => hurt(e, d, 0, 0, 0, true));
-        else hurt(e, d, 0, 0, 0, true);
+        if (e.hotT >= G.time) trHot(() => feTick(() => hurt(e, d, 0, 0, 0, true)));
+        else feTick(() => hurt(e, d, 0, 0, 0, true));
         HSRC = null;
         if (rand() < 0.5) particle(e.x, e.y - 4, e.drain ? '#ff5a5a' : '#b07fd0', 1, 15);
         if (e.dead) continue;
@@ -2990,7 +3000,8 @@ const PETSK = {
               max: 0.15,
               delay: 0,
               half: 0.7,
-              col: '#ffd08a'
+              col: '#ffd08a',
+              fe: feOn() ? 1 : 0
             });
             snd(400, 0.05, 'triangle', 0.03);
           }
