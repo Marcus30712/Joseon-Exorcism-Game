@@ -25,12 +25,12 @@ START = r"""()=>{window.requestAnimationFrame=()=>0;window.__pn=window.__pn||per
 # 1. 창: [넘친 것, 칸 밖의 그림, 그림 수]
 WIN = r"""async(w)=>{__go();if(w==='pick')openPet();else if(w==='hub'){meta.stats.dkIn=3;meta.hub.aff={jumo:3,jeonwoochi:1,daejang:5};meta.hub.mak=4;openHub('title');}else{pickPet('bear');G.pet.lv=8;refreshSlots();openPause();openStatus();}
  const R={pick:'#petpick',hub:'#hub',stat:'#status'}[w],root=document.querySelector(R),box=e=>e.getBoundingClientRect(),bad=[],vis=e=>{const r=box(e);return r.width>0&&r.height>0;};await new Promise(r=>setTimeout(r,350));
- for(const e of root.querySelectorAll('*'))if(vis(e)&&!e.closest('.duo')&&(box(e).right>innerWidth+1||box(e).left<-1))bad.push('넘침 '+e.tagName+'.'+e.className);
+ for(const e of root.querySelectorAll('*'))if(vis(e)&&!e.closest('.npcpic')&&(box(e).right>innerWidth+1||box(e).left<-1))bad.push('넘침 '+e.tagName+'.'+e.className);
  const S={pick:['.grow','.adv .top'],hub:['.npc .pic'],stat:['.strow .ic']}[w];let n=0;
- for(const q of S)for(const c of root.querySelectorAll(q)){const f=box(c);for(const i of c.querySelectorAll(w==='hub'?'.duo':'img')){const r=box(i);n++;if(r.width<10||r.left<f.left-1||r.right>f.right+1||r.top<f.top-1||r.bottom>f.bottom+1)bad.push('칸 밖 '+q+' '+[r.left-f.left,r.right-f.right,r.top-f.top,r.bottom-f.bottom].map(Math.round));if(w!=='hub'&&Math.abs(i.naturalWidth/i.naturalHeight-r.width/r.height)>.03&&getComputedStyle(i).objectFit!=='contain'&&!i.closest('.top'))bad.push('비뚤어짐 '+q);}}
+ for(const q of S)for(const c of root.querySelectorAll(q)){const f=box(c);for(const i of c.querySelectorAll(w==='hub'?'.npcpic':'img')){const r=box(i);n++;if(r.width<10||r.left<f.left-1||r.right>f.right+1||r.top<f.top-1||r.bottom>f.bottom+1)bad.push('칸 밖 '+q+' '+[r.left-f.left,r.right-f.right,r.top-f.top,r.bottom-f.bottom].map(Math.round));if(w!=='hub'&&Math.abs(i.naturalWidth/i.naturalHeight-r.width/r.height)>.03&&getComputedStyle(i).objectFit!=='contain'&&!i.closest('.top'))bad.push('비뚤어짐 '+q);}}
  for(const c of root.querySelectorAll('.npc .cm,.adv,.grow span'))if(c.scrollWidth>c.clientWidth+1)bad.push('글이 칸 밖 '+c.className);
  return [bad.slice(0,6),n,document.documentElement.scrollWidth<=innerWidth+1];}"""
-MOVE = r"""async()=>{const i=document.querySelector('.duo img'),L=[];for(let k=0;k<14;k++){L.push(Math.round(new DOMMatrix(getComputedStyle(i).transform).e));await new Promise(r=>setTimeout(r,110));}return [...new Set(L)];}"""
+MOVE = r"""async()=>{const i=document.querySelector('.npcpic img'),L=[];for(let k=0;k<14;k++){L.push(Math.round(new DOMMatrix(getComputedStyle(i).transform).e));await new Promise(r=>setTimeout(r,110));}return [...new Set(L)];}"""
 # 2. 땅 위에서: [이름, 보이는 칸, 칠한 칸, 둘레]
 SEE = r"""(st)=>{const P=__go(st),w=buf.width,k=w/W,z=Math.round(k),lum=(D,i)=>.2126*D[i*4]+.7152*D[i*4+1]+.0722*D[i*4+2],grab=()=>b.getImageData(0,0,buf.width,buf.height).data,res=[];
  const off=(A,B,i,m=12)=>Math.abs(A[i*4]-B[i*4])+Math.abs(A[i*4+1]-B[i*4+1])+Math.abs(A[i*4+2]-B[i*4+2])>m;

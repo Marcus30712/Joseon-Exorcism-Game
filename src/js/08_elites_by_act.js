@@ -1304,7 +1304,7 @@ function eliteRage(e, dt, P) {
     e.rage = true;
     e.rT = 1.2; // 성난 뒤 첫 행동까지 틈
     particle(e.x, e.y - 8, '#ff4a3a', 14, 70, 0.5);
-    toast(_t('{n}이(가) 성났다', {n: EN[e.kind].n}), 'red');
+    toast(_t('{n:이} 성났다', {n: EN[e.kind].n}), 'red');
     return;
   }
   e.rT -= dt;

@@ -490,10 +490,25 @@ function wIconHTML(w) {
   const d = WD[w.id];
   return d && d.lvName ? `<img src="${wIcon(w)}" alt="">` : iconHTML(w.id);
 }
+/* v23.20 글자 아이콘의 글자 색. 바탕이 밝으면 한지색 글자가 묻힌다(무당 「길닦음」·「진오귀굿」은 바탕도 한지색이라 빈 네모로 보였다) →
+   밝기 대비가 3에 못 미치는 바탕에는 먹색. inkOf(바탕) = 먹색 또는 빈 글 · bgInk(바탕) = style의 「background:」 뒤에 그대로 넣는 글 */
+const INK_OF = new Map();
+function inkOf(bg) {
+  if (!INK_OF.has(bg)) {
+    const lum = h =>
+      [0.2126, 0.7152, 0.0722].reduce((a, w, i) => {
+        const v = parseInt(h.slice(1 + i * 2, 3 + i * 2), 16) / 255;
+        return a + w * (v > 0.03928 ? ((v + 0.055) / 1.055) ** 2.4 : v / 12.92);
+      }, 0.05);
+    INK_OF.set(bg, lum(PAL.w) / lum(bg) < 3 ? PAL.k : '');
+  }
+  return INK_OF.get(bg);
+}
+const bgInk = bg => bg + (inkOf(bg) && ';color:' + inkOf(bg));
 function iconHTML(id) {
   const d = WD[id];
-  if (d && d.type === 'c') return `<span class="seal" style="background:${d.col}">${d.g}</span>`;
-  if (BLESS[id]) return `<span class="seal" style="background:${BLESS[id].col}">${BLESS[id].g}</span>`;
+  if (d && d.type === 'c') return `<span class="seal" style="background:${bgInk(d.col)}">${d.g}</span>`;
+  if (BLESS[id]) return `<span class="seal" style="background:${bgInk(BLESS[id].col)}">${BLESS[id].g}</span>`;
   return `<img src="${ICON[id]}" alt="">`;
 }
 /* v17.4 진화 짝 강조: 무기 카드는 짝 보패를 가졌는지, 보패 카드는 그 보패와 짝인 무기를 가졌는지 보여 준다.
@@ -703,6 +718,7 @@ function show(id) {
   for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id;
   $('#overlay').hidden = !id;
   if (tapOn && modal !== id) turnAt = performance.now();
+  if (id && modal !== id) $('#overlay').scrollTop = 0; // v23.20 창은 모두 한 틀 안에서 바뀐다 → 앞 창을 내린 자리가 새 창에 남지 않게(같은 창을 다시 그릴 때는 그대로)
   modal = id;
   {
     const hb = $('#hudbtns');
@@ -882,7 +898,7 @@ function openAdv() {
   if (P.tier === 0) {
     $('#advTitle').textContent = _t('전직의 갈림길');
     $('#advLede').textContent = _t(
-      '한 길을 고르면 되돌릴 수 없다. 레벨 20·30·40·50에 같은 길의 다음 직업으로 오르며, 단계마다 새 기술과 새 차림을 얻는다.'
+      '한 길을 고르면 되돌릴 수 없다. 레벨 20·30·40·50·60에 같은 길의 다음 직업으로 오르며, 단계마다 새 기술과 새 차림을 얻는다.'
     );
     C.branches.forEach((br, i) => {
       const t = br.tiers[0],
@@ -916,7 +932,7 @@ function openAdv() {
     const br = C.branches[P.branch],
       t = br.tiers[P.tier],
       sk = WD[t.skill];
-    $('#advTitle').textContent = _t('{name}에서 {name2}(으)로', {name: br.tiers[P.tier - 1].name, name2: t.name});
+    $('#advTitle').textContent = _t('{name}에서 {name2:으로}', {name: br.tiers[P.tier - 1].name, name2: t.name});
     $('#advLede').textContent = _t('새 직업과 기술, 새 차림이 주어진다. 함께 받을 수련 하나를 고르면 전직이 끝난다.');
     const card = document.createElement('div');
     card.className = 'adv advinfo';
@@ -946,7 +962,7 @@ function openAdv() {
       bb.className = 'card advpick';
       bb.id = 'adv' + i;
       bb.innerHTML = _t(
-        '<span class="ic"><span class="seal" style="background:#2f6b5a">修</span></span><div class="cm"><span class="badge cls">함께 받을 수련</span><b>{n}</b><p>고르면 {name}(으)로 전직한다.</p></div><kbd>{p}</kbd>',
+        '<span class="ic"><span class="seal" style="background:#2f6b5a">修</span></span><div class="cm"><span class="badge cls">함께 받을 수련</span><b>{n}</b><p>고르면 {name:으로} 전직한다.</p></div><kbd>{p}</kbd>',
         {n: bn.n, name: t.name, p: i + 1}
       );
       bb.onclick = () => grantTier(P.branch, bn);
@@ -969,6 +985,7 @@ function openBless(title) {
   const box = $('#blessCards');
   box.innerHTML = '';
   blessPick = [];
+  $('#overlay').scrollTop = 0; // v23.20 길의 축복과 막의 축복이 이어질 때도 맨 위부터
   $('#blessTitle').textContent = title || _t('신령께 비나이다');
   const ids = Object.keys(BLESS)
     .filter(id => (G.bless[id] || 0) < 3)
@@ -1056,7 +1073,7 @@ function openPet() {
         return `<span><img src="${big(s, 2)}" alt="" style="width:${s.width * 2}px"><small>Lv ${l}</small></span>`;
       })
       .join('');
-    bt.innerHTML = `<span class="badge" style="background:${p.col}">${p.kind}</span><div class="top"><img src="${big(PSPR[id].n, 5)}" alt=""><b>${p.n}</b></div><p>${p.d}</p><div class="grow">${grow}<em>${_t('펫 레벨 4 · 6 · 8에 모습이 자란다')}</em></div>${row('a', _t('일반 공격'))}${row('h', _t('홀딩 기술'))}${row('u', _t('궁극기'))}`;
+    bt.innerHTML = `<span class="badge" style="background:${bgInk(p.col)}">${p.kind}</span><div class="top"><img src="${big(PSPR[id].n, 5)}" alt=""><b>${p.n}</b></div><p>${p.d}</p><div class="grow">${grow}<em>${_t('펫 레벨 4 · 6 · 8에 모습이 자란다')}</em></div>${row('a', _t('일반 공격'))}${row('h', _t('홀딩 기술'))}${row('u', _t('궁극기'))}`;
     const f = () => pickPet(id);
     bt.onclick = f;
     petPick.push(f);
@@ -1714,7 +1731,7 @@ function buildHTML() {
       .map(w => {
         const d = WD[w.id];
         return d.type === 'c'
-          ? `<div class="slot cls${w.awk ? ' awk' : ''}" title="${w.awk ? AWK[w.awk].n + _t('의 ') : ''}${d.name}"><span class="si" style="background:${d.col}">${d.g}</span><b>${w.lv}${w.mas ? '·' + w.mas : ''}${w.lb ? '+' + w.lb : ''}</b></div>`
+          ? `<div class="slot cls${w.awk ? ' awk' : ''}" title="${w.awk ? AWK[w.awk].n + _t('의 ') : ''}${d.name}"><span class="si" style="background:${bgInk(d.col)}">${d.g}</span><b>${w.lv}${w.mas ? '·' + w.mas : ''}${w.lb ? '+' + w.lb : ''}</b></div>`
           : `<div class="slot ${d.fuse ? 'fuse' : w.evo ? 'evo' : ''}" title="${wName(w)}${w.tm ? _t(' · 담금질 ') + TEMPER[w.tm].n : ''}${(w.seals || []).length ? _t(' · 인장 ') + w.seals.map(k => SEALS[k].g).join('') : ''}"><img src="${wIcon(w)}" alt="${wName(w)}">${(w.seals || []).length ? `<i class="sl">${'•'.repeat(w.seals.length)}</i>` : ''}${w.tm ? `<i class="tm">${TEMPER[w.tm].g}</i>` : ''}<b>${d.fuse ? '合' + (w.ev2 || '') : w.evo ? '★' + (w.ev2 || '') : w.lv}${w.lb ? '+' + w.lb : ''}</b></div>`;
       })
       .join('') +
@@ -1736,7 +1753,7 @@ function buildHTML() {
     Object.keys(G.bless)
       .map(
         id =>
-          `<div class="slot god" title="${BLESS[id].n}"><span class="si" style="background:${BLESS[id].col}">${BLESS[id].g}</span><b>${G.bless[id]}</b></div>`
+          `<div class="slot god" title="${BLESS[id].n}"><span class="si" style="background:${bgInk(BLESS[id].col)}">${BLESS[id].g}</span><b>${G.bless[id]}</b></div>`
       )
       .join('')
   );
@@ -2304,7 +2321,7 @@ function openHelp(from) {
 }
 const lockText = k => {
   const t = TASKS.find(t => t.rw.unlock === k);
-  return t ? _t('과업 「{n}」({d})로 해금', {n: t.n, d: t.d}) : '';
+  return t ? _t('해금하는 과업 「{n}」: {d}', {n: t.n, d: t.d}) : '';
 };
 const hcard = (h, body) => `<div class="hcard"><h3>${h}</h3>${body}</div>`;
 /* 도움말 그림(v17.3): 게임이 쓰는 도트를 정수 배율로 키워 그림으로 쓴다. 장판·경고·성황당은 실제 그리기 함수로 작은 장면을 그려 잘라 낸다 */
@@ -2674,7 +2691,7 @@ function renderHelp() {
         r(
           I.book,
           _t(
-            '<b>진혼록</b>의 과업을 이루면 퇴마사·무기·점괘 패가 해금되고 엽전과 산통 같은 보상이 붙는다. 처음에는 <b>선비</b>만 출정할 수 있고, 의원·장수·기생·무당은 과업으로 하나씩 열린다.'
+            '<b>진혼록</b>의 과업을 이루면 퇴마사·무기·점괘 패가 해금되고 엽전과 산통 같은 보상이 붙는다. 처음에는 <b>선비</b>만 출정할 수 있고, 의원·무당·장수·기생·상인·백정은 과업으로 하나씩 열린다.'
           )
         ) +
         r(
@@ -2702,7 +2719,7 @@ function renderHelp() {
         ) +
         r(I.boss, _t('「홀림」에 걸리면 보스 쪽으로 끌려간다. 반대 방향으로 계속 걸으면 버틸 수 있다.')) +
         r(I.deungpae, _t('장수의 등패는 요괴 탄을 막는다. 탄막이 많은 뒤쪽 막에서 특히 쓸모 있다.')) +
-        r(I.mudang, _t('무당은 레벨업 선택지가 4개라 원하는 조합을 맞추기 쉽다. 처음이라면 무당이나 장수가 편하다.'))
+        r(I.mudang, _t('무당은 레벨업 선택지가 4개라 원하는 조합을 맞추기 쉽다. 선비 다음으로는 무당이나 장수가 편하다.'))
     );
   }
   if (helpTab === 'class') {
@@ -2860,7 +2877,7 @@ function renderHelp() {
     h += hcard(
       _t('합공 (무기 합체)'),
       _t(
-        '<p>짝이 맞는 두 무기를 <b>모두 진화</b>시킨 채 보물 상자를 열면 두 무기가 하나로 합쳐진다. 무기 칸이 하나 비고, 두 무기의 공격은 피해 +20%(약방울은 +20% 없음)로 그대로 나가며, 합공 무기만의 기술이 더해진다. 인장 칸은 3개.</p>'
+        '<p>짝이 맞는 두 무기를 <b>모두 진화</b>시킨 채 보물 상자를 열면 두 무기가 하나로 합쳐진다. 무기 칸이 하나 비고, 두 무기의 공격은 피해 +20%(약방울은 +20% 없음)로 그대로 나가며, 합공 무기만의 기술이 더해진다. 인장 칸은 4개.</p>'
       ) +
         FUSE.map(
           f =>
@@ -2923,7 +2940,7 @@ function renderHelp() {
         Object.keys(CALL)
           .map(
             k =>
-              `<div class="hrow"><span class="ic"><span class="seal" style="width:32px;height:32px;font-size:16px;background:${k === 'none' ? '#4a3a30' : BLESS[k].col}">${CALL[k].g}</span></span><div><p><b>${CALL[k].n}</b>${k === 'none' ? _t(' (축복이 없을 때)') : ' · ' + BLESS[k].n} — ${CALL[k].d}</p></div></div>`
+              `<div class="hrow"><span class="ic"><span class="seal" style="width:32px;height:32px;font-size:16px;background:${bgInk(k === 'none' ? '#4a3a30' : BLESS[k].col)}">${CALL[k].g}</span></span><div><p><b>${CALL[k].n}</b>${k === 'none' ? _t(' (축복이 없을 때)') : ' · ' + BLESS[k].n} — ${CALL[k].d}</p></div></div>`
           )
           .join('')
     );
@@ -2987,7 +3004,7 @@ function renderHelp() {
     h += hcard(
       _t('막 의뢰'),
       _t(
-        '<p>막마다 마을에서 의뢰 하나가 들어온다. 오른쪽 위 정보창에 진행이 보이고, 끝내면 곧바로 엽전과 <b>막걸리 한 병</b>을 받는다. 막걸리는 퇴마사 본부 식구에게 건네는 선물이다. 제5막·제10막 보스를 쓰러뜨려도 한 병씩 보내온다.</p><p>{p}</p>',
+        '<p>막마다 마을에서 의뢰 하나가 들어온다. 오른쪽 위 정보창에 진행이 보이고, 끝내면 곧바로 엽전과 <b>막걸리 한 병</b>을 받는다. 막걸리는 퇴마사 본부 식구에게 건네는 선물이다. 제5막·제10막·제15막 보스를 쓰러뜨려도 한 병씩 보내온다.</p><p>{p}</p>',
         {
           p: Object.values(QUESTS)
             .map(q => q.n)

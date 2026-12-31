@@ -44,14 +44,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .slot{position:relative;width:24px;height:24px;background:rgba(10,8,14,.7);border:1px solid var(--line);display:grid;place-items:center}
 .slot img{width:16px;height:16px;image-rendering:pixelated}
 .slot.pet img{width:20px;height:20px;object-fit:contain}
-.slot b{position:absolute;right:1px;bottom:-1px;font:8px var(--f-pix);color:var(--gold)}
+.slot b{position:absolute;right:1px;bottom:-1px;font:8px var(--f-pix);color:var(--gold);text-shadow:1px 0 #0a080c,-1px 0 #0a080c,0 1px #0a080c,0 -1px #0a080c} /* v23.20 금색 바탕의 기술에서도 레벨이 읽히게 */
 .slot.evo{border-color:var(--gold)}
 .slot.cls{border-color:var(--red)}
 .slot.god{border-color:var(--jade)}
 .slot .si{font:13px var(--f-disp);width:18px;height:18px;line-height:18px;text-align:center;color:var(--hanji);border-radius:2px}
 .center{text-align:center}
 #clock{font:18px var(--f-pix);letter-spacing:1px;text-shadow:0 1px 0 #000}
-#stageName{font:13px var(--f-disp);color:var(--dim)}
+#stageName{font:13px var(--f-disp);color:var(--dim);word-break:keep-all;overflow-wrap:anywhere} /* v23.20 「백두산 골/짜기」처럼 낱말 가운데에서 끊기지 않게 */
 #stats{text-align:right;font:11px/1.5 var(--f-pix);color:var(--hanji);text-shadow:0 1px 0 #000}
 #stats .c{color:var(--gold)}
 #bossbar{align-self:center;width:min(420px,80%);text-align:center}
@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #toast div.red{color:#ff8a75}
 #toast div.ult{font-size:clamp(28px,7vw,52px);color:#ff6a50;animation-duration:2.6s}
 #toast div.ult small{display:block;font-size:.4em;color:var(--hanji);letter-spacing:.3em}
-#toast div.ult em{display:block;position:relative;left:50%;transform:translateX(-50%);width:max-content;max-width:min(88vw,520px);margin-top:8px;font:normal 17px/1.45 var(--f-disp);color:var(--hanji);white-space:normal;word-break:keep-all}
+#toast div.ult em{display:block;position:relative;left:50%;transform:translateX(-50%);width:max-content;max-width:min(88vw,520px);margin-top:8px;font:normal 17px/1.45 var(--f-disp);color:var(--hanji);white-space:normal;word-break:keep-all}html:lang(zh-CN) #toast div.ult em{word-break:normal} /* v23.20 간체의 「피하는 법」도 */
 #task{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);transform:translateX(-50%);pointer-events:none;display:flex;flex-direction:column;gap:6px;align-items:center}
 #task div{background:var(--hanji);color:var(--sumi);padding:6px 12px;font-size:13px;box-shadow:3px 3px 0 #00000066;animation:tst 3s forwards;white-space:nowrap}
 #task div b{color:#7a2a1e;font-family:var(--f-disp);font-weight:400;font-size:15px}
@@ -178,7 +178,8 @@ button.adv:hover{background:#fff6e2}
 .bonus button{background:var(--sumi);color:var(--hanji);border:0;padding:12px;font:16px var(--f-disp)}
 .bonus button:hover{background:#3a2e2c}
 .sceneArt{display:flex;justify-content:center}.sceneArt img{width:128px;height:128px;object-fit:contain;image-rendering:pixelated}
-.sceneSheet p{margin:0;font-size:16px;line-height:1.75;word-break:keep-all}.sceneFoot{color:#7a2018;font-weight:700}.sceneFoot:empty{display:none}
+.sceneSheet p{margin:0;font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}html:lang(zh-CN) .sceneSheet p{word-break:normal} /* v23.20 간체는 띄어쓰기가 없어, 사파리에서는 한 줄로 화면 밖까지 나갔다 */
+.sceneFoot{color:#7a2018;font-weight:700}.sceneFoot:empty{display:none}
 #scene{max-width:620px}
 .sheet{background:var(--hanji);color:var(--sumi);padding:18px;box-shadow:4px 4px 0 #00000055;display:flex;flex-direction:column;gap:10px}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
@@ -218,7 +219,7 @@ button.adv:hover{background:#fff6e2}
 .buildlist .slot{width:34px;height:34px}
 .buildlist .slot img{width:24px;height:24px}
 .buildlist .slot.pet img{width:28px;height:28px}
-.buildlist .slot .si{width:26px;height:26px;line-height:26px;font-size:18px}
+.buildlist .slot .si{width:26px;height:26px;line-height:26px;font-size:18px}.buildlist .slot.duo .si{font-size:12px} /* 쌍신은 두 글자 */
 .tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .tabs button{padding:8px 18px;background:var(--panel);border:1px solid var(--line);font:16px var(--f-disp)}
 .tabs button[aria-selected="true"]{background:var(--hanji);color:var(--sumi)}
@@ -312,8 +313,8 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .npc{background:var(--hanji);color:var(--sumi);display:flex;gap:10px;padding:10px;box-shadow:4px 4px 0 #00000055;min-width:0}
 .npc.eq{box-shadow:0 0 0 3px var(--gold),4px 4px 0 #00000055}
 .npc .pic{width:84px;flex:none;display:grid;place-items:center;background:#2a2228}
-.duo{display:block;overflow:hidden}
-.duo img{display:block;width:200%;max-width:none;height:auto;image-rendering:pixelated;animation:duo 1.2s step-end infinite}
+.npcpic{display:block;overflow:hidden} /* v23.20 이름이 .duo라 쌍신 축복의 칸(.slot.duo)에도 먹어, 두 글자가 칸 귀퉁이로 몰리고 잘렸다 */
+.npcpic img{display:block;width:200%;max-width:none;height:auto;image-rendering:pixelated;animation:duo 1.2s step-end infinite}
 @keyframes duo{50%{transform:translateX(-50%)}}
 .npc .cm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .npc b{font:19px var(--f-disp);font-weight:400}
@@ -354,7 +355,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
 .upg2{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .upg2 button{min-width:0 !important;padding:4px 8px !important;font:11px var(--f-pix) !important;background:#d9ccb0 !important;color:var(--sumi) !important}
 .upg2 button[aria-pressed="true"]{background:var(--red) !important;color:var(--hanji) !important}
-@media (prefers-reduced-motion:reduce){.achv,.duo img{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}}
+@media (prefers-reduced-motion:reduce){.achv,.npcpic img{animation:none}.advpicks.nudge .card{animation:none}#toast div,#task div{animation-duration:3s}}
 /* ── v23.9 시작 화면 한 장 (움직임은 10c_tidy.js · 뒤의 한양의 밤은 12j_title_night.js) ── */
 #title{max-width:560px;gap:13px;padding-block:0}
 #overlay:has(#title:not([hidden])){padding-block:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px))}
@@ -489,7 +490,7 @@ html:lang(zh-CN) #title .eyebrow{font-size:13px;letter-spacing:.2em;text-indent:
 .sbtn:disabled{opacity:.45;cursor:not-allowed}
 .srow.btns{justify-content:flex-start;flex-wrap:wrap;border-top:0;padding-top:8px}
 .setbox .hint{text-align:left;color:#6f6353;word-break:keep-all;overflow-wrap:anywhere}
-.setbox .homesteps{margin:2px 0 8px;padding-left:1.4em}
+.setbox .homesteps{margin:2px 0 8px;padding-left:1.4em}.homesteps small{display:block;font-size:12px;line-height:1.5;color:#7a6d5c}
 .setbox textarea{display:block;width:100%;min-height:64px;margin-top:8px;padding:6px;resize:vertical;border:1px solid #8a7a5e;background:#1a1418;color:var(--hanji);font:11px/1.4 ui-monospace,monospace;-webkit-user-select:text;user-select:text}
 .savecode summary{cursor:pointer;list-style:none}
 .savecode summary::-webkit-details-marker{display:none}
@@ -713,7 +714,7 @@ html:lang(zh-CN) .prbar h2{line-height:1.45}
 @media (min-aspect-ratio:1/1) and (max-height:385px){.tbk{aspect-ratio:auto;width:100%;max-width:min(100%,780px)}.tbk .l{flex:none;height:100%;aspect-ratio:.93}.tbk .r{flex:1 1 0}.tbk .wr{padding:16px 66px 0 32px}.tbk .tx{gap:6px}.tbk p{line-height:1.56}.tbk h3{font-size:18px}.tbk .go{padding:3px 66px 16px 32px}.tbk .btn{padding:9px 18px;font-size:16px}.tlab{right:20px}}
 @media (prefers-reduced-motion:reduce){.tbk canvas.ink{animation:none}}
 /* 진혼록의 「이야기」 탭: 막마다 책장 두 쪽. 다섯 탭은 320 너비에서도 한 줄 */
-#codex .tabs{flex-wrap:nowrap}#codex .tabs button{min-width:0;white-space:nowrap}#codexSum{word-break:keep-all;text-wrap:balance}
+#codex .tabs{flex-wrap:nowrap}#codex .tabs button{min-width:0;white-space:nowrap}#codexSum{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}html:lang(zh-CN) #codexSum{word-break:normal}
 @media (max-width:480px){#codex .tabs{gap:5px}#codex .tabs button{padding:8px 9px;font-size:15px}}
 @media (max-width:374px){#codex .tabs{gap:4px}#codex .tabs button{padding:8px 5px;font-size:14px}}
 .stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:12px}
@@ -1177,7 +1178,7 @@ html:lang(zh-CN) #shop .own .it p{word-break:normal}
       <h3>홈 화면에 추가</h3>
       <div id="a2hsBox">
         <div class="srow"><span class="nm"><small id="a2hsN"></small><small id="offlineN"></small></span><button class="sbtn" id="a2hsBtn" hidden>방법 보기</button></div>
-        <ol class="hint homesteps" id="a2hsSteps" hidden><li>사파리 아래(아이패드는 위)의 공유 단추(네모에 위 화살표)를 누릅니다.</li><li>목록을 내려 「홈 화면에 추가」를 고릅니다.</li><li>오른쪽 위 「추가」를 누르면 홈 화면에 조선 진혼록 아이콘이 생깁니다.</li><li>앞으로는 그 아이콘으로 여세요. 사파리와 홈 화면 앱은 저장이 따로라, 옮길 때는 「저장」 탭의 「저장 내보내기」를 쓰세요.</li></ol>
+        <ol class="hint homesteps" id="a2hsSteps" hidden><li>「공유」를 누릅니다. iOS 버전마다 자리가 다릅니다.<small>iOS 27: 주소창 왼쪽의 「페이지 메뉴」 안</small><small>iOS 26: 주소창 오른쪽의 「⋯」 안</small><small>바로 보이면(아이패드 등): 네모에 위 화살표 모양</small></li><li>목록을 내려 「홈 화면에 추가」를 고릅니다.<small>없으면 맨 아래 「동작 편집」에서 더합니다</small></li><li>「웹 앱으로 열기」를 켠 채 「추가」를 누르면 홈 화면에 조선 진혼록 아이콘이 생깁니다.</li><li>앞으로는 그 아이콘으로 여세요. 사파리와 홈 화면 앱은 저장이 따로라, 옮길 때는 「저장」 탭의 「저장 내보내기」를 쓰세요.</li></ol>
       </div>
       <h3>오류 기록</h3>
       <div class="srow"><span class="nm"><span id="diagN">기록 없음</span><small>멈추거나 오류가 나면 이 기기에만 적어 둡니다. 바깥으로 보내지 않습니다</small></span></div>

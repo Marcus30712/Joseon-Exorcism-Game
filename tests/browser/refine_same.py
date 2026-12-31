@@ -17,7 +17,7 @@ if not old:
     tmp = pathlib.Path(tempfile.mkdtemp()) / 'v185.html'
     tmp.write_text(subprocess.run(['git', '-C', str(ROOT), 'show', '122dcfe:index.html'], capture_output=True, text=True, check=True).stdout, encoding='utf8'); old = str(tmp)
 OUT = ROOT / 'tests' / 'browser' / 'out' / 'refine'; OUT.mkdir(parents=True, exist_ok=True)
-HIDE = "()=>{document.querySelectorAll('#toast,#task,.taskpop,#taskPops,#ach').forEach(e=>e.style.visibility='hidden');}"   # 과업 달성 알림은 CSS 애니메이션 시각에 따라 흔들려 숨김
+HIDE = "()=>{document.querySelectorAll('#toast,#task,.taskpop,#taskPops,#ach').forEach(e=>e.style.visibility='hidden');document.querySelectorAll('.slot b').forEach(e=>e.style.textShadow='none');}"   # 과업 달성 알림은 CSS 애니메이션 시각에 따라 흔들려 숨김. v23.20 칸의 레벨 숫자에 더한 어두운 테두리는 거두고 숫자끼리 견줌
 # 퇴마사·요괴 그림을 그리는 drawImage 호출을 모아 (원래 크기, 그린 자리)를 돌려준다
 FEET = """(o)=>{if(typeof feFree==='function'){feFree();render();}/* v23.18 두 번 그려 견주므로 흔들림을 거두고, 방금 쓰러진 엘리트의 모습은 미리 찍어 둔다(첫 장면에만 한 장 더 그림) */meta.set.refine=o.r;const seen=new Map(),add=s=>{if(s&&s.raw){for(const k of ['n','f','h','hf']){seen.set(s.raw[k],s);seen.set(s.ref[k],s);}}};
  add(charSpr(playerLook()));for(const id in ESPR)add(ESPR[id]);for(const id in MOB_ART)ESPR2[id].forEach(add);const out=[];const dI=b.drawImage;

@@ -333,7 +333,8 @@ function embInfo(src) {
   }
   if (src === 'call') {
     const k = G ? callGod() : 'none';
-    return {bg: k === 'none' ? '#4a3a30' : BLESS[k].col, bd: '#fff6d0', g: CALL[k].g};
+    const bg = k === 'none' ? '#4a3a30' : BLESS[k].col;
+    return {bg, bd: '#fff6d0', g: CALL[k].g, ink: inkOf(bg)};
   }
   if (src === 'ult') return {bg: '#7a2018', bd: '#e0b048', g: ULT[G.cid].g};
   if (src.startsWith('pet:')) {
@@ -346,7 +347,10 @@ function embInfo(src) {
   }
   const d = WD[src];
   if (!d) return null;
-  if (d.type === 'c') return {bg: d.col || '#2a2228', bd: '#e0b048', g: d.g || d.name[0]};
+  if (d.type === 'c') {
+    const bg = d.col || '#2a2228';
+    return {bg, bd: '#e0b048', g: d.g || d.name[0], ink: inkOf(bg)};
+  }
   return {bg: '#2a2228', bd: '#e0b048', ic: ICS[src]};
 }
 function drawEmblems() {
@@ -381,9 +385,11 @@ function drawEmblems() {
       ctx.fillRect(x + 5 * k, y + 8 * k, 2 * k, k);
     } else {
       ctx.font = `bold ${Math.round(7.5 * k)}px ${FD()}`;
-      ctx.fillStyle = '#0a080c';
-      ctx.fillText(inf.g, x + sz / 2 + Math.max(1, k / 3), y + sz / 2 + Math.max(1, k / 3));
-      ctx.fillStyle = '#fff6d0';
+      if (!inf.ink) {
+        ctx.fillStyle = '#0a080c';
+        ctx.fillText(inf.g, x + sz / 2 + Math.max(1, k / 3), y + sz / 2 + Math.max(1, k / 3));
+      }
+      ctx.fillStyle = inf.ink || '#fff6d0'; // v23.20 밝은 바탕에는 먹색 글자(그림자 없이)
       ctx.fillText(inf.g, x + sz / 2, y + sz / 2);
     }
   }
@@ -891,6 +897,25 @@ function edgeSign(kind, o, cx, cy) {
     txt: o.edgeSay ? o.edgeSay.txt : ''
   });
 }
+/* v23.20 위쪽 정보창(막대·칸·시계·처치와 엽전·보스 막대)을 비켜 서는 자리. 가장자리의 표지와 세모가 숫자를 덮지 않게 그 아래로 내린다.
+   세로 띠 x0~x1에서 y부터 내려가며 높이 h가 들어가는 첫 빈자리의 위끝(화면 점). end(퇴마사 머리)까지 빈자리가 없으면 보스 막대는 덮어도 된다:
+   눕힌 휴대폰은 보스 막대가 화면 가운데 가까이 내려와, 그 밑으로 가면 퇴마사를 가린다. 정보창의 자리는 0.2초에 한 번만 읽는다 */
+let hudBox = {at: -1e9, L: []};
+function hudGap(x0, x1, y, h, end) {
+  const now = performance.now();
+  if (Math.abs(now - hudBox.at) > 200) {
+    const c = cvs.getBoundingClientRect(),
+      L = [];
+    for (const q of HUD_TOP) {
+      const r = $(q).getBoundingClientRect();
+      if (q !== '#toast' && r.height) L.push([r.left - c.left, r.right - c.left, r.top - c.top, r.bottom - c.top, q === '#bossbar']);
+    }
+    hudBox = {at: now, L: L.sort((a, b) => a[2] - b[2])};
+  }
+  const fall = boss => hudBox.L.reduce((t, r) => ((boss || !r[4]) && x0 < r[1] && x1 > r[0] && t < r[3] && t + h > r[2] ? r[3] : t), y),
+    t = fall(true);
+  return t + h <= end ? t : Math.min(fall(false), Math.max(y, end - h));
+}
 let GUIR = [];
 const BUBW = new Map(); // 마지막 장면의 말풍선·표지 사각형(화면 픽셀, 시험용)
 function drawGuideUI() {
@@ -957,13 +982,21 @@ function drawGuideUI() {
       if (r.height) hb = {top: (r.top - cr.top) * DPR - 4 * DPR};
     }
   } // 오른쪽 아래 단추(신내림·소리·상태·정지) 위로 비킴
+  const sz = Math.round(clamp(16 * S, 28, 44) * DPR),
+    d = Math.max(1, Math.round(sz / 16)),
+    mg = sz / 2 + 8 * d,
+    says = [];
   for (const e of EDGEQ) {
     const g = GUIDE[e.kind],
-      sz = Math.round(clamp(16 * S, 28, 44) * DPR),
-      d = Math.max(1, Math.round(sz / 16)),
-      mg = sz / 2 + 8 * d,
-      ex = clamp(e.x * k, mg, VW - mg);
-    let ey = clamp(e.y * k, mg, VH - mg);
+      ex = clamp(e.x * k, mg, VW - mg),
+      end = Math.abs(ex - px) < VW * 0.3 ? py - hh * 0.9 : VH, // 옆으로 비켜 선 표지는 더 내려가도 퇴마사를 가리지 않는다
+      fit = y => hudGap((ex - mg) / DPR, (ex + mg) / DPR, (y - mg) / DPR, (mg + sz / 2 + d) / DPR, end / DPR) * DPR + mg;
+    let ey = clamp(e.y * k, mg, (hb ? Math.min(hb.top, VH) : VH) - mg);
+    const low = ey > VH / 2;
+    ey = fit(ey);
+    for (const o of GUIR.filter(o => o.t === 'e').sort((p, q) => (low ? q.y - p.y : p.y - q.y))) // 표지끼리 포개지지 않게: 위쪽은 아래로, 아래쪽은 위로
+      if (Math.abs(o.x + sz / 2 - ex) < sz + 2 * d && Math.abs(o.y + sz / 2 - ey) < sz + 2 * d)
+        ey = low ? o.y - sz / 2 - 8 * d : fit(o.y + sz * 1.5 + 8 * d);
     if (hb && ey + mg > hb.top) ey = hb.top - mg;
     const x = Math.round(ex - sz / 2),
       y = Math.round(ey - sz / 2);
@@ -985,22 +1018,31 @@ function drawGuideUI() {
     ctx.lineTo(hx + Math.cos(e.a + 2.3) * 4 * d, hy + Math.sin(e.a + 2.3) * 4 * d);
     ctx.lineTo(hx + Math.cos(e.a - 2.3) * 4 * d, hy + Math.sin(e.a - 2.3) * 4 * d);
     ctx.fill();
-    if (e.txt) {
-      const tw = ctx.measureText(e.txt).width,
-        left = e.x > W / 2;
-      let tx = left ? x - tw - 10 * d : x + sz + 10 * d;
-      tx = clamp(tx, 4 * d, VW - tw - 4 * d);
-      ctx.fillStyle = 'rgba(10,8,12,0.85)';
-      ctx.fillRect(
-        Math.round(tx - 4 * d),
-        Math.round(ey - fs / 2 - 2 * d),
-        Math.round(tw + 8 * d),
-        Math.round(fs + 4 * d)
-      );
-      ctx.fillStyle = g.col;
-      ctx.textAlign = 'left';
-      ctx.fillText(e.txt, tx, ey + d * 0.5);
-    }
+    if (e.txt) says.push([e, g.col, ex, ey, low]);
+  }
+  // 말은 표지를 다 세운 뒤에: 안쪽 옆 → 아래(아래쪽 표지는 위) → 바깥 옆 가운데 정보창 · 퇴마사 · 다른 표지에 걸리지 않는 첫 자리. 없으면 표지만
+  ctx.textAlign = 'left';
+  for (const [e, col, ex, ey, low] of says) {
+    const q = {t: 's', k: e.kind, w: Math.round(ctx.measureText(e.txt).width + 8 * d), h: Math.round(fs + 4 * d)},
+      over = (x, y, w, h) => q.x < x + w && q.x + q.w > x && q.y < y + h && q.y + q.h > y,
+      free = ([x, y]) => {
+        q.x = Math.round(clamp(x, 0, VW - q.w));
+        q.y = Math.round(y);
+        return (
+          hudGap(q.x / DPR, (q.x + q.w) / DPR, q.y / DPR, q.h / DPR, VH) * DPR <= q.y + 1 &&
+          !over(px - hw, py - hh, 2 * hw, hh) &&
+          !GUIR.some(o => o.t !== 'b' && over(o.x, o.y, o.w, o.h))
+        );
+      },
+      side = [ex - sz / 2 - 6 * d - q.w, ex + sz / 2 + 6 * d],
+      y = ey - q.h / 2;
+    if (e.x <= W / 2) side.reverse();
+    if (![[side[0], y], [ex - q.w / 2, low ? ey - sz / 2 - 4 * d - q.h : ey + sz / 2 + 4 * d], [side[1], y]].some(free)) continue;
+    GUIR.push(q);
+    ctx.fillStyle = 'rgba(10,8,12,0.85)';
+    ctx.fillRect(q.x, q.y, q.w, q.h);
+    ctx.fillStyle = col;
+    ctx.fillText(e.txt, q.x + 4 * d, q.y + q.h / 2 + d * 0.5);
   }
   ctx.restore();
 }
@@ -1022,7 +1064,10 @@ function edgeArrow(tx, ty, cx, cy, c) {
   if (sx > 4 && sx < W - 4 && sy > 4 && sy < H - 4) return;
   const a = Math.atan2(sy - H / 2, sx - W / 2);
   const ex = clamp(W / 2 + Math.cos(a) * W, 8, W - 8),
-    ey = clamp(H / 2 + Math.sin(a) * H, 14, H - 8);
+    y = clamp(H / 2 + Math.sin(a) * H, 14, H - 8),
+    P = G.P,
+    end = Math.abs(ex - P.x + RCX) < W * 0.3 ? P.y - RCY - 30 * heroK() : H,
+    ey = hudGap((ex - 6) * S, (ex + 6) * S, (y - 6) * S, 12 * S, end * S) / S + 6; // v23.20 정보창 아래로
   b.save();
   b.translate(R(ex), R(ey));
   b.rotate(a);

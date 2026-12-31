@@ -96,7 +96,7 @@ const ok = (c, m) => {
       drawn.join() === want.flatMap(id => [0, 1].map(f => (id === 'dokkaebi' ? 'dokkaebiG' : id) + f)).join(),
       '본부 그림 ' + drawn
     );
-    cards.forEach((c, i) => ok(/class="duo" style="width:\d+px"/.test(c.innerHTML), want[i] + ' 두 장면 칸'));
+    cards.forEach((c, i) => ok(/class="npcpic" style="width:\d+px"/.test(c.innerHTML), want[i] + ' 두 장면 칸'));
     ok(
       Object.values(NPCS).every(N => !N.look && !N.spr) &&
         typeof NPC_LOOK === 'undefined' &&

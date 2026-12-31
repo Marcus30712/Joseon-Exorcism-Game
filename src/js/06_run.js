@@ -644,7 +644,7 @@ for (const f of FUSE) {
     evoName: f.n,
     evoDesc: f.d,
     desc: [
-      `${WD[f.a].evoName}과(와) ${WD[f.b].evoName}이(가) 하나로 합쳐졌다. ${(p => (p ? `두 무기 피해 ${p > 0 ? '+' : '−'}${Math.abs(p)}%. ` : ''))(Math.round((1.2 * (f.dm || 1) - 1) * 100))}${f.d}`,
+      `${fillT('{a:과} {b:이} 하나로 합쳐졌다. ', {a: WD[f.a].evoName, b: WD[f.b].evoName})}${(p => (p ? `두 무기 피해 ${p > 0 ? '+' : '−'}${Math.abs(p)}%. ` : ''))(Math.round((1.2 * (f.dm || 1) - 1) * 100))}${f.d}`,
       '',
       '',
       '',

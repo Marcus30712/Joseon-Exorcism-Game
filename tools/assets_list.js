@@ -84,7 +84,7 @@ function assetList() {
       const K = ASSET_KIND[kind];
       L.push({kind, id: String(id), name: String(name || id), readme: K.p ? `${K.p}_${id}` : null, scale: K.s, draw, ...(extra || {})});
     },
-    seal = (g, bg, color) => ({t: 'seal', g, bg, color: color || null}); // 글자 크기는 assetSeal이 정함(한 글자 18px · 두 글자 11px, hseal·taskBadge와 같음)
+    seal = (g, bg, color) => ({t: 'seal', g, bg, color: color || null}); // 밝은 바탕의 기술·신령은 게임처럼 먹색(inkOf, v23.20). 글자 크기는 assetSeal이 정함(한 글자 18px · 두 글자 11px, hseal·taskBadge와 같음)
   // 퇴마사: 기본 차림(char_<cid> ×4, charS_<cid> ×2) + 갈래마다 차수 차림(char_<cid>_<갈래><차수>: 갈래 0의 1~6차 → 01~06, 갈래 1 → 11~16)
   for (const cid in CHARS) {
     const C = CHARS[cid];
@@ -125,7 +125,7 @@ function assetList() {
   for (const k in CALLED) ally('ally', k, CALLED[k][0], k, {used: `기술 「${WD[CALLED[k][1]].name}」`, since: 'v23.12'});
   for (const id in WD) {
     const d = WD[id];
-    if (d.type === 'c') add('skill', id, d.name, seal(d.g, d.col), {used: d.job ? (CHARS[d.job] || {}).name : ''});
+    if (d.type === 'c') add('skill', id, d.name, seal(d.g, d.col, inkOf(d.col)), {used: d.job ? (CHARS[d.job] || {}).name : ''});
     else if (ICON[id]) add('weapon', id, d.name, {t: 'url', icon: id}, {used: d.fuse ? '합공' : d.job ? (CHARS[d.job] || {}).name + ' 전용' : d.evoOf ? '진화' : '공용'});
   }
   for (const id in PD) if (ICON[id]) add('passive', id, PD[id].name || PD[id].n, {t: 'url', icon: id});
@@ -141,8 +141,8 @@ function assetList() {
   for (const id in SEALS) add('seal', id, SEALS[id].n, seal(SEALS[id].g, '#7a2018'));
   for (const id in TEMPER) add('temper', id, TEMPER[id].n, seal(TEMPER[id].g, '#9a4a10'));
   for (const id in VARIANTS) add('variant', id, VARIANTS[id].n, seal(VARIANTS[id].n[0], '#2a2228', VARIANTS[id].col));
-  for (const id in BLESS) add('bless', id, BLESS[id].n, seal(BLESS[id].g, BLESS[id].col));
-  for (const id in CALL) add('call', id, CALL[id].n, seal(CALL[id].g, id === 'none' ? '#4a3a30' : BLESS[id].col));
+  for (const id in BLESS) add('bless', id, BLESS[id].n, seal(BLESS[id].g, BLESS[id].col, inkOf(BLESS[id].col)));
+  for (const id in CALL) add('call', id, CALL[id].n, id === 'none' ? seal(CALL[id].g, '#4a3a30') : seal(CALL[id].g, BLESS[id].col, inkOf(BLESS[id].col)));
   for (const id in DUO) add('duo', id, DUO[id].n, seal(duoG(id), '#3a1a4a'));
   for (const id in PATHS) add('path', id, PATHS[id].n, seal(PATHS[id].g, '#2f6b5a'));
   for (const id in GIFTS) add('gift', id, GIFTS[id].n, seal(GIFTS[id].g, '#3a1a4a'));

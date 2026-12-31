@@ -6,9 +6,9 @@
 .prettierrc.json,JSON 데이터,178,코드 정렬 규칙,
 LICENSE,기타,4563,라이선스 원문,임의로 바꾸지 않음
 LICENSE-MIT-v22.7.txt,텍스트,1063,라이선스 원문,임의로 바꾸지 않음
-LOG.md,문서(Markdown),528040,작업 기록(판·변경마다),변경마다 항목 추가
+LOG.md,문서(Markdown),536606,작업 기록(판·변경마다),변경마다 항목 추가
 NOTICE.md,문서(Markdown),1749,저작권·출처 고지,임의로 바꾸지 않음
-README.md,문서(Markdown),9812,저장소 소개,
+README.md,문서(Markdown),9810,저장소 소개,
 audio/bgm/b01-49ea5f.mp3,소리(MP3),557055,배경음(코드로 합성해 만든 MP3),tools/bgm 으로 다시 만듦
 audio/bgm/b02-633604.mp3,소리(MP3),578371,배경음(코드로 합성해 만든 MP3),tools/bgm 으로 다시 만듦
 audio/bgm/b03-d28dcd.mp3,소리(MP3),596866,배경음(코드로 합성해 만든 MP3),tools/bgm 으로 다시 만듦
@@ -46,8 +46,8 @@ docs/app/icon-180.png,그림(PNG),1957,앱 아이콘·링크 미리보기 그림
 docs/app/icon-192.png,그림(PNG),2089,앱 아이콘·링크 미리보기 그림,
 docs/app/icon-512.png,그림(PNG),5492,앱 아이콘·링크 미리보기 그림,
 docs/app/icon-maskable-512.png,그림(PNG),5460,앱 아이콘·링크 미리보기 그림,
-docs/assets/assets.js,자바스크립트,214832,게임·홍보용 그림/영상/책자 자료,
-docs/assets/assets.json,JSON 데이터,214734,게임·홍보용 그림/영상/책자 자료,
+docs/assets/assets.js,자바스크립트,214962,게임·홍보용 그림/영상/책자 자료,
+docs/assets/assets.json,JSON 데이터,214864,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/ally/cart.png,그림(PNG),952,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/ally/cart@r.png,그림(PNG),966,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/ally/navy.png,그림(PNG),627,게임·홍보용 그림/영상/책자 자료,
@@ -72,7 +72,7 @@ docs/assets/img/anom/shake.png,그림(PNG),864,게임·홍보용 그림/영상/�
 docs/assets/img/anom/spin.png,그림(PNG),960,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/anom/tiny.png,그림(PNG),650,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/anom/twin.png,그림(PNG),1004,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/bless/baekho.png,그림(PNG),770,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/bless/baekho.png,그림(PNG),771,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/bless/cheongryong.png,그림(PNG),682,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/bless/chilseong.png,그림(PNG),559,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/bless/eopsin.png,그림(PNG),1016,게임·홍보용 그림/영상/책자 자료,
@@ -84,7 +84,7 @@ docs/assets/img/bless/sansin.png,그림(PNG),368,게임·홍보용 그림/영상
 docs/assets/img/bless/seonghwang.png,그림(PNG),1000,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/bless/seongju.png,그림(PNG),474,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/bless/yong.png,그림(PNG),837,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/call/baekho.png,그림(PNG),770,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/call/baekho.png,그림(PNG),771,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/call/cheongryong.png,그림(PNG),682,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/call/chilseong.png,그림(PNG),559,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/call/eopsin.png,그림(PNG),1016,게임·홍보용 그림/영상/책자 자료,
@@ -635,7 +635,7 @@ docs/assets/img/passive/beodeul.png,그림(PNG),147,게임·홍보용 그림/영
 docs/assets/img/passive/binyeo.png,그림(PNG),150,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/passive/gamcho.png,그림(PNG),154,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/passive/gapot.png,그림(PNG),148,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/passive/gat.png,그림(PNG),134,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/passive/gat.png,그림(PNG),184,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/passive/gunryeong.png,그림(PNG),162,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/passive/hongpae.png,그림(PNG),145,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/passive/horibyeong.png,그림(PNG),173,게임·홍보용 그림/영상/책자 자료,
@@ -851,7 +851,7 @@ docs/assets/img/shield/4.png,그림(PNG),253,게임·홍보용 그림/영상/책
 docs/assets/img/shield/5.png,그림(PNG),297,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/shield/6.png,그림(PNG),396,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/bisang.png,그림(PNG),771,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/bogam.png,그림(PNG),834,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/bogam.png,그림(PNG),644,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/bonggo.png,그림(PNG),828,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/bottari.png,그림(PNG),932,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/byeokgye.png,그림(PNG),840,게임·홍보용 그림/영상/책자 자료,
@@ -861,30 +861,30 @@ docs/assets/img/skill/cheongi.png,그림(PNG),626,게임·홍보용 그림/영�
 docs/assets/img/skill/cheonja.png,그림(PNG),703,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/chilseong.png,그림(PNG),626,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/chongtong.png,그림(PNG),815,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/daechim.png,그림(PNG),707,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/daechim.png,그림(PNG),750,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/daedong.png,그림(PNG),774,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/deugeum.png,그림(PNG),794,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/deugeum.png,그림(PNG),719,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/dokchim.png,그림(PNG),750,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/eoeum.png,그림(PNG),758,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/eoeum.png,그림(PNG),734,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/eomyeong.png,그림(PNG),710,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/gaekju.png,그림(PNG),827,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/gajukchae.png,그림(PNG),966,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/geobuk.png,그림(PNG),808,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/geojung.png,그림(PNG),929,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/geomgi.png,그림(PNG),889,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/geomseon.png,그림(PNG),560,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/geomseon.png,그림(PNG),467,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/geumnan.png,그림(PNG),1041,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/gil.png,그림(PNG),532,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/gil.png,그림(PNG),835,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/gitbal.png,그림(PNG),978,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/godok.png,그림(PNG),910,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/gorideonji.png,그림(PNG),900,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/gorideonji.png,그림(PNG),817,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/gugeup.png,그림(PNG),1067,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/gut.png,그림(PNG),815,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/gyeol.png,그림(PNG),590,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/gyeol.png,그림(PNG),751,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/gyeongguk.png,그림(PNG),804,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/hakik.png,그림(PNG),939,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/heungjeong.png,그림(PNG),768,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/hoesaeng.png,그림(PNG),571,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/hoesaeng.png,그림(PNG),537,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/hunmin.png,그림(PNG),748,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/hwangso.png,그림(PNG),517,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/hwasalbi.png,그림(PNG),745,게임·홍보용 그림/영상/책자 자료,
@@ -892,20 +892,20 @@ docs/assets/img/skill/ilpil.png,그림(PNG),826,게임·홍보용 그림/영상/
 docs/assets/img/skill/ilsi.png,그림(PNG),725,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/ilwol.png,그림(PNG),307,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/insamgyo.png,그림(PNG),1039,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/jakduchum.png,그림(PNG),628,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/jakduchum.png,그림(PNG),712,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/jangdol.png,그림(PNG),591,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/jeouljil.png,그림(PNG),673,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/jeouljil.png,그림(PNG),835,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/jigehaeng.png,그림(PNG),718,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/jijipil.png,그림(PNG),567,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/jindong.png,그림(PNG),774,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/jinogwi.png,그림(PNG),603,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/jijipil.png,그림(PNG),552,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/jindong.png,그림(PNG),725,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/jinogwi.png,그림(PNG),888,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/jinyang.png,그림(PNG),1141,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/kalbaram.png,그림(PNG),823,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/kalhoeori.png,그림(PNG),665,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/kalhoeori.png,그림(PNG),906,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/kkeokjeong.png,그림(PNG),1006,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/kkotbi.png,그림(PNG),861,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/kkotbi.png,그림(PNG),768,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/mandok.png,그림(PNG),817,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/mangeum.png,그림(PNG),717,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/mangeum.png,그림(PNG),786,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/mangung.png,그림(PNG),480,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/mapae.png,그림(PNG),863,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/mongdung.png,그림(PNG),886,게임·홍보용 그림/영상/책자 자료,
@@ -915,25 +915,25 @@ docs/assets/img/skill/namgang.png,그림(PNG),654,게임·홍보용 그림/영�
 docs/assets/img/skill/noegong.png,그림(PNG),714,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/obang.png,그림(PNG),987,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/orat.png,그림(PNG),1028,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/paldo.png,그림(PNG),606,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/paldo.png,그림(PNG),589,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/pansori.png,그림(PNG),942,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/pojeong.png,그림(PNG),827,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/pojeong.png,그림(PNG),916,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/pyeonjeon.png,그림(PNG),828,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/saranga.png,그림(PNG),998,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/saranga.png,그림(PNG),1001,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/sori.png,그림(PNG),591,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/ssanggeom.png,그림(PNG),929,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/ssangkal.png,그림(PNG),917,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/ssangkal.png,그림(PNG),928,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/sugun.png,그림(PNG),794,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/tangyak.png,그림(PNG),965,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/tangyak.png,그림(PNG),845,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/tanhaek.png,그림(PNG),1026,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/tojeong.png,그림(PNG),774,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/tongmun.png,그림(PNG),797,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/tteum.png,그림(PNG),1033,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/uibyeong.png,그림(PNG),1039,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/uldolmok.png,그림(PNG),880,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/yakcho.png,그림(PNG),622,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/yakcho.png,그림(PNG),537,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/skill/yeokjol.png,그림(PNG),765,게임·홍보용 그림/영상/책자 자료,
-docs/assets/img/skill/yuseong.png,그림(PNG),935,게임·홍보용 그림/영상/책자 자료,
+docs/assets/img/skill/yuseong.png,그림(PNG),848,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/sky/pung.png,그림(PNG),840,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/sky/pung@r.png,그림(PNG),844,게임·홍보용 그림/영상/책자 자료,
 docs/assets/img/sky/unsa.png,그림(PNG),907,게임·홍보용 그림/영상/책자 자료,
@@ -1205,8 +1205,8 @@ docs/assets/img/weapon/yut.png,그림(PNG),166,게임·홍보용 그림/영상/�
 docs/assets/index.html,HTML,11986,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/ally.png,그림(PNG),7192,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/anom.png,그림(PNG),16552,게임·홍보용 그림/영상/책자 자료,
-docs/assets/sheets/bless.png,그림(PNG),13874,게임·홍보용 그림/영상/책자 자료,
-docs/assets/sheets/call.png,그림(PNG),19518,게임·홍보용 그림/영상/책자 자료,
+docs/assets/sheets/bless.png,그림(PNG),13214,게임·홍보용 그림/영상/책자 자료,
+docs/assets/sheets/call.png,그림(PNG),18881,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/char.png,그림(PNG),85895,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/dkb.png,그림(PNG),9854,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/duo.png,그림(PNG),10666,게임·홍보용 그림/영상/책자 자료,
@@ -1218,7 +1218,7 @@ docs/assets/sheets/ground.png,그림(PNG),66098,게임·홍보용 그림/영상/
 docs/assets/sheets/item.png,그림(PNG),2821,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/ks.png,그림(PNG),10148,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/npc.png,그림(PNG),11788,게임·홍보용 그림/영상/책자 자료,
-docs/assets/sheets/passive.png,그림(PNG),17042,게임·홍보용 그림/영상/책자 자료,
+docs/assets/sheets/passive.png,그림(PNG),16809,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/path.png,그림(PNG),9242,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/pet.png,그림(PNG),10316,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/prep.png,그림(PNG),8378,게임·홍보용 그림/영상/책자 자료,
@@ -1227,7 +1227,7 @@ docs/assets/sheets/ruin.png,그림(PNG),57460,게임·홍보용 그림/영상/�
 docs/assets/sheets/scene.png,그림(PNG),217989,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/seal.png,그림(PNG),7834,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/shield.png,그림(PNG),4026,게임·홍보용 그림/영상/책자 자료,
-docs/assets/sheets/skill.png,그림(PNG),122653,게임·홍보용 그림/영상/책자 자료,
+docs/assets/sheets/skill.png,그림(PNG),117630,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/sky.png,그림(PNG),3936,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/story.png,그림(PNG),548811,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/task.png,그림(PNG),221866,게임·홍보용 그림/영상/책자 자료,
@@ -1237,16 +1237,26 @@ docs/assets/sheets/ult.png,그림(PNG),10339,게임·홍보용 그림/영상/책
 docs/assets/sheets/variant.png,그림(PNG),4365,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/wander.png,그림(PNG),4588,게임·홍보용 그림/영상/책자 자료,
 docs/assets/sheets/weapon.png,그림(PNG),35622,게임·홍보용 그림/영상/책자 자료,
-docs/guide/무기와-보패.md,문서(Markdown),23690,게임 안내서,
-docs/guide/세계관과-흐름.md,문서(Markdown),16977,게임 안내서,
-docs/guide/시작과-조작.md,문서(Markdown),10560,게임 안내서,
+docs/guide/무기와-보패.md,문서(Markdown),26277,게임 안내서,
+docs/guide/세계관과-흐름.md,문서(Markdown),16981,게임 안내서,
+docs/guide/시작과-조작.md,문서(Markdown),10790,게임 안내서,
 docs/guide/신령의-힘.md,문서(Markdown),6985,게임 안내서,
 docs/guide/요괴와-보스.md,문서(Markdown),50213,게임 안내서,
-docs/guide/출정-밖의-성장과-규칙.md,문서(Markdown),41680,게임 안내서,
-docs/guide/출정-중의-장치들.md,문서(Markdown),12722,게임 안내서,
+docs/guide/출정-밖의-성장과-규칙.md,문서(Markdown),43573,게임 안내서,
+docs/guide/출정-중의-장치들.md,문서(Markdown),12732,게임 안내서,
 docs/guide/퇴마사와-전직.md,문서(Markdown),41512,게임 안내서,
+docs/handover/ARCHITECTURE.md,문서(Markdown),5396,ChatGPT 인계 문서,
+docs/handover/DEVELOPMENT_STATUS.md,문서(Markdown),7735,ChatGPT 인계 문서,
+docs/handover/FILE_INVENTORY.csv,CSV 데이터,227245,ChatGPT 인계 문서,
+docs/handover/HANDOVER_TO_CHATGPT.md,문서(Markdown),5334,ChatGPT 인계 문서,
+docs/handover/KNOWN_ISSUES.md,문서(Markdown),3655,ChatGPT 인계 문서,
+docs/handover/LICENSE_AND_ASSET_REPORT.md,문서(Markdown),4245,ChatGPT 인계 문서,
+docs/handover/NEXT_DEVELOPMENT_PLAN.md,문서(Markdown),2305,ChatGPT 인계 문서,
+docs/handover/PROJECT_OVERVIEW.md,문서(Markdown),3902,ChatGPT 인계 문서,
+docs/handover/REPOSITORY_MAP.md,문서(Markdown),6531,ChatGPT 인계 문서,
+docs/handover/TEST_REPORT.md,문서(Markdown),5700,ChatGPT 인계 문서,
 docs/i18n/용어집.md,문서(Markdown),16248,번역 원문 목록(생성물),tools/i18n_keys.py로 다시 뽑음
-docs/i18n/원문.json,JSON 데이터,244700,번역 원문 목록(생성물),tools/i18n_keys.py로 다시 뽑음
+docs/i18n/원문.json,JSON 데이터,245158,번역 원문 목록(생성물),tools/i18n_keys.py로 다시 뽑음
 docs/img/ally_cart.png,그림(PNG),1067,기획·출처·기록 문서,
 docs/img/ally_navy.png,그림(PNG),736,기획·출처·기록 문서,
 docs/img/ally_peddler.png,그림(PNG),715,기획·출처·기록 문서,
@@ -1271,7 +1281,7 @@ docs/img/awk.png,그림(PNG),1287,기획·출처·기록 문서,
 docs/img/awk_echo.png,그림(PNG),1300,기획·출처·기록 문서,
 docs/img/awk_geuk.png,그림(PNG),1268,기획·출처·기록 문서,
 docs/img/awk_sin.png,그림(PNG),1287,기획·출처·기록 문서,
-docs/img/b_baekho.png,그림(PNG),1291,기획·출처·기록 문서,
+docs/img/b_baekho.png,그림(PNG),771,기획·출처·기록 문서,
 docs/img/b_cheongryong.png,그림(PNG),1032,기획·출처·기록 문서,
 docs/img/b_chilseong.png,그림(PNG),784,기획·출처·기록 문서,
 docs/img/b_eopsin.png,그림(PNG),1322,기획·출처·기록 문서,
@@ -1285,7 +1295,7 @@ docs/img/b_seongju.png,그림(PNG),822,기획·출처·기록 문서,
 docs/img/b_yong.png,그림(PNG),1296,기획·출처·기록 문서,
 docs/img/banner-v23.14.png,그림(PNG),93148,기획·출처·기록 문서,
 docs/img/banner_title.png,그림(PNG),33778,기획·출처·기록 문서,
-docs/img/c_baekho.png,그림(PNG),1291,기획·출처·기록 문서,
+docs/img/c_baekho.png,그림(PNG),771,기획·출처·기록 문서,
 docs/img/c_cheongryong.png,그림(PNG),1032,기획·출처·기록 문서,
 docs/img/c_chilseong.png,그림(PNG),784,기획·출처·기록 문서,
 docs/img/c_eopsin.png,그림(PNG),1322,기획·출처·기록 문서,
@@ -1605,7 +1615,7 @@ docs/img/p_beodeul.png,그림(PNG),147,기획·출처·기록 문서,
 docs/img/p_binyeo.png,그림(PNG),240,기획·출처·기록 문서,
 docs/img/p_gamcho.png,그림(PNG),262,기획·출처·기록 문서,
 docs/img/p_gapot.png,그림(PNG),258,기획·출처·기록 문서,
-docs/img/p_gat.png,그림(PNG),190,기획·출처·기록 문서,
+docs/img/p_gat.png,그림(PNG),184,기획·출처·기록 문서,
 docs/img/p_gunryeong.png,그림(PNG),221,기획·출처·기록 문서,
 docs/img/p_hongpae.png,그림(PNG),225,기획·출처·기록 문서,
 docs/img/p_horibyeong.png,그림(PNG),246,기획·출처·기록 문서,
@@ -1656,7 +1666,7 @@ docs/img/refine_dark.png,그림(PNG),17376,기획·출처·기록 문서,
 docs/img/refine_v20.png,그림(PNG),40579,기획·출처·기록 문서,
 docs/img/rush.png,그림(PNG),999,기획·출처·기록 문서,
 docs/img/s_bisang.png,그림(PNG),1269,기획·출처·기록 문서,
-docs/img/s_bogam.png,그림(PNG),1309,기획·출처·기록 문서,
+docs/img/s_bogam.png,그림(PNG),644,기획·출처·기록 문서,
 docs/img/s_bonggo.png,그림(PNG),828,기획·출처·기록 문서,
 docs/img/s_bottari.png,그림(PNG),1261,기획·출처·기록 문서,
 docs/img/s_byeokgye.png,그림(PNG),840,기획·출처·기록 문서,
@@ -1666,30 +1676,30 @@ docs/img/s_cheongi.png,그림(PNG),626,기획·출처·기록 문서,
 docs/img/s_cheonja.png,그림(PNG),980,기획·출처·기록 문서,
 docs/img/s_chilseong.png,그림(PNG),992,기획·출처·기록 문서,
 docs/img/s_chongtong.png,그림(PNG),1198,기획·출처·기록 문서,
-docs/img/s_daechim.png,그림(PNG),707,기획·출처·기록 문서,
+docs/img/s_daechim.png,그림(PNG),750,기획·출처·기록 문서,
 docs/img/s_daedong.png,그림(PNG),1130,기획·출처·기록 문서,
-docs/img/s_deugeum.png,그림(PNG),1188,기획·출처·기록 문서,
+docs/img/s_deugeum.png,그림(PNG),719,기획·출처·기록 문서,
 docs/img/s_dokchim.png,그림(PNG),1146,기획·출처·기록 문서,
-docs/img/s_eoeum.png,그림(PNG),1208,기획·출처·기록 문서,
+docs/img/s_eoeum.png,그림(PNG),734,기획·출처·기록 문서,
 docs/img/s_eomyeong.png,그림(PNG),1099,기획·출처·기록 문서,
 docs/img/s_gaekju.png,그림(PNG),1242,기획·출처·기록 문서,
 docs/img/s_gajukchae.png,그림(PNG),966,기획·출처·기록 문서,
 docs/img/s_geobuk.png,그림(PNG),1265,기획·출처·기록 문서,
 docs/img/s_geojung.png,그림(PNG),929,기획·출처·기록 문서,
 docs/img/s_geomgi.png,그림(PNG),1322,기획·출처·기록 문서,
-docs/img/s_geomseon.png,그림(PNG),838,기획·출처·기록 문서,
+docs/img/s_geomseon.png,그림(PNG),467,기획·출처·기록 문서,
 docs/img/s_geumnan.png,그림(PNG),1380,기획·출처·기록 문서,
-docs/img/s_gil.png,그림(PNG),1260,기획·출처·기록 문서,
+docs/img/s_gil.png,그림(PNG),835,기획·출처·기록 문서,
 docs/img/s_gitbal.png,그림(PNG),978,기획·출처·기록 문서,
 docs/img/s_godok.png,그림(PNG),1349,기획·출처·기록 문서,
-docs/img/s_gorideonji.png,그림(PNG),900,기획·출처·기록 문서,
+docs/img/s_gorideonji.png,그림(PNG),817,기획·출처·기록 문서,
 docs/img/s_gugeup.png,그림(PNG),1356,기획·출처·기록 문서,
 docs/img/s_gut.png,그림(PNG),1129,기획·출처·기록 문서,
-docs/img/s_gyeol.png,그림(PNG),590,기획·출처·기록 문서,
+docs/img/s_gyeol.png,그림(PNG),751,기획·출처·기록 문서,
 docs/img/s_gyeongguk.png,그림(PNG),1023,기획·출처·기록 문서,
 docs/img/s_hakik.png,그림(PNG),1387,기획·출처·기록 문서,
 docs/img/s_heungjeong.png,그림(PNG),1205,기획·출처·기록 문서,
-docs/img/s_hoesaeng.png,그림(PNG),919,기획·출처·기록 문서,
+docs/img/s_hoesaeng.png,그림(PNG),537,기획·출처·기록 문서,
 docs/img/s_hunmin.png,그림(PNG),1131,기획·출처·기록 문서,
 docs/img/s_hwangso.png,그림(PNG),517,기획·출처·기록 문서,
 docs/img/s_hwasalbi.png,그림(PNG),1038,기획·출처·기록 문서,
@@ -1697,20 +1707,20 @@ docs/img/s_ilpil.png,그림(PNG),1176,기획·출처·기록 문서,
 docs/img/s_ilsi.png,그림(PNG),1131,기획·출처·기록 문서,
 docs/img/s_ilwol.png,그림(PNG),556,기획·출처·기록 문서,
 docs/img/s_insamgyo.png,그림(PNG),1039,기획·출처·기록 문서,
-docs/img/s_jakduchum.png,그림(PNG),1065,기획·출처·기록 문서,
+docs/img/s_jakduchum.png,그림(PNG),712,기획·출처·기록 문서,
 docs/img/s_jangdol.png,그림(PNG),810,기획·출처·기록 문서,
-docs/img/s_jeouljil.png,그림(PNG),673,기획·출처·기록 문서,
+docs/img/s_jeouljil.png,그림(PNG),835,기획·출처·기록 문서,
 docs/img/s_jigehaeng.png,그림(PNG),718,기획·출처·기록 문서,
-docs/img/s_jijipil.png,그림(PNG),666,기획·출처·기록 문서,
-docs/img/s_jindong.png,그림(PNG),1296,기획·출처·기록 문서,
-docs/img/s_jinogwi.png,그림(PNG),1320,기획·출처·기록 문서,
+docs/img/s_jijipil.png,그림(PNG),552,기획·출처·기록 문서,
+docs/img/s_jindong.png,그림(PNG),725,기획·출처·기록 문서,
+docs/img/s_jinogwi.png,그림(PNG),888,기획·출처·기록 문서,
 docs/img/s_jinyang.png,그림(PNG),1534,기획·출처·기록 문서,
 docs/img/s_kalbaram.png,그림(PNG),1247,기획·출처·기록 문서,
-docs/img/s_kalhoeori.png,그림(PNG),665,기획·출처·기록 문서,
+docs/img/s_kalhoeori.png,그림(PNG),906,기획·출처·기록 문서,
 docs/img/s_kkeokjeong.png,그림(PNG),1161,기획·출처·기록 문서,
-docs/img/s_kkotbi.png,그림(PNG),1209,기획·출처·기록 문서,
+docs/img/s_kkotbi.png,그림(PNG),768,기획·출처·기록 문서,
 docs/img/s_mandok.png,그림(PNG),1215,기획·출처·기록 문서,
-docs/img/s_mangeum.png,그림(PNG),1186,기획·출처·기록 문서,
+docs/img/s_mangeum.png,그림(PNG),786,기획·출처·기록 문서,
 docs/img/s_mangung.png,그림(PNG),854,기획·출처·기록 문서,
 docs/img/s_mapae.png,그림(PNG),1231,기획·출처·기록 문서,
 docs/img/s_mongdung.png,그림(PNG),886,기획·출처·기록 문서,
@@ -1720,25 +1730,25 @@ docs/img/s_namgang.png,그림(PNG),654,기획·출처·기록 문서,
 docs/img/s_noegong.png,그림(PNG),1347,기획·출처·기록 문서,
 docs/img/s_obang.png,그림(PNG),1411,기획·출처·기록 문서,
 docs/img/s_orat.png,그림(PNG),1335,기획·출처·기록 문서,
-docs/img/s_paldo.png,그림(PNG),889,기획·출처·기록 문서,
+docs/img/s_paldo.png,그림(PNG),589,기획·출처·기록 문서,
 docs/img/s_pansori.png,그림(PNG),1291,기획·출처·기록 문서,
-docs/img/s_pojeong.png,그림(PNG),827,기획·출처·기록 문서,
+docs/img/s_pojeong.png,그림(PNG),916,기획·출처·기록 문서,
 docs/img/s_pyeonjeon.png,그림(PNG),1186,기획·출처·기록 문서,
-docs/img/s_saranga.png,그림(PNG),1447,기획·출처·기록 문서,
+docs/img/s_saranga.png,그림(PNG),1001,기획·출처·기록 문서,
 docs/img/s_sori.png,그림(PNG),1031,기획·출처·기록 문서,
 docs/img/s_ssanggeom.png,그림(PNG),1367,기획·출처·기록 문서,
-docs/img/s_ssangkal.png,그림(PNG),917,기획·출처·기록 문서,
+docs/img/s_ssangkal.png,그림(PNG),928,기획·출처·기록 문서,
 docs/img/s_sugun.png,그림(PNG),1070,기획·출처·기록 문서,
-docs/img/s_tangyak.png,그림(PNG),965,기획·출처·기록 문서,
+docs/img/s_tangyak.png,그림(PNG),845,기획·출처·기록 문서,
 docs/img/s_tanhaek.png,그림(PNG),1368,기획·출처·기록 문서,
 docs/img/s_tojeong.png,그림(PNG),774,기획·출처·기록 문서,
 docs/img/s_tongmun.png,그림(PNG),1298,기획·출처·기록 문서,
 docs/img/s_tteum.png,그림(PNG),1325,기획·출처·기록 문서,
 docs/img/s_uibyeong.png,그림(PNG),1039,기획·출처·기록 문서,
 docs/img/s_uldolmok.png,그림(PNG),880,기획·출처·기록 문서,
-docs/img/s_yakcho.png,그림(PNG),1003,기획·출처·기록 문서,
+docs/img/s_yakcho.png,그림(PNG),537,기획·출처·기록 문서,
 docs/img/s_yeokjol.png,그림(PNG),1034,기획·출처·기록 문서,
-docs/img/s_yuseong.png,그림(PNG),1320,기획·출처·기록 문서,
+docs/img/s_yuseong.png,그림(PNG),848,기획·출처·기록 문서,
 docs/img/seal_gwang.png,그림(PNG),1311,기획·출처·기록 문서,
 docs/img/seal_jil.png,그림(PNG),1354,기획·출처·기록 문서,
 docs/img/seal_li.png,그림(PNG),993,기획·출처·기록 문서,
@@ -2046,35 +2056,35 @@ docs/superpowers/specs/2026-12-28-own-training-design.md,문서(Markdown),5287,�
 docs/superpowers/specs/2026-12-28-rename-design.md,문서(Markdown),1821,기획·출처·기록 문서,
 docs/superpowers/specs/2026-12-28-trade-pairs-design.md,문서(Markdown),2375,기획·출처·기록 문서,
 docs/superpowers/specs/2026-12-29-hit-feel-design.md,문서(Markdown),3298,기획·출처·기록 문서,
-docs/개발-과정.md,문서(Markdown),39744,기획·출처·기록 문서,
-docs/기술-구조.md,문서(Markdown),24855,기획·출처·기록 문서,
-index.html,HTML,2719882,배포되는 게임 한 장(빌드 결과),직접 고치지 않음. src/를 고친 뒤 python3 build.py
+docs/개발-과정.md,문서(Markdown),40277,기획·출처·기록 문서,
+docs/기술-구조.md,문서(Markdown),24858,기획·출처·기록 문서,
+index.html,HTML,2727445,배포되는 게임 한 장(빌드 결과),직접 고치지 않음. src/를 고친 뒤 python3 build.py
 manifest.webmanifest,앱 매니페스트,710,홈 화면 앱 정보,
 src/i18n/glossary.json,JSON 데이터,1326,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/10_weapons_a.json,JSON 데이터,11091,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/11_weapons_b.json,JSON 데이터,11521,번역 데이터,화면 글을 바꾸면 함께 고침
-src/i18n/zh/12_weapons_c.json,JSON 데이터,14697,번역 데이터,화면 글을 바꾸면 함께 고침
+src/i18n/zh/12_weapons_c.json,JSON 데이터,14557,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/20_tasks.json,JSON 데이터,12186,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/30_chars_enemies.json,JSON 데이터,12251,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/40_small_a.json,JSON 데이터,13310,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/41_small_b.json,JSON 데이터,22074,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/50_npcs_tales.json,JSON 데이터,23131,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/60_code_a.json,JSON 데이터,4299,번역 데이터,화면 글을 바꾸면 함께 고침
-src/i18n/zh/61_code_b.json,JSON 데이터,8144,번역 데이터,화면 글을 바꾸면 함께 고침
-src/i18n/zh/62_code_c.json,JSON 데이터,17912,번역 데이터,화면 글을 바꾸면 함께 고침
-src/i18n/zh/63_code_d.json,JSON 데이터,13340,번역 데이터,화면 글을 바꾸면 함께 고침
-src/i18n/zh/64_code_e.json,JSON 데이터,35388,번역 데이터,화면 글을 바꾸면 함께 고침
+src/i18n/zh/61_code_b.json,JSON 데이터,8140,번역 데이터,화면 글을 바꾸면 함께 고침
+src/i18n/zh/62_code_c.json,JSON 데이터,18471,번역 데이터,화면 글을 바꾸면 함께 고침
+src/i18n/zh/63_code_d.json,JSON 데이터,13349,번역 데이터,화면 글을 바꾸면 함께 고침
+src/i18n/zh/64_code_e.json,JSON 데이터,35468,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/65_shell.json,JSON 데이터,3855,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/66_shield.json,JSON 데이터,129,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/67_refine.json,JSON 데이터,39,번역 데이터,화면 글을 바꾸면 함께 고침
-src/i18n/zh/68_tier6.json,JSON 데이터,11239,번역 데이터,화면 글을 바꾸면 함께 고침
+src/i18n/zh/68_tier6.json,JSON 데이터,11229,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/70_elite2.json,JSON 데이터,5646,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/71_savecode.json,JSON 데이터,1153,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/72_slots_evo2.json,JSON 데이터,2669,번역 데이터,화면 글을 바꾸면 함께 고침
-src/i18n/zh/73_save_home.json,JSON 데이터,3500,번역 데이터,화면 글을 바꾸면 함께 고침
+src/i18n/zh/73_save_home.json,JSON 데이터,3971,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/74_hyung.json,JSON 데이터,1889,번역 데이터,화면 글을 바꾸면 함께 고침
-src/i18n/zh/75_elite_rage.json,JSON 데이터,1093,번역 데이터,화면 글을 바꾸면 함께 고침
-src/i18n/zh/76_baekjeong.json,JSON 데이터,10322,번역 데이터,화면 글을 바꾸면 함께 고침
+src/i18n/zh/75_elite_rage.json,JSON 데이터,1089,번역 데이터,화면 글을 바꾸면 함께 고침
+src/i18n/zh/76_baekjeong.json,JSON 데이터,10302,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/77_act2.json,JSON 데이터,15293,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/78_apprentice.json,JSON 데이터,5564,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/79_ap_talk.json,JSON 데이터,4385,번역 데이터,화면 글을 바꾸면 함께 고침
@@ -2094,8 +2104,8 @@ src/i18n/zh/92_story.json,JSON 데이터,12818,번역 데이터,화면 글을 �
 src/i18n/zh/93_own_training.json,JSON 데이터,6040,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/94_hit_feel.json,JSON 데이터,721,번역 데이터,화면 글을 바꾸면 함께 고침
 src/i18n/zh/95_tavern_five.json,JSON 데이터,1352,번역 데이터,화면 글을 바꾸면 함께 고침
-src/js/00_boot_i18n.js,자바스크립트,5398,시작·번역 준비·도트 그림 도구/스프라이트,
-src/js/01_sprites.js,자바스크립트,36045,시작·번역 준비·도트 그림 도구/스프라이트,
+src/js/00_boot_i18n.js,자바스크립트,5446,시작·번역 준비·도트 그림 도구/스프라이트,
+src/js/01_sprites.js,자바스크립트,36128,시작·번역 준비·도트 그림 도구/스프라이트,
 src/js/01c_pixel_tools.js,자바스크립트,3910,시작·번역 준비·도트 그림 도구/스프라이트,
 src/js/02_data.js,자바스크립트,68863,게임 데이터 표·보스/중간 보스 그림,
 src/js/02b_boss_art.js,자바스크립트,75113,게임 데이터 표·보스/중간 보스 그림,
@@ -2105,19 +2115,19 @@ src/js/02g_mid_art_6to10.js,자바스크립트,41061,게임 데이터 표·보�
 src/js/02h_boss_art_11to15.js,자바스크립트,72907,게임 데이터 표·보스/중간 보스 그림,
 src/js/02i_mid_art_11to15.js,자바스크립트,38063,게임 데이터 표·보스/중간 보스 그림,
 src/js/02j_bits_11to15.js,자바스크립트,10730,게임 데이터 표·보스/중간 보스 그림,
-src/js/03_systems.js,자바스크립트,99328,전투·성장 시스템,
+src/js/03_systems.js,자바스크립트,99446,전투·성장 시스템,
 src/js/04_tier6.js,자바스크립트,23706,퇴마사(직업)·전직,
 src/js/04b_baekjeong.js,자바스크립트,22560,퇴마사(직업)·전직,
 src/js/04c_exorcists.js,자바스크립트,51482,퇴마사(직업)·전직,
-src/js/05_meta_save.js,자바스크립트,36584,저장·판 번호·체험판·배경음/효과음·수련,GAME_VER는 05_meta_save.js 한 곳
+src/js/05_meta_save.js,자바스크립트,36582,저장·판 번호·체험판·배경음/효과음·수련,GAME_VER는 05_meta_save.js 한 곳
 src/js/05b_bgm.js,자바스크립트,11070,저장·판 번호·체험판·배경음/효과음·수련,GAME_VER는 05_meta_save.js 한 곳
 src/js/05c_trial.js,자바스크립트,6473,저장·판 번호·체험판·배경음/효과음·수련,GAME_VER는 05_meta_save.js 한 곳
 src/js/05d_own_training.js,자바스크립트,13078,저장·판 번호·체험판·배경음/효과음·수련,GAME_VER는 05_meta_save.js 한 곳
-src/js/06_run.js,자바스크립트,67015,한 판의 진행 규칙,
-src/js/07_world_spawn.js,자바스크립트,96751,맵·적 생성·보스 기술/그림,
-src/js/08_elites_by_act.js,자바스크립트,37589,엘리트·보스·중간 보스 기술과 그림,
+src/js/06_run.js,자바스크립트,67031,한 판의 진행 규칙,
+src/js/07_world_spawn.js,자바스크립트,96747,맵·적 생성·보스 기술/그림,
+src/js/08_elites_by_act.js,자바스크립트,37585,엘리트·보스·중간 보스 기술과 그림,
 src/js/08b_act2.js,자바스크립트,27704,엘리트·보스·중간 보스 기술과 그림,
-src/js/08c_apprentice.js,자바스크립트,35647,엘리트·보스·중간 보스 기술과 그림,
+src/js/08c_apprentice.js,자바스크립트,35689,엘리트·보스·중간 보스 기술과 그림,
 src/js/08d_boss_phases.js,자바스크립트,11477,엘리트·보스·중간 보스 기술과 그림,
 src/js/08e_bosses_1to5.js,자바스크립트,21766,엘리트·보스·중간 보스 기술과 그림,
 src/js/08f_elite_art.js,자바스크립트,29425,엘리트·보스·중간 보스 기술과 그림,
@@ -2136,8 +2146,8 @@ src/js/08r_mob_art.js,자바스크립트,25922,엘리트·보스·중간 보스 
 src/js/08s_mob_art_8to14.js,자바스크립트,17957,엘리트·보스·중간 보스 기술과 그림,
 src/js/08t_ally_art.js,자바스크립트,37529,엘리트·보스·중간 보스 기술과 그림,
 src/js/08u_hub_art.js,자바스크립트,25553,엘리트·보스·중간 보스 기술과 그림,
-src/js/09_run_extras.js,자바스크립트,59289,판의 부가 요소(이야기·사건·곁가지 막),
-src/js/10_ui.js,자바스크립트,152516,화면(UI)·업데이트 알림·주막/도감,
+src/js/09_run_extras.js,자바스크립트,60051,판의 부가 요소(이야기·사건·곁가지 막),
+src/js/10_ui.js,자바스크립트,153745,화면(UI)·업데이트 알림·주막/도감,
 src/js/10b_update.js,자바스크립트,7214,화면(UI)·업데이트 알림·주막/도감,
 src/js/10c_tidy.js,자바스크립트,12021,화면(UI)·업데이트 알림·주막/도감,
 src/js/10d_prep.js,자바스크립트,23114,화면(UI)·업데이트 알림·주막/도감,
@@ -2157,7 +2167,7 @@ src/js/12l_story_1to5.js,자바스크립트,30273,연출(분위기·흔적·장�
 src/js/12m_story_6to10.js,자바스크립트,39389,연출(분위기·흔적·장면·시작 화면 그림),
 src/js/12n_story_11to15.js,자바스크립트,44566,연출(분위기·흔적·장면·시작 화면 그림),
 src/js/12o_story.js,자바스크립트,16627,연출(분위기·흔적·장면·시작 화면 그림),
-src/js/13_render.js,자바스크립트,76990,그리기(렌더)·동작·타격 연출,
+src/js/13_render.js,자바스크립트,80166,그리기(렌더)·동작·타격 연출,
 src/js/13c_hero_motion.js,자바스크립트,41229,그리기(렌더)·동작·타격 연출,
 src/js/13d_zone_looks.js,자바스크립트,43317,그리기(렌더)·동작·타격 연출,
 src/js/13e_zone_foes.js,자바스크립트,37937,그리기(렌더)·동작·타격 연출,
@@ -2166,9 +2176,9 @@ src/js/13g_mid_draw.js,자바스크립트,3621,그리기(렌더)·동작·타격
 src/js/13h_boss_draw_6to10.js,자바스크립트,9022,그리기(렌더)·동작·타격 연출,
 src/js/13i_boss_draw_11to15.js,자바스크립트,40332,그리기(렌더)·동작·타격 연출,
 src/js/13j_hit_feel.js,자바스크립트,20327,그리기(렌더)·동작·타격 연출,
-src/shell.html,HTML,95617,게임 HTML 뼈대(CSS·화면 틀),
-sw.js,자바스크립트,2155,서비스 워커(오프라인·캐시),캐시 이름은 빌드가 맞춤
-tests/browser/allies.py,파이썬,14054,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
+src/shell.html,HTML,96787,게임 HTML 뼈대(CSS·화면 틀),
+sw.js,자바스크립트,2153,서비스 워커(오프라인·캐시),캐시 이름은 빌드가 맞춤
+tests/browser/allies.py,파이썬,14063,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/asset_page.py,파이썬,5333,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/assets_tool.py,파이썬,3588,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/bgm_perf.py,파이썬,2925,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
@@ -2183,6 +2193,8 @@ tests/browser/elite2_ui.py,파이썬,5317,브라우저(Playwright) 확인 스크
 tests/browser/ent_size.py,파이썬,7653,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/evo_cards.py,파이썬,7476,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/fix_1862.py,파이썬,3262,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
+tests/browser/fix_2320.py,파이썬,13468,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
+tests/browser/fix_2320_wk.py,파이썬,4017,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/gpu_reset.py,파이썬,6308,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/ground_same.py,파이썬,4537,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/guard_joy.py,파이썬,3784,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
@@ -2202,7 +2214,7 @@ tests/browser/pick_touch.py,파이썬,7100,브라우저(Playwright) 확인 스�
 tests/browser/prep_fit.py,파이썬,26665,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/prep_wk.py,파이썬,2803,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/refine_perf.py,파이썬,2562,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
-tests/browser/refine_same.py,파이썬,10401,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
+tests/browser/refine_same.py,파이썬,10568,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/save_file.py,파이썬,5278,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/scenes.py,파이썬,20531,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/shield_shots.py,파이썬,3537,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
@@ -2216,7 +2228,7 @@ tests/browser/tavern_full.py,파이썬,5916,브라우저(Playwright) 확인 스�
 tests/browser/tidy.py,파이썬,26405,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/tidy_wk.py,파이썬,5166,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/tier6_looks.py,파이썬,2788,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
-tests/browser/tier6_ui.py,파이썬,4437,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
+tests/browser/tier6_ui.py,파이썬,4435,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/traces.py,파이썬,21362,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/trade_fit.py,파이썬,10535,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
 tests/browser/trade_wk.py,파이썬,1279,브라우저(Playwright) 확인 스크립트,CI에서는 돌지 않음
@@ -2261,7 +2273,7 @@ tests/unit/act2_roster.test.js,자바스크립트,3292,단위 테스트,약하�
 tests/unit/act2_tasks.test.js,자바스크립트,1497,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/ally_art.test.js,자바스크립트,6199,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/ally_draw.test.js,자바스크립트,19343,단위 테스트,약하게 고치거나 지우지 않음
-tests/unit/ally_windows.test.js,자바스크립트,7792,단위 테스트,약하게 고치거나 지우지 않음
+tests/unit/ally_windows.test.js,자바스크립트,7795,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/ap_boss.test.js,자바스크립트,2019,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/ap_cards.test.js,자바스크립트,1981,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/ap_down.test.js,자바스크립트,1857,단위 테스트,약하게 고치거나 지우지 않음
@@ -2326,6 +2338,7 @@ tests/unit/evo_reach.test.js,자바스크립트,855,단위 테스트,약하게 �
 tests/unit/exorcist_art.test.js,자바스크립트,8267,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/fallen.test.js,자바스크립트,17285,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/fix_1862.test.js,자바스크립트,2662,단위 테스트,약하게 고치거나 지우지 않음
+tests/unit/fix_2320.test.js,자바스크립트,11805,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/frame_only_update.test.js,자바스크립트,1703,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/fuse_fair.test.js,자바스크립트,1833,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/fx_alpha.test.js,자바스크립트,3702,단위 테스트,약하게 고치거나 지우지 않음
@@ -2335,6 +2348,7 @@ tests/unit/gore_draw.test.js,자바스크립트,7207,단위 테스트,약하게 
 tests/unit/gore_note.test.js,자바스크립트,2749,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/gpu_keep.test.js,자바스크립트,1139,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/guide_clear.test.js,자바스크립트,1225,단위 테스트,약하게 고치거나 지우지 않음
+tests/unit/guide_docs.test.js,자바스크립트,2685,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/guide_same.test.js,자바스크립트,2197,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/guide_say.test.js,자바스크립트,3055,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/hero_company.test.js,자바스크립트,3896,단위 테스트,약하게 고치거나 지우지 않음
@@ -2342,7 +2356,7 @@ tests/unit/hero_draw.test.js,자바스크립트,1949,단위 테스트,약하게 
 tests/unit/hero_motion.test.js,자바스크립트,4799,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/hero_swing.test.js,자바스크립트,15041,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/hit_feel.test.js,자바스크립트,7414,단위 테스트,약하게 고치거나 지우지 않음
-tests/unit/hub_dokkaebi.test.js,자바스크립트,851,단위 테스트,약하게 고치거나 지우지 않음
+tests/unit/hub_dokkaebi.test.js,자바스크립트,854,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/hyung.test.js,자바스크립트,4913,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/i18n_arch.test.js,자바스크립트,2163,단위 테스트,약하게 고치거나 지우지 않음
 tests/unit/i18n_cover.test.js,자바스크립트,2703,단위 테스트,약하게 고치거나 지우지 않음
@@ -2431,7 +2445,7 @@ tests/unit/zone_scars.test.js,자바스크립트,4101,단위 테스트,약하게
 tools/README.md,문서(Markdown),6322,개발 보조 도구,
 tools/app_icon.py,파이썬,9988,개발 보조 도구,
 tools/assets.py,파이썬,13625,개발 보조 도구,
-tools/assets_list.js,자바스크립트,18275,개발 보조 도구,
+tools/assets_list.js,자바스크립트,18422,개발 보조 도구,
 tools/banner.py,파이썬,9282,개발 보조 도구,
 tools/bgm.py,파이썬,7832,배경음 합성 도구,
 tools/bgm/compose.js,자바스크립트,34008,배경음 합성 도구,
@@ -2447,4 +2461,4 @@ tools/i18n_wrap.js,자바스크립트,7521,번역 원문 목록·번역 보조 �
 tools/readme_img.py,파이썬,1703,개발 보조 도구,
 tools/split_once.py,파이썬,1136,개발 보조 도구,
 tools/title_shot.py,파이썬,4279,개발 보조 도구,
-version.json,JSON 데이터,20,새 판 알림용 판 정보,빌드가 맞춤
+version.json,JSON 데이터,18,새 판 알림용 판 정보,빌드가 맞춤

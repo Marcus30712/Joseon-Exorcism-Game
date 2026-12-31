@@ -2958,7 +2958,7 @@ function pickPet(type) {
   G.pet = {type, lv: 1, x: P.x - 14, y: P.y, cdA: 0.5, cdH: 2, cdU: 4, ph: 0, hold: 0, white: 0};
   petGrow();
   show(null);
-  toast(_t('{n}이(가) 따라나섰다', {n: PETS[type].n}), 'big');
+  toast(_t('{n:이} 따라나섰다', {n: PETS[type].n}), 'big');
   refreshSlots();
 }
 /* 펫의 pose(덤비는 자세의 남은 시간)·go(걷는 중)·vx(보는 쪽)·ox·oy(그림을 비켜 세운 만큼)는 그림에만 쓴다(v23.12). 규칙은 이 칸들을 읽지 않는다 */
