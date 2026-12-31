@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v23.14",
+ "version": "v23.20",
  "kinds": [
   {
    "kind": "char",
@@ -4052,7 +4052,7 @@ window.ASSETS = {
    "seal": {
     "g": "愛",
     "bg": "#d86a8a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_saranga.png"
@@ -4103,7 +4103,7 @@ window.ASSETS = {
    "seal": {
     "g": "得",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_deugeum.png"
@@ -4137,7 +4137,7 @@ window.ASSETS = {
    "seal": {
     "g": "花",
     "bg": "#d86a8a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_kkotbi.png"
@@ -4188,7 +4188,7 @@ window.ASSETS = {
    "seal": {
     "g": "仙",
     "bg": "#d86a8a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_geomseon.png"
@@ -4308,7 +4308,7 @@ window.ASSETS = {
    "seal": {
     "g": "票",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_eoeum.png"
@@ -4325,7 +4325,7 @@ window.ASSETS = {
    "seal": {
     "g": "金",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_mangeum.png"
@@ -4410,7 +4410,7 @@ window.ASSETS = {
    "seal": {
     "g": "八",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_paldo.png"
@@ -4735,7 +4735,7 @@ window.ASSETS = {
    "seal": {
     "g": "寶",
     "bg": "#3f9a7a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_bogam.png"
@@ -4752,7 +4752,7 @@ window.ASSETS = {
    "seal": {
     "g": "草",
     "bg": "#3f9a5a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_yakcho.png"
@@ -4769,7 +4769,7 @@ window.ASSETS = {
    "seal": {
     "g": "生",
     "bg": "#9af0b0",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_hoesaeng.png"
@@ -4888,7 +4888,7 @@ window.ASSETS = {
    "seal": {
     "g": "刃",
     "bg": "#8a8494",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jakduchum.png"
@@ -4922,7 +4922,7 @@ window.ASSETS = {
    "seal": {
     "g": "魂",
     "bg": "#efe6d2",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jinogwi.png"
@@ -4939,7 +4939,7 @@ window.ASSETS = {
    "seal": {
     "g": "道",
     "bg": "#efe6d2",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_gil.png"
@@ -5109,7 +5109,7 @@ window.ASSETS = {
    "seal": {
     "g": "震",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jindong.png"
@@ -5194,7 +5194,7 @@ window.ASSETS = {
    "seal": {
     "g": "流",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_yuseong.png"
@@ -5245,7 +5245,7 @@ window.ASSETS = {
    "seal": {
     "g": "湯",
     "bg": "#3f9a5a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_tangyak.png"
@@ -5262,7 +5262,7 @@ window.ASSETS = {
    "seal": {
     "g": "針",
     "bg": "#8a8494",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_daechim.png"
@@ -5467,7 +5467,7 @@ window.ASSETS = {
    "seal": {
     "g": "刃",
     "bg": "#a8a8b8",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_gyeol.png"
@@ -5484,7 +5484,7 @@ window.ASSETS = {
    "seal": {
     "g": "雙",
     "bg": "#8a8a9a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_ssangkal.png"
@@ -5501,7 +5501,7 @@ window.ASSETS = {
    "seal": {
     "g": "旋",
     "bg": "#c8c8d0",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_kalhoeori.png"
@@ -5535,7 +5535,7 @@ window.ASSETS = {
    "seal": {
     "g": "解",
     "bg": "#d0b080",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_pojeong.png"
@@ -5569,7 +5569,7 @@ window.ASSETS = {
    "seal": {
     "g": "環",
     "bg": "#b08a4a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_gorideonji.png"
@@ -5620,7 +5620,7 @@ window.ASSETS = {
    "seal": {
     "g": "秤",
     "bg": "#c9c4bc",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jeouljil.png"
@@ -5654,7 +5654,7 @@ window.ASSETS = {
    "seal": {
     "g": "平",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jijipil.png"
@@ -8481,7 +8481,7 @@ window.ASSETS = {
    "seal": {
     "g": "虎",
     "bg": "#8a8494",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/b_baekho.png"
@@ -8702,7 +8702,7 @@ window.ASSETS = {
    "seal": {
     "g": "虎",
     "bg": "#8a8494",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/c_baekho.png"

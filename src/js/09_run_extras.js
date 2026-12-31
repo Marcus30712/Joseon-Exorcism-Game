@@ -679,10 +679,10 @@ function npcReact(id) {
             p: l.kills.toLocaleString()
           });
   return l.win
-    ? _t('그슨대의 그림자가 걷히는 게 여기서도 보였네. {cls}(이)라… 이름값을 했어.', {cls: runCls(l)})
+    ? _t('그슨대의 그림자가 걷히는 게 여기서도 보였네. {cls:이라}… 이름값을 했어.', {cls: runCls(l)})
     : l.tr
       ? _t('끝까지 버티고 제 발로 돌아왔군. {lvl}레벨이라… 그 너머가 궁금해지는 솜씨야.', {lvl: l.lvl})
-      : _t('{where}이라. {lvl}레벨이면 나쁘지 않아. 다음엔 내가 조금 더 일찍 내려가 주지.', {
+      : _t('{where:이라}. {lvl}레벨이면 나쁘지 않아. 다음엔 내가 조금 더 일찍 내려가 주지.', {
           where: runWhere(l),
           lvl: l.lvl
         });
@@ -694,7 +694,7 @@ function openHub() {
   renderHub();
   show('hub');
 }
-/* 본부 식구 그림(v23.12): 두 장면을 옆으로 이은 한 장. 0.6초마다 바꾸는 것은 shell의 .duo가 맡는다. 점 하나가 2픽셀 */
+/* 본부 식구 그림(v23.12): 두 장면을 옆으로 이은 한 장. 0.6초마다 바꾸는 것은 shell의 .npcpic이 맡는다. 점 하나가 2픽셀 */
 function npcPic(id) {
   const [a, c] = [0, 1].map(f => npcArt(id, f).n),
     o = keepCanvas();
@@ -703,7 +703,7 @@ function npcPic(id) {
   const x = o.getContext('2d');
   x.drawImage(a, 0, 0);
   x.drawImage(c, a.width, 0);
-  return `<span class="duo" style="width:${a.width * 2}px"><img src="${big(o, 2)}" alt=""></span>`;
+  return `<span class="npcpic" style="width:${a.width * 2}px"><img src="${big(o, 2)}" alt=""></span>`;
 }
 function renderHub(msg) {
   const h = meta.hub,
@@ -1141,16 +1141,45 @@ function renderArch() {
               .sort((a, b) => b[1] - a[1])
               .slice(0, 3),
             tot = top.reduce((a, x) => a + x[1], 0) || 1,
-            B = C.best,
-            {J, res} = runLine(B);
+            name = `<span class="seal" style="width:28px;height:28px;font-size:18px">${Ch.seal}</span>${Ch.name}`,
+            sum = {
+              n: C.n,
+              wins: C.wins,
+              p: C.kills.toLocaleString(),
+              p7: top.length
+                ? top
+                    .map(([k, v, n]) =>
+                      _t(
+                        '<div class="hrow"><span class="ic">{p}</span><div><p><b>{p2}</b> · 분당 {p3} <small>({n}판 · 상위 셋 중 {p4}%)</small></p></div></div>',
+                        {
+                          p: srcIcon(k),
+                          p2: srcName(k, cid),
+                          p3: Math.round(v).toLocaleString(),
+                          n: n,
+                          p4: Math.round((v / tot) * 100)
+                        }
+                      )
+                    )
+                    .join('')
+                : _t('<p>피해 기록이 아직 없다.</p>')
+            },
+            B = C.best;
+          // v23.20 설화로만 써 본 퇴마사는 조합이 없다(설화는 무기와 레벨이 정해져 있어 조합으로 치지 않음). 전에는 여기서 멈춰 앞 탭이 그대로 보였다
+          if (!B)
+            return hcard(
+              name,
+              _t(
+                '<p>출정 <b>{n}</b>번 · 새벽 <b>{wins}</b>번 · 모두 <b>{p}</b>마리 퇴치</p>\n     <h4>가장 좋았던 조합</h4><p>아직 설화 출정만 했다. 다른 출정을 마치면 여기에 남는다.</p>\n     <h4>가장 효율적인 무기·기술 (분당 피해)</h4>{p7}',
+                sum
+              )
+            );
+          const {J, res} = runLine(B);
           return hcard(
-            `<span class="seal" style="width:28px;height:28px;font-size:18px">${Ch.seal}</span>${Ch.name}`,
+            name,
             _t(
               '<p>출정 <b>{n}</b>번 · 새벽 <b>{wins}</b>번 · 모두 <b>{p}</b>마리 퇴치</p>\n     <h4>가장 좋았던 조합</h4><p><b>{cls}</b> · {res} · Lv {lvl} · {p2}마리{p3}{p4}</p>{p5}\n     {p6}\n     <p class="when">{j} <small>({s})</small></p>\n     <h4>가장 효율적인 무기·기술 (분당 피해)</h4>{p7}',
               {
-                n: C.n,
-                wins: C.wins,
-                p: C.kills.toLocaleString(),
+                ...sum,
                 cls: runCls(B),
                 res: res,
                 lvl: B.lvl,
@@ -1167,23 +1196,7 @@ function renderArch() {
                     })
                   : '',
                 j: J.j,
-                s: J.s,
-                p7: top.length
-                  ? top
-                      .map(([k, v, n]) =>
-                        _t(
-                          '<div class="hrow"><span class="ic">{p}</span><div><p><b>{p2}</b> · 분당 {p3} <small>({n}판 · 상위 셋 중 {p4}%)</small></p></div></div>',
-                          {
-                            p: srcIcon(k),
-                            p2: srcName(k, cid),
-                            p3: Math.round(v).toLocaleString(),
-                            n: n,
-                            p4: Math.round((v / tot) * 100)
-                          }
-                        )
-                      )
-                      .join('')
-                  : _t('<p>피해 기록이 아직 없다.</p>')
+                s: J.s
               }
             )
           );
@@ -1291,7 +1304,9 @@ function stWeaponRow(w) {
           p2: w.lv >= max ? '✓' : `${w.lv}/${max}`
         })
       : '';
-  const ic = cls ? `<span class="seal" style="background:${d.col}">${d.g}</span>` : `<img src="${wIcon(w)}" alt="">`;
+  const ic = cls
+    ? `<span class="seal" style="background:${bgInk(d.col)}">${d.g}</span>`
+    : `<img src="${wIcon(w)}" alt="">`;
   return `<div class="strow"><span class="ic">${ic}</span><div><p><b>${name}</b> <small>Lv ${d.fuse ? '合' : w.lv}${d.fuse ? '' : '/' + max}</small></p><p>${tags.join('')}</p><p>${desc}</p>${next}${evo}</div>${stDmgBox(w.id)}</div>`;
 }
 function renderStatus() {
@@ -1340,7 +1355,7 @@ function renderStatus() {
       ws.length ? ws.map(stWeaponRow).join('') : _t('<p>무기가 없다.</p>')
     );
     h += hcard(
-      _t('직업 기술 <small>{length}/5</small>', {length: cs.length}),
+      _t('직업 기술 <small>{length}/{m}</small>', {length: cs.length, m: CHARS[G.cid].branches[0].tiers.length}),
       cs.length ? cs.map(stWeaponRow).join('') : _t('<p>1차 전직(Lv 10)에서 첫 기술을 얻는다.</p>')
     );
     const ex = [];
@@ -1375,7 +1390,7 @@ function renderStatus() {
         _t(
           '<div class="strow"><span class="ic"><span class="seal" style="background:{p}">{g}</span></span><div><p><b>신내림 · {n}</b> <small>게이지 {p2}/100</small></p><p>{d}</p></div>{p3}</div>',
           {
-            p: k === 'none' ? '#4a3a30' : BLESS[k].col,
+            p: bgInk(k === 'none' ? '#4a3a30' : BLESS[k].col),
             g: c.g,
             n: c.n,
             p2: Math.floor(G.call),

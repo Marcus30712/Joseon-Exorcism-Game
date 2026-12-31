@@ -550,7 +550,7 @@ function apSlotsHTML() {
   if (!A) return '';
   const K = AP_KIDS[A.kid],
     W = AWD[A.w.id],
-    seal = (g, col) => `<span class="seal" style="background:${col}">${g}</span>`;
+    seal = (g, col) => `<span class="seal" style="background:${bgInk(col)}">${g}</span>`;
   return (
     `<div class="slot" title="${K.n} · ${W.n}">${seal(W.g, W.col)}<b>${A.w.lv}</b></div>` +
     (A.p ? `<div class="slot" title="${K.n} · ${APD[A.p.id].n}">${seal(APD[A.p.id].g, APD[A.p.id].col)}<b>${A.p.lv}</b></div>` : '')
@@ -688,7 +688,7 @@ function apStatusHTML() {
   if (!A) return '';
   const K = AP_KIDS[A.kid],
     W = AWD[A.w.id],
-    seal = (g, col) => `<span class="seal" style="background:${col}">${g}</span>`,
+    seal = (g, col) => `<span class="seal" style="background:${bgInk(col)}">${g}</span>`,
     num = v => (v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'k' : Math.round(v)),
     hpP = Math.max(0, Math.min(100, (A.hp / A.maxHp) * 100)),
     state = A.hidden ? _t('덤불 뒤에 숨음 · 다음 막에 돌아옴') : A.down ? _t('기절 · 곁에서 치료 {p}%', {p: Math.round(A.rev * 100)}) : _t('함께 싸우는 중'),
@@ -746,7 +746,7 @@ function apPick2(B) {
 function apDecorate(o) {
   const A = G.ap,
     K = AP_KIDS[A.kid],
-    seal = (g, col) => `<span class="seal" style="background:${col}">${g}</span>`;
+    seal = (g, col) => `<span class="seal" style="background:${bgInk(col)}">${g}</span>`;
   if (o.k === 'aptr')
     return {...o, ic: seal(K.g, K.col), name: _t('{n} 단련', {n: K.n}), desc: _t('견습의 피해 +5%. 끝없이 쌓을 수 있다.'), badge: _t('견습 · 단련 {p}', {p: (A.tr || 0) + 1}), bc: 'ap'};
   if (o.k === 'apw') {
@@ -814,7 +814,7 @@ function apWeaponPick(kid, done) {
     Object.keys(AWD)
       .filter(id => AWD[id].kid === kid)
       .map(id => ({
-        ic: `<span class="seal" style="background:${AWD[id].col}">${AWD[id].g}</span>`,
+        ic: `<span class="seal" style="background:${bgInk(AWD[id].col)}">${AWD[id].g}</span>`,
         badge: _t('견습 무기'),
         bc: 'ap',
         name: AWD[id].n,
@@ -833,7 +833,7 @@ function apIntro(done) {
   const pick = () =>
     openPick('APPRENTICE', _t('견습 고르기'), _t('압록강까지 함께 갈 견습을 고른다. 다음 창에서 그 아이의 무기를 고르고, 레벨업 때 무기 하나·보패 하나를 키운다.'), [
       {
-        ic: `<span class="seal" style="background:${AP_KIDS.boy.col}">${AP_KIDS.boy.g}</span>`,
+        ic: `<span class="seal" style="background:${bgInk(AP_KIDS.boy.col)}">${AP_KIDS.boy.g}</span>`,
         badge: _t('근접'),
         bc: 'ap',
         name: AP_KIDS.boy.n,
@@ -841,7 +841,7 @@ function apIntro(done) {
         f: () => apWeaponPick('boy', done)
       },
       {
-        ic: `<span class="seal" style="background:${AP_KIDS.girl.col}">${AP_KIDS.girl.g}</span>`,
+        ic: `<span class="seal" style="background:${bgInk(AP_KIDS.girl.col)}">${AP_KIDS.girl.g}</span>`,
         badge: _t('원거리'),
         bc: 'ap',
         name: AP_KIDS.girl.n,

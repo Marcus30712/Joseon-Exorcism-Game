@@ -638,6 +638,7 @@ function openPick(eye, title, lede, cards, trade) {
     box.appendChild(bt);
   });
   show('pick');
+  $('#overlay').scrollTop = 0; // v23.20 고르기가 이어질 때(내려놓을 것 → 받을 것)도 맨 위부터
   fitTrade();
 }
 

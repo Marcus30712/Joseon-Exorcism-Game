@@ -860,7 +860,7 @@ const IR = {
   jincheon: ['....y...', '...y....', '..kk....', '.kXXkk..', 'kXXXXXk.', 'kXXXXXk.', '.kXXXk..', '..kkk...'],
   insam: ['...gg...', '..g..g..', '...oo...', '..oooo..', '..oooo..', '.o.oo.o.', 'o..oo..o', '..o..o..'],
   jipsin: ['........', '..yyyy..', '.yoyoyy.', 'yoyoyoyy', 'yyyyyyyy', '.oooooo.', '........', '........'],
-  gat: ['..kkkk..', '..kkkk..', '..kkkk..', 'kkkkkkkk', '.k....k.', '........', '........', '........'],
+  gat: ['..XXXX..', '..XkkX..', '..XkkX..', 'xxxxxxxx', '.kkkkkk.', '.y....y.', '..y..y..', '...yy...'], // v23.20 칸이 어두워 검은 갓이 묻혔다 → 잿빛 테와 구슬 갓끈
   yundo: ['.oooooo.', 'oyyyyyyo', 'oyyryyyo', 'oyrrryyo', 'oyyrkyyo', 'oyyyyyyo', 'oyyyyyyo', '.oooooo.'],
   seochaek: ['bbbbbbb.', 'bwwwwwb.', 'bwkkkwb.', 'bwwwwwb.', 'bwkkwwb.', 'bwwwwwb.', 'bbbbbbb.', '........'],
   gapot: ['.r....r.', 'rrrrrrrr', 'ryryryry', 'rrrrrrrr', 'ryryryry', 'rrrrrrrr', '.rrrrrr.', '........'],

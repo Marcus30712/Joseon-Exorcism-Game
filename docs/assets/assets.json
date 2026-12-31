@@ -1,6 +1,6 @@
 {
  "game": "joseon-exorcism",
- "version": "v23.14",
+ "version": "v23.20",
  "kinds": [
   {
    "kind": "char",
@@ -4051,7 +4051,7 @@
    "seal": {
     "g": "愛",
     "bg": "#d86a8a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_saranga.png"
@@ -4102,7 +4102,7 @@
    "seal": {
     "g": "得",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_deugeum.png"
@@ -4136,7 +4136,7 @@
    "seal": {
     "g": "花",
     "bg": "#d86a8a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_kkotbi.png"
@@ -4187,7 +4187,7 @@
    "seal": {
     "g": "仙",
     "bg": "#d86a8a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_geomseon.png"
@@ -4307,7 +4307,7 @@
    "seal": {
     "g": "票",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_eoeum.png"
@@ -4324,7 +4324,7 @@
    "seal": {
     "g": "金",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_mangeum.png"
@@ -4409,7 +4409,7 @@
    "seal": {
     "g": "八",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_paldo.png"
@@ -4734,7 +4734,7 @@
    "seal": {
     "g": "寶",
     "bg": "#3f9a7a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_bogam.png"
@@ -4751,7 +4751,7 @@
    "seal": {
     "g": "草",
     "bg": "#3f9a5a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_yakcho.png"
@@ -4768,7 +4768,7 @@
    "seal": {
     "g": "生",
     "bg": "#9af0b0",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_hoesaeng.png"
@@ -4887,7 +4887,7 @@
    "seal": {
     "g": "刃",
     "bg": "#8a8494",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jakduchum.png"
@@ -4921,7 +4921,7 @@
    "seal": {
     "g": "魂",
     "bg": "#efe6d2",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jinogwi.png"
@@ -4938,7 +4938,7 @@
    "seal": {
     "g": "道",
     "bg": "#efe6d2",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_gil.png"
@@ -5108,7 +5108,7 @@
    "seal": {
     "g": "震",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jindong.png"
@@ -5193,7 +5193,7 @@
    "seal": {
     "g": "流",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_yuseong.png"
@@ -5244,7 +5244,7 @@
    "seal": {
     "g": "湯",
     "bg": "#3f9a5a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_tangyak.png"
@@ -5261,7 +5261,7 @@
    "seal": {
     "g": "針",
     "bg": "#8a8494",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_daechim.png"
@@ -5466,7 +5466,7 @@
    "seal": {
     "g": "刃",
     "bg": "#a8a8b8",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_gyeol.png"
@@ -5483,7 +5483,7 @@
    "seal": {
     "g": "雙",
     "bg": "#8a8a9a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_ssangkal.png"
@@ -5500,7 +5500,7 @@
    "seal": {
     "g": "旋",
     "bg": "#c8c8d0",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_kalhoeori.png"
@@ -5534,7 +5534,7 @@
    "seal": {
     "g": "解",
     "bg": "#d0b080",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_pojeong.png"
@@ -5568,7 +5568,7 @@
    "seal": {
     "g": "環",
     "bg": "#b08a4a",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_gorideonji.png"
@@ -5619,7 +5619,7 @@
    "seal": {
     "g": "秤",
     "bg": "#c9c4bc",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jeouljil.png"
@@ -5653,7 +5653,7 @@
    "seal": {
     "g": "平",
     "bg": "#e0b048",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/s_jijipil.png"
@@ -8480,7 +8480,7 @@
    "seal": {
     "g": "虎",
     "bg": "#8a8494",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/b_baekho.png"
@@ -8701,7 +8701,7 @@
    "seal": {
     "g": "虎",
     "bg": "#8a8494",
-    "color": null
+    "color": "#1a1418"
    },
    "readme": [
     "docs/img/c_baekho.png"
